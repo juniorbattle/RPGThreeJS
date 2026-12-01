@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test de manette (outil de développement)</title>
+<style>
+  body { margin: 0; padding: 24px; background: #0b1220; color: #e8e0cc; font: 16px/1.5 system-ui, sans-serif; }
+  h1 { font-size: 20px; color: #f4d98b; margin: 0 0 12px; }
+  .row { margin: 6px 0; }
+  .ok { color: #8be697; } .bad { color: #ff8c8c; } .dim { color: #9aa6b8; }
+  .pad { margin: 16px 0; padding: 12px 16px; border: 1px solid #3a4a68; border-radius: 6px; }
+  .btn { display: inline-block; min-width: 34px; margin: 2px; padding: 4px 6px; text-align: center; border: 1px solid #3a4a68; border-radius: 4px; color: #9aa6b8; }
+  .btn.on { background: #f4d98b; color: #0b1220; border-color: #f4d98b; }
+  pre { white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<h1>Test de manette</h1>
+<p class="dim">Page de diagnostic, hors du jeu. Appuie sur les boutons de la manette ; les cases s'allument. Si rien ne s'affiche, le navigateur ne transmet pas la manette aux pages web.</p>
+<div id="page" class="row"></div>
+<div id="pads"></div>
+<h1>Ce que le jeu comprendrait</h1>
+<pre id="actions" class="dim">(rien appuyé)</pre>
+<script>
+  // Same table as src/ui/GamepadNavigator.ts: standard mapping.
+  const MAP = [[0, 'valider (A / Croix)'], [1, 'retour (B / Rond)'], [4, 'précédent (L1)'], [5, 'suivant (R1)'], [9, 'menu (Options)'], [12, 'haut'], [13, 'bas'], [14, 'gauche'], [15, 'droite']];
+  const pageEl = document.getElementById('page');
+  const padsEl = document.getElementById('pads');
+  const actionsEl = document.getElementById('actions');
+  const seen = new Set();
+  window.addEventListener('gamepadconnected', (e) => { seen.add(e.gamepad.index); });
+  function frame() {
+    const focus = document.hasFocus();
+    pageEl.innerHTML = 'Page visible : <b class="' + (document.visibilityState === 'visible' ? 'ok' : 'bad') + '">' + document.visibilityState + '</b>'
+      + ' · Page avec focus : <b class="' + (focus ? 'ok' : 'bad') + '">' + (focus ? 'oui' : 'non') + '</b>'
+      + ' · Fonction manette du navigateur : <b class="' + (typeof navigator.getGamepads === 'function' ? 'ok' : 'bad') + '">' + (typeof navigator.getGamepads === 'function' ? 'présente' : 'absente') + '</b>';
+    let pads = [];
+    try { pads = [...(navigator.getGamepads ? navigator.getGamepads() : [])].filter(Boolean); } catch (e) { pads = []; }
+    const held = [];
+    padsEl.innerHTML = pads.length ? '' : '<div class="pad bad">Aucune manette vue. Appuie sur un bouton de la manette, sur cette page.</div>';
+    for (const pad of pads) {
+      const div = document.createElement('div');
+      div.className = 'pad';
+      const pressed = pad.buttons.map((b, i) => b.pressed ? i : -1).filter((i) => i >= 0);
+      const mappingOk = pad.mapping === 'standard';
+      div.innerHTML = '<div class="row"><b>' + pad.id + '</b></div>'
+        + '<div class="row">Disposition (mapping) : <b class="' + (mappingOk ? 'ok' : 'bad') + '">' + (pad.mapping || '(vide : non standard)') + '</b> · ' + pad.buttons.length + ' boutons · ' + pad.axes.length + ' axes · connectée : ' + pad.connected + '</div>'
+        + '<div class="row">' + pad.buttons.map((b, i) => '<span class="btn' + (b.pressed ? ' on' : '') + '">' + i + '</span>').join('') + '</div>'
+        + '<div class="row dim">Boutons appuyés : ' + (pressed.length ? pressed.join(', ') : 'aucun') + ' · axes : ' + pad.axes.map((a) => a.toFixed(2)).join(' ; ') + '</div>';
+      padsEl.append(div);
+      for (const [index, label] of MAP) if (pad.buttons[index] && pad.buttons[index].pressed) held.push(label);
+      const x = pad.axes[0] || 0, y = pad.axes[1] || 0;
+      if (Math.abs(x) >= 0.6 || Math.abs(y) >= 0.6) held.push('stick gauche : ' + (Math.abs(x) >= Math.abs(y) ? (x < 0 ? 'gauche' : 'droite') : (y < 0 ? 'haut' : 'bas')));
+    }
+    actionsEl.textContent = held.length ? held.join('\n') : '(rien appuyé)';
+    actionsEl.className = held.length ? 'ok' : 'dim';
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+</script>
+</body>
+</html>
