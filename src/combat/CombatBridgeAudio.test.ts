@@ -82,3 +82,16 @@ it('selects combat or boss music and the arena ambience from the hand-off only (
   bridge.start(session('normal', 'finale_destiny_arena'));
   expect(player.setMusicContext).toHaveBeenLastCalledWith('combat', { part: 'finale', scene: 'finale_destiny_arena' });
 });
+
+it('gives the page its focus back when the focused combat frame is removed, so the controller keeps working', () => {
+  vi.spyOn(HTMLIFrameElement.prototype, 'src', 'set').mockImplementation(() => {});
+  const focus = vi.spyOn(window, 'focus').mockImplementation(() => {});
+  const player = { beginCombat: vi.fn(), endCombat: vi.fn(), playCombat: vi.fn(), observeGestures: vi.fn(() => vi.fn()) };
+  const root = document.createElement('div'); document.body.append(root);
+  bridge = new CombatBridge(root, { player: player as unknown as UiSoundPlayer, openSettings: vi.fn() });
+  const session = { config: { id: 'test', encounterLabel: 'Test' } as CombatConfig, clan: [], inventory: {}, preferredUnitIds: [], reducedGraphics: false };
+  bridge.start(session); const iframe = root.querySelector('iframe')!;
+  iframe.tabIndex = 0; iframe.focus(); expect(document.activeElement).toBe(iframe);
+  bridge.close(); expect(focus).toHaveBeenCalledOnce();
+  bridge.start(session); bridge.close(); expect(focus).toHaveBeenCalledOnce();
+});

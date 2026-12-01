@@ -2884,7 +2884,7 @@ body.motion-reduced .dialogue--narrative .dialogue__box { translate:none !import
 .narrative-extras__plane { position:absolute; left:50%; top:50%; width:max(100cqw,calc(100cqh * var(--extras-plane-ratio,1.7778))); height:max(100cqh,calc(100cqw / var(--extras-plane-ratio,1.7778))); transform:translate(-50%,-50%); }
 .narrative-extra { position:absolute; aspect-ratio:1; transform:translateX(-50%); }
 .narrative-extra::before { content:''; position:absolute; left:31%; right:31%; bottom:9.4%; height:3.2%; border-radius:50%; background:radial-gradient(ellipse at center,rgba(0,0,0,.6),transparent 72%); }
-.narrative-extra img { --narrative-breathe-lift:-.12%; --narrative-breathe-grow:1.008; position:relative; display:block; width:100%; height:100%; image-rendering:pixelated; image-rendering:crisp-edges; filter:brightness(var(--extras-light,.72)) saturate(.78); transform-origin:50% 89%; animation:narrative-actor-breathe var(--narrative-breathe-period,5s) ease-in-out var(--narrative-breathe-delay,0s) infinite; }
+.narrative-extra img { --narrative-breathe-lift:-.12%; --narrative-breathe-grow:1.008; position:relative; display:block; width:100%; height:100%; image-rendering:pixelated; image-rendering:crisp-edges; filter:brightness(var(--extras-light,.72)) saturate(.78); transform-origin:50% 89%; }
 .narrative-extra[data-facing="LEFT"] img { transform:scaleX(-1); }
 .narrative-extra[data-extra-motion="passing"] { animation:narrative-extra-pass var(--extra-pass-seconds,24s) linear var(--extra-pass-delay,0s) infinite; }
 .narrative-extra[data-extra-motion="passing"] img { animation:narrative-extra-step .62s ease-in-out infinite alternate; }
@@ -2900,10 +2900,11 @@ body.motion-reduced .dialogue--narrative .dialogue__box { translate:none !import
 .narrative-cast__actor { --narrative-actor-scale:1; --narrative-actor-depth:2; position:absolute; bottom:-5vh; left:50%; z-index:var(--narrative-actor-depth); width:min(36vw,66vh,700px); height:120vh; margin:0; opacity:.5; filter:saturate(.65) brightness(.62) contrast(.97) drop-shadow(0 24px 28px rgba(0,0,0,.82)); transform:translateX(-50%) scale(var(--narrative-actor-scale)); transform-origin:50% 100%; transition:filter .28s ease,opacity .28s ease; }
 .narrative-cast__actor img { width:100%; height:100%; object-fit:contain; object-position:center bottom; image-rendering:pixelated; image-rendering:crisp-edges; }
 .narrative-cast__actor[data-facing="LEFT"] img { transform:scaleX(-1); }
-.narrative-cast__actor img { --narrative-breathe-lift:-.22%; --narrative-breathe-grow:1.014; transform-origin:50% 100%; animation:narrative-actor-breathe var(--narrative-breathe-period,5s) ease-in-out var(--narrative-breathe-delay,0s) infinite; }
+.narrative-cast__actor img { --narrative-breathe-lift:-.22%; --narrative-breathe-grow:1.014; transform-origin:50% 100%; }
 .narrative-cast__actor.is-speaking img { --narrative-breathe-lift:-.34%; --narrative-breathe-grow:1.022; }
 .narrative-cast__actor.is-background img { --narrative-breathe-lift:-.12%; --narrative-breathe-grow:1.008; }
 .narrative-scene-surface[data-reduced-motion="true"] .narrative-cast__actor img { animation:none; }
+/* 2026-11-30: no in-place breathing on dialogue sprites (operator: too much). The keyframes and --narrative-breathe-* stay unused. */
 @keyframes narrative-actor-breathe { 0%,100% { scale:1 1; translate:0 0; } 50% { scale:calc(1 + (var(--narrative-breathe-grow) - 1) * .4) var(--narrative-breathe-grow); translate:0 var(--narrative-breathe-lift); } }
 .narrative-cast__actor[data-screen-position="FAR_LEFT"] { left:13%; }
 .narrative-cast__actor[data-screen-position="LEFT"] { left:28%; }

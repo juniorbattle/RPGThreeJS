@@ -114,8 +114,12 @@ export class CombatBridge {
     this.detachGestures?.(); this.detachGestures = null;
     if (this.audioSession) this.audio?.player.endCombat(this.audioSession);
     this.audioSession = null;
+    // Removing a frame that holds the focus leaves the whole page unfocused (document.hasFocus() turns false), so the
+    // controller, which only acts on a focused page, stays mute on the next screen until a click. Give the page its focus back.
+    const heldFocus = Boolean(this.iframe) && document.activeElement === this.iframe;
     this.iframe?.remove();
     this.iframe = null;
+    if (heldFocus) window.focus();
     this.resolveResult = null;
     this.markReady();
     this.session = null;
