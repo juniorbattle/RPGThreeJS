@@ -247,3 +247,16 @@
     --scene-actor-width: clamp(180px, 36vw, 230px);
   }
 }
+
+/* 2026-11-30 (OD-2026-11-30-A): the selected choice must read at a glance, for the controller and the keyboard alike.
+   The earlier rules of this file reset the focus look of choices, so a choice picked with the pad showed no mark at all. */
+.dialogue .dialogue-choice:focus,
+.dialogue .dialogue-choice:focus-visible,
+.dialogue.dialogue--narrative .dialogue-choice:focus,
+.dialogue.dialogue--narrative .dialogue-choice:focus-visible {
+  outline: 3px solid var(--ui-color-gold-bright, #f4d98b);
+  outline-offset: 3px;
+  border-color: var(--ui-color-gold-bright, #f4d98b);
+  background: linear-gradient(135deg, rgba(36, 50, 78, .98), rgba(14, 22, 38, .99));
+  box-shadow: 0 0 0 1px rgba(244, 217, 139, .55), 0 0 26px rgba(244, 217, 139, .4), inset 4px 0 0 var(--ui-color-gold-bright, #f4d98b);
+}
