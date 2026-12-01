@@ -270,7 +270,7 @@ function defaultAction(doc: Document, target: HTMLElement, action: Exclude<Gamep
  * the browser's own default follows (a button activates on Enter) and arrows or shoulder buttons move focus.
  * With no usable focus, the first press only places focus, so a stray press never ends a combat turn.
  */
-export function performGamepadAction(doc: Document, action: GamepadAction, repeat = false, geometry: GamepadGeometry = domGeometry): void {
+export function performGamepadAction(doc: Document, action: GamepadAction, repeat = false, geometry: GamepadGeometry = domGeometry): string {
   const active = doc.activeElement as HTMLElement | null;
   const modal = openModal(doc, geometry);
   // Focus left behind a dialog that has since opened, or on a control now hidden, counts as no focus.
@@ -279,17 +279,17 @@ export function performGamepadAction(doc: Document, action: GamepadAction, repea
   if (action === 'menu') {
     const menu = menuTarget(doc, focused, geometry);
     if (menu) focusFromGamepad(menu, geometry);
-    return;
+    return menu ? 'menu' : 'menu: none';
   }
   if (!focused && action !== 'back') {
     const home = homeTarget(doc, geometry);
     if (home) focusFromGamepad(home, geometry);
-    return;
+    return home ? `no focus: placed on ${describe(home)}` : 'no focus: no home control';
   }
   if (focused && (action === 'confirm' || action === 'back')) {
     const hint = action === 'confirm' ? 'data-gamepad-confirm' : 'data-gamepad-back';
     const hinted = hintedTarget(doc, focused, focused.closest(`[${hint}]`)?.getAttribute(hint), geometry);
-    if (hinted && hinted !== focused) { focusFromGamepad(hinted, geometry); return; }
+    if (hinted && hinted !== focused) { focusFromGamepad(hinted, geometry); return `hint: moved to ${describe(hinted)}`; }
   }
   const target = focused ?? doc.body;
   const spec = KEYS[action];
@@ -298,6 +298,12 @@ export function performGamepadAction(doc: Document, action: GamepadAction, repea
     key: spec.key, code: spec.code, shiftKey: spec.shiftKey ?? false, repeat, bubbles: true, cancelable: true, composed: true,
   }));
   if (proceed && focused && focused.isConnected) defaultAction(doc, focused, action, geometry);
+  return `key ${spec.key} to ${describe(target)}, ${proceed ? 'default allowed' : 'default prevented by the page'}, focus now ${describe(doc.activeElement)}`;
+}
+
+function describe(element: Element | null): string {
+  if (!element) return 'nothing';
+  return `${element.tagName.toLowerCase()}${element.className && typeof element.className === 'string' ? `.${element.className.split(' ')[0]}` : ''}`;
 }
 
 export interface GamepadNavigatorOptions {
@@ -317,6 +323,8 @@ export class GamepadNavigator {
   private frame = 0;
   private running = false;
   private toast: HTMLElement | null = null;
+  /** What the navigator saw and did, for the `?padDebug=1` panel. Read-only diagnostic. */
+  readonly debug = { polls: 0, presses: 0, held: [] as string[], last: '' };
   private toastTimer = 0;
 
   constructor(private readonly win: Window, private readonly options: GamepadNavigatorOptions = {}) {}
@@ -342,7 +350,12 @@ export class GamepadNavigator {
     this.held = held;
     const presses = this.tracker.step(held, now, this.isActiveFrame());
     if (presses.length) this.win.document.documentElement.dataset.input = 'gamepad';
-    for (const press of presses) performGamepadAction(this.win.document, press.action, press.repeat, this.options.geometry);
+    this.debug.polls += 1;
+    this.debug.held = [...held];
+    for (const press of presses) {
+      this.debug.last = `${press.action}${press.repeat ? ' (repeat)' : ''} → ${performGamepadAction(this.win.document, press.action, press.repeat, this.options.geometry)}`;
+      this.debug.presses += 1;
+    }
     // The right stick scrolls long panels, such as a hero's whole sheet, without moving focus.
     const lean = this.isActiveFrame() ? gamepadScrollLean(this.pads()) : 0;
     if (lean) {
@@ -366,6 +379,9 @@ export class GamepadNavigator {
   private pads(): ArrayLike<Gamepad | null> {
     try { return this.win.navigator.getGamepads?.() ?? []; } catch { return []; }
   }
+
+  /** Whether this frame is the one that acts now, for the diagnostic panel. */
+  isActive(): boolean { return this.isActiveFrame(); }
 
   private isActiveFrame(): boolean {
     const doc = this.win.document;
