@@ -369,9 +369,16 @@ export class GamepadNavigator {
 
   private isActiveFrame(): boolean {
     const doc = this.win.document;
-    if (doc.visibilityState === 'hidden' || !doc.hasFocus()) return false;
+    if (doc.visibilityState === 'hidden') return false;
     const active = doc.activeElement;
-    return !(active && innerDocument(active));
+    if (active && innerDocument(active)) return false;
+    if (doc.hasFocus()) return true;
+    // A page that lost its focused frame (a closed combat frame, a focus taken by the browser) reads as unfocused while
+    // the player still sees and drives it: the top page asks its focus back and keeps acting, so a controller never
+    // goes mute until a click. A nested frame acts only while it holds the focus, so a press is never done twice.
+    if (this.win !== this.win.top) return false;
+    try { this.win.focus(); } catch { /* The browser may refuse; the press still goes to the page. */ }
+    return true;
   }
 
   private readonly onConnected = (): void => {

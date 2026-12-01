@@ -284,6 +284,25 @@ describe('controller polling', () => {
     navigator.dispose();
     Reflect.deleteProperty(window.navigator, 'getGamepads');
   });
+
+  it('keeps acting on the top page when the browser reports it unfocused, and asks for its focus back', () => {
+    let state = pad();
+    Object.defineProperty(window.navigator, 'getGamepads', { configurable: true, value: () => [state] });
+    vi.spyOn(document, 'hasFocus').mockReturnValue(false);
+    const focus = vi.spyOn(window, 'focus').mockImplementation(() => {});
+    const go = control(document.body, 'Continuer', 0, 0);
+    const clicked = vi.fn();
+    go.addEventListener('click', clicked);
+    go.focus();
+    const navigator = new GamepadNavigator(window, { geometry });
+    navigator.poll(0);
+    state = pad([0]);
+    navigator.poll(16);
+    expect(clicked).toHaveBeenCalledTimes(1);
+    expect(focus).toHaveBeenCalled();
+    navigator.dispose();
+    Reflect.deleteProperty(window.navigator, 'getGamepads');
+  });
 });
 
 describe('right stick scrolling (OD-2026-11-07-B note)', () => {
