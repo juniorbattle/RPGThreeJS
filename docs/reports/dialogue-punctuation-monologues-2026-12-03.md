@@ -56,4 +56,21 @@ Les champs `summary` des cartes de conséquences et les notes d'art ne sont pas 
 
 ## Tâche 2 — monologues
 
-`UNDECIDED` : inventaire et fiche d'arbitrages à venir ; rien n'est appliqué.
+`CURRENT FACT`
+
+- Mesure sur 160 dialogues résolus par le jeu : 133 s'ouvrent avec au moins deux personnages à l'écran, 27 s'ouvrent déjà sur un seul.
+- Aujourd'hui, la distribution complète est à l'écran dès la réplique 1 de ces 133 dialogues.
+
+`UNDECIDED`
+
+- 96 ouvertures jugées monologues (85 par famille, 11 à la limite), 37 gardées : [inventaire](../content/drafts/MONOLOGUE_OPENINGS_INVENTORY_2026-12-03.md).
+- [Fiche d'arbitrages](https://claude.ai/artifact/WKMRBKk6AtdkRSNrStpVPB) (privée, 19 décisions, 22 captures avant et après), publiée le 2026-12-03 ; collection `decisions` vide à la publication.
+- Deux questions de mise en scène : le sujet décrit par le monologue (Q1) et les 10 scènes dont le choix tombe à la réplique 1 (Q2).
+
+`HYPOTHESIS`
+
+- Prototype local, non commité et sans aucun dialogue activé : une phase « locuteur seul » ajoutée au plan de présentation, cadrée comme la phase complète pour que le locuteur ne bouge pas, puis les autres en fondu à la réplique 2. Essayé sur les 96 cas : réplique 1 avec le seul locuteur, répliques suivantes inchangées, compilation verte. Les tests et les validateurs complets restent à passer à l'application.
+
+`FOLLOW-UP`
+
+- Après la réponse : appliquer les ids choisis, ajouter le test, vérifier dans le navigateur en français et en anglais, en défaut et avec le mouvement réduit.

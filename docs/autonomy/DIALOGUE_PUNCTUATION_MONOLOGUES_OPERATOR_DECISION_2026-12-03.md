@@ -12,4 +12,4 @@
 ## État
 
 - Point 1 : appliqué le 2026-12-03 ([rapport](../reports/dialogue-punctuation-monologues-2026-12-03.md)).
-- Point 2 : inventaire et fiche d'arbitrages en cours ; rien n'est appliqué avant la réponse de l'opérateur.
+- Point 2 : [inventaire](../content/drafts/MONOLOGUE_OPENINGS_INVENTORY_2026-12-03.md) et [fiche d'arbitrages](https://claude.ai/artifact/WKMRBKk6AtdkRSNrStpVPB) publiés le 2026-12-03, en attente de la réponse de l'opérateur ; rien n'est appliqué.
