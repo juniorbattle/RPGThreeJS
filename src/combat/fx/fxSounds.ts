@@ -36,6 +36,9 @@ const RECIPE_GESTURES: Readonly<Record<string, Gesture>> = {
 const WAVE_AFTER_BLOW = 0.3;
 const SIGNATURES = new Set(SIGNATURE_SKILLS);
 
+/** A recipe recoloured after its cue was composed keeps that cue: the table has no steel ward (OD-2026-12-03-A, A1). */
+const SOUND_ELEMENTS: Readonly<Record<string, FxElement>> = { boss_guard: 'shadow' };
+
 /** Lays the recipe's marks: charge, blow and wave for a signature, the blow for any other skill. */
 export function withSoundMarks(recipe: FxRecipe): FxRecipe {
   const afterHit = Boolean(recipe.projectile);
@@ -47,7 +50,7 @@ export function withSoundMarks(recipe: FxRecipe): FxRecipe {
     ] };
   }
   const gesture = RECIPE_GESTURES[recipe.id];
-  return gesture ? { ...recipe, marks: [{ at: recipe.impactAt, afterHit, gesture, element: recipe.element }] } : recipe;
+  return gesture ? { ...recipe, marks: [{ at: recipe.impactAt, afterHit, gesture, element: SOUND_ELEMENTS[recipe.id] ?? recipe.element }] } : recipe;
 }
 
 /** Departure of a moving skill: its element on a dash; the arrival is a landing. */

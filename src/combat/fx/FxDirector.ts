@@ -85,7 +85,7 @@ export class FxDirector {
       hitTime = recipeImpactTime({ ...recipe, impactAt: 0 }, from.distanceTo(to));
       engine.after(proj.at, () => {
         if (proj.sfx) engine.hooks.sfx(proj.sfx, { key: recipe.id, weight: ctx.soundWeight });
-        void engine.projectile(from, to, proj.element ?? recipe.element, { speed: proj.speed, size: (proj.size ?? 0.7) * intensity.scale * bodyScale(ctx.source), arc: proj.arc, streak: proj.streak, smoke: proj.smoke });
+        void engine.projectile(from, to, proj.element ?? recipe.element, { speed: proj.speed, size: (proj.size ?? 0.7) * intensity.scale * bodyScale(ctx.source), arc: proj.arc, streak: proj.streak, smoke: proj.smoke, dark: proj.dark });
       });
     }
     const impactTime = recipe.projectile ? hitTime + recipe.impactAt : recipe.impactAt;

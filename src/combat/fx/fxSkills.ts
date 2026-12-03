@@ -266,6 +266,7 @@ const darkMage: Record<string, () => FxRecipe> = {
     s(0.05, 'orbit', 'source', { count: 12, radius: 0.55, duration: 1.1, rise: 2, spin: -5 }, { element: 'fire' }),
     s(0.2, 'circle', 'point', { radius: 2.7, duration: 1.3, spin: -1.1 }, { element: 'fire' }),
     s(0.3, 'orb', 'sky', { radius: 1.8, duration: 0.7 }, { element: 'fire' }),
+    s(0.34, 'orb', 'sky', { radius: 1.15, duration: 0.65, dark: true }, { element: 'shadow' }),
     s(0, 'flash', undefined, { opacity: 0.26 }, { element: 'fire', afterHit: true }),
     s(0, 'slowmo', undefined, { scale: 0.32, duration: 0.3 }, { afterHit: true }),
     s(0, 'punch', 'point', { duration: 0.55 }, { afterHit: true }),
@@ -279,7 +280,9 @@ const darkMage: Record<string, () => FxRecipe> = {
     s(0.05, 'flame', 'targetGround', { width: 1.05, height: 2.6, duration: 1.05, stagger: 0.05, origin: 'point' }, { cells: true, afterHit: true }),
     s(0.12, 'smoke', 'point', { count: 40, spread: 1.8, size: 1.1, life: 1.6, oy: 0.6 }, { afterHit: true }),
     s(0.34, 'burst', 'point', { count: 26, speed: 0.8, up: 2.6, gravity: -0.3, size: 0.09, life: 1.2, spread: 1.8, soft: true }, { element: 'fire', afterHit: true }),
-  ], { projectile: { at: 0.85, from: 'sky', to: 'point', element: 'fire', speed: 16, size: 2.4, arc: 0, smoke: true } satisfies FxProjectile, flashElement: 'fire' }),
+    s(0.16, 'orbit', 'target', { count: 16, radius: 0.65, duration: 1.15, rise: 2, spin: 5, size: 0.16 }, { element: 'shadow', each: true, afterHit: true }),
+    s(0.3, 'motes', 'target', { count: 10, radius: 0.5, sink: true }, { element: 'shadow', each: true, afterHit: true }),
+  ], { projectile: { at: 0.85, from: 'sky', to: 'point', element: 'fire', speed: 16, size: 2.4, arc: 0, smoke: true, dark: true } satisfies FxProjectile, flashElement: 'fire' }),
 };
 
 // ------------------------------------------------------------ white mage
@@ -500,7 +503,7 @@ const ninja: Record<string, () => FxRecipe> = {
       s(1.05, 'punch', 'targetChest', { duration: 0.46, hold: true }),
       shake(1.05, 0.34, 0.2),
       s(1.08, 'burst', 'targetChest', { count: 30, speed: 4.2, up: 1.2, gravity: 8, size: 0.11, life: 0.7 }, { element: 'blood' }),
-      s(1.1, 'burst', 'targetChest', { count: 18, speed: 1, up: 1.2, gravity: -0.4, size: 0.14, life: 1, soft: true }, { element: 'poison' }),
+      s(1.1, 'smoke', 'targetChest', { count: 18, spread: 0.45, size: 0.6 }),
       s(1.1, 'smoke', 'target', { count: 12, spread: 0.5, size: 0.7 }),
     );
     return ultimate('ni_silent_assassin', 'shadow', 1.05, 1.85, steps);
@@ -736,12 +739,12 @@ const enemies: Record<string, () => FxRecipe> = {
     s(0.62, 'flash', undefined, { opacity: 0.12 }, { element: 'blood' }),
     s(0.66, 'motes', 'target', { count: 14, radius: 0.5, sink: true }, { element: 'blood', each: true }),
   ]),
-  // a wall of black blades rises round the boss and a dark dome shuts over it
-  boss_guard: () => skill('boss_guard', 'shadow', 0.3, 1.25, [
-    s(0, 'converge', 'source', { count: 26, radius: 2.2, duration: 0.3, height: 2 }, { element: 'shadow' }),
-    s(0.1, 'shards', 'sourceGround', { count: 10, radius: 1.5, height: 1.6, duration: 1.05 }, { element: 'shadow' }),
-    s(0.2, 'dome', 'sourceGround', { radius: 1.4, duration: 1 }, { element: 'shadow' }),
-    lit(0.3, 'shadow', 14, 0.8, 'sourceChest'),
+  // a wall of steel rises round the boss and a plain dome shuts over it, the same for every camp
+  boss_guard: () => skill('boss_guard', 'steel', 0.3, 1.25, [
+    s(0, 'converge', 'source', { count: 26, radius: 2.2, duration: 0.3, height: 2 }, { element: 'steel' }),
+    s(0.1, 'shards', 'sourceGround', { count: 10, radius: 1.5, height: 1.6, duration: 1.05 }, { element: 'steel' }),
+    s(0.2, 'dome', 'sourceGround', { radius: 1.4, duration: 1 }, { element: 'steel' }),
+    lit(0.3, 'steel', 14, 0.8, 'sourceChest'),
     shake(0.1, 0.1, 0.12),
   ]),
   // living green drawn out of the ground into the wounds
@@ -1106,6 +1109,17 @@ export function enemyWeaponFxRecipe(weaponName: string | undefined): FxRecipe | 
 
 export function listEnemyHandWeapons(): string[] {
   return Object.keys(ENEMY_HAND_WEAPONS);
+}
+
+/**
+ * How a hand weapon sounds as it leaves. Only replaces the bowstring that any physical attack at range would play
+ * (OD-2026-12-03-A, A4): blade, heavy arm or thrust.
+ */
+export function enemyWeaponLaunchSound(weaponName: string | undefined): 'light-blade' | 'heavy-weapon' | 'thrust' | null {
+  const preset = weaponName ? ENEMY_HAND_WEAPONS[weaponName] : undefined;
+  if (!preset) return null;
+  if (preset === 'thrust_line' || preset === 'flame_thrust') return 'thrust';
+  return preset === 'blunt_impact' || weaponName === 'Grande hache' ? 'heavy-weapon' : 'light-blade';
 }
 
 /** A thrown grenade: the lob, then what it holds. */

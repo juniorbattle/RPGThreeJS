@@ -707,7 +707,7 @@ export class FxEngine {
   }
 
   /** Orb flying from → to (optional arc); resolves on arrival. */
-  projectile(from: Vec, to: Vec, element: FxElement, options: { size?: number; speed?: number; arc?: number; trail?: boolean; streak?: boolean; smoke?: boolean; duration?: number } = {}): Promise<void> {
+  projectile(from: Vec, to: Vec, element: FxElement, options: { size?: number; speed?: number; arc?: number; trail?: boolean; streak?: boolean; smoke?: boolean; dark?: boolean; duration?: number } = {}): Promise<void> {
     const size = options.size ?? 0.7, speed = options.speed ?? 14, arc = options.arc ?? 0.6;
     const distance = from.distanceTo(to);
     const duration = options.duration ?? Math.max(0.12, distance / speed);
@@ -719,6 +719,15 @@ export class FxEngine {
       mesh.renderOrder = FX_LAYER.projectile;
       mesh.frustumCulled = false;
       this.root.add(mesh);
+      // void heart: a normal-blended near-black disc drawn over the glow, as in orb()
+      const heartMaterial = options.dark ? rampMaterial(this.textures.disc, FX_PALETTES.smoke, { additive: false }) : null;
+      const heart = heartMaterial ? new THREE.Mesh(new THREE.PlaneGeometry(size * 0.55, size * 0.55), heartMaterial) : null;
+      if (heart) {
+        heartMaterial!.uniforms.uBoost!.value = 0.25;
+        heart.renderOrder = FX_LAYER.projectile + 1;
+        heart.frustumCulled = false;
+        this.root.add(heart);
+      }
       const dir = to.clone().sub(from);
       let t = 0, trailClock = 0, done = false;
       this.add({
@@ -731,6 +740,7 @@ export class FxEngine {
           // streaks (arrows, bolts) roll along their screen-space direction
           const screenA = pos.clone().project(camera), screenB = pos.clone().add(dir.clone().multiplyScalar(0.01)).project(camera);
           this.billboard(mesh, camera, options.streak ? Math.atan2(screenB.y - screenA.y, screenB.x - screenA.x) : t * 6);
+          if (heart) { heart.position.copy(pos); this.billboard(heart, camera, 0); }
           trailClock += dt;
           if (options.trail !== false && trailClock > 0.03) {
             trailClock = 0;
@@ -740,7 +750,11 @@ export class FxEngine {
           if (k >= 1 && !done) { done = true; resolve(); }
           return k < 1;
         },
-        dispose: () => { this.root.remove(mesh); mesh.geometry.dispose(); material.dispose(); if (!done) { done = true; resolve(); } },
+        dispose: () => {
+          this.root.remove(mesh); mesh.geometry.dispose(); material.dispose();
+          if (heart) { this.root.remove(heart); heart.geometry.dispose(); heartMaterial!.dispose(); }
+          if (!done) { done = true; resolve(); }
+        },
       });
     });
   }

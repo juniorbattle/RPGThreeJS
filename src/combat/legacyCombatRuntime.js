@@ -37,7 +37,7 @@ import { resolveActionFocus } from './camera/actionFocus';
 import { FxEngine } from './fx/FxEngine';
 import { FxDirector } from './fx/FxDirector';
 import { resolveFxRecipe, withoutGroundMarks } from './fx/fxRecipes';
-import { crosierMendFxRecipe, enemyAttackFxRecipe, enemyWeaponFxRecipe, hasSkillMoveFx, itemFxRecipe, skillFxRecipe, skillMoveFxRecipe } from './fx/fxSkills';
+import { crosierMendFxRecipe, enemyAttackFxRecipe, enemyWeaponFxRecipe, enemyWeaponLaunchSound, hasSkillMoveFx, itemFxRecipe, skillFxRecipe, skillMoveFxRecipe } from './fx/fxSkills';
 import { resolveStrategicUnitVisual } from './stage/CombatPoseRegistry';
 import { isExhausted } from './combatExhaustion';
 import { BOSS_ELITE_AP_REGEN, BOSS_HEAVY_COOLDOWN, BOSS_ULTIMATE_COOLDOWN, bossApReserve, bossGuardAp, bossTempoProfile, chargeBreakPercent, chargeBreakThreshold, furyStrikeAllowed, isInFury, settleActionAp } from './combatTempo';
@@ -2160,7 +2160,8 @@ async function executeActionCore(u,spec,cx,cz){ if(spec.item&&itemsForbidden())r
   const impactStarted=new Promise(resolve=>{signalImpact=resolve;}),impactFinished=new Promise(resolve=>{finishImpact=resolve;});
   // Align the isolated runtime-frame proof with the real attack choreography,
   // after Stage lead-in/settle rather than consuming it during the transition.
-  const launchSound=SIGNATURE_SKILLS.includes(spec.key)?null:combatLaunchSound(spec,getActionMotionPreset(spec)); if(launchSound)combatCue(launchSound,'launch');
+  const family=SIGNATURE_SKILLS.includes(spec.key)?null:combatLaunchSound(spec,getActionMotionPreset(spec)),held=spec.key==='attack'&&u.team==='foe'?enemyWeaponLaunchSound(u.weapons?.[spec.wi||0]?.name):null;
+  const launchSound=family==='bow-release'?held||family:family; if(launchSound)combatCue(launchSound,'launch');
   const animation=attackAnim(u,spec,impactCx,impactCz,targets,{...context,onResolveImpact:async()=>{signalImpact(); await impactFinished;}});
   await Promise.race([impactStarted,animation]);
   const _preState=new Map(); _preState.set(u,{alive:u.alive,hp:u.hp,statuses:new Set(Object.keys(u.statuses))}); for(const _t of targets)_preState.set(_t,{alive:_t.alive,hp:_t.hp,statuses:new Set(Object.keys(_t.statuses))});

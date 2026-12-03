@@ -50,6 +50,8 @@ export interface FxProjectile {
   streak?: boolean;
   /** Trails smoke as well as sparks (shells, meteors). */
   smoke?: boolean;
+  /** A black heart travelling inside the glow. */
+  dark?: boolean;
   sfx?: string;
 }
 

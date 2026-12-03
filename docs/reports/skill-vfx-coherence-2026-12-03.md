@@ -6,12 +6,12 @@
 | DOMAIN | combat (présentation des effets) |
 | BASELINE | `bb844521` sur `dev`, rebasé sur `c44193d4` avant intégration |
 | BRANCH | `claude/skill-vfx-coherence-b316dd` |
-| HEAD | `adee302f` (code), puis le commit de ce rapport |
-| STATUS | review (jugement en jeu et fiche d'arbitrages chez l'opérateur) |
+| HEAD | `adee302f` (passe), puis le commit qui applique la fiche |
+| STATUS | review (fiche d'arbitrages remplie et appliquée ; jugement en jeu chez l'opérateur) |
 | MERGED_IN | intégré sur `dev` en avance rapide |
 | SUPERSEDES | NONE |
 | SUPERSEDED_BY | NONE |
-| PRODUCTION_IMPACT | effets visuels de combat, et les repères sonores que portent les recettes remplacées. Aucun dégât, PA, portée, statut, issue ni sauvegarde |
+| PRODUCTION_IMPACT | effets visuels de combat, les repères sonores que portent les recettes remplacées, et le son de départ des armes ennemies à distance. Aucun dégât, PA, portée, statut, issue ni sauvegarde |
 | CANONICAL_DOCS_UPDATED | `docs/autonomy/OPERATOR_DECISIONS.md` |
 | EVIDENCE | tests `src/combat/fx/fxCoherence.test.ts` ; captures avant/après locales (`tmp/`, ignorées) ; sélection sur la [fiche d'arbitrages](https://claude.ai/artifact/E8NsjZ6HBJ4PdmafzrPW9r) |
 
@@ -56,9 +56,19 @@ Les 67 recettes de compétences (héros et ennemis, élites et boss compris), le
 
 Guerrier, chevalier noir, lancier, archer, voleur, artilleur, enchanteur, autres sorts blancs et rouges, Trait Noir, Vague de Flammes, compétences ennemies communes, signatures de boss restantes, les quatre attaques magiques lourdes approuvées. Provocation du Mur du Serment, Force de la roulade du voleur et statuts qui n'existent qu'après renforcement n'ont pas d'effet visible propre.
 
-## UNDECIDED, sur la fiche
+## APPROVED DECISION : la fiche remplie (2026-12-03)
 
-Garde d'ombre de tous les boss ; nuage de poison d'Assassinat Silencieux ; Météore Obscur presque entièrement de feu ; son de départ d'arc sur les armes de mêlée à portée 2 ou 3 (non modifié) ; entaille ou lame lancée pour les deux épées à distance.
+Passe reçue (« Reçu »), sans note. Les cinq choix laissés ouverts :
+
+| Action | Choix de l'opérateur | Après |
+| --- | --- | --- |
+| Garde des boss | acier neutre pour tous | convergence, lames et dôme d'acier, plus de violet ; le son de garde reste le même (la table n'a pas de garde d'acier) |
+| Assassinat Silencieux | fumée noire à la place du vert | le nuage vert devient une fumée noire |
+| Météore Obscur | ajouter l'ombre au feu | cœur noir dans le météore (`FxProjectile.dark`), volutes d'ombre sur chaque victime |
+| Départ d'une arme ennemie à portée 2 ou 3 | accorder le son à l'arme | lame, arme lourde ou estoc à la place de l'arc (`enemyWeaponLaunchSound`) ; les héros gardent leurs sons (OD-2026-11-01-C) |
+| Épées du Maître Espion et du Contremaître | garder l'entaille | inchangé |
+
+Vérifié : tests combat et audio (1 794 réussis, 5 ignorés), types ; captures des trois effets en normal et en mouvement réduit ; actions réelles du Météore et de l'Assassinat sans erreur ; sons de départ relevés en jeu sur quatre attaques ennemies (lame, arme lourde, estoc, estoc). Les sons n'ont pas été écoutés.
 
 ## Vérification
 
