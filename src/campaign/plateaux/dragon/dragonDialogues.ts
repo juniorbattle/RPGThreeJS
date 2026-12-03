@@ -94,13 +94,13 @@ export const DRAGON_STATIC_DIALOGUES: readonly DialogueSequence[] = Object.freez
   scene('dragon_hermitage_gathering', 'lion_refuge', 'Ermitage des contreforts', chained([
     say('1', ALISTAIR, 'Ermitage', 'Un ermitage du Dragon, accroché à la paroi. Les moines nous laissent le feu sans poser de questions.'),
     say('2', MAELOR, 'Intendant', 'Sans poser de questions, et sans rien nous dire non plus. Le Dragon garde même ses silences.'),
-    say('3', SERAPHINE, 'Sage', 'Ils prient pour que le Cristal revienne. Reposons-nous ; le repaire du Loup est plus haut que tout ce que nous avons traversé.', null, { expression: 'mystical' }),
+    say('3', SERAPHINE, 'Sage', 'Ils prient pour que le Cristal revienne. Reposons-nous. Le repaire du Loup est plus haut que tout ce que nous avons traversé.', null, { expression: 'mystical' }),
   ])),
   scene('dragon_captive_wolf', 'mystery_ambush', 'Guerrier du Loup blessé', [
     say('1', KESTREL, 'Éclaireuse', 'Un guerrier du Loup, blessé, abandonné par les siens au bord des terrasses. Il est encore conscient.', '2', { expression: 'stern' }),
     say('2', CAPTIVE, 'Loup', 'Achevez-moi ou laissez-moi. Je ne dirai rien du repaire.', '3', { expression: 'hostile' }),
     say('3', MAELOR, 'Intendant', 'Il dira tout, avec un peu d’encouragement. Le repaire est gardé, et nous ne savons rien de ses défenses.', '4'),
-    say('4', SERAPHINE, 'Sage', 'Écoutons-le d’abord. Un clan qui vole un artefact sacré n’agit pas toujours de lui-même ; ce guerrier sait peut-être pourquoi.', 'choice', { expression: 'mystical' }),
+    say('4', SERAPHINE, 'Sage', 'Écoutons-le d’abord. Un clan qui vole un artefact sacré n’agit pas toujours de lui-même. Ce guerrier sait peut-être pourquoi.', 'choice', { expression: 'mystical' }),
     say('choice', ELARA, 'Décision', 'Que faisons-nous de lui ?', null, { expression: 'stern', choices: [
       choice('Soigner ses blessures, l’écouter, puis le relâcher.', 'heard', [flag('dragonWolfHeard'), reputation(1)], ['Un ennemi épargné', 'Peut-être une vérité']),
       choice('Lui arracher ce qu’il sait.', 'tortured', [flag('dragonWolfTortured'), reputation(-2)], ['Les gardes du repaire', 'Un acte que les Pics retiendront']),
@@ -183,7 +183,7 @@ function dragonAudience(state: Readonly<GameState>): DialogueSequence {
   return scene('dragon_audience', 'lion_briefing', 'Audience de Kaelen', [
     say('open', KAELEN, 'Ancien Dragon', 'Le Clan du Loup a volé le Cristal d’Écho. Il tenait l’équilibre de ces pics depuis avant vos chroniques. Sans lui, la montagne se fend, la neige glisse, et les vallées tremblent.', 'seals', { expression: 'stern' }),
     say('seals', KAELEN, 'Deux Sceaux', sealsLine, 'request', { expression: 'stern' }),
-    say('request', KAELEN, 'Requête', 'Le Dragon ne demande pas d’aide ; il en accepte, quand elle est digne. Rapportez le Cristal, et le Sceau du Dragon entendra votre nom.', 'seraphine', { expression: 'stern' }),
+    say('request', KAELEN, 'Requête', 'Le Dragon ne demande pas d’aide. Il en accepte, quand elle est digne. Rapportez le Cristal, et le Sceau du Dragon entendra votre nom.', 'seraphine', { expression: 'stern' }),
     say('seraphine', SERAPHINE, 'Sage', 'Un artefact qui tient des montagnes ne se manie pas sans danger, Ancien Kaelen. Et un clan qui le vole sait peut-être ce qu’il fait, ou quelqu’un le sait pour lui. Comprenons le Loup avant de le frapper.', 'maelor', { expression: 'mystical' }),
     say('maelor', MAELOR, 'Intendant', 'Ou laissons le Loup et le Dragon s’user l’un contre l’autre. Le Cristal ira à qui le tiendra à la fin… Je dis seulement ce que chacun pense en regardant ces pics.', 'alistair'),
     say('alistair', ELARA, 'Clan sans terre', 'Nous ne sommes pas venus vendre l’équilibre d’un autre clan.', 'seal', { expression: 'stern' }),

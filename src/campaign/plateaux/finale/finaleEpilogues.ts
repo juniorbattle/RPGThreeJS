@@ -123,7 +123,9 @@ const SEALS: readonly { honour: string; force: string; confided: string; taken: 
 
 function sealsStep(flags: Readonly<Record<string, boolean>>): DialogueStep {
   const named = SEALS.flatMap((seal) => flags[seal.honour] ? [seal.confided] : flags[seal.force] ? [seal.taken] : []);
-  const text = named.length ? `${named.length === 4 ? 'Quatre Sceaux' : 'Nos Sceaux'} : ${named.join(' ; ')}.` : 'Quatre Sceaux, et la brèche refermée.';
+  // One sentence per Seal (OD-2026-12-03-B): each already holds its own comma.
+  const listed = named.map((seal, index) => index ? seal.charAt(0).toUpperCase() + seal.slice(1) : seal).join('. ');
+  const text = named.length ? `${named.length === 4 ? 'Quatre Sceaux' : 'Nos Sceaux'} : ${listed}.` : 'Quatre Sceaux, et la brèche refermée.';
   return say('seals', SERAPHINE, 'Les Sceaux', text, { expression: 'mystical' });
 }
 

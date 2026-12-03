@@ -92,7 +92,7 @@ export const SCORPION_FINALE: PlateauFinaleDefinition = Object.freeze<PlateauFin
   reputation: { honourClaim: 1, voluntaryTrial: -1, rejectedClaim: 0 },
   epilogue: {
     honour: 'Le Sceau du Scorpion est entre vos mains : le Grand Inquisiteur a scellé l’alliance du Scorpion, et le Prophète des Ombres est tombé dans les dunes où il semait ses fausses prophéties.',
-    force: 'Le Sceau du Scorpion est entre vos mains, mais vous avez pris le Sceau du Scorpion par l’épreuve. Les érudits du Grand Inquisiteur ont tout consigné ; le Scorpion n’oubliera pas ce Sceau arraché.',
+    force: 'Le Sceau du Scorpion est entre vos mains, mais vous avez pris le Sceau du Scorpion par l’épreuve. Les érudits du Grand Inquisiteur ont tout consigné. Le Scorpion n’oubliera pas ce Sceau arraché.',
     evidence: 'La page souillée voyage avec nous, scellée avec les autres preuves. Les Ombres volent, souillent, et maintenant elles écrivent. Je n’aime pas ce que ce tableau commence à montrer.',
     noEvidence: 'La page souillée n’est plus. Ce que les Ombres écrivaient dans le codex, nous ne le lirons jamais.',
     chronicle: 'Quatre Sceaux. La route du Tournoi des Grands est ouverte, et chaque clan que nous avons croisé se souviendra de la manière dont nous l’avons gagnée.',

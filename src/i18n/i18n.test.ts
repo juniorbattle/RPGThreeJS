@@ -87,8 +87,8 @@ describe('i18n lookup (OD-2026-11-15-C)', () => {
     });
     expect(tr('Vos mérites, pour la montagne : les mineurs sauvés, le convoi rendu, sans un coffre ouvert et les témoins écoutés.'))
       .toBe('Your merits, for the mountain: the miners saved, the convoy returned, without a coffer opened and the witnesses heard.');
-    expect(tr('Quatre Sceaux : le Sceau du Lion, qu’Alaric nous a confié ; le Sceau de l’Ours, arraché à Borin.'))
-      .toBe('Four Seals: the Seal of the Lion, which Alaric entrusted to us; the Seal of the Bear, wrested from Borin.');
+    expect(tr('Quatre Sceaux : le Sceau du Lion, qu’Alaric nous a confié. Le Sceau de l’Ours, arraché à Borin.'))
+      .toBe('Four Seals: the Seal of the Lion, which Alaric entrusted to us. The Seal of the Bear, wrested from Borin.');
     expect(tr('Certaines bannières se tiennent à nos côtés : celles du Lion et de l’Ours. D’autres nous observent de loin : celles du Corbeau.'))
       .toBe('Some banners stand at our side: those of the Lion and the Bear. Others watch us from afar: those of the Raven.');
     expect(tr('Alaric rend son verdict. Le Sceau est à vous. Les noms des morts sont lus. Personne ne les oublie.'))

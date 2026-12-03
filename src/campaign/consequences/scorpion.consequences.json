@@ -1000,7 +1000,7 @@
      "state": {
       "scorpionTrialWon": true
      },
-     "causePhrase": "le Scorpion n’oubliera pas ce Sceau arraché",
+     "causePhrase": "Le Scorpion n’oubliera pas ce Sceau arraché",
      "stepId": "route",
      "contrast": {
       "scorpionShadowProphetDefeated": true

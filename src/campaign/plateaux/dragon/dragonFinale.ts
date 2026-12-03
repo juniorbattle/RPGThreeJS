@@ -90,7 +90,7 @@ export const DRAGON_FINALE: PlateauFinaleDefinition = Object.freeze<PlateauFinal
   reputation: { honourClaim: 1, voluntaryTrial: -1, rejectedClaim: 0 },
   epilogue: {
     honour: 'Le Sceau du Dragon est entre vos mains. Kaelen a scellé l’alliance du Dragon, et le Chaman des Ombres est tombé sur les cimes qu’il croyait siennes.',
-    force: 'Le Sceau du Dragon est entre vos mains, mais vous avez pris le Sceau du Dragon par l’épreuve. Les gardiens de Kaelen vous ont laissé passer ; le Dragon n’oubliera pas ce Sceau arraché.',
+    force: 'Le Sceau du Dragon est entre vos mains, mais vous avez pris le Sceau du Dragon par l’épreuve. Les gardiens de Kaelen vous ont laissé passer. Le Dragon n’oubliera pas ce Sceau arraché.',
     evidence: 'L’éclat de la souillure du Cristal voyage avec nous, scellé avec les autres. Chaque Sceau ajoute une pièce à un tableau que je n’aime pas regarder.',
     noEvidence: 'La souillure est restée là-haut, ou n’est plus. Ce que les Ombres voulaient du Cristal, nous ne le saurons que plus tard.',
     chronicle: 'Trois Sceaux. Le Tournoi des Grands n’est plus très loin, et chaque clan que nous avons croisé se souviendra de la manière dont nous avons avancé.',

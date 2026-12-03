@@ -65,8 +65,8 @@ describe('the Tournament and the chiefs (C1 to C4)', () => {
         requested: 'Vous voulez mon Sceau par la force ? Alors gagnez-le selon la loi de la montagne : mes guerriers et moi, contre votre compagnie.', answer: 'Nous l’assumerons.' },
       { id: 'dragon_kaelen_pre_combat', plateau: 'dragon', refused: 'Vous réclamez mon Sceau, et les Pics ne vous le confient pas. Alors prouvez votre force à ceux qui gardent l’équilibre : mes gardiens et moi, contre votre compagnie.',
         requested: 'Vous voulez mon Sceau sans le mériter. Alors prouvez votre force à ceux qui gardent l’équilibre : mes gardiens et moi, contre votre compagnie.', answer: 'Que les Pics regardent, alors.' },
-      { id: 'scorpion_inquisitor_pre_combat', plateau: 'scorpion', refused: 'Vous réclamez mon Sceau, mais rien dans mes registres ne me permet de vous le confier. Seule la vérité, même amère, peut sauver ce monde ; voyons ce que vaut la vôtre. Mes érudits et moi, contre votre compagnie.',
-        requested: 'Vous voulez mon Sceau par la force plutôt que par ma confiance. Soit. Seule la vérité, même amère, peut sauver ce monde ; voyons ce que vaut la vôtre. Mes érudits et moi, contre votre compagnie.', answer: 'Qu’ils consignent aussi ceci.' },
+      { id: 'scorpion_inquisitor_pre_combat', plateau: 'scorpion', refused: 'Vous réclamez mon Sceau, mais rien dans mes registres ne me permet de vous le confier. Seule la vérité, même amère, peut sauver ce monde. Voyons ce que vaut la vôtre. Mes érudits et moi, contre votre compagnie.',
+        requested: 'Vous voulez mon Sceau par la force plutôt que par ma confiance. Soit. Seule la vérité, même amère, peut sauver ce monde. Voyons ce que vaut la vôtre. Mes érudits et moi, contre votre compagnie.', answer: 'Qu’ils consignent aussi ceci.' },
     ];
     for (const chief of chiefs) {
       const selected = `${chief.plateau}FinaleTrialSelected`;

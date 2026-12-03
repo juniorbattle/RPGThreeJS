@@ -205,12 +205,20 @@ function fromTemplate(norm: string, depth: number): string | null {
   return null;
 }
 
-/** « le Dragon » from « Le Dragon » (an article lowered by the French text), and capitals (« FOUDRE CÉLESTE »). */
+/**
+ * « le Dragon » from « Le Dragon » (an article lowered by the French text), « Le Sceau… » from « le Sceau… » (a list
+ * item that opens a sentence), and capitals (« FOUDRE CÉLESTE »).
+ */
 function fromCase(norm: string): string | null {
   const first = norm[0]!;
   if (first !== first.toUpperCase()) {
     const capital = catalog!.get(first.toUpperCase() + norm.slice(1));
     if (capital !== undefined) return /^The /.test(capital) ? `the${capital.slice(3)}` : /^[A-Z][a-z]+( |$)/.test(capital) ? capital[0]!.toLowerCase() + capital.slice(1) : capital;
+  }
+  else if (first !== first.toLowerCase()) {
+    const stop = /[.!?…]*$/.exec(norm)![0];
+    const lowered = catalog!.get(first.toLowerCase() + norm.slice(1, norm.length - stop.length));
+    if (lowered !== undefined) return lowered[0]!.toUpperCase() + lowered.slice(1) + stop;
   }
   if (norm === norm.toUpperCase() && norm.length > 3) {
     const upper = upperIndex.get(norm);

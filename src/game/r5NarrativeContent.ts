@@ -41,7 +41,7 @@ export const R5_ADDITIONAL_DIALOGUES = [
     sceneArtId: 'forest_fork',
     steps: [
       line('1', 'Kestrel', 'kestrel', 'stern', 'Route coupée', 'La fumée de Bois-Clair passe maintenant au-dessus des pins. Entre elle et nous, la chaussée est ravagée : bêtes paniquées, chariots renversés et traces Serpent sur chaque talus.', '2'),
-      line('2', 'Marian', 'marian', 'fearful', 'Trop proche', 'J’entends des cloches derrière le vent. Elles ne sonnent pas l’office ; elles appellent les habitants aux murs. Chaque minute perdue ici leur coûte une porte, une maison ou une vie.', '3'),
+      line('2', 'Marian', 'marian', 'fearful', 'Trop proche', 'J’entends des cloches derrière le vent. Elles ne sonnent pas l’office, elles appellent les habitants aux murs. Chaque minute perdue ici leur coûte une porte, une maison ou une vie.', '3'),
       line('3', 'Intendant Maelor', 'maelor', 'stern', 'Passage forcé', 'Alors nous ne cherchons pas une route parfaite. Nous ouvrons celle-ci. Gardez les remèdes pour ceux qui tomberont, brisez ce qui bloque le passage, et ne laissez rien nous retenir après.', null),
     ],
   },
@@ -50,7 +50,7 @@ export const R5_ADDITIONAL_DIALOGUES = [
     sceneArtId: 'forest_fork',
     steps: [
       line('1', 'Marian', 'marian', 'neutral', 'Après le fracas', 'Les blessés respirent encore. J’ai pansé ce qui pouvait l’être, mais la fumée s’épaissit. Bois-Clair n’est plus une mission racontée dans une salle : le village est juste derrière cette crête.', '2'),
-      line('2', 'Kestrel', 'kestrel', 'stern', 'Signes du siège', 'Des patrouilles Serpent convergent vers le même point. Elles ne pillent pas au hasard ; elles isolent les sorties, poussent les habitants vers le nord et gardent les réserves au sud.', '3'),
+      line('2', 'Kestrel', 'kestrel', 'stern', 'Signes du siège', 'Des patrouilles Serpent convergent vers le même point. Elles ne pillent pas au hasard. Elles isolent les sorties, poussent les habitants vers le nord et gardent les réserves au sud.', '3'),
       line('3', 'Sage Séraphine', 'sage_seraphine', 'mystical', 'Choix à venir', 'Ils préparent un choix cruel avant même notre arrivée. Marchons avec les yeux ouverts : bientôt, sauver une chose exigera peut-être d’en abandonner une autre.', null),
     ],
   },
@@ -66,7 +66,7 @@ export const R5_ADDITIONAL_DIALOGUES = [
     id: 'post_serpent_patrol',
     sceneArtId: 'forest_fork',
     steps: [
-      line('1', 'Kestrel', 'kestrel', 'neutral', 'Cor silencieux', 'Aucun signal n’est parti. Leurs cartes montrent toutefois des cercles autour de Bois-Clair ; le siège est plus organisé que ne le prétendait le rapport d’Alaric.', '2'),
+      line('1', 'Kestrel', 'kestrel', 'neutral', 'Cor silencieux', 'Aucun signal n’est parti. Leurs cartes montrent toutefois des cercles autour de Bois-Clair. Le siège est plus organisé que ne le prétendait le rapport d’Alaric.', '2'),
       line('2', 'Sage Séraphine', 'sage_seraphine', 'stern', 'Temps gagné', 'Alors que ce silence serve aux vivants. Les Serpents remplaceront cette patrouille, mais pas avant que nous ayons repris de l’avance.', null),
     ],
   },
@@ -82,7 +82,7 @@ export const R5_ADDITIONAL_DIALOGUES = [
     id: 'post_spider_nest',
     sceneArtId: 'forest_fork',
     steps: [
-      line('1', 'Elara', 'elara', 'neutral', 'Fils rompus', 'Le cœur du nid est détruit. Les petites toiles se relâchent déjà ; avec quelques lames, les prochains voyageurs pourront suivre notre passage.', '2'),
+      line('1', 'Elara', 'elara', 'neutral', 'Fils rompus', 'Le cœur du nid est détruit. Les petites toiles se relâchent déjà. Avec quelques lames, les prochains voyageurs pourront suivre notre passage.', '2'),
       line('2', 'Intendant Maelor', 'maelor', 'neutral', 'Route utile', 'Une menace de moins derrière nous vaut presque une escorte. Prenez les glandes intactes, marquez le détour sûr, puis reprenons la marche.', null),
     ],
   },
@@ -130,7 +130,7 @@ export const R5_ADDITIONAL_DIALOGUES = [
     id: 'post_ruins_guardians',
     sceneArtId: 'shadow_signs',
     steps: [
-      line('1', 'Elara', 'elara', 'mystical', 'Silence imparfait', 'Les gardiens sont tombés, mais la pulsation demeure. Elle ne venait pas d’eux ; ils n’étaient que les animaux pris dans son courant.', '2'),
+      line('1', 'Elara', 'elara', 'mystical', 'Silence imparfait', 'Les gardiens sont tombés, mais la pulsation demeure. Elle ne venait pas d’eux. Ils n’étaient que les animaux pris dans son courant.', '2'),
       line('2', 'Sage Séraphine', 'sage_seraphine', 'stern', 'Trace des Ombres', 'Ne touchez plus aux pierres avant mon signal. Au-delà de cette salle, nous trouverons peut-être une preuve — ou un piège conçu pour ressembler à une preuve.', null),
     ],
   },
@@ -139,7 +139,7 @@ export const R5_ADDITIONAL_DIALOGUES = [
     sceneArtId: 'mystery_ambush',
     steps: [
       line('1', 'Oracle Serpent', 'serpent_oracle', 'fearful', 'Témoin vivant', 'Ils ne s’arrêteront pas. Le général préfère brûler une route entière plutôt que laisser un seul de ses oracles parler devant le Lion.', '2', 'right'),
-      line('2', 'Sage Séraphine', 'sage_seraphine', 'stern', 'Parole gardée', 'Alors nous ferons de votre survie une défaite durable. Restez au centre de la compagnie ; votre témoignage doit atteindre le camp, pas seulement la prochaine embuscade.', null),
+      line('2', 'Sage Séraphine', 'sage_seraphine', 'stern', 'Parole gardée', 'Alors nous ferons de votre survie une défaite durable. Restez au centre de la compagnie. Votre témoignage doit atteindre le camp, pas seulement la prochaine embuscade.', null),
     ],
   },
   {
@@ -155,7 +155,7 @@ export const R5_ADDITIONAL_DIALOGUES = [
     sceneArtId: 'mystery_troll_crossing',
     steps: [
       line('1', 'Marian', 'marian', 'neutral', 'Pont libéré', 'Le troll respire encore, mais il ne gardera plus ce passage aujourd’hui. Les sacs volés portent les noms de familles de Bois-Clair.', '2'),
-      line('2', 'Intendant Maelor', 'maelor', 'neutral', 'Biens marqués', 'Nous emportons ce qui peut sauver la compagnie et nous rendrons le reste au premier convoi sûr. Même le butin a une histoire ; mieux vaut savoir laquelle.', null),
+      line('2', 'Intendant Maelor', 'maelor', 'neutral', 'Biens marqués', 'Nous emportons ce qui peut sauver la compagnie et nous rendrons le reste au premier convoi sûr. Même le butin a une histoire, mieux vaut savoir laquelle.', null),
     ],
   },
   {
@@ -171,7 +171,7 @@ export const R5_ADDITIONAL_DIALOGUES = [
     title: 'ATE — La première veille',
     sceneArtId: 'lion_briefing',
     steps: [
-      line('1', 'Marian', 'marian', 'neutral', 'Après le refuge', 'Les feux sont bas. Derrière les palissades, les voyageurs échangent déjà des récits sur notre passage. Certains prononcent le nom du clan avec gratitude ; d’autres comptent ce que notre marche leur a coûté.', '2'),
+      line('1', 'Marian', 'marian', 'neutral', 'Après le refuge', 'Les feux sont bas. Derrière les palissades, les voyageurs échangent déjà des récits sur notre passage. Certains prononcent le nom du clan avec gratitude, d’autres comptent ce que notre marche leur a coûté.', '2'),
       line('2', 'Alistair', 'alistair', 'stern', 'Nom à reconstruire', 'Notre ancienne bannière faisait taire une salle. Celle-ci doit apprendre à mériter chaque regard. Si nous voulons un avenir, il se bâtira avec les témoins ordinaires de cette route.', '3'),
       line('3', 'Kestrel', 'kestrel', 'neutral', 'Relève', 'Les Serpents testent le mur oriental, sans attaquer. Ils savent que nous sommes ici et veulent mesurer combien de temps nous nous accordons.', '4'),
       line('4', 'Intendant Maelor', 'maelor', 'stern', 'Départ avant l’aube', 'Alors dormez par tours. Au matin, nous laissons derrière nous un refuge plus sûr et devant nous une dette plus urgente : atteindre Bois-Clair avant la seconde fumée.', null),
@@ -184,7 +184,7 @@ export const R5_ADDITIONAL_DIALOGUES = [
     steps: [
       line('1', 'Villageoise de Bois-Clair', 'villageoise', 'wounded', 'Après Bois-Clair', 'La nuit est tombée, mais personne ne dort. Les survivants dressent des listes : maisons perdues, familles retrouvées, réserves intactes ou dispersées. Votre décision est écrite entre chaque nom.', '2'),
       line('2', 'Marian', 'marian', 'neutral', 'Ce qui demeure', 'Je peux fermer les blessures. Je ne peux pas décider à la place de ceux qui devront vivre avec cette nuit. Ils se souviendront de ce que nous avons protégé — et de ce que nous avons laissé brûler.', '3'),
-      line('3', 'Alistair', 'alistair', 'stern', 'Devant la bannière', 'Le clan aussi devra vivre avec ce choix. Reconstruire un nom ne signifie pas effacer sa route ; cela signifie pouvoir la raconter sans détour quand Alaric demandera le prix du Sceau.', '4'),
+      line('3', 'Alistair', 'alistair', 'stern', 'Devant la bannière', 'Le clan aussi devra vivre avec ce choix. Reconstruire un nom ne signifie pas effacer sa route. Cela signifie pouvoir la raconter sans détour quand Alaric demandera le prix du Sceau.', '4'),
       line('4', 'Intendant Maelor', 'maelor', 'neutral', 'Aube suivante', 'Les comptes sont faits. Rien de ce que nous dirons demain ne changera cette nuit. Reprenons la marche avec les vivants, les absents et les conséquences à nos côtés.', null),
     ],
   },
@@ -253,7 +253,7 @@ export const R5_ADDITIONAL_DIALOGUES = [
         ],
       },
       line('2', 'Ancienne de Bois-Clair', 'refugee_mother', 'grateful', 'Liste confiée', 'Lisez-les sans transformer leur mort en argument. S’ils entrent avec vous dans la salle du Lion, que ce soit comme des personnes, pas comme une monnaie.', null),
-      line('3', 'Ancienne de Bois-Clair', 'refugee_mother', 'neutral', 'Pierre locale', 'Nous graverons les noms ici, là où chacun connaît leur voix. Votre or paiera la pierre ; notre mémoire fera le reste.', null),
+      line('3', 'Ancienne de Bois-Clair', 'refugee_mother', 'neutral', 'Pierre locale', 'Nous graverons les noms ici, là où chacun connaît leur voix. Votre or paiera la pierre, notre mémoire fera le reste.', null),
     ],
   },
   {

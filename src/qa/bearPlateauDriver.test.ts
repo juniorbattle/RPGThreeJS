@@ -79,7 +79,7 @@ describe('Bear plateau QA driver (set 1.20.0, Lot 1 draft)', () => {
     const judgement = said(run, 'bear_judgement');
     expect(judgement).toContain('vous avez gardé le filon sombre pour votre clan');
     expect(judgement).toContain(BEAR_FINALE.witnesses.silenced);
-    expect(said(run, 'bear_epilogue')).toContain('l’Ours ne pardonnera pas ce Sceau arraché');
+    expect(said(run, 'bear_epilogue')).toContain('L’Ours ne pardonnera pas ce Sceau arraché');
   });
 
   it('keeps the Raven an ally after a pact and abandoned mines, against the force outcome', () => {

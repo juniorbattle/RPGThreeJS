@@ -50,8 +50,8 @@ describe('complete campaigns reach the ending R4 decides (set 1.20.0, Lot 5)', (
     expect(run.state.campaign!.finalAct.stage).toBe('completed');
     expect(run.state.endingId).toBe('ending-respect');
     const epilogue = said(run, 'finale_epilogue_respect');
-    expect(epilogue).toContain('Quatre Sceaux : le Sceau du Lion, qu’Alaric nous a confié ; le Sceau de l’Ours, que Borin nous a confié ; '
-      + 'le Sceau du Dragon, que Kaelen nous a confié ; le Sceau du Scorpion, que le Grand Inquisiteur nous a confié.');
+    expect(epilogue).toContain('Quatre Sceaux : le Sceau du Lion, qu’Alaric nous a confié. Le Sceau de l’Ours, que Borin nous a confié. '
+      + 'Le Sceau du Dragon, que Kaelen nous a confié. Le Sceau du Scorpion, que le Grand Inquisiteur nous a confié.');
     expect(epilogue).toContain('les bannières tiennent la ligne jusqu’au bout : celles du Lion, de l’Ours, du Corbeau, du Dragon, du Loup, du Scorpion et du Phénix');
     expect(epilogue).toContain('il y a les civils sauvés de l’arène');
     expect(run.lines.find((line) => line.dialogueId === 'finale_epilogue_respect' && line.stepId === 'acclaim')!.speaker).toBe('Chef Alaric');
@@ -62,7 +62,7 @@ describe('complete campaigns reach the ending R4 decides (set 1.20.0, Lot 5)', (
     const run = finale(allForce, { prefer: 'greed', answers: { finale_epilogue_fear: 'finaleFearLastStand' } });
     expect(run.state.campaign!.ending).toBe('fear');
     expect(run.state.endingId).toBe('ending-fear-last-stand');
-    expect(said(run, 'finale_epilogue_fear')).toContain('le Sceau du Lion, gagné contre son Champion ; le Sceau de l’Ours, arraché à Borin');
+    expect(said(run, 'finale_epilogue_fear')).toContain('le Sceau du Lion, gagné contre son Champion. Le Sceau de l’Ours, arraché à Borin');
     expect(said(run, 'finale_epilogue_fear')).toContain('Personne n’a oublié la foule abandonnée de l’arène.');
     // Alone against all: no clan support, the Serpent's raider and the enemy clans' foes in the order the company met them.
     const lastStand = run.configs.find((config) => config.id === 'finale_last_stand')!;
@@ -90,7 +90,7 @@ describe('complete campaigns reach the ending R4 decides (set 1.20.0, Lot 5)', (
     expect(run.state.endingId).toBe('ending-balance');
     const epilogue = said(run, 'finale_epilogue_balance');
     expect(epilogue).toContain('Deux Sceaux confiés, deux arrachés : les clans nous respectent autant qu’ils nous craignent.');
-    expect(epilogue).toContain('le Sceau du Dragon, arraché à Kaelen');
+    expect(epilogue).toContain('Le Sceau du Dragon, arraché à Kaelen');
     expect(epilogue).toMatch(/Certaines bannières se tiennent à nos côtés : celles du Lion, de l’Ours/);
     expect(epilogue).toMatch(/D’autres nous observent de loin : celles du Dragon, du Scorpion/);
   });
@@ -101,7 +101,7 @@ describe('complete campaigns reach the ending R4 decides (set 1.20.0, Lot 5)', (
     const run = finale(end);
     expect(run.state.reputation).toBeGreaterThanOrEqual(40);
     expect(run.state.endingId).toBe('ending-respect');
-    expect(said(run, 'finale_epilogue_respect')).toContain('le Sceau du Lion, gagné contre son Champion ; le Sceau de l’Ours, que Borin nous a confié');
+    expect(said(run, 'finale_epilogue_respect')).toContain('le Sceau du Lion, gagné contre son Champion. Le Sceau de l’Ours, que Borin nous a confié');
   });
 
   it('turns a lopsided result into Balance at the gauge’s limits, read when the act closes', () => {

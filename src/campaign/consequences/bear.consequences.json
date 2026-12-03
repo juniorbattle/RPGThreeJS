@@ -1010,7 +1010,7 @@
      "state": {
       "bearTrialWon": true
      },
-     "causePhrase": "l’Ours ne pardonnera pas ce Sceau arraché",
+     "causePhrase": "L’Ours ne pardonnera pas ce Sceau arraché",
      "stepId": "route",
      "contrast": {
       "bearMasterSpyDefeated": true

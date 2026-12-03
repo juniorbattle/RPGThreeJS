@@ -23,7 +23,7 @@ const cast = (sequence: DialogueSequence) => [...new Set(sequence.steps.map((can
 
 const WHY = 'Pourquoi nous ?';
 const FALL = 'Parce qu’il me fallait un clan à terre. Votre chute, c’est moi : j’ai soufflé à chaque clan ce qu’il voulait croire de vous, et vos alliés ont rompu leurs serments l’un après l’autre.';
-const JOIN = 'Puis je suis venu tenir vos comptes. Un clan déchu fait tout pour se relever ; je n’avais qu’à faire des Sceaux la mesure de votre valeur. Aucun seigneur ne me les aurait remis. À vous, ils les ont donnés un à un.';
+const JOIN = 'Puis je suis venu tenir vos comptes. Un clan déchu fait tout pour se relever. Je n’avais qu’à faire des Sceaux la mesure de votre valeur. Aucun seigneur ne me les aurait remis. À vous, ils les ont donnés un à un.';
 const KEY = 'Vos Sceaux : votre réussite, votre valeur… et la clé de la faille où les démons sont scellés. Regardez.';
 
 describe('the confession at the betrayal (C1)', () => {

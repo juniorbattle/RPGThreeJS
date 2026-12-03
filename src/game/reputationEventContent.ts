@@ -441,7 +441,7 @@ export const REPUTATION_EVENT_DIALOGUE_DEFINITIONS: Readonly<Record<string, Cont
         when: conduct('infamy'),
         stepPatches: [{
           stepId: '1',
-          patch: { text: 'Les récits de la route portent votre bannière et trop de gens blessés. Votre renommée attire les regards ; elle ne transforme pas ces traces en actes honorables.' },
+          patch: { text: 'Les récits de la route portent votre bannière et trop de gens blessés. Votre renommée attire les regards. Elle ne transforme pas ces traces en actes honorables.' },
         }],
       },
     ],

@@ -89,7 +89,7 @@ export const BEAR_FINALE: PlateauFinaleDefinition = Object.freeze<PlateauFinaleD
   reputation: { honourClaim: 1, voluntaryTrial: -1, rejectedClaim: 0 },
   epilogue: {
     honour: 'Le Sceau de l’Ours est entre vos mains. Borin a scellé l’alliance de l’Ours, et le Maître Espion du Corbeau est tombé dans les galeries qu’il faisait vider.',
-    force: 'Le Sceau de l’Ours est entre vos mains, mais vous avez pris le Sceau de l’Ours par l’épreuve. Les guerriers de Borin vous ont laissé passer ; l’Ours ne pardonnera pas ce Sceau arraché.',
+    force: 'Le Sceau de l’Ours est entre vos mains, mais vous avez pris le Sceau de l’Ours par l’épreuve. Les guerriers de Borin vous ont laissé passer. L’Ours ne pardonnera pas ce Sceau arraché.',
     evidence: 'L’éclat du filon sombre voyage avec nous, scellé dans un coffre. Encore un poids que les Sceaux nous font porter. Je me demande parfois lequel de ces fardeaux nous mène vraiment quelque part.',
     noEvidence: 'Le filon est resté au fond de la montagne. Ce que le Corbeau en voulait, nous ne le saurons que plus tard.',
     chronicle: 'Deux Sceaux. La route du Tournoi des Grands se dessine, et chaque clan que nous croisons se souviendra de la manière dont nous les avons gagnés.',

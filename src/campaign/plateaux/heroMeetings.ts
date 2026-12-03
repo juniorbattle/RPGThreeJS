@@ -152,7 +152,7 @@ export const LYRA_MEETING: HeroMeeting = Object.freeze({
         blockedText: 'Réputation insuffisante — Lyra ne suit pas les clans sans honneur.', effects: [gold(-60), reputation(1), recruit('red_mage')] },
       { text: 'Garder l’or.', next: 'lyra_left', effects: [] },
     ] }),
-    say('lyra_joined', LYRA, 'Mage Rouge', 'Alors en route. Les nuits sont longues sur les Pics ; elles le seront moins à plusieurs.', 'lyra_joined2', { expression: 'grateful' }),
+    say('lyra_joined', LYRA, 'Mage Rouge', 'Alors en route. Les nuits sont longues sur les Pics, elles le seront moins à plusieurs.', 'lyra_joined2', { expression: 'grateful' }),
     say('lyra_joined2', MARIAN, 'Soigneuse', 'Laisse-moi d’abord regarder tes brûlures. Ensuite, tu pourras sauver qui tu voudras.', null),
     say('lyra_left', LYRA, 'Mage Rouge', 'Je resterai ici tant que le Loup descendra. À l’ermitage des contreforts, on vous dira où me trouver.', null),
   ],
@@ -194,7 +194,7 @@ export const ELDWIN_MEETING: HeroMeeting = Object.freeze({
       say(`eldwin_open_${branch}`, KESTREL, 'Éclaireuse', 'Un des érudits s’est tenu à l’écart pendant tout l’interrogatoire. Il nous rattrape sur la piste, un sceptre à la main et les doigts tachés d’encre.', `eldwin_intro_${branch}`),
       say(`eldwin_intro_${branch}`, ELDWIN, 'Enchanteur', 'Eldwin. J’ai voyagé avec eux pour les runes du temple, pas pour ça.', `eldwin_react_${branch}`, { expression: 'wounded' }),
     ]),
-    say('eldwin_react_f', ELDWIN, 'Enchanteur', 'Vous avez détaché cet homme quand je n’ai fait que regarder. Je ne veux plus regarder. Mes runes protègent et lient ; je n’ai besoin que d’une route qui ne passe pas par une tente comme celle-ci.', 'eldwin_seraphine'),
+    say('eldwin_react_f', ELDWIN, 'Enchanteur', 'Vous avez détaché cet homme quand je n’ai fait que regarder. Je ne veux plus regarder. Mes runes protègent et lient. Je n’ai besoin que d’une route qui ne passe pas par une tente comme celle-ci.', 'eldwin_seraphine'),
     say('eldwin_seraphine', SERAPHINE, 'Sage', 'Des runes de cette sorte valent bien des lames, si elles sont tracées pour les bonnes raisons.', 'eldwin_choice', { expression: 'mystical' }),
     say('eldwin_choice', KESTREL, 'Décision', 'Que répondons-nous à Eldwin ?', null, { expression: 'stern', choices: [
       { text: 'Accueillir Eldwin dans la compagnie.', next: 'eldwin_joined', requiresReputationMin: 60,

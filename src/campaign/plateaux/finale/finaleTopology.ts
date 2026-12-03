@@ -23,7 +23,7 @@ export const FINALE_ROUTE: readonly Node[] = Object.freeze([
     hint: 'Des démons occupent les rues qui descendent de l’arène.' }),
   node({ id: 'finale-allied-rally', type: 'story', depth: 2, lane: 0, contentId: 'finale_allied_rally', label: 'Ralliement des clans', icon: '♛',
     links: ['finale-trapped-citizens', 'finale-demon-square'], risk: 0, reward: 3, difficulty: 'safe', moralTone: 'honour',
-    hint: 'Les clans que la compagnie a gagnés la rejoignent ; les autres se montrent aussi.' }),
+    hint: 'Les clans que la compagnie a gagnés la rejoignent, les autres se montrent aussi.' }),
   node({ id: 'finale-trapped-citizens', type: 'event', depth: 3, lane: -1, contentId: 'finale_trapped_citizens', label: 'Habitants sous les décombres', icon: '◇',
     links: ['finale-last-refuge'], risk: 1, reward: 3, difficulty: 'safe', moralTone: 'honour',
     hint: 'Des habitants sont pris sous les décombres d’une rue effondrée.' }),

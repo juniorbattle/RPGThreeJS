@@ -79,7 +79,7 @@ export const SCORPION_STATIC_DIALOGUES: readonly DialogueSequence[] = Object.fre
     say('sworn2', SERAPHINE, 'Sage', 'Nous voilà liés. Le Grand Inquisiteur n’aimera pas l’apprendre.', null, { expression: 'stern' }),
   ]),
   scene('scorpion_sand_riddle', 'mystery_shrine', 'Énigme des sables', [
-    say('1', SERAPHINE, 'Sage', 'Une porte de pierre, couverte de signes anciens. Une énigme y est gravée ; les textes du Phénix en donnent la réponse à qui prend le temps de les lire.', '2', { expression: 'mystical' }),
+    say('1', SERAPHINE, 'Sage', 'Une porte de pierre, couverte de signes anciens. Une énigme y est gravée. Les textes du Phénix en donnent la réponse à qui prend le temps de les lire.', '2', { expression: 'mystical' }),
     say('2', KESTREL, 'Éclaireuse', 'Ou il y a un levier de bronze derrière la pierre, à portée de lame. Le mécanisme céderait en un coup.', '3'),
     say('3', MAELOR, 'Intendant', 'Le temps, c’est ce qui nous manque. Brisons-le.', 'choice'),
     say('choice', KESTREL, 'Décision', 'Comment passons-nous ?', null, { choices: [
@@ -107,14 +107,14 @@ export const SCORPION_STATIC_DIALOGUES: readonly DialogueSequence[] = Object.fre
   ]),
   scene('scorpion_buried_library', 'mystery_shrine', 'Bibliothèque ensevelie', withMeeting([
     say('1', KESTREL, 'Éclaireuse', 'Une bibliothèque du Phénix, à moitié ensevelie. Le sable a gardé ses rouleaux mieux que n’importe quel gardien.', '2'),
-    say('2', SERAPHINE, 'Sage', 'Des siècles de textes. Les déplacer les tuerait ; les lire ici prendrait des années.', '3', { expression: 'mystical' }),
+    say('2', SERAPHINE, 'Sage', 'Des siècles de textes. Les déplacer les tuerait, les lire ici prendrait des années.', '3', { expression: 'mystical' }),
     say('3', MAELOR, 'Intendant', 'Quelques rouleaux bien choisis valent une fortune chez les érudits du Scorpion. Ils ne demanderont pas d’où ils viennent.', '4'),
     say('4', MARIAN, 'Soigneuse', 'Ce sont les souvenirs d’un clan. On ne vend pas les souvenirs des autres.', 'choice', { expression: 'stern' }),
     say('choice', KESTREL, 'Décision', 'Que faisons-nous de cette bibliothèque ?', null, { choices: [
       choice('La laisser intacte.', 'respected', [flag('scorpionLibraryRespected')], ['La bibliothèque laissée au Phénix']),
       choice('Emporter des rouleaux pour les vendre.', 'looted', [flag('scorpionLibraryLooted'), gold(80), reputation(-1)], ['80 or', 'Des rouleaux du Phénix vendus']),
     ] }),
-    say('respected', SERAPHINE, 'Sage', 'Je recouvre l’entrée de sable. Elle a attendu des siècles ; elle attendra encore.', null, { expression: 'mystical' }),
+    say('respected', SERAPHINE, 'Sage', 'Je recouvre l’entrée de sable. Elle a attendu des siècles, elle attendra encore.', null, { expression: 'mystical' }),
     say('looted', MAELOR, 'Intendant', 'Un érudit du Scorpion campait près des ruines. Il a payé les rouleaux sans discuter, et sans demander d’où ils venaient.', null),
   ], MORVAN_MEETING)),
   scene('scorpion_pre_temple_assault', 'shadow_signs', 'Assaut du temple', chained([
@@ -132,7 +132,7 @@ export const SCORPION_STATIC_DIALOGUES: readonly DialogueSequence[] = Object.fre
     say('2', MARIAN, 'Soigneuse', 'Ou ils s’uniront pour le reprendre, et nous n’aurons pas le droit de nous en plaindre.', null, { expression: 'stern' }),
   ])),
   scene('scorpion_sacred_ashes', 'mystery_shrine', 'Cendres sacrées', [
-    say('1', KESTREL, 'Éclaireuse', 'Un sanctuaire creusé dans la roche. Les cendres sacrées du Phénix y couvent encore ; des braises rouges luisent sous la cendre grise.', '2'),
+    say('1', KESTREL, 'Éclaireuse', 'Un sanctuaire creusé dans la roche. Les cendres sacrées du Phénix y couvent encore. Des braises rouges luisent sous la cendre grise.', '2'),
     say('2', SERAPHINE, 'Sage', 'Les flammes purificatrices du Phénix naissent ici. Ce lieu n’est pas à nous.', '3', { expression: 'mystical' }),
     say('3', MAELOR, 'Intendant', 'Des braises qui ne s’éteignent jamais. Un forgeron en donnerait une fortune, et un érudit davantage.', 'choice'),
     say('choice', KESTREL, 'Décision', 'Que faisons-nous ?', null, { choices: [
@@ -299,7 +299,7 @@ function scorpionCorruptedTexts(state: Readonly<GameState>): DialogueSequence {
 
 function scorpionVigil(state: Readonly<GameState>): DialogueSequence {
   const wards = state.flags.scorpionWardsRespected
-    ? 'Des fidèles du Phénix ont laissé une lampe à notre porte. Ils n’ont pas dit un mot ; ils savent que nous avons respecté leurs sceaux.'
+    ? 'Des fidèles du Phénix ont laissé une lampe à notre porte. Ils n’ont pas dit un mot. Ils savent que nous avons respecté leurs sceaux.'
     : 'Personne ne s’approche de notre feu. Le désert, ce soir, nous laisse seuls.';
   return scene('scorpion_vigil', 'lion_refuge', 'Veillée au désert', chained([
     say('1', KESTREL, 'Veillée', 'Le Grand Inquisiteur nous attend demain. Tout ce que nous avons fait dans ce désert sera consigné devant lui.', null, { expression: 'stern' }),
@@ -328,8 +328,8 @@ function scorpionInquisitorPreCombat(state: Readonly<GameState>): DialogueSequen
   const refused = Boolean(state.flags.scorpionFinaleTrialSelected && !state.flags.scorpionTrialRequested);
   return scene('scorpion_inquisitor_pre_combat', 'lion_finale_judgement', 'Épreuve du Scorpion', chained([
     say('1', INQUISITOR, 'Grand Inquisiteur', refused
-      ? 'Vous réclamez mon Sceau, mais rien dans mes registres ne me permet de vous le confier. Seule la vérité, même amère, peut sauver ce monde ; voyons ce que vaut la vôtre. Mes érudits et moi, contre votre compagnie.'
-      : 'Vous voulez mon Sceau par la force plutôt que par ma confiance. Soit. Seule la vérité, même amère, peut sauver ce monde ; voyons ce que vaut la vôtre. Mes érudits et moi, contre votre compagnie.', null, { expression: 'hostile' }),
+      ? 'Vous réclamez mon Sceau, mais rien dans mes registres ne me permet de vous le confier. Seule la vérité, même amère, peut sauver ce monde. Voyons ce que vaut la vôtre. Mes érudits et moi, contre votre compagnie.'
+      : 'Vous voulez mon Sceau par la force plutôt que par ma confiance. Soit. Seule la vérité, même amère, peut sauver ce monde. Voyons ce que vaut la vôtre. Mes érudits et moi, contre votre compagnie.', null, { expression: 'hostile' }),
     say('2', KESTREL, 'Épreuve', 'Qu’ils consignent aussi ceci.', null, { expression: 'stern' }),
   ]));
 }

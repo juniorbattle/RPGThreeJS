@@ -260,7 +260,7 @@ function outcomeText(verdict: LionVerdict): string {
     return 'Bois-Clair porte deux traces impossibles à confondre : des habitants sauvés et des réserves prises à leur place. Le Lion ne transformera pas l’une en excuse pour effacer l’autre.';
   }
   if (saved) {
-    return 'Bois-Clair tient encore parce que, lorsque le village s’est ouvert en deux, votre compagnie a choisi le vieux pont et ramené les captifs. Les rumeurs peuvent discuter votre nom ; elles ne peuvent pas rendre ces personnes à nouveau prisonnières.';
+    return 'Bois-Clair tient encore parce que, lorsque le village s’est ouvert en deux, votre compagnie a choisi le vieux pont et ramené les captifs. Les rumeurs peuvent discuter votre nom. Elles ne peuvent pas rendre ces personnes à nouveau prisonnières.';
   }
   if (sacrificed) {
     return 'À Bois-Clair, vous avez pris la porte basse et ses coffres pendant que les captifs partaient vers le nord. Votre bourse a survécu à cette décision. Ceux qui sont partis avec les Serpents aussi.';
@@ -419,7 +419,7 @@ export function buildLionFinaleJudgement(state: Readonly<GameState>): DialogueSe
     BREACH_TEXT,
   );
   if (breaches.length > 0) {
-    steps.push(makeStep('breaches', 'Champion du Lion', 'lion_champion', `Et le Lion ne fermera pas les yeux sur ce qui demeure grave : ${listFrench(breaches)}. Un acte héroïque peut peser lourd ; il ne transforme pas ces faits en autre chose.`, {
+    steps.push(makeStep('breaches', 'Champion du Lion', 'lion_champion', `Et le Lion ne fermera pas les yeux sur ce qui demeure grave : ${listFrench(breaches)}. Un acte héroïque peut peser lourd. Il ne transforme pas ces faits en autre chose.`, {
       tag: 'Brèches', expression: 'hostile', side: 'right',
     }));
   }
@@ -472,7 +472,7 @@ export function buildSerpentPursuitPreCombat(state: Readonly<GameState>): Dialog
     ? 'Vous avez accompli le mandat sans demander au Lion d’oublier ce qu’il a vu. Je reconnais votre clan sans réserve. Le Sceau sera vôtre si vous terminez maintenant ce que les Serpents ont commencé.'
     : verdict.stance === 'respect_with_reservations'
       ? 'Je n’oublie ni vos compromis ni vos fautes. Mais Bois-Clair tient, des voix libres soutiennent ce qui mérite de l’être et votre route forme un ensemble que le Lion peut reconnaître — avec ses réserves.'
-      : 'Votre route reste difficile à résumer proprement. Tant mieux. Les faits qui vous soutiennent suffisent à la reconnaissance ; le reste vous suivra. Poursuivez le général et ramenez son artefact.';
+      : 'Votre route reste difficile à résumer proprement. Tant mieux. Les faits qui vous soutiennent suffisent à la reconnaissance, le reste vous suivra. Poursuivez le général et ramenez son artefact.';
   return sequence('serpent_pursuit_pre_combat', 'lion_finale_judgement', [
     makeStep('1', 'Chef Alaric', 'alaric', recognition, { tag: 'Verdict', expression: 'stern', side: 'right', next: '2' }),
     makeStep('2', 'Général Serpent', 'serpent_general_boss', 'Alors le Lion vous envoie finir sa guerre. Venez donc reprendre l’artefact — et découvrez ce qui vous observe derrière nos bannières.', { tag: 'Confrontation', expression: 'hostile', side: 'right', next: '3' }),
@@ -521,7 +521,7 @@ export function buildSerpentGeneralAftermath(state: Readonly<GameState>): Dialog
     steps[0]!.next = verdict.shadowDisclosure === 'revealed' ? '2' : '3';
   }
   steps.push(
-    makeStep('2', 'Chef Alaric', 'alaric', 'La preuve confirme votre avertissement. Le Lion mettra ses éclaireurs à votre disposition ; cette menace dépasse désormais notre guerre contre les Serpents.', { tag: 'Alliance', expression: 'stern', side: 'right' }),
+    makeStep('2', 'Chef Alaric', 'alaric', 'La preuve confirme votre avertissement. Le Lion mettra ses éclaireurs à votre disposition. Cette menace dépasse désormais notre guerre contre les Serpents.', { tag: 'Alliance', expression: 'stern', side: 'right' }),
     makeStep('3', 'Intendant Maelor', 'maelor', 'Le Lion nous a reconnus, mais l’artefact et son secret resteront avec nous. La cour ne peut condamner une vérité qu’elle ne connaît pas.', { tag: 'Secret', expression: 'neutral', side: 'left' }),
   );
   return sequence('serpent_general_aftermath', 'lion_finale_judgement', steps);
@@ -534,10 +534,10 @@ export function buildLionTrialAftermath(state: Readonly<GameState>): DialogueSeq
     ? 'Les preuves des Ombres que vous portez restent ce qu’elles étaient avant l’épreuve. Le général Serpent, lui, demeure en fuite avec ses propres secrets.'
     : shadowKnowledge === 'fragments'
       ? 'Vos fragments parlent d’une menace plus ancienne, mais le général Serpent demeure en fuite. Cette guerre n’est pas terminée.'
-      : 'Le général Serpent demeure en fuite et la menace des Ombres reste sans preuve. Le Sceau est gagné ; la guerre, elle, ne l’est pas.';
+      : 'Le général Serpent demeure en fuite et la menace des Ombres reste sans preuve. Le Sceau est gagné. La guerre, elle, ne l’est pas.';
   return sequence('lion_trial_aftermath', 'lion_finale_judgement', [
     makeStep('1', 'Chef Alaric', 'alaric', voluntary
-      ? 'Vous avez demandé la loi du Lion et vous l’avez accomplie. Mon champion est vaincu ; le Sceau est à vous, sans autre dette de sang.'
+      ? 'Vous avez demandé la loi du Lion et vous l’avez accomplie. Mon champion est vaincu. Le Sceau est à vous, sans autre dette de sang.'
       : 'Mon champion est vaincu. Votre reconnaissance avait été refusée, mais la loi martiale est sans appel : vous avez gagné le Sceau et j’accepte son jugement.', {
       tag: 'Sceau gagné', expression: 'grateful', side: 'right', next: '2',
     }),
@@ -555,7 +555,7 @@ export function buildLionEpilogue(state: Readonly<GameState>): DialogueSequence 
 
   const routeText = route === 'serpent_pursuit'
     ? 'Le Sceau du Lion repose entre vos mains. Alaric a reconnu votre clan, le général Serpent est tombé, et l’artefact des Ombres a été arraché à sa fuite.'
-    : 'Le Sceau du Lion repose entre vos mains. Vous l’avez gagné selon la loi martiale du clan ; Alaric accepte le résultat, tandis que le général Serpent demeure libre.';
+    : 'Le Sceau du Lion repose entre vos mains. Vous l’avez gagné selon la loi martiale du clan. Alaric accepte le résultat, tandis que le général Serpent demeure libre.';
   let shadowText: string;
   if (revealed) {
     shadowText = route === 'serpent_pursuit'

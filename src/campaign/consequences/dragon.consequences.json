@@ -1026,7 +1026,7 @@
      "state": {
       "dragonTrialWon": true
      },
-     "causePhrase": "le Dragon n’oubliera pas ce Sceau arraché",
+     "causePhrase": "Le Dragon n’oubliera pas ce Sceau arraché",
      "stepId": "route",
      "contrast": {
       "dragonShadowShamanDefeated": true

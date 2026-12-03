@@ -264,7 +264,7 @@ function finaleBetrayal(state: Readonly<GameState>): DialogueSequence {
     // clan he joined and the Seals as its worth and as the key of the sealed rift. The breach opens on the same step.
     say('why', ALISTAIR, 'Bouclier', 'Pourquoi nous ?', 'fall', { expression: 'stern' }),
     say('fall', MAELOR_TRAITOR, 'La chute', 'Parce qu’il me fallait un clan à terre. Votre chute, c’est moi : j’ai soufflé à chaque clan ce qu’il voulait croire de vous, et vos alliés ont rompu leurs serments l’un après l’autre.', 'join', { expression: 'hostile' }),
-    say('join', MAELOR_TRAITOR, 'Le plan', 'Puis je suis venu tenir vos comptes. Un clan déchu fait tout pour se relever ; je n’avais qu’à faire des Sceaux la mesure de votre valeur. Aucun seigneur ne me les aurait remis. À vous, ils les ont donnés un à un.', 'breach', { expression: 'hostile' }),
+    say('join', MAELOR_TRAITOR, 'Le plan', 'Puis je suis venu tenir vos comptes. Un clan déchu fait tout pour se relever. Je n’avais qu’à faire des Sceaux la mesure de votre valeur. Aucun seigneur ne me les aurait remis. À vous, ils les ont donnés un à un.', 'breach', { expression: 'hostile' }),
     say('breach', MAELOR_TRAITOR, 'La brèche', 'Vos Sceaux : votre réussite, votre valeur… et la clé de la faille où les démons sont scellés. Regardez.', 'champion', { expression: 'hostile', effects: [flag('finaleBreachOpened')] }),
     say('champion', SERAPHINE, 'Sage', 'La brèche… Elle s’ouvre au cœur de l’arène. Le champion du Serpent se relève, et ce n’est plus un homme.', 'flee', { expression: 'fearful' }),
     say('flee', MAELOR_TRAITOR, 'Maelor', 'Nous nous reverrons au cœur de la brèche.', 'alistair', { expression: 'hostile' }),
@@ -316,7 +316,7 @@ function finaleAlliedRally(state: Readonly<GameState>): DialogueSequence {
       ? say(clan, KESTREL, `Le clan ${label}`, `Ses guerriers barrent une rue : ils n’ont pas pardonné le champion ${label} humilié devant les clans.`, null, { expression: 'stern' })
       : null;
   return scene('finale_allied_rally', 'lion_briefing', 'Ralliement des clans', chained([
-    say('open', KESTREL, 'Éclaireuse', 'Des bannières se rassemblent à la croisée des rues. Certaines viennent à nous ; d’autres nous attendent.', null),
+    say('open', KESTREL, 'Éclaireuse', 'Des bannières se rassemblent à la croisée des rues. Certaines viennent à nous, d’autres nous attendent.', null),
     lion, bear, dragon, scorpion,
     rival('raven', Boolean(flags.finaleRavenSpared), Boolean(flags.finaleRavenHumiliated), 'du Corbeau'),
     rival('wolf', Boolean(flags.finaleWolfSpared), Boolean(flags.finaleWolfHumiliated), 'du Loup'),

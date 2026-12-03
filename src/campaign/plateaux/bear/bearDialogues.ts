@@ -80,7 +80,7 @@ export const BEAR_STATIC_DIALOGUES: readonly DialogueSequence[] = Object.freeze(
     say('1', MARIAN, 'Soigneuse', 'Écoutez… Des coups, sous les pierres. Quelqu’un frappe de l’autre côté de l’éboulement.', '2', { expression: 'fearful' }),
     say('2', MINER, 'Sous l’éboulement', 'Nous sommes quatre ! La galerie s’est effondrée quand les charges du Corbeau ont sauté. L’air manque !', '3', { expression: 'fearful' }),
     say('3', MAELOR, 'Intendant', 'Dégager ces pierres nous coûtera la journée, et le Corbeau ne nous attendra pas. Leurs sacs de minerai sont là, sur le côté. Sous les pierres, ils ne servent plus à personne.', '4'),
-    say('4', SERAPHINE, 'Sage', 'Ce sont les mineurs de l’Ours. Borin nous a confié sa montagne ; ses gens en font partie.', 'choice', { expression: 'stern' }),
+    say('4', SERAPHINE, 'Sage', 'Ce sont les mineurs de l’Ours. Borin nous a confié sa montagne. Ses gens en font partie.', 'choice', { expression: 'stern' }),
     say('choice', MARIAN, 'Décision', 'Décidons, et vite.', null, { expression: 'stern', choices: [
       choice('Dégager les mineurs, quel qu’en soit le temps.', 'rescued', [flag('bearMinersRescued'), reputation(1)], ['Une journée perdue', 'Des mineurs de l’Ours sauvés']),
       choice('Prendre leur minerai et poursuivre.', 'robbed', [flag('bearMinersRobbed'), item('iron_ore', 2), reputation(-2)], ['2 minerais pour la forge', 'Des mineurs laissés sous les pierres']),
@@ -90,7 +90,7 @@ export const BEAR_STATIC_DIALOGUES: readonly DialogueSequence[] = Object.freeze(
   ]),
   scene('bear_raven_traps', 'forest_fork', 'Pièges du Corbeau', [
     say('1', KESTREL, 'Éclaireuse', 'Des fils tendus en travers du sentier, et de la poudre dans des outres sous les pierres. Ce sont des pièges du Corbeau, posés pour les patrouilles de l’Ours.', '2', { expression: 'stern' }),
-    say('2', MAELOR, 'Intendant', 'Cette poudre vaut de l’or dans une forge, et davantage dans un combat. Le Corbeau l’a payée ; nous pourrions au moins la lui reprendre.', '3'),
+    say('2', MAELOR, 'Intendant', 'Cette poudre vaut de l’or dans une forge, et davantage dans un combat. Le Corbeau l’a payée. Nous pourrions au moins la lui reprendre.', '3'),
     say('3', SERAPHINE, 'Sage', 'Si nous la prenons sans rien dire, les prochains pièges seront posés ailleurs, et l’Ours n’en saura rien.', 'choice'),
     say('choice', MARIAN, 'Décision', 'Que fait-on de ces pièges ?', null, { choices: [
       choice('Désarmer les pièges et les signaler aux patrouilles.', 'marked', [flag('bearTrapsMarked'), reputation(1)], ['Les patrouilles de l’Ours prévenues']),
@@ -106,7 +106,7 @@ export const BEAR_STATIC_DIALOGUES: readonly DialogueSequence[] = Object.freeze(
   ])),
   scene('bear_ancient_relic', 'mystery_shrine', 'Galerie effondrée', [
     say('1', KESTREL, 'Éclaireuse', 'Cette galerie s’est effondrée il y a longtemps. Sous la poussière, un objet sculpté : un ours dressé, taillé dans une pierre sombre et sertie d’une gemme rouge.', '2'),
-    say('2', SERAPHINE, 'Sage', 'C’est un objet sacré du clan. Il appartenait à un sanctuaire de l’Ours ; quelqu’un l’a caché ici, peut-être pour le protéger.', '3', { expression: 'mystical' }),
+    say('2', SERAPHINE, 'Sage', 'C’est un objet sacré du clan. Il appartenait à un sanctuaire de l’Ours. Quelqu’un l’a caché ici, peut-être pour le protéger.', '3', { expression: 'mystical' }),
     say('3', MAELOR, 'Intendant', 'Ou pour le vendre. Un artefact pareil ouvrirait bien des portes, loin d’ici.', 'choice'),
     say('choice', MARIAN, 'Décision', 'Et nous, qu’en faisons-nous ?', null, { choices: [
       choice('Rendre l’artefact au sanctuaire de l’Ours.', 'returned', [flag('bearRelicReturned'), reputation(1)], ['L’Ours retrouvera son artefact']),
@@ -126,7 +126,7 @@ export const BEAR_STATIC_DIALOGUES: readonly DialogueSequence[] = Object.freeze(
     say('1', RAVEN_CHIEF, 'Corbeau', 'Alors vous aussi, vous venez pour le filon. Au moins, le Corbeau ne s’en cache pas.', null, { expression: 'hostile' }),
   ])),
   scene('bear_mines_seizure_aftermath', 'shadow_signs', 'Le filon pris', chained([
-    say('1', MAELOR, 'Intendant', 'Le filon est à nous. Plantons notre bannière à l’entrée ; l’Ours devra traiter avec nous, maintenant.'),
+    say('1', MAELOR, 'Intendant', 'Le filon est à nous. Plantons notre bannière à l’entrée. L’Ours devra traiter avec nous, maintenant.'),
     say('2', MARIAN, 'Soigneuse', 'Ou il viendra nous la reprendre.', null, { expression: 'stern' }),
   ])),
   scene('bear_raven_camp', 'mystery_ambush', 'Campement du Corbeau', chained([
@@ -143,7 +143,7 @@ export const BEAR_STATIC_DIALOGUES: readonly DialogueSequence[] = Object.freeze(
       choice('Prendre les offrandes.', 'plundered', [flag('bearShrinePlundered'), gold(50), reputation(-1)], ['50 or', 'Un sanctuaire de l’Ours pillé']),
     ] }),
     say('honoured', SERAPHINE, 'Sage', 'La montagne garde ce qu’on lui donne. Laissons-lui au moins cela.', null),
-    say('plundered', MAELOR, 'Intendant', 'Cinquante pièces. La montagne ne réclamera rien ; ses gardiens, peut-être.', null),
+    say('plundered', MAELOR, 'Intendant', 'Cinquante pièces. La montagne ne réclamera rien. Ses gardiens, peut-être.', null),
   ], ALDRIC_MEETING)),
   scene('bear_vigil', 'lion_refuge', 'Veillée avant le Sceau', chained([
     say('1', MARIAN, 'Veillée', 'Borin nous attend demain. Tout ce que nous avons fait dans ces montagnes sera posé devant lui.', null, { expression: 'stern' }),
@@ -228,7 +228,7 @@ function bearSacredMines(state: Readonly<GameState>): DialogueSequence {
       ? say('raven', RAVEN_CHIEF, 'Corbeau', 'Les étrangers du col. Vous aviez promis de regarder ailleurs. Alors regardez ailleurs, et laissez-nous finir.', null)
       : say('chief', RAVEN_CHIEF, 'Corbeau', 'Encore des étrangers payés par l’Ours ? Cette montagne ne lui appartient pas plus qu’à nous. Le filon va à qui sait le prendre.', null, { expression: 'hostile' }),
     say('seraphine', SERAPHINE, 'Sage', 'Ces galeries sont sacrées pour l’Ours, et ce filon ne sent pas la pierre honnête. Reprenons-les, et rendons-les à Borin.', null, { expression: 'mystical' }),
-    say('maelor', MAELOR, 'Intendant', 'Ou reprenons-les pour nous. Le Corbeau a déjà fait le travail ; il suffirait de changer de bannière à l’entrée.', null),
+    say('maelor', MAELOR, 'Intendant', 'Ou reprenons-les pour nous. Le Corbeau a déjà fait le travail. Il suffirait de changer de bannière à l’entrée.', null),
     say('choice', MARIAN, 'Décision', 'Les galeries attendent notre réponse.', null, { expression: 'stern', choices: [
       choice('Chasser le Corbeau et rendre les galeries à l’Ours.', null, [flag('bearMinesRestored'), reputation(1), fight('bear_mines_defense')],
         ['Combat contre le chef des mineurs du Corbeau', 'Les galeries rendues à l’Ours']),

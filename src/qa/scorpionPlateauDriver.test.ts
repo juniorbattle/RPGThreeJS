@@ -112,7 +112,7 @@ describe('Scorpion plateau QA driver (set 1.20.0, Lot 3 draft)', () => {
     expect(judgement).toContain('vous avez gardé le codex pour votre clan');
     expect(judgement).toContain('vous avez livré un fidèle du Phénix à nos interrogatoires');
     expect(judgement).toContain(SCORPION_FINALE.witnesses.silenced);
-    expect(said(run, 'scorpion_epilogue')).toContain('le Scorpion n’oubliera pas ce Sceau arraché');
+    expect(said(run, 'scorpion_epilogue')).toContain('Le Scorpion n’oubliera pas ce Sceau arraché');
   });
 
   it('keeps the Phénix an ally after an oath kept and the codex left to it, against the force outcome', () => {

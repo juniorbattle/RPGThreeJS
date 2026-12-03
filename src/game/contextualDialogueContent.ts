@@ -99,7 +99,7 @@ export const CONTEXTUAL_DIALOGUE_DEFINITIONS: Readonly<Record<string, Contextual
             actorId: 'cedric',
             expression: 'stern',
             side: 'right',
-            text: 'Ils ont préparé ce partage avant notre arrivée. Les captifs partiront par le vieux pont ; les coffres, par la porte basse. Je peux ouvrir une approche, pas tenir les deux avec cette compagnie.',
+            text: 'Ils ont préparé ce partage avant notre arrivée. Les captifs partiront par le vieux pont. Les coffres, par la porte basse. Je peux ouvrir une approche, pas tenir les deux avec cette compagnie.',
           },
         }],
       },
@@ -209,7 +209,7 @@ export const CONTEXTUAL_DIALOGUE_DEFINITIONS: Readonly<Record<string, Contextual
         when: flag('helpedRefugees'),
         stepPatches: [{
           stepId: '1',
-          patch: { text: 'Les feux sont bas. Les familles que nous avons aidées viennent d’atteindre les palissades ; elles partagent le reste de nos portions et racontent que la bannière déchue a ralenti pour elles.' },
+          patch: { text: 'Les feux sont bas. Les familles que nous avons aidées viennent d’atteindre les palissades. Elles partagent le reste de nos portions et racontent que la bannière déchue a ralenti pour elles.' },
         }],
       },
     ],
@@ -223,7 +223,7 @@ export const CONTEXTUAL_DIALOGUE_DEFINITIONS: Readonly<Record<string, Contextual
           'r5-cedric-first-watch',
           'Cedric',
           'cedric',
-          'Ils ne testent pas seulement le mur. Deux éclaireurs cherchent la marque que j’ai laissée au carrefour. Je prendrai la première veille ; si mon ancien réseau nous suit, je veux être celui qui le voit venir.',
+          'Ils ne testent pas seulement le mur. Deux éclaireurs cherchent la marque que j’ai laissée au carrefour. Je prendrai la première veille. Si mon ancien réseau nous suit, je veux être celui qui le voit venir.',
           { tag: 'Première veille', expression: 'stern', side: 'right' },
         ),
       },
@@ -237,7 +237,7 @@ export const CONTEXTUAL_DIALOGUE_DEFINITIONS: Readonly<Record<string, Contextual
         when: all(verdictReason('saved_bois_clair'), verdictReason('sacrificed_bois_clair')),
         stepPatches: [{
           stepId: '1',
-          patch: { text: 'La nuit est tombée sur des registres impossibles : Bois-Clair y apparaît à la fois secouru et abandonné aux réserves. Cette contradiction appartient au dossier désormais ; personne ne doit la lisser pour rendre notre route plus simple.' },
+          patch: { text: 'La nuit est tombée sur des registres impossibles : Bois-Clair y apparaît à la fois secouru et abandonné aux réserves. Cette contradiction appartient au dossier désormais. Personne ne doit la lisser pour rendre notre route plus simple.' },
         }],
       },
       {
@@ -299,7 +299,7 @@ export const CONTEXTUAL_DIALOGUE_DEFINITIONS: Readonly<Record<string, Contextual
         stepPatches: [
           {
             stepId: '2',
-            patch: { text: 'Cedric leur ouvre la piste, mais ce n’est plus seulement sa mémoire qui m’inquiète : ils commencent à comprendre pourquoi nos barrages existent. Forcez-les à choisir sous pression ; je veux savoir ce qu’ils protègent quand ils ne peuvent pas tout garder.' },
+            patch: { text: 'Cedric leur ouvre la piste, mais ce n’est plus seulement sa mémoire qui m’inquiète : ils commencent à comprendre pourquoi nos barrages existent. Forcez-les à choisir sous pression. Je veux savoir ce qu’ils protègent quand ils ne peuvent pas tout garder.' },
           },
         ],
       },
@@ -313,7 +313,7 @@ export const CONTEXTUAL_DIALOGUE_DEFINITIONS: Readonly<Record<string, Contextual
         when: all(verdictReason('saved_bois_clair'), verdictReason('sacrificed_bois_clair')),
         stepPatches: [{
           stepId: '2',
-          patch: { text: 'Deux vérités contradictoires remontent de Bois-Clair : les habitants sauvés et les réserves choisies à leur place. Le Sceau gardera les deux traces ; aucune ne doit effacer l’autre.' },
+          patch: { text: 'Deux vérités contradictoires remontent de Bois-Clair : les habitants sauvés et les réserves choisies à leur place. Le Sceau gardera les deux traces, aucune ne doit effacer l’autre.' },
         }],
       },
       {
@@ -394,7 +394,7 @@ export const CONTEXTUAL_DIALOGUE_DEFINITIONS: Readonly<Record<string, Contextual
           verdictReason('helped_merchant'), verdictReason('preserved_shrine')),
         stepPatches: [
           { stepId: '1', patch: { text: 'Ils ont sauvé les habitants de Bois-Clair, aidé les réfugiés et le marchand, et préservé le sanctuaire. Nous ne pouvons pas réduire leur route à quelques pillards abattus.' } },
-          { stepId: '2', patch: { text: 'Ces actes comptent. Mais aucun témoignage décisif ne nous est encore parvenu ; je jugerai leur dossier entier, sans effacer ces faits.' } },
+          { stepId: '2', patch: { text: 'Ces actes comptent. Mais aucun témoignage décisif ne nous est encore parvenu. Je jugerai leur dossier entier, sans effacer ces faits.' } },
           { stepId: '3', patch: { text: 'Alors gardons ces actes dans le dossier. Ils comptent, sans décider à eux seuls de l’attribution du Sceau.' } },
         ],
       },

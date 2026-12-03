@@ -102,7 +102,7 @@ describe('Dragon plateau QA driver (set 1.20.0, Lot 2 draft)', () => {
     const judgement = said(run, 'dragon_judgement');
     expect(judgement).toContain('vous avez gardé le Cristal d’Écho pour votre clan');
     expect(judgement).toContain(DRAGON_FINALE.witnesses.silenced);
-    expect(said(run, 'dragon_epilogue')).toContain('le Dragon n’oubliera pas ce Sceau arraché');
+    expect(said(run, 'dragon_epilogue')).toContain('Le Dragon n’oubliera pas ce Sceau arraché');
   });
 
   it('keeps the Wolf an ally after a pact and the crystal left to it, against the force outcome', () => {
