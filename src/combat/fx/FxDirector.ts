@@ -11,6 +11,8 @@ export interface FxUnitRef {
   position: THREE.Vector3;
   /** Visible figure height (world units). */
   height: number;
+  /** On the caster's side: for steps that treat allies and foes differently. */
+  ally?: boolean;
 }
 
 export interface FxPlayContext {
@@ -255,6 +257,9 @@ export class FxDirector {
     const places: Array<{ at: THREE.Vector3; target: FxUnitRef | undefined }> = [];
     if (step.cells && ctx.cells.length) {
       for (const cell of ctx.cells) places.push({ at: new THREE.Vector3(cell.x, 0.02, cell.z), target: undefined });
+    } else if (step.each && step.side) {
+      // nobody of that side in the blow: the step draws nothing
+      for (const target of ctx.targets.filter((unit) => Boolean(unit.ally) === (step.side === 'ally'))) places.push({ at: this.anchor(step.anchor, ctx, target, jitter), target });
     } else if (step.each && ctx.targets.length) {
       for (const target of ctx.targets) places.push({ at: this.anchor(step.anchor, ctx, target, jitter), target });
     } else {

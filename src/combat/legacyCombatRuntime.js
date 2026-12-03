@@ -37,7 +37,7 @@ import { resolveActionFocus } from './camera/actionFocus';
 import { FxEngine } from './fx/FxEngine';
 import { FxDirector } from './fx/FxDirector';
 import { resolveFxRecipe, withoutGroundMarks } from './fx/fxRecipes';
-import { enemyAttackFxRecipe, hasSkillMoveFx, skillFxRecipe, skillMoveFxRecipe } from './fx/fxSkills';
+import { crosierMendFxRecipe, enemyAttackFxRecipe, enemyWeaponFxRecipe, hasSkillMoveFx, itemFxRecipe, skillFxRecipe, skillMoveFxRecipe } from './fx/fxSkills';
 import { resolveStrategicUnitVisual } from './stage/CombatPoseRegistry';
 import { isExhausted } from './combatExhaustion';
 import { BOSS_ELITE_AP_REGEN, BOSS_HEAVY_COOLDOWN, BOSS_ULTIMATE_COOLDOWN, bossApReserve, bossGuardAp, bossTempoProfile, chargeBreakPercent, chargeBreakThreshold, furyStrikeAllowed, isInFury, settleActionAp } from './combatTempo';
@@ -1903,10 +1903,11 @@ function fxPower(spec){
 /** Plays the procedural FX recipe for an action; returns null when no preset applies. */
 function playActionFx(spec,u,targets,cx,cz,visualContext={}){
   const presetId=getActionVfxPreset(spec,u); if(!presetId||!u||!u.grp)return null;
-  const preset=getVfxPreset(presetId); const resolvedRecipe=resolveFxRecipe(presetId,preset?.tags||[]); const recipe=skillFxRecipe(spec.key)||(spec.key==='attack'&&u.team==='foe'?enemyAttackFxRecipe(u.weapons?.[spec.wi||0]?.name):null)||(spec.key==='attack'?withoutGroundMarks(resolvedRecipe):resolvedRecipe);
+  const preset=getVfxPreset(presetId); const resolvedRecipe=resolveFxRecipe(presetId,preset?.tags||[]); const foeWeapon=spec.key==='attack'&&u.team==='foe'?u.weapons?.[spec.wi||0]?.name:undefined,mends=spec.key==='attack'&&spec.weaponType==='crosier'&&targets.length>0&&targets.every(t=>t&&t.team===u.team);
+  const recipe=skillFxRecipe(spec.key)||(spec.item?itemFxRecipe(spec.itemId):null)||enemyAttackFxRecipe(foeWeapon)||enemyWeaponFxRecipe(foeWeapon)||(mends?crosierMendFxRecipe():null)||(spec.key==='attack'?withoutGroundMarks(resolvedRecipe):resolvedRecipe);
   const point=visualContext.targetPoint?visualContext.targetPoint.clone():new THREE.Vector3(wX(cx),tileTop(cx,cz),wZ(cz));
   const cells=(spec.radius>=1||spec.shape)?aoeCells(u,spec,cx,cz).filter(([gx,gz])=>inBounds(gx,gz)).map(([gx,gz])=>new THREE.Vector3(wX(gx),tileTop(gx,gz),wZ(gz))):[];
-  const refs=targets.filter(t=>t&&t.grp).map(fxUnitRef);
+  const refs=targets.filter(t=>t&&t.grp).map(t=>({...fxUnitRef(t),ally:t.team===u.team}));
   const playback=fxDirector.play(recipe,{source:fxUnitRef(u),targets:refs.length?refs:[{position:point.clone(),height:1.6}],point,cells:cells.length?cells:[point.clone()],power:fxPower(spec),field:fxField(),soundWeight:actionSoundWeight(spec,u)});
   // the spotlight stays open on the field shot until the ultimate's wave has rolled out
   if(playback.weight==='ultimate'&&G.spotlight)G.spotlight.hold=playback.completion;
@@ -3346,6 +3347,24 @@ async function main(){ applyGraphics(); disposeMotionPreference=onReducedMotionC
       await executeAction(owner,spec,spec.self?owner.gx:mark.gx,spec.self?owner.gz:mark.gz);
       return {owner:owner.name,target:mark.name};
     };
+    // Hero check: any action through the real combat path (movement included), aimed at a foe, an ally or a free tile.
+    _qaHelpers.playHero=async(key,aim='foe',ownerName=null)=>{
+      qaPrepareCombat();
+      for(let i=0;G.busy&&i<120;i++)await wait(.25);
+      const heroes=aliveUnits('player'),owner=heroes.find(unit=>ownerName?unit.name===ownerName:(unit.skills||[]).includes(key))||heroes[0],foe=aliveUnits('foe')[0],ally=heroes.find(unit=>unit!==owner);
+      if(!owner||!foe||G.busy||G.over)return null;
+      const spec=key==='attack'?getSpec(owner,'attack',0,0):key.startsWith('item:')?itemSpec(key.slice(5)):getSpec(owner,key);
+      if(key.startsWith('item:'))G.inv[spec.itemId]=Math.max(1,G.inv[spec.itemId]||0);
+      const mark=aim==='ally'?ally:foe; if(!mark)return null;
+      const free=gx=>inBounds(gx,mark.gz)&&isFreeSkillTile(gx,mark.gz);
+      if(aim!=='free'){ const beside=[mark.gx-1,mark.gx+1].find(free); if(beside!==undefined)placeUnit(owner,beside,mark.gz,true); }
+      let cell={gx:mark.gx,gz:mark.gz};
+      if(aim==='free')cell=rangeCells(owner,spec).filter(c=>isFreeSkillTile(c.gx,c.gz)).sort((a,b)=>Math.abs(b.gx-owner.gx)-Math.abs(a.gx-owner.gx))[0];
+      if(!cell)return null;
+      G.active=owner; owner.ap=Math.max(owner.ap,spec.ap); mark.hp=Math.max(1,Math.round(mark.maxhp*0.6));
+      await executeAction(owner,spec,spec.self?owner.gx:cell.gx,spec.self?owner.gz:cell.gz);
+      return {owner:owner.name,target:aim==='free'?null:mark.name};
+    };
     // Skill gallery: plays a hero skill's real recipe through the combat path, from its owner onto real targets.
     _qaHelpers.fxSkill=(key,facing={})=>{
       const hostile=/^(enemy|boss|attack:)/.test(key),heroes=aliveUnits(hostile?'foe':'player'),foes=aliveUnits(hostile?'player':'foe');
@@ -3358,6 +3377,8 @@ async function main(){ applyGraphics(); disposeMotionPreference=onReducedMotionC
       const owner=heroes.find(unit=>(unit.skills||[]).includes(key))||heroes[0];
       const foe=foes[facing.foe||0]||foes[0]; if(!owner||!foe)return null;
       const spec={...def,key,ap:def.ap},ally=heroes.find(unit=>unit!==owner)||owner;
+      // 'mixed' stands an ally of the caster beside the foe, for skills that strike and heal with one blow.
+      if(facing.mixed&&ally!==owner){ const gx=[foe.gx-1,foe.gx+1].find(x=>inBounds(x,foe.gz)&&isFreeSkillTile(x,foe.gz)); if(gx!==undefined)placeUnit(ally,gx,foe.gz,true); }
       const helpful=spec.support&&!spec.offensive,mark=spec.self?owner:helpful?ally:foe;
       const targets=(spec.self||helpful||spec.radius||spec.shape)?affectedUnits(owner,spec,mark.gx,mark.gz):[mark];
       const played=playActionFx(spec,owner,targets.length?targets:[mark],mark.gx,mark.gz);

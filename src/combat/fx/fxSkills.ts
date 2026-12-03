@@ -1,5 +1,5 @@
 import type { FxElement } from './fxPalettes';
-import type { FxAnchor, FxProjectile, FxRecipe, FxStep, FxStepKind } from './fxRecipes';
+import { resolveFxRecipe, withoutGroundMarks, type FxAnchor, type FxProjectile, type FxRecipe, type FxStep, type FxStepKind } from './fxRecipes';
 import { withMoveSound, withSoundMarks } from './fxSounds';
 
 /**
@@ -127,7 +127,10 @@ const paladin: Record<string, () => FxRecipe> = {
     s(0.45, 'burst', 'pointSky', { count: 40, speed: 0.6, up: -2, gravity: 4, size: 0.1, spread: 1.8, life: 1, soft: true }, { element: 'holy' }),
     s(0.92, 'pillar', 'point', { radius: 1.5, height: 15, duration: 1.15 }, { element: 'holy' }),
     s(1.05, 'pillar', 'targetGround', { radius: 0.34, height: 7, duration: 0.62, stagger: 0.07, origin: 'point' }, { cells: true, element: 'gold' }),
-    s(1.05, 'star', 'targetChest', { size: 2.4 }, { element: 'holy', each: true }),
+    // the blow lands on the foes; the allies in the zone are mended, never struck
+    s(1.05, 'star', 'targetChest', { size: 2.4 }, { element: 'holy', each: true, side: 'foe' }),
+    s(1.05, 'glow', 'targetChest', { size: 1.9, duration: 0.85 }, { element: 'heal', each: true, side: 'ally' }),
+    s(1.10, 'motes', 'target', { count: 18, radius: 0.55, rise: 2.4 }, { element: 'heal', each: true, side: 'ally' }),
     s(1.05, 'ring', 'point', { radius: 3.4, duration: 0.6 }, { element: 'gold' }),
     s(1.05, 'slowmo', undefined, { scale: 0.42, duration: 0.3 }),
     s(1.05, 'punch', 'point', { duration: 0.5 }),
@@ -289,12 +292,12 @@ const whiteMage: Record<string, () => FxRecipe> = {
     s(0.14, 'motes', 'target', { count: 24, radius: 0.5, rise: 2.5 }, { element: 'heal' }),
     lit(0.28, 'heal', 11, 0.8),
   ]),
-  // the sickness is thrown out as dark smoke, then a clear white wash
+  // the sickness is thrown out as dark smoke, a clear white wash, then the green of the healing
   w_purify: () => skill('w_purify', 'ice', 0.3, 1.1, [
     s(0.06, 'burst', 'targetChest', { count: 20, speed: 1.8, up: 2.8, gravity: -0.5, size: 0.17, life: 0.75, soft: true, additive: false }, { element: 'shadow' }),
     s(0.28, 'ring', 'targetChest', { radius: 1.5, duration: 0.42, ground: false, from: 0.2 }, { element: 'ice' }),
-    s(0.3, 'star', 'targetChest', { size: 1.2 }, { element: 'ice' }),
-    s(0.32, 'motes', 'target', { count: 20, radius: 0.5, rise: 2.2 }, { element: 'ice' }),
+    s(0.3, 'glow', 'targetChest', { size: 1.9, duration: 0.7 }, { element: 'heal' }),
+    s(0.32, 'motes', 'target', { count: 22, radius: 0.5, rise: 2.4 }, { element: 'heal' }),
     lit(0.3, 'ice', 11, 0.6),
   ]),
   // a garden under the zone: green seal, life growing out of each cell
@@ -335,13 +338,15 @@ const redMage: Record<string, () => FxRecipe> = {
     s(0, 'orbit', 'source', { count: 10, radius: 0.7, duration: 0.85, rise: 1.9 }, { element: 'blood' }),
     s(0.06, 'glow', 'sourceChest', { size: 1.6, duration: 0.6 }, { element: 'arcane' }),
   ]),
-  // scarlet seal, each foe burns from inside, allies receive a little of it
+  // scarlet seal, each foe burns from inside, the allies in it are mended
   r_scarlet_circle: () => skill('r_scarlet_circle', 'blood', 0.36, 1.2, [
     s(0, 'circle', 'point', { radius: 2, duration: 0.82, spin: 1.5 }, { element: 'blood' }),
-    s(0.3, 'orb', 'targetChest', { radius: 0.85, duration: 0.42 }, { element: 'blood', each: true }),
-    s(0.36, 'star', 'targetChest', { size: 1.25 }, { element: 'blood', each: true }),
+    s(0.3, 'orb', 'targetChest', { radius: 0.85, duration: 0.42 }, { element: 'blood', each: true, side: 'foe' }),
+    s(0.36, 'star', 'targetChest', { size: 1.25 }, { element: 'blood', each: true, side: 'foe' }),
+    s(0.36, 'glow', 'targetChest', { size: 1.9, duration: 0.85 }, { element: 'heal', each: true, side: 'ally' }),
+    s(0.41, 'motes', 'target', { count: 18, radius: 0.55, rise: 2.4 }, { element: 'heal', each: true, side: 'ally' }),
     s(0.36, 'ring', 'point', { radius: 2.5, duration: 0.45 }, { element: 'blood' }),
-    s(0.42, 'motes', 'target', { count: 12, radius: 0.5, rise: 2 }, { element: 'arcane', each: true }),
+    s(0.42, 'motes', 'target', { count: 12, radius: 0.5, rise: 2 }, { element: 'arcane', each: true, side: 'foe' }),
     lit(0.36, 'blood', 22, 0.6, 'point'),
     shake(0.36, 0.22, 0.2),
   ]),
@@ -363,6 +368,10 @@ const redMage: Record<string, () => FxRecipe> = {
     lit(0.95, 'arcane', 46, 0.9, 'point'),
     s(1.02, 'orb', 'targetGround', { radius: 0.62, duration: 0.4, oy: 0.8, stagger: 0.07, origin: 'point' }, { cells: true, alternate: ['blood', 'ice'] }),
     s(1.08, 'burst', 'targetGround', { count: 8, speed: 2.2, up: 2, size: 0.1, oy: 0.6, stagger: 0.07, origin: 'point' }, { cells: true, alternate: ['ice', 'blood'] }),
+    // the allies are mended and a ward closes on the caster
+    s(1, 'glow', 'targetChest', { size: 1.9, duration: 0.85 }, { element: 'heal', each: true, side: 'ally' }),
+    s(1.05, 'motes', 'target', { count: 18, radius: 0.55, rise: 2.4 }, { element: 'heal', each: true, side: 'ally' }),
+    s(1.1, 'dome', 'sourceGround', { radius: 1.1, duration: 0.85 }, { element: 'arcane' }),
   ], { flashElement: 'arcane' }),
 };
 
@@ -469,10 +478,11 @@ const ninja: Record<string, () => FxRecipe> = {
     s(0.12, 'star', 'targetChest', { size: 0.85, duration: 0.18 }, { element: 'blood' }),
     shake(0.12, 0.18, 0.1),
   ]),
-  // a lobbed flask, then smoke fills the zone cell by cell
+  // a lobbed flask breaks, smoke fills the zone cell by cell and a screen covers the ninja: no venom in it
   ni_smoke_bomb: () => skill('ni_smoke_bomb', 'smoke', 0.3, 1.35, [
     s(0, 'smoke', 'targetGround', { count: 10, spread: 0.5, size: 1, life: 1.3, stagger: 0.04, origin: 'point' }, { cells: true, afterHit: true }),
-    s(0, 'burst', 'point', { count: 12, speed: 2.4, up: 1.4, gravity: 5, size: 0.09 }, { element: 'poison', afterHit: true }),
+    s(0, 'burst', 'point', { count: 12, speed: 2.4, up: 1.4, gravity: 5, size: 0.09 }, { element: 'steel', afterHit: true }),
+    s(0.12, 'dome', 'sourceGround', { radius: 1.05, duration: 0.8 }, { element: 'steel', afterHit: true }),
     s(0.06, 'motes', 'target', { count: 12, radius: 0.6, sink: true }, { element: 'shadow', each: true, afterHit: true }),
     shake(0, 0.12, 0.14, { afterHit: true }),
   ], { projectile: { at: 0.02, from: 'sourceChest', to: 'point', element: 'smoke', speed: 10, size: 0.4, arc: 1.2 } }),
@@ -752,8 +762,8 @@ const enemies: Record<string, () => FxRecipe> = {
   // a lance of ice, and frost crystals growing around the victim. A heavy skill (4 AP): a thicker lance, taller crystals
   // and a colder flash, clearly above the light actions (rank audit, OD-2026-11-13-F remark).
   boss_freeze: () => skill('boss_freeze', 'ice', 0.4, 1.3, [
-    s(0, 'glow', 'sourceMouth', { size: 1.3, duration: 0.32 }, { element: 'ice' }),
-    s(0.04, 'shot', 'sourceMouth', { size: 0.8, duration: 0.36, arc: 0.4, streak: true }, { to: 'targetChest', element: 'ice' }),
+    s(0, 'glow', 'sourceChest', { size: 1.3, duration: 0.32 }, { element: 'ice' }),
+    s(0.04, 'shot', 'sourceChest', { size: 0.8, duration: 0.36, arc: 0.4, streak: true }, { to: 'targetChest', element: 'ice' }),
     s(0.38, 'shards', 'targetGround', { count: 11, radius: 0.85, height: 2.1, duration: 0.85 }, { element: 'ice' }),
     s(0.4, 'star', 'targetChest', { size: 1.8 }, { element: 'ice' }),
     s(0.42, 'burst', 'targetChest', { count: 24, speed: 3.4, gravity: 8, size: 0.11 }, { element: 'ice' }),
@@ -894,7 +904,7 @@ const enemies: Record<string, () => FxRecipe> = {
     lit(0.2, 'blood', 40, 0.9, 'pointSky'),
     s(0.25, 'burst', 'pointSky', { count: 70, speed: 0.6, up: 0, gravity: 1.6, size: 0.17, life: 1, spread: 5, soft: true }, { element: 'blood' }),
     s(0.55, 'flash', undefined, { opacity: 0.2, dark: true }),
-    s(0.8, 'rain', 'targetGround', { count: 2, gap: 0.12, width: 0.24, spread: 0.4, duration: 0.22, stagger: 0.03, origin: 'point', every: 2 }, { cells: true, element: 'fire' }),
+    s(0.8, 'rain', 'targetGround', { count: 2, gap: 0.12, width: 0.24, spread: 0.4, duration: 0.22, stagger: 0.03, origin: 'point', every: 2 }, { cells: true, element: 'blood' }),
     s(1.1, 'ring', 'point', { radius: 5.6, duration: 0.6 }, { element: 'blood' }),
     s(1.1, 'flash', undefined, { opacity: 0.26 }, { element: 'blood' }),
     s(1.1, 'slowmo', undefined, { scale: 0.32, duration: 0.3 }),
@@ -902,7 +912,9 @@ const enemies: Record<string, () => FxRecipe> = {
     shake(1.1, 0.72, 0.5),
     lit(1.1, 'blood', 44, 1.1, 'point'),
     s(1.1, 'star', 'targetChest', { size: 2.2 }, { element: 'blood', each: true }),
-    s(1.14, 'flame', 'targetGround', { width: 1.02, height: 2.2, duration: 0.95, stagger: 0.04, origin: 'point', every: 2 }, { cells: true }),
+    // it weakens, it does not burn: dark rises from the floor and the strength drains out of every victim
+    s(1.14, 'burst', 'targetGround', { count: 9, speed: 0.6, up: 2.4, gravity: -0.3, size: 0.16, life: 0.95, soft: true, stagger: 0.04, origin: 'point', every: 2 }, { cells: true, element: 'shadow' }),
+    s(1.16, 'motes', 'target', { count: 16, radius: 0.55, sink: true }, { element: 'blood', each: true }),
     s(1.3, 'smoke', 'point', { count: 30, spread: 2.4, size: 1.1, life: 1.2 }),
   ], { flashElement: 'blood' }),
 };
@@ -918,10 +930,10 @@ const thrown = (id: string, element: FxElement, size: number, speed: number, arc
   s(0.01, 'burst', 'targetChest', { count: 10, speed: 2.4, up: 1.2, gravity: 9, size: 0.09 }, { element, afterHit: true }),
   shake(0, 0.1, 0.1, { afterHit: true }),
 ], { projectile: { at: 0.02, from: 'sourceChest', to: 'targetChest', element, speed, size, arc, streak } });
-// a breath leaves the mouth and lands on the target, whatever the distance
-const puff = (id: string, element: FxElement): FxRecipe => skill(id, element, 0.34, 0.85, [
-  s(0, 'glow', 'sourceMouth', { size: 0.9, duration: 0.24 }, { element }),
-  ...[0, 0.05, 0.1, 0.15].map((at) => s(at, 'burst', 'sourceMouth', { count: 20, cone: 0.32, life: 0.34, size: 0.17, up: 0, reach: true, spray: 'target' }, { element })),
+// a breath leaves the mouth (a wave, the body) and lands on the target, whatever the distance
+const puff = (id: string, element: FxElement, from: FxAnchor = 'sourceMouth'): FxRecipe => skill(id, element, 0.34, 0.85, [
+  s(0, 'glow', from, { size: 0.9, duration: 0.24 }, { element }),
+  ...[0, 0.05, 0.1, 0.15].map((at) => s(at, 'burst', from, { count: 20, cone: 0.32, life: 0.34, size: 0.17, up: 0, reach: true, spray: 'target' }, { element })),
   s(0.34, 'star', 'targetChest', { size: 1.05, duration: 0.18 }, { element }),
   s(0.36, 'burst', 'targetChest', { count: 10, speed: 1.6, up: 1.8, gravity: 0, size: 0.1, life: 0.5, soft: true }, { element }),
   shake(0.34, 0.12, 0.1),
@@ -955,7 +967,7 @@ const ENEMY_ATTACKS: Readonly<Record<string, () => FxRecipe>> = {
   'Lames de jet': () => thrown('attack_thrown_blades', 'steel', 0.42, 26, 0.12, true),
   'Souffle court': () => puff('attack_breath', 'fire'),
   'Souffle emeraude': () => puff('attack_emerald_breath', 'nature'),
-  'Onde froide': () => puff('attack_cold_wave', 'ice'),
+  'Onde froide': () => puff('attack_cold_wave', 'ice', 'sourceChest'),
   Sceau: () => skill('attack_seal', 'arcane', 0.24, 0.75, [
     s(0, 'orbit', 'target', { count: 8, radius: 0.55, duration: 0.3, rise: 1.3, spin: 9 }, { element: 'arcane' }),
     s(0.22, 'star', 'targetChest', { size: 1 }, { element: 'arcane' }),
@@ -997,9 +1009,22 @@ const MOVE_RECIPES: Readonly<Record<string, Partial<Record<FxMovePhase, () => Fx
     depart: () => move('l_griffon_jump_depart', 'sky', [dust(0, 16), s(0, 'streak', 'sourceGround', { width: 0.34, duration: 0.2 }, { to: 'sourceSky', element: 'sky' })]),
   },
   l_haft_recoil: { arrive: () => move('l_haft_recoil_arrive', 'sky', [dust(0, 12)]) },
+  // a rift of night swallows the mage, another opens where he lands: shadow and arcane only, never a flame
   n_teleport: {
-    depart: () => move('n_teleport_depart', 'fire', [s(0, 'burst', 'sourceChest', { count: 22, speed: 2.4, up: 1.8, gravity: 1, size: 0.1, soft: true }, { element: 'fire' }), s(0, 'smoke', 'sourceChest', { count: 8, spread: 0.3 })]),
-    arrive: () => move('n_teleport_arrive', 'fire', [s(0, 'flame', 'sourceGround', { width: 0.95, height: 1.5, duration: 0.5 }), s(0.02, 'burst', 'sourceChest', { count: 14, speed: 2.4, size: 0.09 }, { element: 'shadow' })]),
+    depart: () => move('n_teleport_depart', 'shadow', [
+      s(0, 'circle', 'sourceGround', { radius: 0.95, duration: 0.42, spin: -7 }, { element: 'shadow' }),
+      s(0, 'pillar', 'sourceGround', { radius: 0.36, height: 3, duration: 0.4 }, { element: 'shadow' }),
+      s(0, 'converge', 'source', { count: 24, radius: 1.3, duration: 0.3, height: 1.8 }, { element: 'arcane' }),
+      s(0.1, 'orb', 'sourceChest', { radius: 0.9, duration: 0.3, implode: true, dark: true }, { element: 'shadow' }),
+    ]),
+    arrive: () => move('n_teleport_arrive', 'shadow', [
+      s(0, 'circle', 'sourceGround', { radius: 0.95, duration: 0.5, spin: 7 }, { element: 'arcane' }),
+      s(0, 'pillar', 'sourceGround', { radius: 0.36, height: 3.4, duration: 0.46 }, { element: 'shadow' }),
+      s(0.02, 'orb', 'sourceChest', { radius: 0.9, duration: 0.34, dark: true }, { element: 'shadow' }),
+      s(0.1, 'burst', 'sourceChest', { count: 18, speed: 2.8, size: 0.09 }, { element: 'arcane' }),
+      s(0.12, 'motes', 'source', { count: 14, radius: 0.55, rise: 2 }, { element: 'arcane' }),
+      lit(0.06, 'shadow', 12, 0.4, 'sourceChest'),
+    ]),
   },
   r_rune_step: {
     depart: () => move('r_rune_step_depart', 'blood', [s(0, 'circle', 'sourceGround', { radius: 1, duration: 0.32, spin: 4 }, { element: 'blood' }), s(0, 'burst', 'sourceChest', { count: 14, speed: 2, up: 1.6, size: 0.09 }, { element: 'blood' })]),
@@ -1059,6 +1084,78 @@ export function enemyAttackFxRecipe(weaponName: string | undefined): FxRecipe | 
 
 export function listEnemyAttackWeapons(): string[] {
   return Object.keys(ENEMY_ATTACKS);
+}
+
+/**
+ * Weapons held in the hand. Those that reach two or three cells would otherwise fall back to the arrow of any physical
+ * attack at range (the fire spear to a thrown fireball), and a lance or a pick would cut like a sword.
+ */
+const ENEMY_HAND_WEAPONS: Readonly<Record<string, string>> = {
+  'Lame Serpent': 'sword_slash', 'Lame du Lion': 'sword_slash', 'Grande hache': 'sword_slash', 'Épée d’éclaireur': 'sword_slash',
+  'Épée de contremaître': 'sword_slash', 'Épée du Maître Espion': 'sword_slash',
+  'Marteau de guerre': 'blunt_impact', 'Marteau de l’Ours': 'blunt_impact', 'Pic de mineur': 'blunt_impact',
+  'Lance de milice': 'thrust_line', 'Lance rouillée': 'thrust_line', 'Lance du temple': 'thrust_line', 'Lance de guerre': 'thrust_line',
+  'Lance-masse': 'thrust_line', 'Lance de flamme': 'flame_thrust',
+};
+
+/** The basic attack of an enemy's hand weapon: a blow on the target, never a projectile, no mark on the floor. */
+export function enemyWeaponFxRecipe(weaponName: string | undefined): FxRecipe | null {
+  const preset = weaponName ? ENEMY_HAND_WEAPONS[weaponName] : undefined;
+  return preset ? withoutGroundMarks(resolveFxRecipe(preset)) : null;
+}
+
+export function listEnemyHandWeapons(): string[] {
+  return Object.keys(ENEMY_HAND_WEAPONS);
+}
+
+/** A thrown grenade: the lob, then what it holds. */
+const lobbed = (id: string, element: FxElement, steps: Steps): FxRecipe => skill(id, element, 0.02, 0.95, steps, {
+  projectile: { at: 0.05, from: 'sourceChest', to: 'targetChest', element: 'steel', speed: 11, size: 0.34, arc: 1.5 },
+});
+
+/** Combat items whose shared preset showed something they do not do. */
+const ITEM_RECIPES: Readonly<Record<string, () => FxRecipe>> = {
+  // cords burst out and wind round the legs: it binds, it does not burn
+  grenade_entravante: () => lobbed('item_binding_grenade', 'earth', [
+    s(0, 'star', 'targetChest', { size: 1.1, duration: 0.2 }, { element: 'steel', afterHit: true }),
+    s(0.02, 'orbit', 'target', { count: 26, radius: 0.75, duration: 0.85, rise: 0.9, spin: 9, size: 0.15 }, { element: 'nature', afterHit: true }),
+    s(0.04, 'shards', 'targetGround', { count: 11, radius: 0.7, height: 1.35, duration: 0.9 }, { element: 'earth', afterHit: true }),
+    s(0.02, 'burst', 'targetGround', { count: 12, speed: 2, up: 1.2, gravity: 8, size: 0.11 }, { element: 'earth', afterHit: true }),
+    shake(0, 0.16, 0.14, { afterHit: true }),
+  ]),
+  // a white glare in the eyes and a veil of smoke
+  grenade_aveuglante: () => lobbed('item_flash_grenade', 'holy', [
+    s(0, 'flash', undefined, { opacity: 0.22 }, { element: 'holy', afterHit: true }),
+    s(0, 'star', 'targetChest', { size: 3.2, duration: 0.32 }, { element: 'holy', afterHit: true }),
+    s(0, 'glow', 'targetChest', { size: 2.8, duration: 0.5 }, { element: 'holy', afterHit: true }),
+    s(0.02, 'burst', 'targetChest', { count: 20, speed: 3.6, size: 0.08 }, { element: 'steel', afterHit: true }),
+    s(0.1, 'smoke', 'targetChest', { count: 8, spread: 0.35, size: 0.5 }, { afterHit: true }),
+    lit(0, 'holy', 30, 0.4, 'targetChest', { afterHit: true }),
+    shake(0, 0.14, 0.12, { afterHit: true }),
+  ]),
+  // action points come back: a rising current, no guard
+  ether: () => skill('item_ether', 'sky', 0.3, 1.2, [
+    s(0, 'sfx', undefined, { id: 'shield' }),
+    s(0.1, 'orbit', 'target', { count: 12, radius: 0.6, duration: 0.8, rise: 2.4, spin: 5 }, { element: 'sky' }),
+    s(0.3, 'glow', 'targetChest', { size: 1.7, duration: 0.6 }, { element: 'arcane' }),
+    s(0.3, 'motes', 'target', { count: 20, radius: 0.5, rise: 2.4 }, { element: 'sky' }),
+    lit(0.3, 'sky', 10, 0.6),
+  ]),
+};
+
+export function itemFxRecipe(itemId: string | undefined): FxRecipe | null {
+  return (itemId && ITEM_RECIPES[itemId]?.()) || null;
+}
+
+/** The crosier's basic attack aimed at an ally heals: the same soft bolt, and nothing bursts where it lands. */
+export function crosierMendFxRecipe(): FxRecipe {
+  return skill('basic_crosier_mend', 'heal', 0.02, 1.1, [
+    s(0, 'sfx', undefined, { id: 'cast' }),
+    s(0.02, 'glow', 'sourceChest', { size: 1.3, duration: 0.4 }, { element: 'heal' }),
+    s(0, 'glow', 'targetChest', { size: 1.9, duration: 0.7 }, { element: 'heal', afterHit: true }),
+    s(0.04, 'motes', 'target', { count: 20, radius: 0.5, rise: 2.4 }, { element: 'heal', afterHit: true }),
+    lit(0, 'heal', 10, 0.5, 'targetChest', { afterHit: true }),
+  ], { projectile: { at: 0.32, from: 'sourceChest', to: 'targetChest', element: 'heal', speed: 13, size: 0.45, arc: 0.5, sfx: 'whoosh' } });
 }
 
 /** True when a moving skill plays its own departure and arrival, not a shared preset. */

@@ -27,6 +27,8 @@ export interface FxStep {
   to?: FxAnchor;
   /** Repeat on every affected unit (otherwise the first target). */
   each?: boolean;
+  /** With `each`: only the caster's allies, or only its foes, among the affected units. */
+  side?: 'ally' | 'foe';
   /** Repeat on every AoE cell (flames, pillars, shards). */
   cells?: boolean;
   /** Starts after the projectile lands. */
@@ -621,6 +623,11 @@ const EXPLICIT: Record<string, () => FxRecipe> = {
   sword_slash: () => slashFamily('sword_slash', 'steel', 1),
   blunt_impact: () => bluntFamily('blunt_impact', 'blunt'),
   thrust_line: () => thrustFamily('thrust_line', 'steel', 1.1),
+  // a spear whose head burns: the same thrust, the embers stay on the wound
+  flame_thrust: () => {
+    const base = thrustFamily('flame_thrust', 'fire', 1.1);
+    return { ...base, steps: [...base.steps, s(0.1, 'burst', 'targetChest', { count: 14, speed: 1.2, up: 2, gravity: -0.3, size: 0.11, life: 0.6, soft: true }, { element: 'fire' })] };
+  },
   arrow_shot: () => arrowFamily('arrow_shot'),
   arrow_rain: () => {
     const steps: Steps = [s(0, 'sfx', undefined, { id: 'bow' })];
