@@ -74,3 +74,18 @@ Les champs `summary` des cartes de conséquences et les notes d'art ne sont pas 
 `FOLLOW-UP`
 
 - Après la réponse : appliquer les ids choisis, ajouter le test, vérifier dans le navigateur en français et en anglais, en défaut et avec le mouvement réduit.
+
+## Complément — textes du narrateur
+
+`CURRENT FACT`
+
+- 828 répliques relues. Aucune n'a de statut « narrateur » : chacune porte le nom et le portrait d'un personnage, même quand elle ne fait que décrire.
+
+`UNDECIDED`
+
+- 93 répliques jugées de narration et 11 à trancher : seconde partie de l'[inventaire](../content/drafts/MONOLOGUE_OPENINGS_INVENTORY_2026-12-03.md), cartes N1 à N5, Q3 et Q4 de la fiche.
+
+`HYPOTHESIS`
+
+- Prototype local, non commité, liste vide : pas de nom, de portrait ni de mise en avant sur une réplique de narration, texte centré ; une scène qui commence par la narration montre le décor seul, puis les personnages entrent en fondu à la première parole. Capturé sur cinq scènes, dont une en anglais avec le mouvement réduit.
+- À l'application, la marque devra être portée par la réplique elle-même : deux variantes d'une même étape peuvent être l'une de la narration, l'autre une parole.

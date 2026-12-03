@@ -1,4 +1,4 @@
-# Inventaire des ouvertures en monologue (2026-12-03)
+# Inventaire des ouvertures en monologue et de la narration (2026-12-03)
 
 OD-2026-12-03-B, point 2. Statut : **proposition, rien n’est appliqué**. Les choix de l’opérateur se prennent sur la [fiche d’arbitrages](https://claude.ai/artifact/WKMRBKk6AtdkRSNrStpVPB) (collection `decisions`, ids M1 à M5, Q1, Q2, L1 à L11, K1).
 
@@ -171,3 +171,136 @@ Mesure sur 160 dialogues résolus par le jeu : 133 s’ouvrent avec au moins deu
 | `scorpion_prophet_pre_combat` | Grand Inquisiteur : « Le codex parle d’un Prophète des Ombres. Il manipule les croyances des clans : il a soufflé au Phénix ses peurs, et peut-être au Scorpion les siennes. » | Grand Inquisiteur, Séraphine et shadow_prophet (la compagnie change selon la partie) | Garder |
 | `scorpion_inquisitor_pre_combat` | Grand Inquisiteur : « Vous voulez mon Sceau par la force plutôt que par ma confiance. Soit. Seule la vérité, même amère, peut sauver ce monde. Voyons ce que vaut la vôtre. Mes érudits et moi, contre votre compagnie. » | Grand Inquisiteur et Kestrel | Garder |
 | `finale_pre_serpent_final` | Champion du Serpent : « Depuis les plaines du Lion, le Serpent attend ce combat. Venez chercher votre victoire. » | Champion du Serpent et Alistair (la compagnie change selon la partie) | Garder |
+
+# Textes du narrateur
+
+Ajout après la remarque de l’opérateur sur M3 et M5 : « dialogue » désigne ici une réplique que personne ne prononce. Statut : proposition (ids N1 à N5, Q3, Q4). Un suffixe ~ désigne la variante d’une partie où les faits diffèrent.
+
+## N1. Créatures et ennemis (5)
+
+| Réplique | Attribuée à | Texte |
+| --- | --- | --- |
+| `serpent_duelist_trial:1` | Duelliste Serpent | Un guerrier masqué attend au milieu du sentier. Ses lames sont basses, patientes, déjà prêtes à punir la moindre hésitation. |
+| `mystery_troll_crossing:1` | Troll des pierres | Le pont de mousse craque sous un troll énorme. Derrière lui, des sacs volés portent encore les sceaux de Bois-Clair. |
+| `mystery_shrine:1` | Apparition du sanctuaire | L’offrande alimente encore un ancien sceau de passage : tant qu’il tient, la route autour du sanctuaire reste calme. Briser le reliquaire libérerait l’or qu’il protège — et laisserait les prochains voyageurs sans cette garde. |
+| `mystery_dragon_roost:1` | Kestrel | Une chaleur verte rampe entre les pierres. Au-dessus des ruines, un jeune dragon protège un nid de gemmes brutes. Chaque mouvement vers le trésor fait monter la lumière sous ses écailles. |
+| `rep_event_roadside_intimidation:1` | Pillard Serpent | Une troupe Serpent barre la route et réclame son tribut. Votre bannière attire les regards : payez le passage, ou défendez votre nom devant ceux qui regardent. |
+
+## N2. Acte final et fins (40)
+
+| Réplique | Attribuée à | Texte |
+| --- | --- | --- |
+| `finale_arena_chaos:1` | Kestrel | Des démons sortent de la brèche. Dans les tribunes, la foule se piétine pour atteindre les portes. |
+| `finale_arena_assault_aftermath:1` | Sage Séraphine | Le champion est tombé une seconde fois. La brèche, elle, grandit encore. |
+| `finale_arena_assault_aftermath:2` | Kestrel | Les portes de l’arène sont libres. Derrière, la capitale brûle. |
+| `finale_trapped_citizens:1` | Kestrel | Une rue effondrée. Il y a des voix sous les décombres. |
+| `finale_trapped_citizens:left` | Marian | Leurs voix nous suivent jusqu’au bout de la rue. |
+| `finale_betrayal:open` | Kestrel | Le champion du Serpent tombe… et Maelor s’avance au milieu de l’arène, un artefact à la main. |
+| `finale_allied_rally:open` | Kestrel | Des bannières se rassemblent à la croisée des rues. Certaines viennent à nous, d’autres nous attendent. |
+| `finale_allied_rally:raven~` | Kestrel | Avec les siens, le champion du Corbeau que vous avez relevé dans l’arène nous rejoint. |
+| `finale_allied_rally:wolf~` | Kestrel | Avec les siens, le champion du Loup que vous avez relevé dans l’arène nous rejoint. |
+| `finale_allied_rally:phoenix~` | Kestrel | Avec les siens, le champion du Phénix que vous avez relevé dans l’arène nous rejoint. |
+| `finale_breach_aftermath:1` | Kestrel | Maelor est tombé le premier. Il n’a rien dit de plus. |
+| `finale_breach_aftermath:2` | Sage Séraphine | L’entité est tombée à son tour. La brèche vacille, mais elle est encore ouverte. |
+| `finale_raven_verdict:1` | Kestrel | Le champion du Corbeau est à terre. Ses lames ont glissé hors de sa portée. |
+| `finale_wolf_verdict:1` | Kestrel | Le champion du Loup ne se relève pas. La foule hurle son nom, ou le nôtre. |
+| `finale_phoenix_verdict:1` | Kestrel | Le champion du Phénix a posé un genou au sol. Sa flamme vacille encore. |
+| `finale_raven_verdict:humiliated` | Marian | Les tribunes ont ri. Le Corbeau, lui, ne rira pas. |
+| `finale_wolf_verdict:humiliated` | Marian | Il a quitté l’arène sous les huées. Le Loup a de la mémoire. |
+| `finale_phoenix_verdict:humiliated` | Marian | Ses fidèles ont détourné les yeux. Le Phénix gardera cette honte. |
+| `finale_epilogue_respect:allies` | Kestrel | Autour de la brèche, la compagnie tient la ligne jusqu’au bout. |
+| `finale_epilogue_respect:seals` | Sage Séraphine | Quatre Sceaux, et la brèche refermée. |
+| `finale_epilogue_respect:maelor` | Kestrel | Maelor n’est pas ressorti de la brèche. Elle s’est refermée sur lui, et les clans ne retiendront de lui qu’un nom qu’on ne prononce plus. |
+| `finale_epilogue_respect:acclaim` | Kestrel | Les clans vous acclament. Ils se rassemblent sous votre bannière pour reconstruire ce que la brèche a brûlé. |
+| `finale_epilogue_respect:clan` | Sage Séraphine | Notre clan avait perdu ses terres et sa place. Aujourd’hui, il retrouve son honneur, et devient un pilier de la nouvelle alliance. |
+| `finale_epilogue_respect:seals~` | Sage Séraphine | Quatre Sceaux : le Sceau du Lion, qu’Alaric nous a confié. Le Sceau de l’Ours, que Borin nous a confié. Le Sceau du Dragon, que Kaelen nous a confié. Le Sceau du Scorpion, que le Grand Inquisiteur nous a confié. |
+| `finale_epilogue_respect:civilians~` | Marian | Dans la foule qui vous acclame, il y a les civils sauvés de l’arène. |
+| `finale_epilogue_fear:breach` | Sage Séraphine | La brèche se referme. Les Ombres Silencieuses sont vaincues, et personne ne s’en réjouit avec nous. |
+| `finale_epilogue_fear:alone` | Kestrel | Autour de nous, aucune bannière alliée. Personne n’a voulu tenir la ligne à nos côtés. |
+| `finale_epilogue_fear:seals` | Sage Séraphine | Quatre Sceaux, et la brèche refermée. |
+| `finale_epilogue_fear:maelor` | Kestrel | Maelor n’est pas ressorti de la brèche. Elle s’est refermée sur lui. Pour les clans, il était des nôtres jusqu’au bout, et c’est aussi pour cela qu’ils nous craignent. |
+| `finale_epilogue_fear:approach` | Kestrel | Les clans approchent. Ils ne viennent pas nous remercier. |
+| `finale_epilogue_fear:seals~` | Sage Séraphine | Quatre Sceaux : le Sceau du Lion, qu’Alaric nous a confié. Le Sceau de l’Ours, que Borin nous a confié. Le Sceau du Dragon, que Kaelen nous a confié. Le Sceau du Scorpion, que le Grand Inquisiteur nous a confié. |
+| `finale_epilogue_fear:civilians~` | Marian | Même les civils sauvés de l’arène nous regardent comme on regarde un incendie. |
+| `finale_epilogue_balance:breach` | Sage Séraphine | La brèche se referme. Le monde tient encore, mais il ne sera plus jamais le même. |
+| `finale_epilogue_balance:banners` | Kestrel | Les bannières des clans se tiennent à distance, et attendent. |
+| `finale_epilogue_balance:seals` | Sage Séraphine | Quatre Sceaux, et la brèche refermée. |
+| `finale_epilogue_balance:maelor` | Kestrel | Maelor n’est pas ressorti de la brèche. Elle s’est refermée sur lui, mais certains clans se demandent encore combien de ses conseils nous avons suivis. |
+| `finale_epilogue_balance:why` | Sage Séraphine | Les clans nous respectent autant qu’ils nous craignent. |
+| `finale_epilogue_balance:clan` | Sage Séraphine | Notre clan regagne une part de son honneur. Le reste, il faudra le mériter, dans un monde encore divisé. |
+| `finale_epilogue_balance:seals~` | Sage Séraphine | Quatre Sceaux : le Sceau du Lion, qu’Alaric nous a confié. Le Sceau de l’Ours, que Borin nous a confié. Le Sceau du Dragon, que Kaelen nous a confié. Le Sceau du Scorpion, que le Grand Inquisiteur nous a confié. |
+| `finale_epilogue_balance:civilians~` | Marian | Dans la capitale, les civils sauvés de l’arène parlent de nous avec gratitude. D’autres, avec méfiance. |
+
+## N3. Lieux, objets et scènes découverts (33)
+
+| Réplique | Attribuée à | Texte |
+| --- | --- | --- |
+| `refugee_trial:0a` | Kestrel | Une trentaine de personnes avancent sans chariot. Les plus forts portent les enfants, les autres traînent des couvertures où il n’y a déjà plus rien à manger. |
+| `reserve_trail:0a` | Kestrel | Six chariots quittent la route principale sous escorte légère. Les marques effacées sur les bâches sont celles de Bois-Clair : grain, outils, remèdes et probablement la paie de la garnison. |
+| `village_choice:1a` | Marian | Les blessés remplissent la chapelle, mais les flammes coupent la place en deux. Au nord, les captifs. Au sud, les réserves et les puits que les Serpents veulent empoisonner avant leur retraite. |
+| `mystery_treasure:1` | Intendant Maelor | La marque des réfugiés est encore visible sous la boue. Les traces quittent la route vers le ruisseau : leurs propriétaires peuvent être morts… ou chercher encore ce chariot. Ses provisions, elles, couvriraient plusieurs jours de marche. |
+| `post_young_dragon_roost:1` | Elara | La bête s’éloigne, blessée, et le nid cesse de luire. Sous les gemmes, les mêmes veines sombres que dans les ruines courent à travers la roche. |
+| `bear_raven_traps:1` | Kestrel | Des fils tendus en travers du sentier, et de la poudre dans des outres sous les pierres. Ce sont des pièges du Corbeau, posés pour les patrouilles de l’Ours. |
+| `bear_ancient_relic:1` | Kestrel | Cette galerie s’est effondrée il y a longtemps. Sous la poussière, un objet sculpté : un ours dressé, taillé dans une pierre sombre et sertie d’une gemme rouge. |
+| `bear_raven_camp:1` | Kestrel | Le campement du Corbeau, abandonné en hâte. Les feux sont encore tièdes, les tentes renversées. |
+| `bear_raven_camp:2` | Kestrel | Des ordres, pliés dans un coffre. La même écriture partout, la même signature : le Maître Espion. Celui qui dirigeait les mineurs recevait ses ordres de plus haut. |
+| `bear_mountain_shrine:1` | Sage Séraphine | Un sanctuaire de l’Ours. Des offrandes laissées à la montagne : des outils de mineur, des pierres polies, une bourse de pièces anciennes. |
+| `bear_ore_convoy:open` | Kestrel | Un convoi descend des galeries : des chariots bâchés, chargés de pierres noires qui ne brillent pas. Escorte légère, deux gardes et un conducteur. |
+| `bear_ore_convoy:escort` | Kestrel | Les gardes ne s’enfuient pas. Ils se serrent autour des chariots, lames tirées. |
+| `bear_sacred_mines:open` | Kestrel | L’entrée des galeries sacrées. Des tentes du Corbeau, des treuils, des chariots. Ils creusent encore, et leur chef surveille la descente. |
+| `bear_dark_vein:open` | Kestrel | Le filon. Une veine noire dans la roche, qui ne renvoie pas la lumière des torches. Elle semble respirer, quand on la regarde trop longtemps. |
+| `dragon_wolf_envoy:1` | Kestrel | Un guerrier du Loup, seul, sous un drapeau de trêve. Il a laissé son arme plantée dans la neige, loin de lui. |
+| `dragon_wolf_traps:1` | Kestrel | Des collets d’acier sous la neige, en travers du sentier des pèlerins. Le Loup les a posés pour ceux qui montent prier le Dragon. |
+| `dragon_captive_wolf:1` | Kestrel | Un guerrier du Loup, blessé, abandonné par les siens au bord des terrasses. Il est encore conscient. |
+| `dragon_crystal_clues:1` | Sage Séraphine | Une paroi gravée par les anciens du Dragon. Elle parle du Cristal d’Écho : il tient l’équilibre des Pics, mais une main qui saurait le tourner pourrait en faire une arme. |
+| `dragon_terrorized_village:1` | Marian | Des portes barricadées, des enfants cachés dans les granges. Ce hameau attend une attaque. |
+| `dragon_terrorized_village:lyra_open_e` | Marian | Une femme sort de la grange la plus proche, une rapière à la main et de la suie jusqu’aux coudes. Les villageois s’écartent devant elle avec respect. |
+| `dragon_wolf_lair:open` | Kestrel | Le repaire du Loup, creusé dans la paroi. Le Cristal brille au fond, posé sur un autel qui n’est pas celui du Dragon. Le chef du Loup le garde lui-même. |
+| `dragon_shaman_traces:open` | Kestrel | Le camp du Loup, plus haut que le repaire, déserté en hâte. Une tente à l’écart des autres, pleine de cendres froides et de symboles tracés au sol. |
+| `dragon_crystal_altar:open` | Kestrel | L’autel du Cristal, au sommet des Pics. La pierre est fendue, et une souillure noire suinte de la fente, comme de l’encre gelée. |
+| `dragon_young_dragon:1` | Kestrel | Un nid dans la roche. Un jeune dragon, blessé, le flanc noirci par une souillure qui n’est pas une brûlure. |
+| `scorpion_phoenix_faithful:1` | Kestrel | Des fidèles du Phénix gardent la route de leur temple. Ils ne portent pas d’armes, seulement des lampes allumées en plein jour. |
+| `scorpion_sand_riddle:1` | Sage Séraphine | Une porte de pierre, couverte de signes anciens. Une énigme y est gravée. Les textes du Phénix en donnent la réponse à qui prend le temps de les lire. |
+| `scorpion_warded_path:1` | Kestrel | Des sceaux de garde tracés au sol, en travers de la route des ruines. Le premier qui marche dessus s’embrase. |
+| `scorpion_buried_library:1` | Kestrel | Une bibliothèque du Phénix, à moitié ensevelie. Le sable a gardé ses rouleaux mieux que n’importe quel gardien. |
+| `scorpion_sacred_ashes:1` | Kestrel | Un sanctuaire creusé dans la roche. Les cendres sacrées du Phénix y couvent encore. Des braises rouges luisent sous la cendre grise. |
+| `scorpion_scholars:1` | Kestrel | Un camp d’érudits du Scorpion sur la piste du temple. Ils ont attaché un fidèle du Phénix au pied d’une tente, et ils l’interrogent depuis l’aube. |
+| `scorpion_phoenix_temple:open` | Kestrel | Le Temple du Phénix. Une flamme brûle au cœur de la nef, et le codex repose devant elle, gardé par le chef des gardiens en personne. |
+| `scorpion_prophet_traces:open` | Kestrel | Une cellule à l’écart du temple, vidée en hâte. Des feuillets épars, couverts d’une écriture serrée qui n’est pas celle du Phénix. |
+| `scorpion_corrupted_texts:open` | Kestrel | Une page arrachée au codex, cachée au fond du sanctuaire. Son encre est noire et froide, et ses lignes ne sont pas des prophéties. |
+
+## N4. Veillées et résultats d’un choix (15)
+
+| Réplique | Attribuée à | Texte |
+| --- | --- | --- |
+| `ate_first_refuge_watch:1` | Marian | Les feux sont bas. Derrière les palissades, les voyageurs échangent déjà des récits sur notre passage. Certains prononcent le nom du clan avec gratitude, d’autres comptent ce que notre marche leur a coûté. |
+| `ate_first_refuge_watch:1~` | Marian | Les feux sont bas. Une famille arrivée après nous raconte que notre compagnie lui a vendu le chemin du refuge contre ses quarante dernières pièces. Le refuge écoute cette version avec une attention que notre bannière ne peut pas commander. |
+| `ate_bois_clair_night_watch:1` | Villageoise de Bois-Clair | La nuit est tombée, mais personne ne dort. Les survivants dressent des listes : maisons perdues, familles retrouvées, réserves intactes ou dispersées. Votre décision est écrite entre chaque nom. |
+| `ate_bois_clair_night_watch:1~` | Villageoise de Bois-Clair | La nuit est tombée sur des registres impossibles : Bois-Clair y apparaît à la fois secouru et abandonné aux réserves. Cette contradiction appartient au dossier désormais. Personne ne doit la lisser pour rendre notre route plus simple. |
+| `refugee_trial:3b` | Kestrel | La colonne reprend sa marche sans nous. Une enfant retient la couleur de notre bannière. Que nous le voulions ou non, ce souvenir voyagera jusqu’au camp du Lion. |
+| `bear_dark_vein:shattered` | Kestrel | La veine éclate en mille éclats ternes. Ce qu’elle était, nous ne le saurons plus. |
+| `dragon_terrorized_village:raid` | Kestrel | Des torches sur le sentier, et des loups devant les hommes. Le Loup descend, comme chaque nuit. Cette fois, nous l’attendons. |
+| `dragon_terrorized_village:extorted_night` | Kestrel | Le Loup a vu nos feux et il a tourné bride sans combattre. Pour cette nuit, du moins. |
+| `dragon_crystal_altar:purged` | Kestrel | La souillure fond sous la flamme. L’autel est propre, et nous ne saurons jamais ce qu’elle était. |
+| `scorpion_sand_riddle:solved` | Sage Séraphine | La réponse était dans le troisième texte. La porte s’ouvre sans un bruit, comme si elle nous attendait. |
+| `scorpion_sand_riddle:forced` | Kestrel | Le mécanisme a cédé. Il y avait des pièces dans sa niche, une offrande oubliée. La porte, elle, ne se refermera plus. |
+| `scorpion_warded_path:respected` | Sage Séraphine | Les sceaux s’éteignent un à un, sans fumée. Les fidèles du Phénix sauront que quelqu’un a respecté leur rite. |
+| `scorpion_warded_path:broken` | Kestrel | Les sceaux ont volé en éclats. La route est ouverte, et noire de suie. |
+| `scorpion_sacred_ashes:taken` | Marian | Maelor emporte une braise, rouge comme une gemme. Derrière nous, les cendres pâlissent. |
+| `scorpion_corrupted_texts:burned` | Kestrel | La page se tord dans la flamme sans faire de fumée. Nous ne saurons jamais ce qu’elle ordonnait. |
+
+## N5. À trancher (proposé : laisser au personnage) (11)
+
+| Réplique | Attribuée à | Texte |
+| --- | --- | --- |
+| `pre_valmir_road:1` | Kestrel | La fumée de Bois-Clair passe maintenant au-dessus des pins. Entre elle et nous, la chaussée est ravagée : bêtes paniquées, chariots renversés et traces Serpent sur chaque talus. |
+| `witnesses_on_road:0a` | Kestrel | Les survivants ont dressé leur camp loin du nôtre. Ils ont posté des veilleurs tournés vers la compagnie plutôt que vers la forêt. Ils craignent encore les Serpents, mais ils nous surveillent aussi. |
+| `mystery_recruit:0a` | Kestrel | Un homme attend sous la lanterne verte sans porter les couleurs du Serpent. Il a déplacé leurs balises juste assez pour que nous voyions le piège avant d’y entrer. |
+| `serpent_duelist_trial:3` | Intendant Maelor | La route se referme derrière vous. Le duelliste ne tombe pas, mais nous gagnons quelques heures de vie. |
+| `old_shrine_event:1` | Sage Séraphine | Un vieux sanctuaire de bûcherons. La pierre est encore chaude et le foyer protège du vent. Nous pourrions y reprendre souffle sans rien déplacer. Le reliquaire, lui, contient assez de métal ancien pour être utile au clan. |
+| `finale_capital_arrival:1` | Alistair | La capitale. Des rues entières en flammes, et la brèche ouverte au-dessus des toits. |
+| `bear_raven_messenger:1` | Kestrel | Quelqu’un nous attend sous les sapins, à l’écart du sentier. Plumes noires sur l’épaule, mains bien visibles. Il veut qu’on le voie. |
+| `bear_mountain_shrine:aldric_open_h` | Sage Séraphine | Quelqu’un veillait derrière l’autel. Un chevalier en armure claire, une masse posée sur les genoux. Il nous observe depuis notre arrivée. |
+| `bear_ore_convoy:gunnar_open_r` | Kestrel | Quelqu’un nous suit depuis le pont. Un homme encapuchonné, un canon de poing à la ceinture et assez de poudre pour faire sauter une colline. |
+| `scorpion_buried_library:morvan_open_r` | Kestrel | Un chevalier en armure noire est assis sur les marches ensablées, une faux contre l’épaule. Il nous regarde fouiller comme on regarde la pluie. |
+| `scorpion_scholars:eldwin_open_a` | Kestrel | Un des érudits s’est tenu à l’écart pendant tout l’interrogatoire. Il nous rattrape sur la piste, un sceptre à la main et les doigts tachés d’encre. |
