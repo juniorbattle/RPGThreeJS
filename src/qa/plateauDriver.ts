@@ -301,7 +301,11 @@ class PlateauDriver {
     const pendingFinale = node.type === 'boss' ? pendingPlateauFinaleCombat(this.state) : null;
     if (node.type !== 'refuge' && !pendingFinale
       && (this.state.resolvedNodeIds.includes(node.id) || isPoiNeutralized(this.state, node.id))) return;
-    if (node.type === 'chest') { createPoiChestAdapter()(this.state, node.id); return; }
+    if (node.type === 'chest') {
+      // A chest the player stands on must open: a silent refusal hid the post-demo chests until 2026-12-03.
+      if (!createPoiChestAdapter()(this.state, node.id)) throw new Error(`Chest '${node.id}' did not open`);
+      return;
+    }
     if (node.type === 'refuge') {
       const securedFlag = `refugeSecured:${node.id}`;
       if (!this.state.flags[securedFlag]) {

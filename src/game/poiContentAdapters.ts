@@ -2,7 +2,7 @@ import { combatConfigs } from './content';
 import { getItemCategory } from './catalog';
 import { creditRunReward, getRunNode, isPoiNeutralized } from './runSystem';
 import type { CombatConfig, GameState } from './types';
-import { LOT_E_POIS } from '../campaign/LionPoiAuthoring';
+import { PLATEAU_REGISTRY } from '../campaign/plateaux/PlateauRegistry';
 
 export interface AuthoredPoiChest {
   nodeId: string;
@@ -10,8 +10,10 @@ export interface AuthoredPoiChest {
   gold: number;
   items: Readonly<Record<string, number>>;
 }
-/** Exact six-chest catalogue approved by OD-2026-10-15-B; all grants immediately enter usable holdings. */
-export const APPROVED_POI_CHESTS: readonly AuthoredPoiChest[] = Object.freeze(LOT_E_POIS
+/** Every authored chest of every plateau (the Lion's six of OD-2026-10-15-B, then the post-demo topologies); all grants
+ * immediately enter usable holdings. */
+export const APPROVED_POI_CHESTS: readonly AuthoredPoiChest[] = Object.freeze(PLATEAU_REGISTRY
+  .flatMap(plateau=>plateau.campaign?.topology.optionalPois ?? [])
   .filter(poi=>poi.chestLoot).map(poi=>({nodeId:poi.id,contentId:poi.contentId!,
     gold:poi.chestLoot!.temporaryGold,items:poi.chestLoot!.temporaryItems})));
 

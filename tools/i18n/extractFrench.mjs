@@ -14,6 +14,7 @@ export const DEV_ONLY_SOURCES = [
   /^src\/combat\/vfx\//,
   /^src\/game\/__fixtures__\//,
   /AudioListeningLab\.ts$/,
+  /GamepadDebugPanel\.ts$/,
   /narrativeCoherence\.ts$/,
   /JourneyQaScenarios\.ts$/,
   /NarrativePresentationDoctrine\.ts$/,
