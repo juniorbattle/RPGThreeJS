@@ -39,4 +39,4 @@ La lecture de M2 (« sauf ceux que je note » = les phrases de narrateur, régl�
 
 - Point 1 : appliqué le 2026-12-03 ([rapport](../reports/dialogue-punctuation-monologues-2026-12-03.md)).
 - Points 2 et 3 : appliqués le 2026-12-03 selon le tableau ci-dessus ([inventaire](../content/drafts/MONOLOGUE_OPENINGS_INVENTORY_2026-12-03.md), [fiche](https://claude.ai/artifact/WKMRBKk6AtdkRSNrStpVPB)). Présentation seule : `src/cinematics/NarrationLines.ts` et `src/cinematics/SoloOpenings.ts`.
-- En attente : les 11 ouvertures de l'acte final que N2 laisse au personnage et que la remarque de M5 demande de revoir. Elles restent comme avant.
+- Les 11 ouvertures de l'acte final que N2 laissait au personnage et que la remarque de M5 mettait à revoir (chaos et après-combat de l'arène, civils piégés, trahison, ralliement, après la brèche, trois verdicts, épilogues de la Peur et de l'Équilibre) : réponse de l'opérateur, « Oui, narrateur » (2026-12-03). Appliqué à leur première phrase seulement, les autres répliques de la liste N2 restent aux personnages.

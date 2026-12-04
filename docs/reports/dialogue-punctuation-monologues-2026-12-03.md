@@ -7,7 +7,7 @@
 | `BASELINE` | `bb844521` on `dev` |
 | `BRANCH` | `claude/dialogue-punctuation-monologues-2717a6` |
 | `HEAD` | the commit that carries this report |
-| `STATUS` | review : tâches 1 et 2 livrées ; 11 ouvertures de l'acte final en attente de l'opérateur |
+| `STATUS` | review : tâches 1 et 2 livrées ; acceptation en jeu à l'opérateur |
 | `MERGED_IN` | `dev` |
 | `SUPERSEDES` | `NONE` |
 | `SUPERSEDED_BY` | `NONE` |
@@ -63,15 +63,16 @@ Les champs `summary` des cartes de conséquences et les notes d'art ne sont pas 
 
 Appliqué :
 
-- **Narration** (`src/cinematics/NarrationLines.ts`, 51 étapes, toutes leurs variantes) : ni nom, ni étiquette, ni portrait, aucun personnage mis en avant ; texte centré en italique. Une scène qui commence ainsi montre son décor seul (les figurants muets restent), puis les personnages entrent en fondu à la première parole. Au milieu d'une scène, les personnages restent. Un choix posé sur une phrase de narration se fait sur le décor.
+- **Narration** (`src/cinematics/NarrationLines.ts`, 62 étapes, toutes leurs variantes) : ni nom, ni étiquette, ni portrait, aucun personnage mis en avant ; texte centré en italique. Une scène qui commence ainsi montre son décor seul (les figurants muets restent), puis les personnages entrent en fondu à la première parole. Au milieu d'une scène, les personnages restent. Un choix posé sur une phrase de narration se fait sur le décor.
 - **Locuteur seul** (`src/cinematics/SoloOpenings.ts`, 25 dialogues) : le locuteur seul à la réplique 1, cadré comme dans la conversation, puis les autres en fondu à la réplique 2.
 - Le texte, le locuteur écrit, les choix, les effets, la sauvegarde et les fichiers générés ne changent pas.
 - Deux mises en scène plus anciennes changent à l'ouverture : le troll et l'apparition (« Oui, corrige-les ») entrent à la réplique 2, à la même place ; la description du nid du dragon (OD-2026-11-04-C) est dite par le narrateur et Kestrel entre ensuite.
 - Tests : `src/cinematics/NarratorAndSoloOpenings.test.ts` ; cinq tests de mise en scène ajustés aux nouveaux choix.
 
-`UNDECIDED`
+`CURRENT FACT` (complément, même jour)
 
-- Les 11 ouvertures de l'acte final (chaos de l'arène, trahison, ralliement, verdicts, brèche, épilogues de la Peur et de l'Équilibre) : N2 les laisse au personnage, la remarque de M5 les met à revoir. Elles restent comme avant.
+- Réponse « Oui, narrateur » pour les 11 ouvertures de l'acte final (arène : chaos et après-combat, civils piégés, trahison, ralliement, après la brèche, trois verdicts, épilogues de la Peur et de l'Équilibre) : leur première phrase passe au narrateur. Les autres répliques de la liste N2 restent aux personnages, y compris la deuxième phrase de l'après-combat de l'arène et d'après la brèche.
+- Vérifié après cet ajout : `npm test` (3659 passent, mêmes échecs anciens), `npx tsc --noEmit`, `npm run build`, `npm run contracts:validate`, `npm run cinematics:validate-narrative-staging`, `git diff --check`, et dans le navigateur la trahison, le chaos, le verdict du Loup en anglais, les civils piégés avec le mouvement réduit, la brèche et l'épilogue de la Peur en anglais avec le mouvement réduit.
 
 ### Vérifications de la tâche 2
 

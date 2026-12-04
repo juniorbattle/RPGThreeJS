@@ -174,7 +174,7 @@ Mesure sur 160 dialogues résolus par le jeu : 133 s’ouvrent avec au moins deu
 
 # Textes du narrateur
 
-Ajout après la remarque de l’opérateur sur M3 et M5 : « dialogue » désigne ici une réplique que personne ne prononce. Appliqués : N1, N3 et N4 (ids de la fiche N1 à N5, Q3, Q4). Un suffixe ~ désigne la variante d’une partie où les faits diffèrent.
+Ajout après la remarque de l’opérateur sur M3 et M5 : « dialogue » désigne ici une réplique que personne ne prononce. Appliqués : N1, N3 et N4, plus les 11 ouvertures de scène de l’acte final (ids de la fiche N1 à N5, Q3, Q4). Un suffixe ~ désigne la variante d’une partie où les faits diffèrent.
 
 ## N1. Créatures et ennemis (5)
 

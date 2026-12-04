@@ -68,7 +68,7 @@ describe('narrator lines and solo openings (OD-2026-12-03-B)', () => {
   });
 
   it('leaves the other openings with their whole cast', () => {
-    for (const id of ['acte_ouverture', 'ate_maelor_seal_analysis', 'finale_betrayal', 'roadside_peddler']) {
+    for (const id of ['acte_ouverture', 'ate_maelor_seal_analysis', 'finale_epilogue_respect', 'roadside_peddler']) {
       expect(play(id).phases[0]!.id.endsWith(SOLO_SEGMENT_SUFFIX), id).toBe(false);
     }
   });

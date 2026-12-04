@@ -26,6 +26,10 @@ export const NARRATION_LINES: ReadonlySet<string> = new Set<string>([
   'scorpion_corrupted_texts:open', 'scorpion_sand_riddle:solved', 'scorpion_sand_riddle:forced',
   'scorpion_warded_path:respected', 'scorpion_warded_path:broken', 'scorpion_sacred_ashes:taken',
   'scorpion_corrupted_texts:burned',
+  // Finale: the eleven openings only; the other lines of the final act stay with their speakers.
+  'finale_arena_chaos:1', 'finale_arena_assault_aftermath:1', 'finale_trapped_citizens:1', 'finale_betrayal:open',
+  'finale_allied_rally:open', 'finale_breach_aftermath:1', 'finale_raven_verdict:1', 'finale_wolf_verdict:1',
+  'finale_phoenix_verdict:1', 'finale_epilogue_fear:breach', 'finale_epilogue_balance:breach',
 ]);
 
 export const isNarration = (dialogueId: string, stepId: string): boolean => NARRATION_LINES.has(`${dialogueId}:${stepId}`);
