@@ -1,4 +1,5 @@
 import type { DialogueSequence, DialogueStep } from '../game/types';
+import { isNarration } from './NarrationLines';
 import {
   createGenericNarrativeTableau,
   NARRATIVE_LAYOUT_PROFILE_RULES,
@@ -136,6 +137,11 @@ function phaseForStep(phases: readonly NarrativeVisualPhaseSpec[], stepId: strin
   return phase;
 }
 
+/** A narrator line has no speaker on stage: it is laid out from the centre, whoever is shown (OD-2026-12-03-B). */
+const NARRATOR_PLACE = Object.freeze({
+  screenPosition: 'CENTER', scale: 1, facing: 'FORWARD', lookTarget: null,
+}) as unknown as NarrativeVisualPhaseSpec['staticCast'][number];
+
 export class DialogueStagingDirector {
   readonly plan: DialogueStagingPlan;
 
@@ -148,7 +154,9 @@ export class DialogueStagingDirector {
     const decisions = sequence.steps.map((step): DialogueStagingDecision => {
       const phase = phaseForStep(phases, step.id);
       const speakerId = step.actorId ?? `speaker:${step.speaker}`;
-      const stagedSpeaker = phase.staticCast.find((actor) => actor.actorId === speakerId);
+      const stagedSpeaker = isNarration(sequence.id, step.id)
+        ? NARRATOR_PLACE
+        : phase.staticCast.find((actor) => actor.actorId === speakerId);
       if (!stagedSpeaker) throw new Error(`No staged speaker geometry for ${sequence.id}:${step.id} (${speakerId}).`);
       const stepDirection = phase.stepDirections?.find((direction) => direction.stepId === step.id);
       const layoutProfile = resolveNarrativeStepLayout(sequence, step, tableau.family ?? 'FALLBACK');

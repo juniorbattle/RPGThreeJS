@@ -1681,7 +1681,7 @@ export class GameApp {
           presentation.mode,
           presentation.anchorId,
           presentation.phaseId,
-          step.actorId,
+          presentation.narration ? undefined : step.actorId,
           presentation.presentationStrategy,
           presentation.layoutProfile,
           presentation.layoutPlacement,

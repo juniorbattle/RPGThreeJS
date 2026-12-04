@@ -152,9 +152,11 @@ describe('NarrativeSceneSurface', () => {
     const event = dialogues.get('ate_bois_clair_night_watch')!;
     const eventTableau = applyFinalDialoguePresentationPlan(event, createGenericNarrativeTableau(event));
     const audience = ALARIC_AUDIENCE_TABLEAU;
+    // The night watch opens on the narrator, over its backdrop alone (OD-2026-12-03-B): compare its company phase.
+    const company = (tableau: typeof audience) => tableau.phases!.find((candidate) => candidate.staticCast.length > 0)!;
     const profiles = [openingTableau, eventTableau, audience].map((tableau) =>
-      resolveStaticTableauComposition(tableau, tableau.phases![0]!));
-    expect([openingTableau, eventTableau, audience].map((tableau) => tableau.phases![0]!.staticCast.length)).toEqual([4, 4, 4]);
+      resolveStaticTableauComposition(tableau, company(tableau)));
+    expect([openingTableau, eventTableau, audience].map((tableau) => company(tableau).staticCast.length)).toEqual([4, 4, 4]);
     expect(profiles).toEqual(['COMPANY_EXCHANGE', 'EVENT_SUBJECT_FOCUS', 'AUTHORITY_AUDIENCE']);
     const position = audience.phases![0]!.staticCast.find((actor) => actor.screenPosition === 'CENTER_LEFT')!;
     expect(resolveStaticTableauActorTuning('AUTHORITY_AUDIENCE', position).xPercent)

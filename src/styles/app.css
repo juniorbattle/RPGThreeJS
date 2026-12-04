@@ -3186,3 +3186,9 @@ body.motion-reduced.mode-entering::before { animation:none; }
 .refuge-hire button { justify-self: start; min-height: 44px; margin-top: 6px; padding: 8px 16px; border: 1px solid rgba(244, 217, 139, .55); border-radius: 4px; background: linear-gradient(180deg, rgba(53, 61, 84, .9), rgba(17, 23, 40, .95)); color: #f4ead1; font: 700 12px Inter, sans-serif; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
 .refuge-hire button:disabled { opacity: .55; cursor: not-allowed; text-transform: none; letter-spacing: 0; }
 .refuge-hire button:focus-visible { outline: 2px solid #f4d98b; outline-offset: 2px; }
+
+/* OD-2026-12-03-B: a narrator line belongs to no character. */
+.dialogue.dialogue--narration .dialogue__speaker-block,.dialogue.dialogue--narration .dialogue__card-portrait,.dialogue.dialogue--narration .dialogue__divider { display:none; }
+.dialogue.dialogue--narrative.dialogue--narration .dialogue__box { right:0; left:0; bottom:clamp(24px,6vh,64px); width:min(780px,calc(100% - 56px)); margin-inline:auto; grid-template-columns:1fr; transform:none; text-align:center; }
+.dialogue.dialogue--narrative.dialogue--narration .dialogue__box::after { left:50%; transform:translateX(-50%); }
+.dialogue.dialogue--narrative.dialogue--narration .dialogue__text { grid-column:1; font-style:italic; }

@@ -23,6 +23,7 @@ import {
 import type { CinematicReductionClassification } from './CinematicReductionPolicy';
 import { postDemoChapterOf } from '../game/postDemoContent';
 import { postDemoDraftPresentationPlan } from './PostDemoPresentationPlans';
+import { SOLO_SEGMENT_SUFFIX, withSoloOpening } from './SoloOpenings';
 
 export type DialoguePresentationSegmentMode = 'STATIC_TABLEAU';
 export type DialoguePreludeTransition = 'NONE' | 'VIDEO_TO_TABLEAU' | 'TRAVEL_TO_TABLEAU' | 'HOLD_TO_TABLEAU' | 'TABLEAU_RESTAGE';
@@ -95,11 +96,11 @@ export function resolveFinalDialoguePresentationPlan(
     const runtimePlan = RUNTIME_PLANS[dialogueId]?.[signature]
       ?? (CANONICAL_SHAPES[dialogueId] === signature ? PLANS[dialogueId] : undefined);
     // Set 1.20.0: a post-demo scene is staged by its static plan until its reviewed staging comes with the final images.
-    if (!runtimePlan && postDemoChapterOf(dialogueId)) return postDemoDraftPresentationPlan(sequence);
+    if (!runtimePlan && postDemoChapterOf(dialogueId)) return withSoloOpening(sequence, postDemoDraftPresentationPlan(sequence));
     if (!runtimePlan) {
       throw new Error(`No authoritative runtime presentation plan for ${dialogueId} shape '${signature}'.`);
     }
-    return runtimePlan;
+    return withSoloOpening(sequence, runtimePlan);
   }
   return PLANS[dialogueId];
 }
@@ -144,7 +145,7 @@ export function applyFinalDialoguePresentationPlan(
   if (!plan) return base;
   const phases = plan.segments.map((segment) => {
     const phase = phaseForSegment(sequence, base, segment);
-    if (!base.cast.optionalActors.length) return phase;
+    if (!base.cast.optionalActors.length || segment.id.endsWith(SOLO_SEGMENT_SUFFIX)) return phase;
     const cast = [...new Set([...segment.visibleCast, ...base.cast.optionalActors])].slice(0, 7);
     return { ...phase, staticCast: stageActors(cast), mediaSubjects: cast };
   });

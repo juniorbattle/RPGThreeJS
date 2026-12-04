@@ -1,4 +1,5 @@
 import type { NarrativeScreenPosition, NarrativeStagedActorSpec, NarrativeTableauSpec, NarrativeVisualPhaseSpec } from './NarrativeTableau';
+import { SOLO_SEGMENT_SUFFIX } from './SoloOpenings';
 
 /** Visual-only grouping. Authored screenPosition, actor identity and choice lanes remain authoritative. */
 export type StaticTableauCompositionProfile =
@@ -39,8 +40,12 @@ const SILHOUETTE_SCALE: Readonly<Record<string, number>> = {
 
 export function resolveStaticTableauComposition(
   tableau: NarrativeTableauSpec,
-  phase: NarrativeVisualPhaseSpec,
+  shown: NarrativeVisualPhaseSpec,
 ): StaticTableauCompositionProfile {
+  // A solo opening is framed like the conversation that follows it, so its speaker does not move when the others enter.
+  const phase = shown.id.endsWith(SOLO_SEGMENT_SUFFIX)
+    ? tableau.phases?.find((candidate) => `${candidate.id}${SOLO_SEGMENT_SUFFIX}` === shown.id) ?? shown
+    : shown;
   // This framed village request needs room for all three allied silhouettes, even on mobile.
   // Preserve authored slots and identity; other civilian scenes keep their existing composition.
   if (phase.id === 'village_choice:segment-2' && phase.staticCast.length === 4

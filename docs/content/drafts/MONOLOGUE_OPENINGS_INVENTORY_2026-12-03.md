@@ -1,6 +1,6 @@
 # Inventaire des ouvertures en monologue et de la narration (2026-12-03)
 
-OD-2026-12-03-B, point 2. Statut : **proposition, rien n’est appliqué**. Les choix de l’opérateur se prennent sur la [fiche d’arbitrages](https://claude.ai/artifact/WKMRBKk6AtdkRSNrStpVPB) (collection `decisions`, ids M1 à M5, Q1, Q2, L1 à L11, K1).
+OD-2026-12-03-B, points 2 et 3. Statut : **la fiche est remplie** ; ce qui est appliqué est dans la [décision](../../autonomy/DIALOGUE_PUNCTUATION_MONOLOGUES_OPERATOR_DECISION_2026-12-03.md), `src/cinematics/NarrationLines.ts` et `src/cinematics/SoloOpenings.ts`. Les tableaux ci-dessous sont la proposition de départ. Les choix de l’opérateur se prennent sur la [fiche d’arbitrages](https://claude.ai/artifact/WKMRBKk6AtdkRSNrStpVPB) (collection `decisions`, ids M1 à M5, Q1, Q2, L1 à L11, K1).
 
 Mesure sur 160 dialogues résolus par le jeu : 133 s’ouvrent avec au moins deux personnages à l’écran, 27 s’ouvrent déjà sur un seul. Parmi les 133 : 96 jugés monologues (85 par famille, 11 à la limite), 37 adressés à quelqu’un.
 
@@ -174,7 +174,7 @@ Mesure sur 160 dialogues résolus par le jeu : 133 s’ouvrent avec au moins deu
 
 # Textes du narrateur
 
-Ajout après la remarque de l’opérateur sur M3 et M5 : « dialogue » désigne ici une réplique que personne ne prononce. Statut : proposition (ids N1 à N5, Q3, Q4). Un suffixe ~ désigne la variante d’une partie où les faits diffèrent.
+Ajout après la remarque de l’opérateur sur M3 et M5 : « dialogue » désigne ici une réplique que personne ne prononce. Appliqués : N1, N3 et N4 (ids de la fiche N1 à N5, Q3, Q4). Un suffixe ~ désigne la variante d’une partie où les faits diffèrent.
 
 ## N1. Créatures et ennemis (5)
 

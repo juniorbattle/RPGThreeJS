@@ -14,6 +14,7 @@ import { demoEnvironmentPlateForContext } from '../../../render/demoEnvironmentP
 import { createInitialState } from '../../../game/store';
 import { isDraftContent, POST_DEMO_DIALOGUES, postDemoSceneIds, provisionalMark, resolvePostDemoDialogue } from '../../../game/postDemoContent';
 import { applyFinalDialoguePresentationPlan, resolveFinalDialoguePresentationPlan } from '../../../cinematics/DialoguePresentationSegments';
+import { isNarration } from '../../../cinematics/NarrationLines';
 import { DRAFT_VISIBLE_ACTOR_CAP } from '../../../cinematics/PostDemoPresentationPlans';
 import { greedPlateauState, perfectHonourPlateauState } from '../../../game/reputationBounds';
 import { resolveRefugePresentation } from '../../../ui/RefugePresentation';
@@ -55,7 +56,8 @@ describe('Bear scenes on their final tableaux (set 1.20.0, Lot 1, canon since OD
         expect(plan.segments.flatMap((segment) => segment.stepIds), id).toEqual(sequence.steps.map((step) => step.id));
         for (const segment of plan.segments) {
           expect(segment.visibleCast.length, `${id}:${segment.id}`).toBeLessThanOrEqual(DRAFT_VISIBLE_ACTOR_CAP);
-          for (const stepId of segment.stepIds) {
+          // OD-2026-12-03-B: a narrator line has no speaker to put on stage.
+          for (const stepId of segment.stepIds.filter((candidate) => !isNarration(id, candidate))) {
             const speaker = sequence.steps.find((step) => step.id === stepId)!.actorId;
             if (speaker) expect(segment.visibleCast, `${id}:${stepId}`).toContain(speaker);
           }

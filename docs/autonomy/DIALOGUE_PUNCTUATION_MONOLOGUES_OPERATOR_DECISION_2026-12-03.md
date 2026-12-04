@@ -15,9 +15,28 @@
 
 3. **Narration.** Une réplique que personne ne prononce s'affiche sans cadre de portrait, sans nom et sans personnage désigné ou montré pour elle. La liste des répliques est un jugement : elle passe par la même fiche (N1 à N5, Q3, Q4) avant d'être appliquée. Présentation seule.
 
+## Réponses de la fiche (2026-12-03)
+
+Mot à mot, à la remise : « fiche remplie mais il y a des elements a revoir car il y a des dialogues de narrateur et donc cela rend confus ». Les cartes à revoir portent la remarque « a revoir (phrase narrateur) » : M2, M3, M5, Q1, Q2.
+
+| Cartes | Choix de l'opérateur | Suite |
+| --- | --- | --- |
+| N1, N3, N4 | Narrateur pour toute la liste | appliqué : 53 répliques, 51 étapes |
+| N2 (acte final et fins, 40), N5 (11) | Laisser au personnage | rien ne change |
+| Q3, Q4 | Au milieu d'une scène, les personnages restent sans mise en avant. À l'ouverture, décor seul | appliqué |
+| M2 | Appliquer sauf ceux que je note (narrateur) | appliqué aux 19 scènes dont la première réplique est une parole |
+| M3 | Appliquer sauf ceux que je note (narrateur) | les 3 sont de la narration (N1) : rien d'autre à faire |
+| M1, M4, K1 | Ne rien changer, d'accord | rien ne change |
+| M5 | Appliquer sauf ceux que je note (narrateur) | appliqué aux 3 ouvertures qui parlent à l'héritier ; 11 en attente (ci-dessous) |
+| Q1, Q2 | Locuteur seul, même quand le choix tombe à la réplique 1 | appliqué |
+| L1, L7, L9 | Seul d'abord | appliqué |
+| L2 | La villageoise seule d'abord | sa phrase est aussi de la narration (N4) : décor seul, puis les personnages |
+| L3, L4, L5, L6, L8, L10, L11 | Garder | rien ne change |
+
+La lecture de M2 (« sauf ceux que je note » = les phrases de narrateur, réglées par N1 et N3) est celle de Claude : chaque scène se retire par son nom.
+
 ## État
 
 - Point 1 : appliqué le 2026-12-03 ([rapport](../reports/dialogue-punctuation-monologues-2026-12-03.md)).
-- Point 2 : [inventaire](../content/drafts/MONOLOGUE_OPENINGS_INVENTORY_2026-12-03.md) et [fiche d'arbitrages](https://claude.ai/artifact/WKMRBKk6AtdkRSNrStpVPB) publiés le 2026-12-03, en attente de la réponse de l'opérateur ; rien n'est appliqué.
-- Point 3 : répliques de narration ajoutées à l'inventaire et à la fiche le 2026-12-03 ; en attente.
-- Réponses déjà posées sur la fiche (lues le 2026-12-03, la fiche n'est pas déclarée finie) : M1, M2, M4 « Ne rien changer ici » ; M3, M5 « Appliquer sauf ceux que je note », avec la remarque sur la narration.
+- Points 2 et 3 : appliqués le 2026-12-03 selon le tableau ci-dessus ([inventaire](../content/drafts/MONOLOGUE_OPENINGS_INVENTORY_2026-12-03.md), [fiche](https://claude.ai/artifact/WKMRBKk6AtdkRSNrStpVPB)). Présentation seule : `src/cinematics/NarrationLines.ts` et `src/cinematics/SoloOpenings.ts`.
+- En attente : les 11 ouvertures de l'acte final que N2 laisse au personnage et que la remarque de M5 demande de revoir. Elles restent comme avant.

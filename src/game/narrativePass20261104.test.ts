@@ -44,10 +44,11 @@ describe('Narrative pass OD-2026-11-04-C', () => {
     const roost = dialogues.get('mystery_dragon_roost')!;
     expect(roost.steps[0]).toMatchObject({ speaker: 'Kestrel', actorId: 'kestrel' });
     expect(roost.steps[0]!.text).toContain('Au-dessus des ruines');
+    // OD-2026-12-03-B: on screen this description is the narrator's, over the backdrop alone; Kestrel enters after it.
     const plan = resolveFinalDialoguePresentationPlan('mystery_dragon_roost', roost)!;
-    expect(plan.segments[0]!.visibleCast).toContain('kestrel');
-    expect(plan.segments[0]!.actors.length).toBeLessThanOrEqual(4);
-    expect(plan.segments[0]!.stepDirections.find((direction) => direction.stepId === '1')!.speakerId).toBe('kestrel');
+    expect(plan.segments[0]!.visibleCast).toEqual([]);
+    expect(plan.segments[1]!.visibleCast).toContain('kestrel');
+    expect(plan.segments[1]!.actors.length).toBeLessThanOrEqual(4);
   });
 
   it('keeps a single Maelor line before the gates, with and without the recruits', () => {

@@ -65,7 +65,8 @@ describe('DialogueStagingDirector', () => {
     const sequence = dialogues.get('pre_opening_trail')!;
     const tableau = applyFinalDialoguePresentationPlan(sequence, FOREST_THREAT_TABLEAU);
     const director = new DialogueStagingDirector(sequence, tableau, { mediaMode: 'VIDEO', hasMovingMedia: true });
-    expect(director.plan.decisions.every((decision) => decision.presentationStrategy === 'SPEAKER_FOCUS')).toBe(true);
+    // OD-2026-12-03-B: Kestrel's opening report is played alone, then the company is with them.
+    expect(director.plan.decisions.map((decision) => decision.presentationStrategy)).toEqual(['IN_SCENE', 'SPEAKER_FOCUS', 'SPEAKER_FOCUS']);
     expect(director.plan.decisions.every((decision) => decision.speakerVisibleBeforeLine)).toBe(true);
     expect(director.plan.decisions.every((decision) => decision.castOwnership === 'STAGE_OWNS_CAST')).toBe(true);
     // OD-2026-10-24-A retired production videos: no media remaster remains pending for this tableau.

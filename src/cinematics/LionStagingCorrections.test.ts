@@ -88,10 +88,12 @@ describe('the Lion segments restaged on the operator’s « Oui, corrige-les »'
   });
 
   it('shows the troll and the shrine’s apparition alone on the right, facing Séraphine and Maelor', () => {
+    // OD-2026-12-03-B: line 1 is the narrator's, over the backdrop alone; the same placement enters at line 2.
+    const spoken = (all: string[]) => all.filter((direction) => !direction.startsWith('1:'));
     expect(placement(played('mystery_troll_crossing'))).toEqual(VALIDATED.trollCrossing.placement);
-    expect(directions(played('mystery_troll_crossing'))).toEqual(VALIDATED.trollCrossing.directions);
+    expect(directions(played('mystery_troll_crossing'))).toEqual(spoken(VALIDATED.trollCrossing.directions));
     expect(placement(played('mystery_shrine'))).toEqual(VALIDATED.shrine.placement);
-    expect(directions(played('mystery_shrine'))).toEqual(VALIDATED.shrine.directions);
+    expect(directions(played('mystery_shrine'))).toEqual(spoken(VALIDATED.shrine.directions));
   });
 
   it('is written in the lock itself, in every shape of the three dialogues', () => {

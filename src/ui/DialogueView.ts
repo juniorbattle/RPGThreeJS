@@ -258,7 +258,9 @@ export class DialogueView {
     box.hidden = false;
     box.disabled = false;
     this.overlay.classList.remove('dialogue--portrait-beat');
-    this.setCardPortrait(cardPortrait, step.actorId);
+    const narration = Boolean(presentation.narration);
+    this.overlay.classList.toggle('dialogue--narration', narration);
+    this.setCardPortrait(cardPortrait, narration ? undefined : step.actorId);
     this.setPortrait(left, step.side === 'left' ? portrait : '', step.expression, step.side === 'left' ? profile : undefined);
     this.setPortrait(right, step.side === 'right' ? portrait : '', step.expression, step.side === 'right' ? profile : undefined);
     this.setPortrait(center, step.side === 'center' ? portrait : '', step.expression, step.side === 'center' ? profile : undefined);
@@ -266,9 +268,9 @@ export class DialogueView {
     right.classList.toggle('is-visible', showLegacyStagePortrait && step.side === 'right');
     center.classList.toggle('is-visible', showLegacyStagePortrait && step.side === 'center');
     // OD-2026-11-15-C: the box is translated whole here, before the typewriter, so its accessible name reads one language.
-    speaker.textContent = tr(step.speaker);
-    tag.textContent = tr(step.tag);
-    tag.hidden = !step.tag;
+    speaker.textContent = narration ? '' : tr(step.speaker);
+    tag.textContent = narration ? '' : tr(step.tag);
+    tag.hidden = narration || !step.tag;
     choices.replaceChildren();
     outcomes.replaceChildren(...this.createOutcomeBadges(this.describeEffects(step.effects)));
     outcomes.hidden = outcomes.childElementCount === 0;

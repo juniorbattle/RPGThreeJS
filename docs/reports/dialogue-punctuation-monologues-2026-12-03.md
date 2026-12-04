@@ -7,11 +7,11 @@
 | `BASELINE` | `bb844521` on `dev` |
 | `BRANCH` | `claude/dialogue-punctuation-monologues-2717a6` |
 | `HEAD` | the commit that carries this report |
-| `STATUS` | review : tâche 1 livrée, tâche 2 en attente de la fiche d'arbitrages |
-| `MERGED_IN` | `dev` (tâche 1) |
+| `STATUS` | review : tâches 1 et 2 livrées ; 11 ouvertures de l'acte final en attente de l'opérateur |
+| `MERGED_IN` | `dev` |
 | `SUPERSEDES` | `NONE` |
 | `SUPERSEDED_BY` | `NONE` |
-| `PRODUCTION_IMPACT` | ponctuation des textes de récit en français et en anglais ; liste des Sceaux à l'épilogue ; une règle de lecture de la traduction |
+| `PRODUCTION_IMPACT` | ponctuation des textes de récit en français et en anglais ; liste des Sceaux à l'épilogue ; une règle de lecture de la traduction ; affichage des répliques de narration et ouvertures en solo |
 | `CANONICAL_DOCS_UPDATED` | `docs/autonomy/OPERATOR_DECISIONS.md` |
 | `EVIDENCE` | tests et validateurs ci-dessous ; captures navigateur locales, non versionnées |
 
@@ -54,38 +54,28 @@ Les champs `summary` des cartes de conséquences et les notes d'art ne sont pas 
 - `npx tsc --noEmit`, `npm run build`, `npm run contracts:validate`, `npm run cinematics:validate-narrative-staging`, `npm run narrative:validate`, `git diff --check`, garde des contrats : verts.
 - Navigateur (port 5185) : ouverture de la chronique en français, en anglais, et en anglais avec le mouvement réduit du jeu ; épilogue de l'Équilibre (liste des Sceaux) en français, et en anglais avec le mouvement réduit.
 
-## Tâche 2 — monologues
+## Tâche 2 — monologues et narration
 
 `CURRENT FACT`
 
-- Mesure sur 160 dialogues résolus par le jeu : 133 s'ouvrent avec au moins deux personnages à l'écran, 27 s'ouvrent déjà sur un seul.
-- Aujourd'hui, la distribution complète est à l'écran dès la réplique 1 de ces 133 dialogues.
+- Avant : 133 des 160 dialogues s'ouvraient avec au moins deux personnages, et chaque réplique portait le nom et le portrait d'un personnage, même quand elle ne faisait que décrire.
+- [Inventaire](../content/drafts/MONOLOGUE_OPENINGS_INVENTORY_2026-12-03.md) (96 ouvertures, 828 répliques relues) et [fiche d'arbitrages](https://claude.ai/artifact/WKMRBKk6AtdkRSNrStpVPB), remplie le 2026-12-03 : choix dans la [décision](../autonomy/DIALOGUE_PUNCTUATION_MONOLOGUES_OPERATOR_DECISION_2026-12-03.md).
+
+Appliqué :
+
+- **Narration** (`src/cinematics/NarrationLines.ts`, 51 étapes, toutes leurs variantes) : ni nom, ni étiquette, ni portrait, aucun personnage mis en avant ; texte centré en italique. Une scène qui commence ainsi montre son décor seul (les figurants muets restent), puis les personnages entrent en fondu à la première parole. Au milieu d'une scène, les personnages restent. Un choix posé sur une phrase de narration se fait sur le décor.
+- **Locuteur seul** (`src/cinematics/SoloOpenings.ts`, 25 dialogues) : le locuteur seul à la réplique 1, cadré comme dans la conversation, puis les autres en fondu à la réplique 2.
+- Le texte, le locuteur écrit, les choix, les effets, la sauvegarde et les fichiers générés ne changent pas.
+- Deux mises en scène plus anciennes changent à l'ouverture : le troll et l'apparition (« Oui, corrige-les ») entrent à la réplique 2, à la même place ; la description du nid du dragon (OD-2026-11-04-C) est dite par le narrateur et Kestrel entre ensuite.
+- Tests : `src/cinematics/NarratorAndSoloOpenings.test.ts` ; cinq tests de mise en scène ajustés aux nouveaux choix.
 
 `UNDECIDED`
 
-- 96 ouvertures jugées monologues (85 par famille, 11 à la limite), 37 gardées : [inventaire](../content/drafts/MONOLOGUE_OPENINGS_INVENTORY_2026-12-03.md).
-- [Fiche d'arbitrages](https://claude.ai/artifact/WKMRBKk6AtdkRSNrStpVPB) (privée, 19 décisions, 22 captures avant et après), publiée le 2026-12-03 ; collection `decisions` vide à la publication.
-- Deux questions de mise en scène : le sujet décrit par le monologue (Q1) et les 10 scènes dont le choix tombe à la réplique 1 (Q2).
+- Les 11 ouvertures de l'acte final (chaos de l'arène, trahison, ralliement, verdicts, brèche, épilogues de la Peur et de l'Équilibre) : N2 les laisse au personnage, la remarque de M5 les met à revoir. Elles restent comme avant.
 
-`HYPOTHESIS`
+### Vérifications de la tâche 2
 
-- Prototype local, non commité et sans aucun dialogue activé : une phase « locuteur seul » ajoutée au plan de présentation, cadrée comme la phase complète pour que le locuteur ne bouge pas, puis les autres en fondu à la réplique 2. Essayé sur les 96 cas : réplique 1 avec le seul locuteur, répliques suivantes inchangées, compilation verte. Les tests et les validateurs complets restent à passer à l'application.
-
-`FOLLOW-UP`
-
-- Après la réponse : appliquer les ids choisis, ajouter le test, vérifier dans le navigateur en français et en anglais, en défaut et avec le mouvement réduit.
-
-## Complément — textes du narrateur
-
-`CURRENT FACT`
-
-- 828 répliques relues. Aucune n'a de statut « narrateur » : chacune porte le nom et le portrait d'un personnage, même quand elle ne fait que décrire.
-
-`UNDECIDED`
-
-- 93 répliques jugées de narration et 11 à trancher : seconde partie de l'[inventaire](../content/drafts/MONOLOGUE_OPENINGS_INVENTORY_2026-12-03.md), cartes N1 à N5, Q3 et Q4 de la fiche.
-
-`HYPOTHESIS`
-
-- Prototype local, non commité, liste vide : pas de nom, de portrait ni de mise en avant sur une réplique de narration, texte centré ; une scène qui commence par la narration montre le décor seul, puis les personnages entrent en fondu à la première parole. Capturé sur cinq scènes, dont une en anglais avec le mouvement réduit.
-- À l'application, la marque devra être portée par la réplique elle-même : deux variantes d'une même étape peuvent être l'une de la narration, l'autre une parole.
+- `npm test` : 3659 tests passent, 5 sautés ; les seuls échecs sont les mêmes qu'avant dans `tools/cinematics/` (5 tests et un fichier qui ne se charge pas). `node --test tools/qa/qa-job.test.mjs` : 26 sur 26.
+- `npx tsc --noEmit`, `npm run build`, `npm run contracts:validate`, `npm run cinematics:validate-narrative-staging`, `git diff --check`, garde des contrats : verts.
+- Navigateur (port 5185, 1280×720) : troll (narration, puis choix sur le décor), patrouille Serpent et marques des Ombres (locuteur seul), piste des réfugiés (décor et figurants), énigme des sables (narration au milieu), émissaire du Loup en anglais, veillée de Bois-Clair avec le mouvement réduit du jeu, refuge en anglais avec le mouvement réduit, épilogue du Lion.
+- Non vérifié : les autres scènes de la liste n'ont pas été regardées une à une dans le navigateur (elles sont couvertes par les tests).

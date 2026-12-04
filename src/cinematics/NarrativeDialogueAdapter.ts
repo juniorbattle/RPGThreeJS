@@ -3,6 +3,7 @@ import { DialogueStagingDirector, segmentNarrativeText } from './DialogueStaging
 import { createGenericNarrativeTableau, type NarrativeAddressResolution, type NarrativeChoiceScreenLane, type NarrativeDialogueMode, type NarrativeDialogueSurfaceMode, type NarrativeLayoutPlacement, type NarrativeLayoutProfile, type NarrativePresentationStrategy, type NarrativeScreenPosition, type NarrativeSpeakerAssociation, type NarrativeTableauSpec } from './NarrativeTableau';
 import type { NarrativeAuthoringMedia } from './NarrativePresentationPolicy';
 import { applyFinalDialoguePresentationPlan, type DialoguePresentationSegmentMode } from './DialoguePresentationSegments';
+import { isNarration } from './NarrationLines';
 import type { NarrativeActorEntryEffect, NarrativeStagedActorExitSpec } from './NarrativeTableau';
 
 export type NarrativeTextClassification = 'AGENCY_DIALOGUE' | 'CINEMATIC_DIALOGUE' | 'VISUAL_REPLACEABLE' | 'REDUNDANT_EXPOSITION';
@@ -16,6 +17,8 @@ export interface NarrativeDialogueStepPresentation {
   maxCharactersPerSegment?: number;
   classification?: NarrativeTextClassification;
   showPortrait: boolean;
+  /** A narrator line: no name, portrait or speaker focus (OD-2026-12-03-B). */
+  narration?: boolean;
   phaseId?: string;
   layoutProfile?: NarrativeLayoutProfile;
   layoutPlacement?: NarrativeLayoutPlacement;
@@ -131,6 +134,7 @@ export function createNarrativeDialogueResolver(
       displaySegments: segmentNarrativeText(displayText, decision.maxCharactersPerSegment || 168),
       maxCharactersPerSegment: decision.maxCharactersPerSegment || 168,
       showPortrait: false,
+      narration: isNarration(sequence.id, step.id),
       phaseId: decision.currentVisualState,
       layoutProfile: decision.layoutProfile,
       layoutPlacement: decision.layoutPlacement,
