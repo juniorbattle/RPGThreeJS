@@ -38,6 +38,7 @@ import { FxEngine } from './fx/FxEngine';
 import { FxDirector } from './fx/FxDirector';
 import { resolveFxRecipe, withoutGroundMarks } from './fx/fxRecipes';
 import { crosierMendFxRecipe, enemyAttackFxRecipe, enemyWeaponFxRecipe, enemyWeaponLaunchSound, hasSkillMoveFx, itemFxRecipe, skillFxRecipe, skillMoveFxRecipe } from './fx/fxSkills';
+import { warmBreakGuard } from './fx/drawn/breakGuard';
 import { resolveStrategicUnitVisual } from './stage/CombatPoseRegistry';
 import { isExhausted } from './combatExhaustion';
 import { BOSS_ELITE_AP_REGEN, BOSS_HEAVY_COOLDOWN, BOSS_ULTIMATE_COOLDOWN, bossApReserve, bossGuardAp, bossTempoProfile, chargeBreakPercent, chargeBreakThreshold, furyStrikeAllowed, isInFury, settleActionAp } from './combatTempo';
@@ -244,6 +245,8 @@ const fxEngine=new FxEngine(scene,camera,{
   punch:(point,duration,hold)=>cameraPunch(point,duration,hold),
 },3);
 const fxDirector=new FxDirector(fxEngine);
+fxEngine.reduced=REDUCED_GRAPHICS;
+warmBreakGuard(fxEngine);
 let cameraBaseFov=COMBAT_PRESENTATION.camera.fov;
 function syncCombatHudCamera(){ const combatFov=combatHudCameraFov(innerWidth,COMBAT_PRESENTATION.camera.fov); cameraBaseFov=G.mode==='deploy'&&innerWidth<=560?Math.max(combatFov,68):combatFov; camera.fov=cameraBaseFov; camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); }
 syncCombatHudCamera();
@@ -2651,7 +2654,7 @@ function renderObjective(){ if(!dom.objective)return; dom.objective.classList.re
   const wasOpen=dom.objective.querySelector('details')?.open;
   dom.objective.innerHTML=renderCombatObjective({title:COMBAT_LABEL||'Combat tactique',condition:COMBAT_OBJECTIVE,challenge:COMBAT_CHALLENGE?{condition:COMBAT_CHALLENGE.condition,prime:COMBAT_CHALLENGE.prime}:undefined,round:roundLabel,foesDone:foeDone,foesTotal:foes.length,squadLabel,squadValue,expanded:wasOpen??deploying}); }
 // ---- Settings (gear) : purely visual toggles, no rules touched ----
-function applyGraphics(){ REDUCED_GRAPHICS=prefersReducedMotion(REQUESTED_REDUCED_GRAPHICS); settleReducedCastMotion(); cameraDirector.sway=REDUCED_GRAPHICS?0:1; document.body.classList.toggle('reduced-graphics',REDUCED_GRAPHICS); if(typeof bloom!=='undefined'&&bloom)bloom.enabled=!REDUCED_GRAPHICS; if(typeof tiltPass!=='undefined'&&tiltPass)tiltPass.enabled=!REDUCED_GRAPHICS; }
+function applyGraphics(){ REDUCED_GRAPHICS=prefersReducedMotion(REQUESTED_REDUCED_GRAPHICS); fxEngine.reduced=REDUCED_GRAPHICS; settleReducedCastMotion(); cameraDirector.sway=REDUCED_GRAPHICS?0:1; document.body.classList.toggle('reduced-graphics',REDUCED_GRAPHICS); if(typeof bloom!=='undefined'&&bloom)bloom.enabled=!REDUCED_GRAPHICS; if(typeof tiltPass!=='undefined'&&tiltPass)tiltPass.enabled=!REDUCED_GRAPHICS; }
 function renderSettings(){ if(!dom.settings)return;
   dom.settings.innerHTML='<div class="settings__ttl">Réglages</div>'+
     // OD-2026-11-05-B: in the campaign, sound and motion live in the game's single settings menu.
@@ -3389,8 +3392,6 @@ async function main(){ applyGraphics(); disposeMotionPreference=onReducedMotionC
     _qaHelpers.unitVisuals=()=>G.units.map(u=>({name:u.name,alive:u.alive,vis:u.grp.visible,sprVis:u.spr?.visible,op:+(u.mat?.opacity??-1).toFixed(2),pos:u.grp.position.toArray().map(v=>+v.toFixed(2)),anim:u.pixelRig?.clock?.name??u._pixelAnim??null}));
     _qaHelpers.spotlightState=()=>{ const shot=cameraDirector.shot; return {kind:G.spotlight?.kind??null,level:G.spotlight?.level??null,hold:Boolean(G.spotlight?.hold),fxTime:+fxEngine.time.toFixed(2),camera:cameraDirector.kind,moving:cameraDirector.moving,dist:+shot.dist.toFixed(3),height:+shot.height.toFixed(3),yaw:+shot.yaw.toFixed(3),vignette:+gradePass.uniforms.vig.value.toFixed(3),dim:+(G.arena?.dimLevel??1).toFixed(3),reduced:REDUCED_GRAPHICS,timeScale:G.timeScale||1}; };
     _qaHelpers.fxFreeze=(on=true)=>{ G.fxFrozen=Boolean(on); return G.fxFrozen; };
-    // Presentation clock: lets a driver see slow motion and impact freezes.
-    _qaHelpers.fxClock=()=>({time:fxEngine.time,scale:G.timeScale||1});
     _qaHelpers.fxInspect=()=>fxEngine.root.children.filter(o=>o.visible&&!o.isLight).map(o=>({type:o.type,order:o.renderOrder,pos:o.position.toArray().map(v=>+v.toFixed(2)),scale:o.scale.toArray().map(v=>+v.toFixed(2)),uniforms:o.material?.uniforms?Object.fromEntries(Object.entries(o.material.uniforms).filter(([,u])=>typeof u.value==='number').map(([k,u])=>[k,+u.value.toFixed(2)])):null}));
     _qaHelpers.fxAdvance=(seconds)=>{ const steps=Math.max(1,Math.round(seconds*60)); for(let i=0;i<steps;i++)fxEngine.update(seconds/steps); return fxEngine.activeCount; };
     _qaHelpers.restoreActiveUnitAp=()=>{

@@ -42,11 +42,9 @@ const lit = (at: number, element: FxElement, intensity: number, duration: number
 // ------------------------------------------------------------ warrior
 
 const warrior: Record<string, () => FxRecipe> = {
-  // one downward blow, then the guard flies apart
-  w_break_guard: () => skill('w_break_guard', 'gold', 0.1, 0.7, [
-    s(0, 'slash', 'targetChest', { size: 3.2, angle: 0.15, thickness: 1, duration: 0.26 }, { element: 'steel' }),
-    s(0.08, 'star', 'targetChest', { size: 1.5 }, { element: 'gold' }),
-    s(0.1, 'burst', 'targetChest', { count: 18, speed: 4.6, up: 2.2, gravity: 9, size: 0.14, life: 0.6 }, { element: 'steel' }),
+  // one downward blow, then the guard flies apart: drawn as one effect (drawn/breakGuard.ts, OD-2026-12-08-A)
+  w_break_guard: () => skill('w_break_guard', 'gold', 0.1, 0.75, [
+    s(0, 'drawn', 'targetChest'),
     lit(0.1, 'gold', 12, 0.35),
     shake(0.1, 0.26, 0.16),
   ]),
