@@ -3389,6 +3389,8 @@ async function main(){ applyGraphics(); disposeMotionPreference=onReducedMotionC
     _qaHelpers.unitVisuals=()=>G.units.map(u=>({name:u.name,alive:u.alive,vis:u.grp.visible,sprVis:u.spr?.visible,op:+(u.mat?.opacity??-1).toFixed(2),pos:u.grp.position.toArray().map(v=>+v.toFixed(2)),anim:u.pixelRig?.clock?.name??u._pixelAnim??null}));
     _qaHelpers.spotlightState=()=>{ const shot=cameraDirector.shot; return {kind:G.spotlight?.kind??null,level:G.spotlight?.level??null,hold:Boolean(G.spotlight?.hold),fxTime:+fxEngine.time.toFixed(2),camera:cameraDirector.kind,moving:cameraDirector.moving,dist:+shot.dist.toFixed(3),height:+shot.height.toFixed(3),yaw:+shot.yaw.toFixed(3),vignette:+gradePass.uniforms.vig.value.toFixed(3),dim:+(G.arena?.dimLevel??1).toFixed(3),reduced:REDUCED_GRAPHICS,timeScale:G.timeScale||1}; };
     _qaHelpers.fxFreeze=(on=true)=>{ G.fxFrozen=Boolean(on); return G.fxFrozen; };
+    // Presentation clock: lets a driver see slow motion and impact freezes.
+    _qaHelpers.fxClock=()=>({time:fxEngine.time,scale:G.timeScale||1});
     _qaHelpers.fxInspect=()=>fxEngine.root.children.filter(o=>o.visible&&!o.isLight).map(o=>({type:o.type,order:o.renderOrder,pos:o.position.toArray().map(v=>+v.toFixed(2)),scale:o.scale.toArray().map(v=>+v.toFixed(2)),uniforms:o.material?.uniforms?Object.fromEntries(Object.entries(o.material.uniforms).filter(([,u])=>typeof u.value==='number').map(([k,u])=>[k,+u.value.toFixed(2)])):null}));
     _qaHelpers.fxAdvance=(seconds)=>{ const steps=Math.max(1,Math.round(seconds*60)); for(let i=0;i<steps;i++)fxEngine.update(seconds/steps); return fxEngine.activeCount; };
     _qaHelpers.restoreActiveUnitAp=()=>{

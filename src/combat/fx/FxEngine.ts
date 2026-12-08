@@ -49,6 +49,8 @@ const tmpV = new THREE.Vector3();
 const tmpQ = new THREE.Quaternion();
 const Z_AXIS = new THREE.Vector3(0, 0, 1);
 const easeOut = (t: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
+/** Eases past the end then settles back: about a tenth over the size, for things that pop into place. */
+const easeOutBack = (t: number, overshoot = 2.6) => { const k = Math.min(1, Math.max(0, t)) - 1; return 1 + (overshoot + 1) * k * k * k + overshoot * k * k; };
 /** Heartbeat of the seals of ultimates and boss signatures (seconds per beat). */
 const PULSE_PERIOD = 0.62;
 const clamp01 = (t: number) => Math.min(1, Math.max(0, t));
@@ -848,7 +850,7 @@ export class FxEngine {
   }
 
   /** Fresnel shield bubble around a point. */
-  dome(position: Vec, element: FxElement, options: { radius?: number; duration?: number } = {}): void {
+  dome(position: Vec, element: FxElement, options: { radius?: number; duration?: number; bounce?: boolean } = {}): void {
     const radius = options.radius ?? 1.1, duration = options.duration ?? 1.0;
     const pal = FX_PALETTES[element];
     const material = new THREE.ShaderMaterial({
@@ -867,7 +869,7 @@ export class FxEngine {
       update: (dt) => {
         t += dt;
         const k = t / duration;
-        mesh.scale.setScalar(radius * (0.3 + 0.7 * easeOut(Math.min(1, k * 4))));
+        mesh.scale.setScalar(radius * (0.3 + 0.7 * (options.bounce ? easeOutBack(Math.min(1, k * 4)) : easeOut(Math.min(1, k * 4)))));
         material.uniforms.uTime!.value = t;
         material.uniforms.uOpacity!.value = (k < 0.15 ? k / 0.15 : 1) * (k > 0.7 ? (1 - k) / 0.3 : 1);
         return k < 1;
