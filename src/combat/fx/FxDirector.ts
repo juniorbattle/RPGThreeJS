@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import type { FxEngine } from './FxEngine';
 import type { FxElement } from './fxPalettes';
 import { recipeImpactTime, type FxAnchor, type FxRecipe, type FxStep } from './fxRecipes';
-import { drawBreakGuard } from './drawn/breakGuard';
+import { playDrawnFx } from './drawn';
 import { apAccentSteps, fieldBeatFor, fieldWaveCells, fxIntensity, scaleStep, type FieldBeat, type FxField, type FxIntensity } from './fxIntensity';
 import { markCue } from './fxSounds';
 import type { Weight } from '../../audio/cueTable';
@@ -86,7 +86,7 @@ export class FxDirector {
       hitTime = recipeImpactTime({ ...recipe, impactAt: 0 }, from.distanceTo(to));
       engine.after(proj.at, () => {
         if (proj.sfx) engine.hooks.sfx(proj.sfx, { key: recipe.id, weight: ctx.soundWeight });
-        void engine.projectile(from, to, proj.element ?? recipe.element, { speed: proj.speed, size: (proj.size ?? 0.7) * intensity.scale * bodyScale(ctx.source), arc: proj.arc, streak: proj.streak, smoke: proj.smoke, dark: proj.dark });
+        void engine.projectile(from, to, proj.element ?? recipe.element, { speed: proj.speed, size: (proj.size ?? 0.7) * intensity.scale * bodyScale(ctx.source), arc: proj.arc, streak: proj.streak, smoke: proj.smoke, dark: proj.dark, trail: proj.trail });
       });
     }
     const impactTime = recipe.projectile ? hitTime + recipe.impactAt : recipe.impactAt;
@@ -313,7 +313,15 @@ export class FxDirector {
       case 'streak': engine.streak(at, to(), element, { width: num('width', 0.35), duration: num('duration', 0.25) }); break;
       case 'bolt': engine.bolt(at, element, { from: step.to ? to() : undefined, duration: num('duration', 0.35), width: num('width', 0.07) }); break;
       case 'shards': engine.shards(at, element, { count: num('count', 7), radius: num('radius', 0.8), height: num('height', 1.4), duration: num('duration', 0.9) }); break;
-      case 'drawn': drawBreakGuard(engine, at, ctx.targets[0]?.position.y ?? ctx.point.y, ctx.source.position); break;
+      case 'drawn': {
+        // `others`: the caster already carries its own copy
+        if (p.others === true && target && target.position.distanceToSquared(ctx.source.position) < 0.01) break;
+        playDrawnFx(engine, String(p.shape), {
+          at, ground: target?.position.y ?? ctx.point.y, source: ctx.source.position, main: num('main', 0),
+          toward: typeof p.to === 'string' ? this.anchor(p.to as FxAnchor, ctx, target) : undefined,
+        });
+        break;
+      }
       case 'dome': engine.dome(at, element, { radius: num('radius', 1.1), duration: num('duration', 1) }); break;
       case 'orb': engine.orb(at.y < 0.5 ? at.clone().setY(0.9) : at, element, { radius: num('radius', 1.2), duration: num('duration', 0.5), implode: p.implode === true, dark: p.dark === true }); break;
       case 'flame': engine.flame(at, { width: num('width', 1.2), height: num('height', 2.4), duration: num('duration', 0.9) }); break;

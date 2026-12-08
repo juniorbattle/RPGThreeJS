@@ -1,47 +1,12 @@
-import * as THREE from 'three';
-import type { FxEngine } from '../FxEngine';
+import type { DrawnShape } from './drawnFx';
 
 /**
- * Break Guard drawn as one effect instead of stacked primitives (OD-2026-12-08-A), following the operator's
- * `effet-vfx` method: hand placed shape, a sharp and a soft edge, matter stretched along the gesture, tearing, then
- * debris, impact and ground. Plane units are world units, the origin is the target's chest and the blow travels
- * toward +x.
+ * Break Guard, following the operator's `effet-vfx` method (OD-2026-12-08-A): hand placed shape, a sharp and a soft
+ * edge, matter stretched along the gesture, tearing, then debris, impact and ground. The plane is centred on the
+ * target's chest and the blow travels toward +x.
  */
-export const DRAWN_DURATION = 0.9;
-const SIZE = 5;
-
-const FRAGMENT = /* glsl */ `
-uniform float uT, uDir, uReduced, uGround;
-varying vec2 vUv;
-const vec3 WHITE = vec3(1.0, 0.97, 0.88);
-const vec3 AMBER = vec3(1.0, 0.58, 0.06);
-const vec3 EMBER = vec3(0.72, 0.17, 0.02);
+const BODY = /* glsl */ `
 const vec3 STEEL = vec3(0.15, 0.20, 0.31);
-const vec3 INK = vec3(0.07, 0.045, 0.035);
-
-float hash(float n) { return fract(sin(n * 91.345) * 43758.5453); }
-float noise(vec2 p) {
-  vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
-  float n = i.x + i.y * 57.0;
-  return mix(mix(hash(n), hash(n + 1.0), f.x), mix(hash(n + 57.0), hash(n + 58.0), f.x), f.y);
-}
-float fbm(vec2 p) { return noise(p) * 0.6 + noise(p * 2.3 + 7.1) * 0.28 + noise(p * 5.1 + 3.7) * 0.12; }
-float out3(float x) { x = clamp(x, 0.0, 1.0); return 1.0 - pow(1.0 - x, 3.0); }
-/** Distance to a segment, with how far along it the closest point is. */
-vec2 seg(vec2 p, vec2 a, vec2 b) { vec2 d = b - a; float h = clamp(dot(p - a, d) / dot(d, d), 0.0, 1.0); return vec2(length(p - a - d * h), h); }
-float triangle(vec2 p, vec2 a, vec2 b, vec2 c) {
-  float d = min(min(seg(p, a, b).x, seg(p, b, c).x), seg(p, c, a).x);
-  float s1 = (b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x);
-  float s2 = (c.x - b.x) * (p.y - b.y) - (c.y - b.y) * (p.x - b.x);
-  float s3 = (a.x - c.x) * (p.y - c.y) - (a.y - c.y) * (p.x - c.x);
-  bool inside = (s1 >= 0.0 && s2 >= 0.0 && s3 >= 0.0) || (s1 <= 0.0 && s2 <= 0.0 && s3 <= 0.0);
-  return inside ? -d : d;
-}
-
-vec3 col = vec3(0.0);
-float cover = 0.0;
-void paint(vec3 c, float a) { a = clamp(a, 0.0, 1.0); col = c * a + col * (1.0 - a); cover = a + cover * (1.0 - a); }
-void light(vec3 c, float k) { col += c * max(k, 0.0); }
 
 /** The downward blow: an arc whose radius draws in toward the tail, sharp outside and frayed inside. */
 void blade(vec2 p) {
@@ -193,57 +158,14 @@ void cracks(vec2 p, float ti) {
   light(EMBER, 0.4 * exp(-length(at) * 2.4) * fade);
 }
 
-void main() {
-  vec2 p = (vUv - 0.5) * ${SIZE.toFixed(1)};
-  p.x *= uDir;
+void draw(vec2 p) {
   float ti = uT - 0.1;
   cracks(p, ti);
   guard(p, ti);
   blade(p);
   strike(p, ti);
   sparks(p - vec2(0.12, 0.0), ti);
-  float edge = 1.0 - smoothstep(0.42, 0.5, max(abs(vUv.x - 0.5), abs(vUv.y - 0.5)));
-  gl_FragColor = vec4(col, cover) * edge;
 }
 `;
 
-function material(): THREE.ShaderMaterial {
-  return new THREE.ShaderMaterial({
-    uniforms: { uT: { value: -1 }, uDir: { value: 1 }, uReduced: { value: 0 }, uGround: { value: -1.1 } },
-    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-    fragmentShader: FRAGMENT,
-    transparent: true, depthWrite: false, depthTest: false, toneMapped: false, fog: false,
-    blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
-  });
-}
-
-/** One material per engine stays alive, so the compiled program is kept between two blows. */
-const kept = new WeakMap<FxEngine, THREE.ShaderMaterial>();
-
-/** Draws the effect once, empty, in the first frames of a combat: the shader compiles then, not on the first blow. */
-export function warmBreakGuard(engine: FxEngine): void {
-  const warm = material();
-  kept.set(engine, warm);
-  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(0.01, 0.01), warm);
-  mesh.frustumCulled = false;
-  let frames = 0;
-  engine.custom(mesh, () => ++frames < 3, () => mesh.geometry.dispose());
-}
-
-export function drawBreakGuard(engine: FxEngine, chest: THREE.Vector3, ground: number, source: THREE.Vector3): void {
-  const drawn = kept.get(engine)?.clone() ?? material();
-  drawn.uniforms.uT!.value = 0;
-  drawn.uniforms.uReduced!.value = engine.reduced ? 1 : 0;
-  drawn.uniforms.uGround!.value = Math.max(-SIZE * 0.38, ground - chest.y);
-  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(SIZE, SIZE), drawn);
-  mesh.position.copy(chest);
-  const from = new THREE.Vector3(), to = new THREE.Vector3();
-  let t = 0;
-  engine.custom(mesh, (dt, camera) => {
-    t += dt;
-    mesh.quaternion.copy(camera.quaternion);
-    drawn.uniforms.uT!.value = t;
-    drawn.uniforms.uDir!.value = to.copy(chest).project(camera).x >= from.copy(source).project(camera).x ? 1 : -1;
-    return t < DRAWN_DURATION;
-  }, () => { mesh.geometry.dispose(); drawn.dispose(); });
-}
+export const BREAK_GUARD: DrawnShape = { id: 'breakGuard', width: 5, height: 5, duration: 0.9, mode: 'flip', body: BODY };

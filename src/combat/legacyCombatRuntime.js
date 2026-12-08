@@ -38,7 +38,7 @@ import { FxEngine } from './fx/FxEngine';
 import { FxDirector } from './fx/FxDirector';
 import { resolveFxRecipe, withoutGroundMarks } from './fx/fxRecipes';
 import { crosierMendFxRecipe, enemyAttackFxRecipe, enemyWeaponFxRecipe, enemyWeaponLaunchSound, hasSkillMoveFx, itemFxRecipe, skillFxRecipe, skillMoveFxRecipe } from './fx/fxSkills';
-import { warmBreakGuard } from './fx/drawn/breakGuard';
+import { warmDrawnFx } from './fx/drawn';
 import { resolveStrategicUnitVisual } from './stage/CombatPoseRegistry';
 import { isExhausted } from './combatExhaustion';
 import { BOSS_ELITE_AP_REGEN, BOSS_HEAVY_COOLDOWN, BOSS_ULTIMATE_COOLDOWN, bossApReserve, bossGuardAp, bossTempoProfile, chargeBreakPercent, chargeBreakThreshold, furyStrikeAllowed, isInFury, settleActionAp } from './combatTempo';
@@ -246,7 +246,7 @@ const fxEngine=new FxEngine(scene,camera,{
 },3);
 const fxDirector=new FxDirector(fxEngine);
 fxEngine.reduced=REDUCED_GRAPHICS;
-warmBreakGuard(fxEngine);
+warmDrawnFx(fxEngine);
 let cameraBaseFov=COMBAT_PRESENTATION.camera.fov;
 function syncCombatHudCamera(){ const combatFov=combatHudCameraFov(innerWidth,COMBAT_PRESENTATION.camera.fov); cameraBaseFov=G.mode==='deploy'&&innerWidth<=560?Math.max(combatFov,68):combatFov; camera.fov=cameraBaseFov; camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); }
 syncCombatHudCamera();
@@ -1910,7 +1910,9 @@ function playActionFx(spec,u,targets,cx,cz,visualContext={}){
   const recipe=skillFxRecipe(spec.key)||(spec.item?itemFxRecipe(spec.itemId):null)||enemyAttackFxRecipe(foeWeapon)||enemyWeaponFxRecipe(foeWeapon)||(mends?crosierMendFxRecipe():null)||(spec.key==='attack'?withoutGroundMarks(resolvedRecipe):resolvedRecipe);
   const point=visualContext.targetPoint?visualContext.targetPoint.clone():new THREE.Vector3(wX(cx),tileTop(cx,cz),wZ(cz));
   const cells=(spec.radius>=1||spec.shape)?aoeCells(u,spec,cx,cz).filter(([gx,gz])=>inBounds(gx,gz)).map(([gx,gz])=>new THREE.Vector3(wX(gx),tileTop(gx,gz),wZ(gz))):[];
-  const refs=targets.filter(t=>t&&t.grp).map(t=>({...fxUnitRef(t),ally:t.team===u.team}));
+  // A taunt reaches foes that are not targets of the support itself: the effect shows them too (presentation only).
+  const provoked=(spec.effects||[]).some(e=>e.target==='enemies'&&e.status==='taunt')?areaUnits(u,spec,cx,cz).filter(t=>t.team!==u.team):[];
+  const refs=[...targets,...provoked].filter(t=>t&&t.grp).map(t=>({...fxUnitRef(t),ally:t.team===u.team}));
   const playback=fxDirector.play(recipe,{source:fxUnitRef(u),targets:refs.length?refs:[{position:point.clone(),height:1.6}],point,cells:cells.length?cells:[point.clone()],power:fxPower(spec),field:fxField(),soundWeight:actionSoundWeight(spec,u)});
   // the spotlight stays open on the field shot until the ultimate's wave has rolled out
   if(playback.weight==='ultimate'&&G.spotlight)G.spotlight.hold=playback.completion;

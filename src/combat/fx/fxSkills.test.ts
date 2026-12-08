@@ -12,7 +12,7 @@ const ULTIMATES = HERO_SKILL_IDS.filter((id) => SKILL_PRESENTATION[id].ultimate)
 const UNUSED_ENEMY_SKILLS = ['enemy_smoke_veil', 'enemy_taunt', 'enemy_battle_cry'];
 const USED_ENEMY_SKILLS = ENEMY_SKILL_IDS.filter((id) => !UNUSED_ENEMY_SKILLS.includes(id));
 /** A skill's silhouette: which primitives it draws, ignoring timing and sizes. */
-const silhouette = (recipe: FxRecipe) => [...new Set(recipe.steps.filter((step) => !['shake', 'flash', 'sfx', 'slowmo', 'punch', 'light', 'speedLines'].includes(step.kind)).map((step) => `${step.kind}:${step.element ?? ''}`))].sort().join(' ');
+const silhouette = (recipe: FxRecipe) => [...new Set(recipe.steps.filter((step) => !['shake', 'flash', 'sfx', 'slowmo', 'punch', 'light', 'speedLines'].includes(step.kind)).map((step) => `${step.kind}:${step.element ?? ''}${step.kind === 'drawn' ? String(step.p?.shape) : ''}`))].sort().join(' ');
 
 describe('skill signatures', () => {
   it('give every hero skill its own effect, on the action or on the move', () => {

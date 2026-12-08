@@ -1,0 +1,47 @@
+import * as THREE from 'three';
+import { describe, expect, it } from 'vitest';
+import type { FxEngine } from '../FxEngine';
+import { skillFxRecipe } from '../fxSkills';
+import { DRAWN_SHAPES, playDrawnFx, warmDrawnFx } from './index';
+
+function fakeEngine(reduced = false) {
+  const live: { object: THREE.Object3D; update: (dt: number, camera: THREE.Camera) => boolean; dispose: () => void }[] = [];
+  const engine = { reduced, custom: (object: THREE.Object3D, update: (dt: number, camera: THREE.Camera) => boolean, dispose: () => void) => live.push({ object, update, dispose }) };
+  return { engine: engine as unknown as FxEngine, live };
+}
+const uniforms = (object: THREE.Object3D) => ((object as THREE.Mesh).material as THREE.ShaderMaterial).uniforms;
+const shapesOf = (id: string) => skillFxRecipe(id)!.steps.filter((step) => step.kind === 'drawn').map((step) => step.p?.shape);
+
+describe('drawn skill effects', () => {
+  it('give the four drawn skills their own shapes, all registered', () => {
+    expect(shapesOf('w_break_guard')).toEqual(['breakGuard']);
+    expect(shapesOf('p_oathwall')).toEqual(['rampart', 'rampart', 'taunt']);
+    expect(shapesOf('n_flame_wave')).toEqual(['flameStream', 'flameColumn']);
+    expect(shapesOf('a_precise_shot')).toEqual(['aim', 'arrow', 'pierce']);
+    for (const id of ['w_break_guard', 'p_oathwall', 'n_flame_wave', 'a_precise_shot']) {
+      for (const shape of shapesOf(id)) expect(DRAWN_SHAPES.has(String(shape)), `${id}: ${String(shape)}`).toBe(true);
+    }
+  });
+
+  it('draw every shape once off screen at the start of a combat, then leave', () => {
+    const { engine, live } = fakeEngine();
+    warmDrawnFx(engine);
+    expect(live).toHaveLength(DRAWN_SHAPES.size);
+    const camera = new THREE.PerspectiveCamera();
+    expect([1, 2, 3].map(() => live[0]!.update(0.016, camera))).toEqual([true, true, false]);
+  });
+
+  it('run their time on their place, and know the reduced motion setting', () => {
+    const { engine, live } = fakeEngine(true);
+    const camera = new THREE.PerspectiveCamera();
+    for (const [id, shape] of DRAWN_SHAPES) {
+      playDrawnFx(engine, id, { at: new THREE.Vector3(2, 1.2, 0), ground: 0, source: new THREE.Vector3(-2, 0, 0), toward: new THREE.Vector3(5, 1.2, 0) });
+      const effect = live.at(-1)!;
+      expect(uniforms(effect.object).uReduced!.value, id).toBe(1);
+      expect(effect.update(shape.duration / 2, camera), id).toBe(true);
+      expect(effect.update(shape.duration, camera), id).toBe(false);
+      effect.dispose();
+    }
+    expect(live).toHaveLength(DRAWN_SHAPES.size);
+  });
+});

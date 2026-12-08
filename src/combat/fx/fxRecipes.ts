@@ -52,6 +52,8 @@ export interface FxProjectile {
   smoke?: boolean;
   /** A black heart travelling inside the glow. */
   dark?: boolean;
+  /** `false`: no sparks along the way (the flight is drawn by a step). */
+  trail?: boolean;
   sfx?: string;
 }
 

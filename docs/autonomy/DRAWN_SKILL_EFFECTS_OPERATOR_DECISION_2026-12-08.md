@@ -17,9 +17,19 @@ The operator asked whether `pixel-vfx-codex` could help polish the skill effects
 - The method is applied with new code: nothing was copied from RPG-ArtByCode and nothing there was changed.
 - Found on the way and fixed: the in-game « Mouvement réduit » setting never reached the combat effect engine.
 
+## Second batch, same day
+
+Asked which skills come next, the operator chose the three proposed (« Les trois proposées »), one per family:
+
+- Rampart of the Oath (`p_oathwall`): swords planted around the paladin, a tall shield before him and each adjacent ally, three wedges closing on the provoked foes. The effect now receives those foes for display; the rules are unchanged.
+- Flame Wave (`n_flame_wave`): a drawn stream from the mage's hand, then a drawn fire on every cell of the cone. The shadow embers and smoke stay.
+- Precise Shot (`a_precise_shot`): a lock on the target, a drawn arrow in flight, then the pierce. The arrow now leaves 0.18 s later, so the lock can be read.
+
+The shapes share one base (`src/combat/fx/drawn/drawnFx.ts`) and compile at the start of a combat. On the operator's PC the frame rate stayed at 60 per second on first and second use.
+
 ## Open
 
-Which skills are drawn next. Each one needs its own drawing and review. Every other skill keeps its recipe until the operator chooses.
+Which skills are drawn next, if any. Every other skill keeps its recipe until the operator chooses. The four drawn skills await the operator's judgement in play.
 
 ## Boundaries
 

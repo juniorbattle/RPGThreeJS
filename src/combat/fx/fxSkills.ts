@@ -42,9 +42,9 @@ const lit = (at: number, element: FxElement, intensity: number, duration: number
 // ------------------------------------------------------------ warrior
 
 const warrior: Record<string, () => FxRecipe> = {
-  // one downward blow, then the guard flies apart: drawn as one effect (drawn/breakGuard.ts, OD-2026-12-08-A)
+  // one downward blow, then the guard flies apart: drawn (drawn/breakGuard.ts, OD-2026-12-08-A)
   w_break_guard: () => skill('w_break_guard', 'gold', 0.1, 0.75, [
-    s(0, 'drawn', 'targetChest'),
+    s(0, 'drawn', 'targetChest', { shape: 'breakGuard' }),
     lit(0.1, 'gold', 12, 0.35),
     shake(0.1, 0.26, 0.16),
   ]),
@@ -107,11 +107,11 @@ const paladin: Record<string, () => FxRecipe> = {
     s(0.1, 'motes', 'target', { count: 14, radius: 0.6, rise: 2 }, { element: 'holy', each: true }),
     lit(0.1, 'holy', 12, 0.6, 'sourceChest'),
   ]),
-  // a wall of light blades rises around the caster, domes close over the allies
+  // swords planted around the caster, a shield raised before each protected ally, the foes provoked: drawn
   p_oathwall: () => skill('p_oathwall', 'holy', 0.3, 1.25, [
-    s(0.02, 'shards', 'sourceGround', { count: 12, radius: 1.7, height: 1.7, duration: 1.15 }, { element: 'holy' }),
-    s(0.18, 'dome', 'targetGround', { radius: 1.05, duration: 1.05 }, { element: 'holy', each: true }),
-    s(0.2, 'dome', 'sourceGround', { radius: 1.25, duration: 1.05 }, { element: 'gold' }),
+    s(0, 'drawn', 'sourceGround', { shape: 'rampart', main: 1 }),
+    s(0.08, 'drawn', 'targetGround', { shape: 'rampart', others: true }, { each: true, side: 'ally' }),
+    s(0.34, 'drawn', 'targetChest', { shape: 'taunt' }, { each: true, side: 'foe' }),
     s(0.3, 'motes', 'source', { count: 20, radius: 1.2, rise: 2 }, { element: 'gold' }),
     lit(0.2, 'holy', 16, 0.9, 'sourceChest'),
     shake(0.08, 0.12, 0.14),
@@ -242,22 +242,16 @@ const darkMage: Record<string, () => FxRecipe> = {
     lit(0.24, 'shadow', 12, 0.4),
     shake(0.24, 0.16, 0.14),
   ]),
-  // the flames run out of the hand and light the cone cell by cell
-  n_flame_wave: () => {
-    const steps: Steps = [s(0, 'glow', 'sourceChest', { size: 1.6, duration: 0.4 }, { element: 'fire' })];
-    for (let i = 0; i < 5; i++) steps.push(s(0.05 + i * 0.07, 'burst', 'sourceChest', { count: 22, speed: 9, cone: 0.55, life: 0.5, size: 0.16, spray: 'point' }, { element: 'fire' }));
-    // A heavy skill (4 AP): taller flames than the dragons' 3 AP breath, and the Dark Mage's own shadow embers rising
-    // from the cone, so the two fire cones no longer read alike (rank audit, OD-2026-11-13-F remark).
-    steps.push(
-      s(0.2, 'flame', 'targetGround', { width: 1.04, height: 2.7, duration: 0.9, stagger: 0.06 }, { cells: true }),
-      s(0.34, 'star', 'targetChest', { size: 1.5 }, { element: 'fire', each: true }),
-      s(0.4, 'burst', 'point', { count: 22, speed: 0.9, up: 2.6, gravity: -0.3, size: 0.1, life: 0.9, spread: 1.2, soft: true }, { element: 'shadow' }),
-      s(0.5, 'smoke', 'far', { count: 12, spread: 1 }),
-      lit(0.3, 'fire', 36, 0.8, 'point'),
-      shake(0.34, 0.32, 0.28),
-    );
-    return skill('n_flame_wave', 'fire', 0.34, 1.25, steps);
-  },
+  // A heavy skill (4 AP): the drawn stream and its tall columns (drawn/flameWave.ts), and the Dark Mage's own shadow
+  // embers rising from the cone, so the two fire cones do not read alike (rank audit, OD-2026-11-13-F remark).
+  n_flame_wave: () => skill('n_flame_wave', 'fire', 0.34, 1.25, [
+    s(0, 'drawn', 'sourceChest', { shape: 'flameStream', to: 'farChest' }),
+    s(0.1, 'drawn', 'targetGround', { shape: 'flameColumn', stagger: 0.035 }, { cells: true }),
+    s(0.4, 'burst', 'point', { count: 22, speed: 0.9, up: 2.6, gravity: -0.3, size: 0.1, life: 0.9, spread: 1.2, soft: true }, { element: 'shadow' }),
+    s(0.55, 'smoke', 'far', { count: 12, spread: 1 }),
+    lit(0.3, 'fire', 36, 0.8, 'point'),
+    shake(0.34, 0.32, 0.28),
+  ]),
   // a seal under the zone, a burning rock, one blast. Then only smoke and embers.
   n_dark_meteor: () => ultimate('n_dark_meteor', 'fire', 0.02, 1.9, [
     s(0.05, 'orbit', 'source', { count: 22, radius: 1, duration: 1.1, rise: 2.8, spin: 3.4 }, { element: 'shadow' }),
@@ -417,11 +411,13 @@ const enchanter: Record<string, () => FxRecipe> = {
 const archer: Record<string, () => FxRecipe> = {
   // a glint on the bow, a needle of mint
   a_precise_shot: () => skill('a_precise_shot', 'wind', 0.02, 0.7, [
-    s(0, 'star', 'sourceChest', { size: 0.7, duration: 0.16 }, { element: 'wind' }),
-    s(0, 'star', 'targetChest', { size: 1 }, { element: 'wind', afterHit: true }),
-    s(0, 'burst', 'targetChest', { count: 12, speed: 3.6, size: 0.08, cone: 0.5, spray: 'through' }, { element: 'wind', afterHit: true }),
+    // the eye locks, then the arrow goes through: drawn (drawn/preciseShot.ts)
+    s(0, 'drawn', 'targetChest', { shape: 'aim' }),
+    // the engine's projectile only keeps the flight time and its sound: the arrow itself is drawn
+    s(0.2, 'drawn', 'sourceChest', { shape: 'arrow', to: 'targetChest' }),
+    s(0, 'drawn', 'targetChest', { shape: 'pierce' }, { afterHit: true }),
     shake(0, 0.12, 0.1, { afterHit: true }),
-  ], { projectile: { at: 0.02, from: 'sourceChest', to: 'targetChest', element: 'wind', speed: 30, size: 1, arc: 0.12, streak: true } }),
+  ], { projectile: { at: 0.2, from: 'sourceChest', to: 'targetChest', element: 'wind', speed: 30, size: 0.01, arc: 0, streak: true, trail: false } }),
   // the bowstring sings, the wind fills the hawk's wings
   a_hawk_leap: () => skill('a_hawk_leap', 'wind', 0.1, 0.8, [
     s(0, 'orbit', 'source', { count: 8, radius: 0.6, duration: 0.7, rise: 1.8, spin: 6 }, { element: 'wind' }),
