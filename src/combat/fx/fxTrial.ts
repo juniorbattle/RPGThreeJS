@@ -11,11 +11,23 @@ export const FX_TRIAL_HOLD_AFTER = 0.07;
 export const FX_TRIAL_HITSTOP_SKILLS: ReadonlySet<string> = new Set(['w_break_guard', 'n_flame_wave']);
 export const FX_TRIAL_BOUNCE_SKILLS: ReadonlySet<string> = new Set(['p_oathwall']);
 
-/** True when the trial is asked for on this page or on the game page that holds the combat frame. Never in a build. */
-export function fxTrialEnabled(win: Window | undefined = typeof window === 'undefined' ? undefined : window): boolean {
-  if (!import.meta.env.DEV || !win) return false;
-  const asks = (search: string): boolean => new URLSearchParams(search).has('fxtest');
-  try { return asks(win.location.search) || (win.parent !== win && asks(win.parent.location.search)); } catch { return false; }
+/** 0: the game as it is. 1: the accent trial. 2: Break Guard drawn as one effect (`study/breakGuardDrawn.ts`). */
+export type FxTrialMode = 0 | 1 | 2;
+
+/** The trial asked for on this page or on the game page that holds the combat frame. Never in a build. */
+export function fxTrialMode(win: Window | undefined = typeof window === 'undefined' ? undefined : window): FxTrialMode {
+  if (!import.meta.env.DEV || !win) return 0;
+  const asked = (search: string): string | null => new URLSearchParams(search).get('fxtest');
+  try {
+    const value = asked(win.location.search) ?? (win.parent !== win ? asked(win.parent.location.search) : null);
+    return value === null ? 0 : value === '2' ? 2 : 1;
+  } catch { return 0; }
+}
+
+/** The drawn study replaces the blow, the star and the sparks; the written light and shake stay. */
+function drawnRecipe(recipe: FxRecipe): FxRecipe {
+  const kept = recipe.steps.filter((step) => step.kind === 'light' || step.kind === 'shake');
+  return { ...recipe, steps: [{ at: 0, kind: 'drawn', anchor: 'targetChest' }, ...kept] };
 }
 
 function blowSteps(recipe: FxRecipe): FxStep[] {
@@ -40,8 +52,9 @@ function bounceSteps(recipe: FxRecipe): FxStep[] {
   });
 }
 
-export function applyFxTrial(recipe: FxRecipe, enabled = fxTrialEnabled()): FxRecipe {
-  if (!enabled) return recipe;
+export function applyFxTrial(recipe: FxRecipe, mode: FxTrialMode = fxTrialMode()): FxRecipe {
+  if (mode === 0) return recipe;
+  if (mode === 2) return recipe.id === 'w_break_guard' ? drawnRecipe(recipe) : recipe;
   if (FX_TRIAL_BOUNCE_SKILLS.has(recipe.id)) return { ...recipe, steps: bounceSteps(recipe) };
   if (FX_TRIAL_HITSTOP_SKILLS.has(recipe.id)) return { ...recipe, steps: [...recipe.steps, ...blowSteps(recipe)] };
   return recipe;

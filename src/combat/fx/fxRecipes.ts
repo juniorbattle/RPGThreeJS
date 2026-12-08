@@ -16,7 +16,7 @@ export type FxAnchor = 'source' | 'sourceChest' | 'sourceGround' | 'sourceMouth'
 export type FxStepKind =
   | 'slash' | 'star' | 'burst' | 'ring' | 'circle' | 'pillar' | 'streak' | 'bolt' | 'shards' | 'dome' | 'orb'
   | 'flame' | 'motes' | 'smoke' | 'glow' | 'decal' | 'light' | 'sheet' | 'pulse'
-  | 'shot' | 'converge' | 'orbit' | 'fissure' | 'rain'
+  | 'shot' | 'converge' | 'orbit' | 'fissure' | 'rain' | 'drawn'
   | 'shake' | 'flash' | 'sfx' | 'slowmo' | 'speedLines' | 'punch';
 
 export interface FxStep {

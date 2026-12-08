@@ -345,6 +345,13 @@ export class FxEngine {
     this.root.removeFromParent();
   }
 
+  /** An effect drawn outside the primitives: `update` returns false when it is over. Placed in front of the fighters. */
+  custom(object: THREE.Object3D, update: (dt: number, camera: THREE.Camera) => boolean, dispose: () => void): void {
+    object.renderOrder = FX_LAYER.sheet;
+    this.root.add(object);
+    this.add({ update: (dt) => update(dt, this.camera), dispose: () => { this.root.remove(object); dispose(); } });
+  }
+
   private add(fx: LiveEffect): void {
     this.live.push(fx);
   }
