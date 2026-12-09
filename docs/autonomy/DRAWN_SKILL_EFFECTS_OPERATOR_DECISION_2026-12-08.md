@@ -37,6 +37,8 @@ Asked whether to go on, the operator said yes to the bosses (« Oui, les boss »
 
 The other boss skills keep their recipes. Rules, timing and sounds are unchanged.
 
+The operator found the first pass too plain next to the heroes' effects (« ce n'est pas beau pour le moment »), so the three were redrawn the next day and judged against a real boss: stone teeth and painted dust, a ribbed cage of steel with bevelled plates, and a faceted lance with crystals that break across a slanted fracture.
+
 ## Open
 
 Which skills are drawn next, if any. Every other skill keeps its recipe until the operator chooses. The four drawn skills await the operator's judgement in play.
