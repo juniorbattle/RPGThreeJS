@@ -9,8 +9,8 @@ import type { DrawnShape } from './drawnFx';
  */
 const SLAM = /* glsl */ `
 const float HIT = 0.1;
-const vec3 ROCK_L = vec3(0.06, 0.035, 0.02);
-const vec3 ROCK_D = vec3(0.018, 0.011, 0.006);
+const vec3 ROCK_L = vec3(0.09, 0.055, 0.03);
+const vec3 ROCK_D = vec3(0.03, 0.018, 0.01);
 const vec3 ROCK_HI = vec3(0.26, 0.19, 0.11);
 const vec3 DUST_L = vec3(0.1, 0.075, 0.05);
 const vec3 DUST_D = vec3(0.04, 0.03, 0.02);
@@ -81,7 +81,7 @@ void rock(vec2 p, float i, float t) {
   vec2 q = p - vec2(c.x, uGround + c.y);
   float rot_ = hash(i + 7.0) * 6.28 + tau * (hash(i + 8.0) - 0.5) * 14.0 * (1.0 - uReduced);
   q = rot(q, -rot_);
-  float s = 0.1 + hash(i + 2.0) * 0.14;
+  float s = 0.17 + hash(i + 2.0) * 0.17;
   vec2 a = vec2(-s, -s * 0.6);
   vec2 b = vec2(s * (0.8 + 0.5 * hash(i + 12.0)), -s * 0.3);
   vec2 d3 = vec2(s * 0.1, s * (0.9 + 0.5 * hash(i + 13.0)));

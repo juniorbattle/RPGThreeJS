@@ -37,6 +37,8 @@ Asked whether to go on, the operator said yes to the bosses (« Oui, les boss »
 
 The other boss skills keep their recipes. Rules, timing and sounds are unchanged.
 
+Asked to go on (« continue ton job »), the same family took two more: Titan Slam (`boss_titan_slam`) draws the Slam's stone teeth and cracks on every cell of its zone at half size, and keeps its wide shockwave; Inferno (`boss_inferno`) draws the flame column of Flame Wave on every cell, with the fire pillar kept. Both reuse shapes through a new `scale` of the drawn step.
+
 The operator found the first pass too plain next to the heroes' effects (« ce n'est pas beau pour le moment »), so the three were redrawn the next day and judged against a real boss: stone teeth and painted dust, a ribbed cage of steel with bevelled plates, and a faceted lance with crystals that break across a slanted fracture.
 
 ## Open

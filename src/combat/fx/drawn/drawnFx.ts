@@ -31,6 +31,8 @@ export interface DrawnPlace {
   toward?: THREE.Vector3;
   /** 1 on the caster's own copy, 0 on the others. */
   main?: number;
+  /** Size of the whole drawing, 1 by default. */
+  scale?: number;
 }
 
 const PRELUDE = /* glsl */ `
@@ -114,16 +116,18 @@ export function playDrawnShape(engine: FxEngine, shape: DrawnShape, place: Drawn
   const span = shape.mode === 'span' && place.toward ? place.toward.clone() : null;
   const length = span ? span.distanceTo(place.at) : 0;
   const width = span ? length + shape.width : shape.width;
-  const centre = span ? place.at.clone().lerp(span, 0.5) : place.at.clone().add(new THREE.Vector3(0, shape.lift ?? 0, 0));
+  const scale = place.scale ?? 1;
+  const centre = span ? place.at.clone().lerp(span, 0.5) : place.at.clone().add(new THREE.Vector3(0, (shape.lift ?? 0) * scale, 0));
   drawn.uniforms.uT!.value = 0;
   drawn.uniforms.uReduced!.value = engine.reduced ? 1 : 0;
-  drawn.uniforms.uGround!.value = Math.max(-shape.height * 0.46, place.ground - centre.y);
+  drawn.uniforms.uGround!.value = Math.max(-shape.height * 0.46, (place.ground - centre.y) / scale);
   drawn.uniforms.uLen!.value = length;
   drawn.uniforms.uSeed!.value = (plays++ % 17) * 1.37;
   drawn.uniforms.uMain!.value = place.main ?? 0;
   (drawn.uniforms.uSize!.value as THREE.Vector2).set(width, shape.height);
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(width, shape.height), drawn);
   mesh.position.copy(centre);
+  mesh.scale.setScalar(scale);
   const from = new THREE.Vector3(), to = new THREE.Vector3();
   const tail = shape.mode === 'span' ? place.at : place.source;
   const head = span ?? place.at;

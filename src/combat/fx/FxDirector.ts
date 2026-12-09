@@ -317,7 +317,7 @@ export class FxDirector {
         // `others`: the caster already carries its own copy
         if (p.others === true && target && target.position.distanceToSquared(ctx.source.position) < 0.01) break;
         playDrawnFx(engine, String(p.shape), {
-          at, ground: target?.position.y ?? ctx.point.y, source: ctx.source.position, main: num('main', 0),
+          at, ground: target?.position.y ?? ctx.point.y, source: ctx.source.position, main: num('main', 0), scale: num('scale', 1),
           toward: typeof p.to === 'string' ? this.anchor(p.to as FxAnchor, ctx, target) : undefined,
         });
         break;
