@@ -681,8 +681,8 @@ const enemies: Record<string, () => FxRecipe> = {
     s(0.02, 'burst', 'sourceGround', { count: 24, speed: 2.4, up: 0.7, gravity: 3, size: 0.15, soft: true }, { element: 'earth' }),
     s(0.05, 'converge', 'source', { count: 26, radius: 2, duration: 0.5, height: 0.6, size: 0.13 }, { element: 'earth' }),
     s(0.46, 'slash', 'point', { size: 4.6, angle: 0, oy: 1.2, thickness: 1.4, duration: 0.16 }, { element: 'blunt' }),
-    s(0.6, 'fissure', 'point', { radius: 3.8, duration: 1.2 }, { element: 'blunt' }),
-    s(0.6, 'ring', 'point', { radius: 3.2, duration: 0.42 }, { element: 'blunt' }),
+    // drawn from 0.5 s: the shape's own blow lands 0.1 s in, with the impact
+    s(0.5, 'drawn', 'point', { shape: 'slam' }),
     s(0.6, 'slowmo', undefined, { scale: 0.4, duration: 0.2 }),
     s(0.6, 'punch', 'point', { duration: 0.45 }),
     s(0.6, 'flash', undefined, { opacity: 0.14 }, { element: 'blunt' }),
@@ -736,8 +736,7 @@ const enemies: Record<string, () => FxRecipe> = {
   // a wall of steel rises round the boss and a plain dome shuts over it, the same for every camp
   boss_guard: () => skill('boss_guard', 'steel', 0.3, 1.25, [
     s(0, 'converge', 'source', { count: 26, radius: 2.2, duration: 0.3, height: 2 }, { element: 'steel' }),
-    s(0.1, 'shards', 'sourceGround', { count: 10, radius: 1.5, height: 1.6, duration: 1.05 }, { element: 'steel' }),
-    s(0.2, 'dome', 'sourceGround', { radius: 1.4, duration: 1 }, { element: 'steel' }),
+    s(0, 'drawn', 'sourceGround', { shape: 'bulwark' }),
     lit(0.3, 'steel', 14, 0.8, 'sourceChest'),
     shake(0.1, 0.1, 0.12),
   ]),
@@ -760,8 +759,8 @@ const enemies: Record<string, () => FxRecipe> = {
   // and a colder flash, clearly above the light actions (rank audit, OD-2026-11-13-F remark).
   boss_freeze: () => skill('boss_freeze', 'ice', 0.4, 1.3, [
     s(0, 'glow', 'sourceChest', { size: 1.3, duration: 0.32 }, { element: 'ice' }),
-    s(0.04, 'shot', 'sourceChest', { size: 0.8, duration: 0.36, arc: 0.4, streak: true }, { to: 'targetChest', element: 'ice' }),
-    s(0.38, 'shards', 'targetGround', { count: 11, radius: 0.85, height: 2.1, duration: 0.85 }, { element: 'ice' }),
+    s(0.04, 'drawn', 'sourceChest', { shape: 'iceLance', to: 'targetChest' }),
+    s(0.38, 'drawn', 'targetGround', { shape: 'frost' }),
     s(0.4, 'star', 'targetChest', { size: 1.8 }, { element: 'ice' }),
     s(0.42, 'burst', 'targetChest', { count: 24, speed: 3.4, gravity: 8, size: 0.11 }, { element: 'ice' }),
     s(0.46, 'motes', 'target', { count: 14, radius: 0.75, rise: 0.9 }, { element: 'ice' }),

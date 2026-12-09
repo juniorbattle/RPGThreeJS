@@ -27,6 +27,16 @@ Asked which skills come next, the operator chose the three proposed (« Les troi
 
 The shapes share one base (`src/combat/fx/drawn/drawnFx.ts`) and compile at the start of a combat. On the operator's PC the frame rate stayed at 60 per second on first and second use.
 
+## Third batch, same day: the bosses
+
+Asked whether to go on, the operator said yes to the bosses (« Oui, les boss »). Three boss skills, one per kind of effect, are drawn in `src/combat/fx/drawn/bossFx.ts`:
+
+- Boss Slam (`boss_slam`): jagged cracks glowing from the blow, thrown rock and two open arcs of dust along the floor. The weapon streak, flash, slow motion and shake stay.
+- Boss Guard (`boss_guard`): four slabs of steel planted beside the boss and a plain open dome that closes over it.
+- Boss Freeze (`boss_freeze`): a faceted lance of ice, then crystals growing to both sides of the victim, leaving it readable.
+
+The other boss skills keep their recipes. Rules, timing and sounds are unchanged.
+
 ## Open
 
 Which skills are drawn next, if any. Every other skill keeps its recipe until the operator chooses. The four drawn skills await the operator's judgement in play.

@@ -18,7 +18,10 @@ describe('drawn skill effects', () => {
     expect(shapesOf('p_oathwall')).toEqual(['rampart', 'rampart', 'taunt']);
     expect(shapesOf('n_flame_wave')).toEqual(['flameStream', 'flameColumn']);
     expect(shapesOf('a_precise_shot')).toEqual(['aim', 'arrow', 'pierce']);
-    for (const id of ['w_break_guard', 'p_oathwall', 'n_flame_wave', 'a_precise_shot']) {
+    expect(shapesOf('boss_slam')).toEqual(['slam']);
+    expect(shapesOf('boss_guard')).toEqual(['bulwark']);
+    expect(shapesOf('boss_freeze')).toEqual(['iceLance', 'frost']);
+    for (const id of ['w_break_guard', 'p_oathwall', 'n_flame_wave', 'a_precise_shot', 'boss_slam', 'boss_guard', 'boss_freeze']) {
       for (const shape of shapesOf(id)) expect(DRAWN_SHAPES.has(String(shape)), `${id}: ${String(shape)}`).toBe(true);
     }
   });
