@@ -209,12 +209,12 @@ const lancer: Record<string, () => FxRecipe> = {
 // ------------------------------------------------------------ dark mage
 
 const darkMage: Record<string, () => FxRecipe> = {
-  // a black bolt thrown from the hand, the target frozen by spikes of night
+  // a lance of the grave thrown from the hand, spikes of night under the target: drawn (drawn/heroCasters.ts, OD-2026-12-08-A).
+  // The lance leaves at 0.04 and lands at 0.24 whatever the distance, so the impact time and the sound marks stay as they were.
   n_dark_bolt: () => skill('n_dark_bolt', 'shadow', 0.24, 0.85, [
     s(0, 'glow', 'sourceChest', { size: 1.2, duration: 0.3 }, { element: 'shadow' }),
-    s(0.18, 'bolt', 'targetChest', { duration: 0.28, width: 0.07 }, { to: 'sourceChest', element: 'shadow' }),
-    s(0.24, 'star', 'targetChest', { size: 1.25 }, { element: 'shadow' }),
-    s(0.24, 'shards', 'targetGround', { count: 5, radius: 0.55, height: 0.95, duration: 0.7 }, { element: 'shadow' }),
+    s(0.04, 'drawn', 'sourceChest', { shape: 'necroLance', to: 'targetChest' }),
+    s(0.24, 'drawn', 'targetGround', { shape: 'necroSpikes' }),
     lit(0.24, 'shadow', 12, 0.4),
     shake(0.24, 0.16, 0.14),
   ]),
@@ -256,25 +256,22 @@ const darkMage: Record<string, () => FxRecipe> = {
 // ------------------------------------------------------------ white mage
 
 const whiteMage: Record<string, () => FxRecipe> = {
-  // a thread of soft light settling on one ally
+  // a shaft of soft light falls on one ally, golden haloes slide down its body: drawn (drawn/heroCasters.ts)
   w_salvation: () => skill('w_salvation', 'heal', 0.3, 1.2, [
-    s(0.02, 'pillar', 'targetGround', { radius: 0.3, height: 6, duration: 0.95 }, { element: 'heal' }),
-    s(0.1, 'glow', 'targetChest', { size: 2.1, duration: 0.85 }, { element: 'heal' }),
-    s(0.14, 'motes', 'target', { count: 24, radius: 0.5, rise: 2.5 }, { element: 'heal' }),
+    s(0, 'drawn', 'targetGround', { shape: 'salvationGrace' }),
     lit(0.28, 'heal', 11, 0.8),
   ]),
   // the sickness is thrown out as dark smoke, a clear white wash, then the green of the healing
+  // drawn (drawn/heroCasters.ts): dark wisps drawn out of the body, a white wash climbing over it, then the green
   w_purify: () => skill('w_purify', 'ice', 0.3, 1.1, [
-    s(0.06, 'burst', 'targetChest', { count: 20, speed: 1.8, up: 2.8, gravity: -0.5, size: 0.17, life: 0.75, soft: true, additive: false }, { element: 'shadow' }),
-    s(0.28, 'ring', 'targetChest', { radius: 1.5, duration: 0.42, ground: false, from: 0.2 }, { element: 'ice' }),
-    s(0.3, 'glow', 'targetChest', { size: 1.9, duration: 0.7 }, { element: 'heal' }),
-    s(0.32, 'motes', 'target', { count: 22, radius: 0.5, rise: 2.4 }, { element: 'heal' }),
+    s(0, 'drawn', 'targetGround', { shape: 'purifyWash' }),
     lit(0.3, 'ice', 11, 0.6),
   ]),
   // a garden under the zone: green seal, life growing out of each cell
+  // drawn (drawn/heroCasters.ts): a green seal with a wall of light on its rim, a lotus of light opening on every cell
   w_sanctuary: () => skill('w_sanctuary', 'nature', 0.34, 1.45, [
-    s(0, 'circle', 'point', { radius: 2.2, duration: 1.35, spin: 0.55 }, { element: 'nature' }),
-    s(0.14, 'burst', 'targetGround', { count: 7, speed: 0.5, up: 2.2, gravity: -0.2, size: 0.12, life: 1, soft: true, stagger: 0.06, origin: 'point' }, { cells: true, element: 'nature' }),
+    s(0, 'drawn', 'point', { shape: 'sanctuarySeal' }),
+    s(0.14, 'drawn', 'targetGround', { shape: 'sanctuaryLotus', stagger: 0.06, origin: 'point' }, { cells: true }),
     s(0.3, 'glow', 'targetChest', { size: 1.7, duration: 0.85 }, { element: 'heal', each: true }),
     s(0.34, 'motes', 'target', { count: 12, radius: 0.5, rise: 2 }, { element: 'heal', each: true }),
     lit(0.3, 'nature', 16, 1, 'point'),
@@ -297,27 +294,23 @@ const whiteMage: Record<string, () => FxRecipe> = {
 
 const redMage: Record<string, () => FxRecipe> = {
   // two crossed cuts, scarlet then arcane
+  // drawn (drawn/heroCasters.ts): the two crossed cuts, scarlet then arcane, and a rune where they meet
   r_arcane_blade: () => skill('r_arcane_blade', 'blood', 0.1, 0.7, [
-    s(0, 'slash', 'targetChest', { size: 2.6, angle: -0.75, thickness: 0.7, duration: 0.2 }, { element: 'blood' }),
-    s(0.06, 'slash', 'targetChest', { size: 2.6, angle: 0.75, flip: true, thickness: 0.7, duration: 0.2 }, { element: 'arcane' }),
-    s(0.1, 'star', 'targetChest', { size: 1.1 }, { element: 'arcane' }),
-    s(0.1, 'burst', 'targetChest', { count: 14, speed: 3.2, size: 0.1 }, { element: 'blood' }),
+    s(0, 'drawn', 'targetChest', { shape: 'arcaneCross' }),
     shake(0.1, 0.16, 0.12),
   ]),
   // the rune step leaves the caster wrapped in scarlet glyphs
+  // drawn (drawn/heroCasters.ts): a double helix of glyphs over a turning rune ring
   r_rune_step: () => skill('r_rune_step', 'blood', 0.12, 0.95, [
-    s(0, 'orbit', 'source', { count: 10, radius: 0.7, duration: 0.85, rise: 1.9 }, { element: 'blood' }),
-    s(0.06, 'glow', 'sourceChest', { size: 1.6, duration: 0.6 }, { element: 'arcane' }),
+    s(0, 'drawn', 'sourceGround', { shape: 'runeStepHelix' }),
   ]),
   // scarlet seal, each foe burns from inside, the allies in it are mended
+  // drawn (drawn/heroCasters.ts): a scarlet pentagram seal with tongues of light on its rim, spears closing on every foe
   r_scarlet_circle: () => skill('r_scarlet_circle', 'blood', 0.36, 1.2, [
-    s(0, 'circle', 'point', { radius: 2, duration: 0.82, spin: 1.5 }, { element: 'blood' }),
-    s(0.3, 'orb', 'targetChest', { radius: 0.85, duration: 0.42 }, { element: 'blood', each: true, side: 'foe' }),
-    s(0.36, 'star', 'targetChest', { size: 1.25 }, { element: 'blood', each: true, side: 'foe' }),
+    s(0, 'drawn', 'point', { shape: 'scarletSeal' }),
+    s(0.32, 'drawn', 'targetGround', { shape: 'scarletBurn' }, { each: true, side: 'foe' }),
     s(0.36, 'glow', 'targetChest', { size: 1.9, duration: 0.85 }, { element: 'heal', each: true, side: 'ally' }),
     s(0.41, 'motes', 'target', { count: 18, radius: 0.55, rise: 2.4 }, { element: 'heal', each: true, side: 'ally' }),
-    s(0.36, 'ring', 'point', { radius: 2.5, duration: 0.45 }, { element: 'blood' }),
-    s(0.42, 'motes', 'target', { count: 12, radius: 0.5, rise: 2 }, { element: 'arcane', each: true, side: 'foe' }),
     lit(0.36, 'blood', 22, 0.6, 'point'),
     shake(0.36, 0.22, 0.2),
   ]),
@@ -350,21 +343,18 @@ const redMage: Record<string, () => FxRecipe> = {
 
 const enchanter: Record<string, () => FxRecipe> = {
   // a rune flies to the ally and settles into orbit
+  // drawn (drawn/heroCasters.ts): the rune flies in an arc and lands at 0.32, then runes orbit the ally and chevrons climb
   e_vigor_rune: () => skill('e_vigor_rune', 'arcane', 0.34, 1.15, [
-    s(0.02, 'shot', 'sourceChest', { size: 0.42, duration: 0.3, arc: 1 }, { to: 'targetChest', element: 'arcane' }),
-    s(0.32, 'orbit', 'target', { count: 12, radius: 0.72, duration: 0.82, rise: 1.9 }, { element: 'arcane' }),
-    s(0.34, 'glow', 'targetChest', { size: 1.7, duration: 0.6 }, { element: 'gold' }),
+    s(0.02, 'drawn', 'sourceChest', { shape: 'vigorFlight', to: 'targetChest' }),
+    s(0.32, 'drawn', 'targetGround', { shape: 'vigorRunes' }),
     lit(0.34, 'arcane', 10, 0.5),
   ]),
   // chains of light from the seal lock each foe in place. A heavy skill (4 AP): thicker chains, runes that close round
   // each foe and a firmer lock (rank audit, OD-2026-11-13-F remark).
+  // drawn (drawn/heroCasters.ts): an eight-pointed seal ringed with chain links, a cage of hanging chains and a rune lock on every foe
   e_binding_seal: () => skill('e_binding_seal', 'arcane', 0.36, 1.3, [
-    s(0, 'circle', 'point', { radius: 2, duration: 0.85, spin: -1.3 }, { element: 'arcane' }),
-    s(0.24, 'bolt', 'targetChest', { duration: 0.32, width: 0.075 }, { to: 'point', element: 'arcane', each: true }),
-    s(0.34, 'shards', 'targetGround', { count: 9, radius: 0.66, height: 1.35, duration: 0.85 }, { element: 'arcane', each: true }),
-    s(0.36, 'orbit', 'target', { count: 10, radius: 0.62, duration: 0.7, rise: 0.5, spin: -8 }, { element: 'gold', each: true }),
-    s(0.36, 'star', 'targetChest', { size: 1.4 }, { element: 'arcane', each: true }),
-    s(0.37, 'burst', 'targetChest', { count: 12, speed: 2.6, size: 0.09 }, { element: 'arcane', each: true }),
+    s(0, 'drawn', 'point', { shape: 'bindingSeal' }),
+    s(0.2, 'drawn', 'targetGround', { shape: 'bindingLock' }, { each: true }),
     lit(0.36, 'arcane', 20, 0.55, 'point'),
     shake(0.36, 0.2, 0.16),
   ]),
