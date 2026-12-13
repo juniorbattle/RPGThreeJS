@@ -76,4 +76,31 @@ vec3 glintS(vec2 p, vec2 c, float len, float w, float turn) {
   s.y = 1.0 - abs(2.0 * s.y - 1.0) * 0.5;
   return s;
 }
+/** An arc of an ellipse: the tail at the angle a0, the head at a1 (radians), thick near the head. */
+vec3 strokeArc(vec2 p, vec2 c, vec2 r, float a0, float a1, float w) {
+  float span = a1 - a0;
+  if (abs(span) < 0.02) return vec3(10.0, 0.0, 0.0);
+  float a = angL((p - c) / r);
+  float h = mod((a - a0) * sign(span), TAU_L) / abs(span);
+  if (h > 1.0) h = (h - 1.0 < TAU_L / abs(span) - h) ? 1.0 : 0.0;
+  float at = a0 + span * h;
+  vec2 q = c + r * vec2(cos(at), sin(at));
+  float d = length(p - q) - w * 1.8 * pow(max(h, 1e-4), 0.8) * pow(max(1.0 - h, 0.0), 0.35);
+  return vec3(d, h, (length((p - c) / r) - 1.0) * min(r.x, r.y) / max(w, 1e-4));
+}
+/** A ribbon that winds up from the floor to the height top, thick at its foot. */
+vec3 strokeWave(vec2 p, float x0, float ph, float top, float w, float amp, float freq) {
+  float best = 10.0, along = 0.0, across = 0.0;
+  vec2 a = vec2(x0 + amp * sin(ph), 0.0);
+  for (int i = 0; i < 8; i++) {
+    float g = top * float(i + 1) / 8.0;
+    vec2 b = vec2(x0 + amp * sin(g * freq + ph), g);
+    vec2 pa = p - a, ba = b - a;
+    float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-6), 0.0, 1.0);
+    float d = length(pa - ba * h);
+    if (d < best) { best = d; along = (float(i) + h) / 8.0; across = (ba.x * pa.y - ba.y * pa.x) / (max(length(ba), 1e-4) * w); }
+    a = b;
+  }
+  return vec3(best - w * (1.0 - 0.55 * along), along, across);
+}
 `;
