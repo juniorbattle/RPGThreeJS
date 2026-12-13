@@ -10,6 +10,9 @@ import { HERO_CASTER_SHAPES } from './heroCasters';
 import { HERO_FRONTLINE_SHAPES } from './heroFrontline';
 import { HERO_SKIRMISH_SHAPES } from './heroSkirmish';
 import { PROVOKED, RAMPART_SHIELD } from './oathwall';
+import { ULTIMATE_CASTERS_SHAPES } from './ultimateCasters';
+import { ULTIMATE_FRONTLINE_SHAPES } from './ultimateFrontline';
+import { ULTIMATE_SKIRMISH_SHAPES } from './ultimateSkirmish';
 import { AIM_LOCK, ARROW_FLIGHT, PIERCE_SHOT } from './preciseShot';
 
 /** Every drawn shape, in groups: one line per group so that the chantiers that fill them do not meet in this file. */
@@ -18,6 +21,9 @@ export const ALL_DRAWN_SHAPES: readonly DrawnShape[] = [
   ...HERO_FRONTLINE_SHAPES,
   ...HERO_CASTER_SHAPES,
   ...HERO_SKIRMISH_SHAPES,
+  ...ULTIMATE_FRONTLINE_SHAPES,
+  ...ULTIMATE_CASTERS_SHAPES,
+  ...ULTIMATE_SKIRMISH_SHAPES,
 ];
 
 export const DRAWN_SHAPES: ReadonlyMap<string, DrawnShape> = new Map(ALL_DRAWN_SHAPES.map((shape) => [shape.id, shape]));
