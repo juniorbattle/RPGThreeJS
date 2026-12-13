@@ -53,7 +53,7 @@
 
   /* Combat stage (focus cinématique) */
   #stagevig{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:0;transition:opacity .42s;
-    background:radial-gradient(ellipse 78% 68% at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,.18) 100%)}
+    background:radial-gradient(ellipse 78% 68% at 50% 50%,rgba(0,0,0,0) 48%,rgba(0,0,0,.34) 100%)}
   #stagevig.on{opacity:1}
   /* Spotlight letterbox: two ink bars slide in for ultimates and boss signatures. */
   #stagevig::before,#stagevig::after{content:"";position:absolute;left:0;right:0;height:9vh;background:#05060a;transition:transform .45s cubic-bezier(.19,1,.22,1)}

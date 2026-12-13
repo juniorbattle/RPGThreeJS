@@ -1398,7 +1398,7 @@ async function playUnitHitReaction(u,opts={}){
     playPixelAnim(u,'hurt'); if(u.pixel)u.pixel.flash(critical?0.85:0.55);
     if(u.mat){ u.mat.color.set(flashColor); setTimeout(()=>{if(u.alive&&u.mat)u.mat.color.set('#ffffff');},reduced?90:(critical?180:140)); }
     // a boss signature's choreography throws the one it struck up and back instead of the plain recoil (signatureChoreography.ts)
-    const launch=G._choreoLaunch&&G._choreoLaunch.target===u&&opts.source===G._choreoLaunch.source&&!reduced?G._choreoLaunch:null;
+    const launch=G._choreoLaunch&&G._choreoLaunch.target===u&&opts.source===G._choreoLaunch.source&&!reduced&&G._choreoLaunch.choreo.target.length?G._choreoLaunch:null;
     if(launch){ await playTargetLaunch(u,baseline,launch,()=>isUnitMotionCurrent(u,epoch)); return; }
     const away=opts.source?motionDirection(u,{source:opts.source,reaction:true},true):{x:0,z:0};
     const hitDist=(critical?0.15:(isBoss?0.07:0.12))*(reduced?0.65:1);

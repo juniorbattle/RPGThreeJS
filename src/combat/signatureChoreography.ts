@@ -103,6 +103,134 @@ export const CHOREOGRAPHIES: Readonly<Record<string, Choreography>> = Object.fre
       { t: 0.3, do: 'quake', on: 'striker' },
     ],
   },
+  // The Seismic Strike, sober: the hammer planted while the earth gathers (cast), a crouch (prepare), one short lunge and the blow overhead (attack),
+  // the hammer planted again on the follow-through (cast), a step back.
+  boss_slam: {
+    id: 'boss_slam',
+    pre: [
+      { t: 0, mark: 'S', off: 0, y: 0, ease: 'lin' },
+      { t: 0.4, mark: 'S', off: 0, y: 0, ease: 'lin', pose: 'cast' },
+      { t: 0.7, mark: 'S', off: -0.3, y: 0, ease: 'out', pose: 'windup' },
+      { t: 1, mark: 'S', off: 0.9, y: 0.12, ease: 'out', pose: 'attack' },
+    ],
+    post: [
+      { t: 0.3, mark: 'S', off: 0.9, y: 0, ease: 'lin' },
+      { t: 0.7, mark: 'S', off: 0.9, y: 0, ease: 'lin', pose: 'cast' },
+      { t: 1.15, mark: 'S', off: 0, y: 0, ease: 'io', pose: 'idle' },
+    ],
+    target: [],
+    cues: [
+      { t: 0.3, do: 'quake', on: 'striker' },
+    ],
+  },
+  // The Shockwave, sober: the hammer rises overhead (attack), comes down and stays planted (cast) as the shock leaves along the floor, and the boss waits there
+  // for it to arrive before stepping back.
+  boss_quake: {
+    id: 'boss_quake',
+    pre: [
+      { t: 0, mark: 'S', off: 0, y: 0, ease: 'lin' },
+      { t: 0.2, mark: 'S', off: -0.25, y: 0.1, ease: 'out', pose: 'attack' },
+      { t: 0.32, mark: 'S', off: 0.3, y: 0, ease: 'in', pose: 'cast' },
+      { t: 1, mark: 'S', off: 0.3, y: 0, ease: 'lin' },
+    ],
+    post: [
+      { t: 0.5, mark: 'S', off: 0.3, y: 0, ease: 'lin' },
+      { t: 1, mark: 'S', off: 0, y: 0, ease: 'io', pose: 'idle' },
+    ],
+    target: [],
+    cues: [],
+  },
+  // The Titan's Strike, sober but the heaviest of the blows: a long gather with the hammer planted (cast), a deep crouch (prepare), a short charge (dash),
+  // the blow overhead (attack), the hammer planted on the follow-through (cast), a slow step back.
+  boss_titan_slam: {
+    id: 'boss_titan_slam',
+    pre: [
+      { t: 0, mark: 'S', off: 0, y: 0, ease: 'lin' },
+      { t: 0.45, mark: 'S', off: 0, y: 0, ease: 'lin', pose: 'cast' },
+      { t: 0.7, mark: 'S', off: -0.5, y: 0, ease: 'out', pose: 'windup' },
+      { t: 0.87, mark: 'S', off: 0.6, y: 0, ease: 'lin', pose: 'move' },
+      { t: 1, mark: 'S', off: 1.3, y: 0.2, ease: 'out', pose: 'attack' },
+    ],
+    post: [
+      { t: 0.4, mark: 'S', off: 1.3, y: 0, ease: 'lin' },
+      { t: 0.9, mark: 'S', off: 1.3, y: 0, ease: 'lin', pose: 'cast' },
+      { t: 1.5, mark: 'S', off: 0, y: 0, ease: 'io', pose: 'idle' },
+    ],
+    target: [],
+    cues: [
+      { t: 0.4, do: 'quake', on: 'striker' },
+    ],
+  },
+  // The Roar, sober: three heaves in step with the three crescents of voice, the head thrown back (prepare) and forward (attack), then a step back.
+  boss_roar: {
+    id: 'boss_roar',
+    pre: [
+      { t: 0, mark: 'S', off: 0, y: 0, ease: 'lin' },
+      { t: 0.12, mark: 'S', off: -0.2, y: 0.12, ease: 'out', pose: 'windup' },
+      { t: 0.25, mark: 'S', off: 0.2, y: 0.05, ease: 'out', pose: 'attack' },
+      { t: 0.37, mark: 'S', off: -0.1, y: 0.1, ease: 'io', pose: 'windup' },
+      { t: 0.5, mark: 'S', off: 0.25, y: 0.05, ease: 'out', pose: 'attack' },
+      { t: 0.62, mark: 'S', off: -0.1, y: 0.1, ease: 'io', pose: 'windup' },
+      { t: 0.75, mark: 'S', off: 0.3, y: 0.05, ease: 'out', pose: 'attack' },
+      { t: 1, mark: 'S', off: 0.3, y: 0.05, ease: 'lin' },
+    ],
+    post: [
+      { t: 0.4, mark: 'S', off: 0.3, y: 0, ease: 'lin' },
+      { t: 1, mark: 'S', off: 0, y: 0, ease: 'io', pose: 'idle' },
+    ],
+    target: [],
+    cues: [],
+  },
+  // The Deadly Flurry, sober: steel glints gather (cast), the arm draws back (prepare), then the boss leans forward and holds the throwing pose (attack)
+  // while the stream of blades flies, and steps back.
+  boss_flurry: {
+    id: 'boss_flurry',
+    pre: [
+      { t: 0, mark: 'S', off: 0, y: 0, ease: 'lin' },
+      { t: 0.33, mark: 'S', off: 0, y: 0, ease: 'lin', pose: 'cast' },
+      { t: 0.48, mark: 'S', off: -0.25, y: 0, ease: 'out', pose: 'windup' },
+      { t: 0.84, mark: 'S', off: 0.5, y: 0.06, ease: 'out', pose: 'attack' },
+      { t: 1, mark: 'S', off: 0.7, y: 0.08, ease: 'lin' },
+    ],
+    post: [
+      { t: 0.35, mark: 'S', off: 0.7, y: 0, ease: 'lin' },
+      { t: 1.1, mark: 'S', off: 0, y: 0, ease: 'io', pose: 'idle' },
+    ],
+    target: [],
+    cues: [],
+  },
+  // The Infernal Blaze, sober: the boss rises a little off the floor as it channels (cast), holds, and drops forward into the release (attack), then steps back down.
+  boss_inferno: {
+    id: 'boss_inferno',
+    pre: [
+      { t: 0, mark: 'S', off: 0, y: 0, ease: 'lin' },
+      { t: 0.55, mark: 'S', off: 0, y: 0.2, ease: 'out', pose: 'cast' },
+      { t: 0.85, mark: 'S', off: 0, y: 0.26, ease: 'lin' },
+      { t: 1, mark: 'S', off: 0.4, y: 0.1, ease: 'out', pose: 'attack' },
+    ],
+    post: [
+      { t: 0.4, mark: 'S', off: 0.4, y: 0.1, ease: 'lin' },
+      { t: 1, mark: 'S', off: 0, y: 0, ease: 'io', pose: 'idle' },
+    ],
+    target: [],
+    cues: [],
+  },
+  // The Apocalypse, sober: a slow rise while the sky turns red (cast), a hold, and the drop into the release as the blood falls (attack), then down again.
+  boss_apocalypse: {
+    id: 'boss_apocalypse',
+    pre: [
+      { t: 0, mark: 'S', off: 0, y: 0, ease: 'lin' },
+      { t: 0.7, mark: 'S', off: 0, y: 0.35, ease: 'io', pose: 'cast' },
+      { t: 0.88, mark: 'S', off: 0, y: 0.4, ease: 'lin' },
+      { t: 1, mark: 'S', off: 0.3, y: 0.15, ease: 'out', pose: 'attack' },
+    ],
+    post: [
+      { t: 0.5, mark: 'S', off: 0.3, y: 0.15, ease: 'lin' },
+      { t: 1.2, mark: 'S', off: 0, y: 0, ease: 'io', pose: 'idle' },
+    ],
+    target: [],
+    cues: [],
+  },
 });
 
 export function choreographyOf(skillKey: string | undefined): Choreography | undefined {

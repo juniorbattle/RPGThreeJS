@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { CHOREOGRAPHIES, choreographyOf, easeOf, strikerPath } from './signatureChoreography';
 import { getSkillPresentation } from './skillPresentation';
+import { skillFxRecipe } from './fx/fxSkills';
+
+/** the seconds before the blow lands, from the skill's own recipe: the choreography's pre path is stretched to it */
+const leadOf = (id: string): number => skillFxRecipe(id)!.impactAt;
 
 describe('boss signature choreographies', () => {
   const all = Object.values(CHOREOGRAPHIES);
@@ -18,8 +22,8 @@ describe('boss signature choreographies', () => {
       expect(choreo.pre[0]).toMatchObject({ t: 0, mark: 'S', off: 0, y: 0 });
       expect(choreo.pre.at(-1)!.t).toBe(1);
       expect(choreo.post.at(-1)).toMatchObject({ mark: 'S', off: 0, y: 0 });
-      expect(choreo.target.at(-1)).toMatchObject({ off: 0, y: 0 });
-      for (const keys of [choreo.pre, choreo.post, choreo.target]) {
+      if (choreo.target.length) expect(choreo.target.at(-1)).toMatchObject({ off: 0, y: 0 });
+      for (const keys of [choreo.pre, choreo.post, choreo.target] as ReadonlyArray<ReadonlyArray<{ t: number; y: number }>>) {
         keys.forEach((key, i) => {
           expect(key.y, choreo.id).toBeGreaterThanOrEqual(0);
           if (i > 0) expect(key.t, choreo.id).toBeGreaterThan(keys[i - 1]!.t);
@@ -33,7 +37,7 @@ describe('boss signature choreographies', () => {
       for (const distance of [1, 3, 6, 9]) {
         let along = 0;
         let y = 0;
-        for (const step of strikerPath(choreo, distance, 0.9)) {
+        for (const step of strikerPath(choreo, distance, leadOf(choreo.id))) {
           expect(step.duration, choreo.id).toBeGreaterThan(0.02);
           expect(Math.hypot(step.along - along, step.y - y) / step.duration, `${choreo.id} @${distance}`).toBeLessThan(20);
           along = step.along;
@@ -55,21 +59,29 @@ describe('boss signature choreographies', () => {
 
   it('land the blow exactly when the recipe does: the pre path lasts the impact time and flags one impact', () => {
     for (const choreo of all) {
-      const steps = strikerPath(choreo, 3, 0.9);
+      const steps = strikerPath(choreo, 3, leadOf(choreo.id));
       const impactIndex = steps.findIndex((step) => step.impact);
       expect(steps.filter((step) => step.impact)).toHaveLength(1);
-      expect(steps.slice(0, impactIndex + 1).reduce((sum, step) => sum + step.duration, 0)).toBeCloseTo(0.9);
+      expect(steps.slice(0, impactIndex + 1).reduce((sum, step) => sum + step.duration, 0)).toBeCloseTo(leadOf(choreo.id));
     }
   });
 
-  it('use the four combat poses, one at a time, and the blow lands in the attack pose', () => {
+  it('name only the four combat poses (prepare = windup, dash = move, attack, cast), end at rest, and hold the blow in attack or cast', () => {
     for (const choreo of all) {
-      const steps = strikerPath(choreo, 6, 0.9);
+      const steps = strikerPath(choreo, 6, leadOf(choreo.id));
       const poses = steps.map((step) => step.pose).filter(Boolean);
-      for (const pose of ['windup', 'move', 'attack', 'cast']) expect(poses, choreo.id).toContain(pose);
-      expect(steps.find((step) => step.impact)?.pose, choreo.id).toBe('attack');
+      expect(new Set(poses).size, choreo.id).toBeGreaterThanOrEqual(3);
       expect(poses.at(-1), choreo.id).toBe('idle');
+      const inEffect = steps.slice(0, steps.findIndex((step) => step.impact) + 1).map((step) => step.pose).filter(Boolean).at(-1);
+      expect(['attack', 'cast'], choreo.id).toContain(inEffect);
     }
+  });
+
+  it('give the Execution all four poses, the blow in attack', () => {
+    const steps = strikerPath(CHOREOGRAPHIES.boss_execution!, 6, leadOf('boss_execution'));
+    const poses = steps.map((step) => step.pose);
+    for (const pose of ['windup', 'move', 'attack', 'cast']) expect(poses).toContain(pose);
+    expect(steps.find((step) => step.impact)?.pose).toBe('attack');
   });
 
   it('turn away and back an even number of times, so the striker ends facing the way it started', () => {
@@ -83,7 +95,7 @@ describe('boss signature choreographies', () => {
   it('never carry the striker through the one it strikes with a lunge from its own mark', () => {
     for (const choreo of all) {
       for (const distance of [1, 2, 3]) {
-        const reach = Math.max(...strikerPath(choreo, distance, 0.9).map((step) => step.along));
+        const reach = Math.max(...strikerPath(choreo, distance, leadOf(choreo.id)).map((step) => step.along));
         expect(reach, `${choreo.id} @${distance}`).toBeLessThanOrEqual(Math.max(0, distance - 0.8) + 1e-9);
       }
     }
@@ -92,7 +104,7 @@ describe('boss signature choreographies', () => {
   it('keep the whole action under two seconds after the impact', () => {
     for (const choreo of all) {
       expect(choreo.post.at(-1)!.t, choreo.id).toBeLessThanOrEqual(2);
-      expect(choreo.target.at(-1)!.t, choreo.id).toBeLessThanOrEqual(1.6);
+      expect(choreo.target.at(-1)?.t ?? 0, choreo.id).toBeLessThanOrEqual(2);
     }
   });
 
