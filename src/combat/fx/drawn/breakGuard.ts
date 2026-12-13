@@ -12,7 +12,7 @@ void piece(vec2 p, vec2 a, vec2 b, float ti) {
   vec2 mid = 0.5 * (a + b);
   vec2 drift = normalize(mid + vec2(0.001)) * out3((ti - 0.06) / 0.45) * 0.95 * step(0.06, ti) * (1.0 - 0.6 * uReduced);
   float life = (1.0 - smoothstep(0.3, 0.55, ti)) * smoothstep(0.0, 0.03, ti);
-  shine(strokeLens(p - vec2(0.55, 0.0) - drift, a, b, 0.045), 0.045, life * 1.1);
+  shine(strokeLens(p - vec2(0.55, 0.0) - drift, a, b, 0.075), 0.075, life * 1.3);
 }
 
 void draw(vec2 p) {
@@ -24,7 +24,7 @@ void draw(vec2 p) {
   float k = 1.0 - smoothstep(0.35, 0.6, uT);
   vec2 c = vec2(-1.2, 0.1);
   if (tail - head > 0.02) {
-    shine(strokeArc(p, c, vec2(1.5), tail, head, 0.17), 0.17, k * 1.3);
+    shine(strokeArc(p, c, vec2(1.5), tail, head, 0.22), 0.22, k * 1.4);
     shine(strokeArc(p, c, vec2(1.78), mix(tail, head, 0.35), head, 0.06), 0.06, k);
   }
   piece(p, vec2(-0.42, 0.62), vec2(0.42, 0.62), ti);

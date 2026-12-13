@@ -22,8 +22,8 @@ void draw(vec2 p) {
       float fi = float(i) - 1.0;
       float sway = (fbm(vec2(x * 1.5 - uT * 6.0 * (1.0 - 0.7 * uReduced) + fi * 3.0, uSeed)) - 0.5) * 0.5;
       vec2 q = vec2(x, p.y - sway);
-      float w = i == 1 ? 0.2 : 0.11;
-      shine(strokeBlade(q, vec2(tail, fi * 0.55 * tail / len), vec2(head, fi * 0.55 * head / len), w), w, k);
+      float w = i == 1 ? 0.3 : 0.17;
+      shine(strokeBlade(q, vec2(tail, fi * 0.55 * tail / len), vec2(head, fi * 0.55 * head / len), w), w, k * 1.2);
     }
   }
   shine(glintS(vec2(x, p.y), vec2(head, 0.0), 0.5, 0.035, 0.0), 0.035, 1.0 - smoothstep(0.16, 0.3, uT));

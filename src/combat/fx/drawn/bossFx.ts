@@ -8,29 +8,37 @@ import { LIGHT } from './lightFx';
  */
 const SLAM = /* glsl */ `${LIGHT}
 void draw(vec2 p) {
-  gHot = vec3(1.0, 0.78, 0.42); gVif = vec3(1.0, 0.42, 0.08); gVif2 = vec3(0.9, 0.58, 0.28); gDeep = vec3(0.4, 0.1, 0.02);
+  gHot = vec3(1.0, 0.82, 0.45); gVif = vec3(1.0, 0.42, 0.08); gVif2 = vec3(0.95, 0.6, 0.25); gDeep = vec3(0.45, 0.1, 0.02);
   float ti = uT - 0.1;
   if (ti < 0.0) return;
   float g = p.y - uGround;
   vec2 f = vec2(p.x, g * 2.4);
   float spread = out3(ti / 0.16);
-  float ck = (1.0 - smoothstep(0.45, 0.95, ti)) * 0.95;
+  float ck = (1.0 - smoothstep(0.5, 1.0, ti)) * 1.2;
   for (int i = 0; i < 6; i++) {
     float fi = float(i);
     float a = 0.3 + fi * 1.047;
     vec2 dir = vec2(cos(a), sin(a)), perp = vec2(-dir.y, dir.x);
-    float len = (1.5 + 1.5 * hash(fi + 4.0)) * spread;
-    vec2 b1 = dir * len * 0.55 + perp * 0.18 * (hash(fi + 7.0) - 0.5) * 2.0, b2 = dir * len;
-    shine(strokeBlade(f, vec2(0.0), b1, 0.09), 0.09, ck * 1.4);
-    shine(strokeBlade(f, b1, b2, 0.075), 0.075, ck * 1.4);
-    if (i < 4) shine(strokeBlade(f, b1, b1 + perp * 0.6 * spread * (mod(fi, 2.0) - 0.5) * 2.0, 0.055), 0.055, ck);
+    float len = (1.7 + 1.5 * hash(fi + 4.0)) * spread;
+    vec2 b1 = dir * len * 0.55 + perp * 0.2 * (hash(fi + 7.0) - 0.5) * 2.0, b2 = dir * len;
+    shine(strokeBlade(f, vec2(0.0), b1, 0.12), 0.12, ck * 1.5);
+    shine(strokeBlade(f, b1, b2, 0.1), 0.1, ck * 1.5);
+    if (i < 4) shine(strokeBlade(f, b1, b1 + perp * 0.7 * spread * (mod(fi, 2.0) - 0.5) * 2.0, 0.07), 0.07, ck);
   }
+  float shock = 0.4 + 3.3 * out3(ti / 0.4);
+  float sk = (1.0 - smoothstep(0.2, 0.6, ti)) * 1.4;
+  shine(strokeBow(vec2(p.x, g * 2.6), vec2(0.0), vec2(shock), 1.5708, 1.57, 0.1), 0.1, sk);
+  shine(strokeBow(vec2(p.x, g * 2.6), vec2(0.0), vec2(shock), -1.5708, 1.57, 0.1), 0.1, sk);
   float up = out3(ti / 0.12) * (1.0 - smoothstep(0.2, 0.55, ti)) * (1.0 - 0.4 * uReduced);
   for (int i = 0; i < 6; i++) {
     float fi = float(i);
-    float x = (fi - 2.5) * 0.58 + (hash(fi + 1.0) - 0.5) * 0.2;
-    float h = (0.9 + 0.8 * hash(fi + 2.0)) * up;
-    if (h > 0.05) shine(strokeLens(vec2(p.x, g), vec2(x, -0.05), vec2(x + (hash(fi + 3.0) - 0.5) * 0.2, h), 0.12), 0.12, 1.1);
+    float x = (fi - 2.5) * 0.62 + (hash(fi + 1.0) - 0.5) * 0.2;
+    float h = (1.1 + 0.9 * hash(fi + 2.0)) * up;
+    if (h > 0.05) {
+      vec2 tip = vec2(x + (hash(fi + 3.0) - 0.5) * 0.25, h);
+      shine(strokeLens(vec2(p.x, g), vec2(x, -0.05), tip, 0.17), 0.17, 1.3);
+      shine(strokeLens(vec2(p.x, g), vec2(x + 0.07, 0.1), tip - vec2(0.02, 0.1), 0.05), 0.05, 1.0);
+    }
   }
   float rr = 0.5 + 2.6 * out3(ti / 0.5);
   float dk = (1.0 - smoothstep(0.25, 0.7, ti)) * 0.85;
@@ -45,10 +53,10 @@ void draw(vec2 p) {
       vec2 v0 = vec2(cos(a) * sp * 0.8, 1.6 + sin(abs(a)) * sp * 0.5);
       vec2 pos = v0 * ti - vec2(0.0, 5.0) * ti * ti;
       vec2 vel = v0 - vec2(0.0, 10.0) * ti;
-      if (pos.y > -0.05) shine(strokeBlade(vec2(p.x, g), pos - normalize(vel) * 0.2, pos, 0.04), 0.04, 1.0 - ti / life);
+      if (pos.y > -0.05) shine(strokeBlade(vec2(p.x, g), pos - normalize(vel) * 0.25, pos, 0.06), 0.06, 1.1 * (1.0 - ti / life));
     }
   }
-  shine(glintS(vec2(p.x, g), vec2(0.0, 0.25), 1.2, 0.06, 0.0), 0.06, exp(-pow(ti / 0.07, 2.0)));
+  shine(glintS(vec2(p.x, g), vec2(0.0, 0.3), 1.8, 0.08, 0.0), 0.08, exp(-pow(ti / 0.08, 2.0)));
 }
 `;
 
@@ -58,22 +66,39 @@ void draw(vec2 p) {
   float g = p.y - uGround;
   vec2 q = vec2(p.x, g);
   float grow = mix(out3((uT - 0.05) / 0.4), 1.0, uReduced);
-  float k = 1.0 - smoothstep(0.85, 1.25, uT);
-  for (int i = 0; i < 3; i++) {
-    float f = i == 0 ? 1.0 : (i == 1 ? 0.68 : 0.34);
-    shine(strokeArc(q, vec2(0.0), vec2(2.2 * f, 2.2), 0.0, 3.14159 * grow, 0.07), 0.07, k * (i == 0 ? 1.2 : 0.9));
+  float fadeT = smoothstep(0.8, 1.25, uT);
+  float k = clamp((1.0 - fadeT * 1.5 + (noise(q * 2.2 + 3.0) - 0.5) * 0.9) * 3.0, 0.0, 1.0);
+  vec2 e = q / vec2(2.2, 2.2);
+  float r = length(e);
+  float inside = step(0.0, q.y) * (1.0 - smoothstep(0.96, 1.0, r));
+  float built = step(angL(e) / 3.14159, grow);
+  glowL(gVif, inside * built * (0.05 + 0.3 * smoothstep(0.5, 1.0, r)) * k * (0.8 + 0.4 * noise(q * 3.0 + uT * 2.0 * (1.0 - uReduced))), 0.12);
+  shine(strokeBow(vec2(p.x, g * 2.6), vec2(0.0), vec2(2.2), 1.5708, 1.57, 0.07), 0.07, k * smoothstep(0.0, 0.2, uT));
+  shine(strokeBow(vec2(p.x, g * 2.6), vec2(0.0), vec2(2.2), -1.5708, 1.57, 0.07), 0.07, k * smoothstep(0.0, 0.2, uT));
+  for (int i = 0; i < 5; i++) {
+    float f = i == 0 ? 1.0 : (i == 1 ? 0.8 : (i == 2 ? 0.56 : (i == 3 ? 0.3 : 0.0)));
+    float w = i == 0 ? 0.11 : 0.075;
+    if (i == 4) shine(strokeLens(q, vec2(0.0, 0.0), vec2(0.0, 2.2 * grow), 0.075), 0.075, k);
+    else shine(strokeArc(q, vec2(0.0), vec2(2.2 * f, 2.2), 0.0, 3.14159 * grow, w), w, k * (i == 0 ? 1.3 : 1.0));
   }
   for (int i = 0; i < 2; i++) {
-    float h = 0.85 + float(i) * 0.7;
-    shine(strokeBow(vec2(p.x, g - h), vec2(0.0), vec2(sqrt(4.84 - h * h), 0.4), -1.5708, 1.5708, 0.045), 0.045, k * 0.8 * smoothstep(0.1 + float(i) * 0.08, 0.3 + float(i) * 0.08, uT));
+    float h = 0.85 + float(i) * 0.75;
+    shine(strokeBow(vec2(p.x, g - h), vec2(0.0), vec2(sqrt(4.84 - h * h), 0.42), -1.5708, 1.5708, 0.055), 0.055, k * smoothstep(0.1 + float(i) * 0.08, 0.3 + float(i) * 0.08, uT));
   }
   for (int i = 0; i < 4; i++) {
     float fi = float(i);
-    float x = (mod(fi, 2.0) < 1.0 ? -1.0 : 1.0) * (i < 2 ? 1.75 : 2.45);
+    float x = (mod(fi, 2.0) < 1.0 ? -1.0 : 1.0) * (i < 2 ? 2.15 : 1.55);
+    float tall = i < 2 ? 1.5 : 1.05;
     float rise = out3((uT - 0.02 - fi * 0.04) / 0.25);
-    if (rise > 0.0) shine(strokeLens(q, vec2(x, -0.05), vec2(x, 0.4 + 1.1 * rise), 0.11), 0.11, k);
+    if (rise > 0.0) {
+      shine(strokeLens(q, vec2(x, -0.05), vec2(x, 0.2 + tall * rise), 0.15), 0.15, k * 1.1);
+      shine(glintS(q, vec2(x, 0.2 + tall * rise), 0.22 * rise, 0.015, 0.0), 0.015, k * rise);
+    }
   }
-  shine(glintS(q, vec2(0.0, 2.0), 0.7, 0.04, 0.0), 0.04, exp(-pow((uT - 0.42) / 0.07, 2.0)));
+  float rip = clamp((uT - 0.42) / 0.38, 0.0, 1.0);
+  float rh = 0.3 + 1.75 * rip;
+  shine(strokeBow(vec2(p.x, g - rh), vec2(0.0), vec2(sqrt(max(4.84 - rh * rh, 0.02)), 0.4), -1.5708, 1.5708, 0.09), 0.09, k * step(0.42, uT) * (1.0 - rip) * 1.6);
+  shine(glintS(q, vec2(0.0, 2.25), 0.8, 0.05, 0.0), 0.05, exp(-pow((uT - 0.42) / 0.07, 2.0)) + exp(-pow((uT - 0.8) / 0.09, 2.0)) * 0.7);
 }
 `;
 
@@ -85,44 +110,80 @@ void draw(vec2 p) {
   float tip = uLen * f;
   float k = 1.0 - smoothstep(0.3, 0.6, uT);
   if (tip > 0.1) {
-    shine(strokeLens(q, vec2(max(tip - 1.15, 0.0), 0.0), vec2(tip, 0.0), 0.09), 0.09, k * 1.2);
-    shine(strokeBlade(q, vec2(max(tip - 2.4, 0.0), 0.0), vec2(tip - 0.9, 0.0), 0.05), 0.05, k * 0.6);
+    shine(strokeLens(q, vec2(max(tip - 1.5, 0.0), 0.0), vec2(tip, 0.0), 0.17), 0.17, k * 1.2);
+    shine(strokeLens(q, vec2(max(tip - 1.25, 0.0), 0.0), vec2(tip - 0.1, 0.0), 0.06), 0.06, k * 1.4);
+    shine(strokeBlade(q, vec2(max(tip - 3.4, 0.0), 0.0), vec2(tip - 1.3, 0.0), 0.06), 0.06, k * 0.7);
+    for (int i = 0; i < 4; i++) {
+      float fi = float(i) - 1.5;
+      shine(strokeBlade(q, vec2(max(tip - 1.9, 0.0), fi * 0.12), vec2(max(tip - 0.9, 0.0), fi * 0.2), 0.03), 0.03, k * 0.7);
+    }
+    for (int i = 0; i < 6; i++) {
+      float fi = float(i);
+      vec2 c = vec2(tip - 0.5 - fi * 0.55, (hash(fi + 1.0) - 0.5) * 0.75);
+      if (c.x > 0.0) shine(glintS(q, c, 0.13, 0.012, 0.0), 0.012, k * (0.5 + 0.5 * sin(uT * 18.0 + fi * 2.0)));
+    }
   }
   float since = uT - 0.28;
   if (since > 0.0) {
-    for (int i = 0; i < 9; i++) {
+    for (int i = 0; i < 7; i++) {
       float fi = float(i);
-      float a = (hash(fi + 1.0) - 0.5) * 3.0;
-      float len = out3(since / 0.1) * (0.35 + 0.6 * hash(fi + 2.0));
+      float a = (fi - 3.0) * 0.5 + (hash(fi + 1.0) - 0.5) * 0.2;
+      float len = out3(since / 0.1) * (0.5 + 0.55 * hash(fi + 2.0));
       vec2 d = vec2(cos(a), sin(a));
-      shine(strokeBlade(q, vec2(uLen, 0.0) + d * 0.05, vec2(uLen, 0.0) + d * len, 0.03), 0.03, 1.0 - smoothstep(0.1, 0.4, since));
+      shine(strokeLens(q, vec2(uLen, 0.0) + d * 0.05, vec2(uLen, 0.0) + d * len, 0.07), 0.07, 1.0 - smoothstep(0.12, 0.4, since));
     }
-    shine(glintS(q, vec2(uLen, 0.0), 0.7, 0.045, 0.0), 0.045, exp(-pow(since / 0.07, 2.0)));
+    float rr = 0.15 + 0.7 * out3(since / 0.2);
+    shine(strokeBow(q, vec2(uLen, 0.0), vec2(rr * 0.5, rr), 0.0, 3.0, 0.05), 0.05, 1.0 - smoothstep(0.05, 0.28, since));
+    shine(glintS(q, vec2(uLen, 0.0), 0.9, 0.05, 0.0), 0.05, exp(-pow(since / 0.07, 2.0)));
   }
 }
 `;
 
 const FROST = /* glsl */ `${LIGHT}
+void crystal(vec2 q, float x, float h, float lean, float delay, float k) {
+  float grow = out3((uT - delay) / 0.22);
+  if (grow <= 0.0) return;
+  vec2 a = vec2(x, -0.05), b = vec2(x + lean * h, h * grow);
+  shine(strokeLens(q, a, b, 0.17), 0.17, k * 1.1);
+  shine(strokeLens(q, a + vec2(0.06, 0.15), b - vec2(0.02, 0.12), 0.055), 0.055, k * 1.2);
+  shine(glintS(q, b, 0.2 * grow, 0.015, 0.0), 0.015, k * smoothstep(0.7, 1.0, grow));
+}
+
 void draw(vec2 p) {
   gHot = vec3(0.92, 0.98, 1.0); gVif = vec3(0.35, 0.75, 1.0); gVif2 = vec3(0.6, 0.9, 1.0); gDeep = vec3(0.05, 0.2, 0.6);
   float g = p.y - uGround;
   vec2 q = vec2(p.x, g);
-  float k = 1.0 - smoothstep(0.7, 1.0, uT);
+  float k = 1.0 - smoothstep(0.62, 0.95, uT);
+  float ring = out3((uT - 0.06) / 0.3);
+  shine(strokeBow(vec2(p.x, g * 2.6), vec2(0.0), vec2(1.45 * ring), 1.5708, 1.57, 0.06), 0.06, k * 0.9);
+  shine(strokeBow(vec2(p.x, g * 2.6), vec2(0.0), vec2(1.45 * ring), -1.5708, 1.57, 0.06), 0.06, k * 0.9);
   for (int i = 0; i < 6; i++) {
     float fi = float(i);
-    float side = mod(fi, 2.0) < 1.0 ? -1.0 : 1.0;
-    float x = side * (0.5 + 0.28 * floor(fi / 2.0) * 1.6 + 0.12 * hash(fi + 1.0));
-    float grow = out3((uT - 0.04 - fi * 0.04) / 0.22);
-    float h = (1.0 + 0.9 * hash(fi + 2.0) - 0.15 * floor(fi / 2.0)) * grow;
-    if (grow > 0.0) shine(strokeLens(q, vec2(x, -0.05), vec2(x * 1.18, h), 0.13), 0.13, k * 1.1);
+    float a = fi * 1.047 + 0.3;
+    vec2 dir = vec2(cos(a), sin(a));
+    shine(strokeBlade(vec2(p.x, g * 2.6), dir * 0.2, dir * (0.5 + 0.9 * hash(fi + 3.0)) * ring, 0.03), 0.03, k * 0.8);
   }
+  crystal(q, -1.0, 2.1, -0.16, 0.04, k);
+  crystal(q, -0.65, 1.25, 0.1, 0.1, k);
+  crystal(q, -1.35, 1.0, -0.3, 0.12, k);
+  crystal(q, 1.0, 1.85, 0.16, 0.06, k);
+  crystal(q, 0.65, 1.15, -0.1, 0.12, k);
+  crystal(q, 1.35, 0.95, 0.3, 0.14, k);
   shine(strokeLens(q, vec2(-0.95, 1.95), vec2(0.95, 0.8), 0.04), 0.04, exp(-pow((uT - 0.42) / 0.06, 2.0)));
-  float ring = out3((uT - 0.08) / 0.3);
-  shine(strokeBow(vec2(p.x, g * 2.6), vec2(0.0), vec2(1.35 * ring), 1.5708, 1.0, 0.05), 0.05, k * 0.8);
-  shine(strokeBow(vec2(p.x, g * 2.6), vec2(0.0), vec2(1.35 * ring), -1.5708, 1.0, 0.05), 0.05, k * 0.8);
+  float br = uT - 0.55;
+  if (br > 0.0) {
+    for (int i = 0; i < 10; i++) {
+      float fi = float(i);
+      float side = mod(fi, 2.0) < 1.0 ? -1.0 : 1.0;
+      vec2 v0 = vec2(side * (0.8 + 1.4 * hash(fi + 1.0)), 1.4 + 1.2 * hash(fi + 2.0));
+      vec2 pos = vec2(side * 1.0, 1.2 + hash(fi + 3.0)) + v0 * br - vec2(0.0, 4.5) * br * br;
+      vec2 vel = v0 - vec2(0.0, 9.0) * br;
+      shine(strokeLens(q, pos - normalize(vel) * 0.22, pos, 0.05), 0.05, 1.0 - br / 0.4);
+    }
+  }
   for (int i = 0; i < 6; i++) {
     float fi = float(i);
-    vec2 c = vec2((hash(fi + 5.0) - 0.5) * 2.0, 0.4 + (uT - 0.1) * (0.8 + hash(fi + 6.0)) + hash(fi + 7.0));
+    vec2 c = vec2((hash(fi + 5.0) - 0.5) * 2.2, 0.4 + (uT - 0.1) * (0.8 + hash(fi + 6.0)) + hash(fi + 7.0));
     shine(glintS(q, c, 0.14, 0.01, 0.0), 0.01, k * (0.5 + 0.5 * sin(uT * 14.0 + fi * 2.0)) * step(c.y, 3.4));
   }
 }

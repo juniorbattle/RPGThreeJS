@@ -26,8 +26,10 @@ void draw(vec2 p) {
   vec2 b = vec2(tip, yoff * clamp(tip / max(uLen, 0.5), 0.0, 1.0));
   vec2 a = b - rotL(vec2(1.15, 0.0), ang);
   float k = (1.0 - smoothstep(0.55, 0.8, uT)) * step(0.02, uT);
-  shine(strokeBlade(q, a, b, 0.055), 0.055, k * 1.2);
+  shine(strokeBlade(q, a, b, 0.1), 0.1, k * 1.3);
+  shine(strokeBlade(q, a - rotL(vec2(1.4, 0.0), ang) * (1.0 - arrived), b - rotL(vec2(0.4, 0.0), ang), 0.045), 0.045, k * 0.6 * (1.0 - arrived));
   shine(strokeLens(q, b - rotL(vec2(0.95, 0.0), ang) + rotL(vec2(0.0, -0.16), ang), b - rotL(vec2(0.95, 0.0), ang) + rotL(vec2(0.0, 0.16), ang), 0.025), 0.025, k * arrived);
+  shine(strokeLens(q, b - rotL(vec2(0.95, 0.0), ang) + rotL(vec2(0.0, -0.26), ang), b - rotL(vec2(0.95, 0.0), ang) + rotL(vec2(0.0, 0.26), ang), 0.04), 0.04, k);
   if (arrived > 0.5) {
     shine(glintS(q, b, 0.5, 0.03, 0.4), 0.03, exp(-pow(since / 0.06, 2.0)));
     for (int i = 0; i < 5; i++) {
@@ -201,22 +203,32 @@ void draw(vec2 p) {
   float g = p.y - uGround;
   vec2 e = vec2(p.x, g * 2.6);
   float shown = out3(uT / 0.15) * (1.0 - smoothstep(0.7, 0.95, uT));
-  for (int k = 0; k < 2; k++) {
+  for (int k = 0; k < 3; k++) {
     float fk = float(k);
-    float radius = mix(1.25, 0.75, fk);
-    float turn = (fk < 0.5 ? 1.0 : -1.0) * uT * 1.6 * (1.0 - uReduced);
-    for (int j = 0; j < 3; j++) shine(strokeBow(e, vec2(0.0), vec2(radius), turn + fk + float(j) * 2.094, 0.7, 0.05), 0.05, shown);
+    float radius = 1.45 - fk * 0.38;
+    float turn = (mod(fk, 2.0) < 0.5 ? 1.0 : -1.0) * uT * 1.6 * (1.0 - uReduced);
+    for (int j = 0; j < 3; j++) shine(strokeBow(e, vec2(0.0), vec2(radius), turn + fk + float(j) * 2.094, 0.7, 0.065), 0.065, shown);
+    for (int j = 0; j < 8; j++) {
+      float a = turn * 1.3 + float(j) * 0.785 + fk * 0.3;
+      vec2 d = vec2(cos(a), sin(a));
+      shine(strokeLens(e, d * (radius + 0.1), d * (radius + 0.3), 0.025), 0.025, shown * 0.8 * (1.0 - fk * 0.3));
+    }
   }
   float tipG = mix(4.8, 1.1, out3((uT - 0.32) / 0.07));
   float lance = step(0.32, uT) * (1.0 - smoothstep(0.5, 0.7, uT));
-  float width = 0.2 * (1.0 + 0.8 * smoothstep(0.4, 0.5, uT));
-  if (lance > 0.0) shine(strokeLens(vec2(p.x, g), vec2(0.0, 4.8), vec2(0.0, tipG), width), width, lance * 1.3);
-  shine(glintS(vec2(p.x, g), vec2(0.0, 1.1), 1.2, 0.06, 0.0), 0.06, exp(-pow((uT - 0.4) / 0.05, 2.0)));
+  float width = 0.24 * (1.0 + 0.8 * smoothstep(0.4, 0.5, uT));
+  if (lance > 0.0) {
+    shine(strokeLens(vec2(p.x, g), vec2(0.0, 4.8), vec2(0.0, tipG), width), width, lance * 1.4);
+    shine(strokeLens(vec2(p.x, g), vec2(0.0, 4.6), vec2(0.0, tipG + 0.1), width * 0.3), width * 0.3, lance * 1.5);
+    shine(strokeBow(e, vec2(0.0), vec2(0.9 * out3((uT - 0.34) / 0.12)), 1.5708, 1.57, 0.09), 0.09, lance);
+    shine(strokeBow(e, vec2(0.0), vec2(0.9 * out3((uT - 0.34) / 0.12)), -1.5708, 1.57, 0.09), 0.09, lance);
+  }
+  shine(glintS(vec2(p.x, g), vec2(0.0, 1.1), 1.3, 0.07, 0.0), 0.07, exp(-pow((uT - 0.4) / 0.05, 2.0)));
   for (int i = 0; i < 10; i++) {
     float fi = float(i);
     float fall = (uT - 0.42) * (0.8 + hash(fi + 1.0));
     vec2 c = vec2((hash(fi + 2.0) - 0.5) * 1.6, 2.4 - fall - hash(fi + 3.0) * 0.5);
-    if (uT > 0.42 && c.y > 0.0) shine(strokeBlade(vec2(p.x, g), c, c + vec2(0.01, 0.14), 0.015), 0.015, 1.0 - smoothstep(0.7, 1.0, uT));
+    if (uT > 0.42 && c.y > 0.0) shine(strokeBlade(vec2(p.x, g), c, c + vec2(0.01, 0.16), 0.02), 0.02, 1.0 - smoothstep(0.7, 1.0, uT));
   }
 }
 `;
@@ -265,10 +277,21 @@ void draw(vec2 p) {
   float h = 3.3 * mix(out3((uT - 0.04) / 0.5), 1.0, uReduced);
   float squeeze = 1.0 - 0.55 * smoothstep(0.36, 0.55, uT);
   float k = 1.0 - smoothstep(0.7, 1.0, uT);
+  float open = out3(uT / 0.14);
+  shine(strokeLens(vec2(p.x, g * 3.0), vec2(-1.1 * open, 0.0), vec2(1.1 * open, 0.0), 0.12), 0.12, k * 1.3);
+  for (int i = 0; i < 6; i++) {
+    float fi = float(i);
+    float x = (hash(fi + 1.0) - 0.5) * 1.8;
+    shine(strokeBlade(vec2(p.x, g * 3.0), vec2(x, 0.0), vec2(x + (hash(fi + 2.0) - 0.5) * 0.8, 0.5 + 0.6 * hash(fi + 3.0)), 0.04), 0.04, k * 0.8 * open);
+  }
   for (int i = 0; i < 3; i++) {
     float fk = float(i);
-    float ph = fk * 2.1 + uT * 2.0 * (1.0 - uReduced);
-    shine(strokeWave(vec2(p.x, g), 0.0, ph, h, 0.12, 0.75 * squeeze, 2.6), 0.12, k);
+    float ph = fk * 2.1 + uT * (1.2 + 0.5 * fk) * (1.0 - uReduced);
+    float amp = (0.55 + 0.15 * mod(fk, 2.0)) * squeeze;
+    float top = h * (1.0 - 0.12 * fk);
+    shine(strokeWave(vec2(p.x, g), 0.0, ph, top, 0.15, amp, 2.0 + 0.6 * fk), 0.15, k * 1.1);
+    vec2 tipP = vec2(amp * sin(top * (2.0 + 0.6 * fk) + ph), top);
+    shine(glintS(vec2(p.x, g), tipP, 0.3, 0.025, 0.0), 0.025, k * smoothstep(0.3, 0.6, uT));
   }
   for (int i = 0; i < 8; i++) {
     float fi = float(i);
