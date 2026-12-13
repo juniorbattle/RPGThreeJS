@@ -48,19 +48,13 @@ const warrior: Record<string, () => FxRecipe> = {
     lit(0.1, 'gold', 12, 0.35),
     shake(0.1, 0.26, 0.16),
   ]),
-  // the blow lands where the charge ends: gold cut, dust thrown forward
-  w_whirl: () => {
-    const steps: Steps = [];
-    for (let i = 0; i < 4; i++) steps.push(s(0.02 + i * 0.06, 'slash', 'sourceChest', { size: 4.2, angle: i * 1.57, flip: i % 2 === 1, thickness: 0.9, duration: 0.26 }, { element: i % 2 ? 'gold' : 'steel' }));
-    steps.push(
-      s(0.08, 'burst', 'sourceGround', { count: 22, speed: 3.8, up: 0.5, gravity: 4, size: 0.15, soft: true }, { element: 'earth' }),
-      s(0.14, 'burst', 'targetGround', { count: 8, speed: 2, up: 2, gravity: 8, size: 0.12, stagger: 0.03 }, { cells: true, element: 'earth' }),
-      s(0.26, 'star', 'targetChest', { size: 1.5 }, { element: 'steel', each: true }),
-      lit(0.2, 'gold', 16, 0.5, 'sourceChest'),
-      shake(0.26, 0.3, 0.22),
-    );
-    return skill('w_whirl', 'gold', 0.26, 0.95, steps);
-  },
+  // the warrior spins on the spot: blades of gold light circle the body, every foe in reach is cut: drawn (drawn/heroFrontline.ts, OD-2026-12-08-A)
+  w_whirl: () => skill('w_whirl', 'gold', 0.26, 0.95, [
+    s(0, 'drawn', 'sourceGround', { shape: 'whirl' }),
+    s(0.22, 'drawn', 'targetChest', { shape: 'whirlCut' }, { each: true, side: 'foe' }),
+    lit(0.2, 'gold', 16, 0.5, 'sourceChest'),
+    shake(0.26, 0.3, 0.22),
+  ]),
   // roar, charge along the line, three claw marks and a gold wake
   w_lion_surge: () => ultimate('w_lion_surge', 'gold', 0.95, 2.0, [
     s(0.02, 'burst', 'sourceGround', { count: 30, speed: 3, up: 0.7, gravity: 3, size: 0.15, soft: true }, { element: 'earth' }),
@@ -91,20 +85,16 @@ const warrior: Record<string, () => FxRecipe> = {
 // ------------------------------------------------------------ paladin
 
 const paladin: Record<string, () => FxRecipe> = {
-  // the mace strikes, a blade of light answers, the barrier closes on the caster
+  // a blade of light falls on the target, then a halo closes round the caster: drawn
   p_holy_strike: () => skill('p_holy_strike', 'holy', 0.1, 0.95, [
-    s(0, 'slash', 'targetChest', { size: 2.6, angle: -0.1, thickness: 1, duration: 0.22 }, { element: 'holy' }),
-    s(0.06, 'pillar', 'targetGround', { radius: 0.34, height: 5, duration: 0.42 }, { element: 'holy' }),
-    s(0.1, 'star', 'targetChest', { size: 1.3 }, { element: 'holy' }),
-    s(0.1, 'burst', 'targetChest', { count: 14, speed: 3, size: 0.1 }, { element: 'holy' }),
+    s(0, 'drawn', 'targetGround', { shape: 'holyStrike' }),
+    s(0.22, 'drawn', 'sourceGround', { shape: 'holyHalo' }),
     lit(0.1, 'holy', 12, 0.4),
     shake(0.1, 0.18, 0.14),
-    s(0.22, 'dome', 'sourceGround', { radius: 1.05, duration: 0.7 }, { element: 'holy' }),
   ]),
-  // landing: one clean ring, then the barrier rises over every ally in reach
+  // landing: a dome of light rises over every ally in reach: drawn
   p_interpose: () => skill('p_interpose', 'holy', 0.2, 1.05, [
-    s(0.04, 'dome', 'targetGround', { radius: 1, duration: 0.95 }, { element: 'holy', each: true }),
-    s(0.1, 'motes', 'target', { count: 14, radius: 0.6, rise: 2 }, { element: 'holy', each: true }),
+    s(0.04, 'drawn', 'targetGround', { shape: 'interposeDome' }, { each: true }),
     lit(0.1, 'holy', 12, 0.6, 'sourceChest'),
   ]),
   // swords planted around the caster, a shield raised before each protected ally, the foes provoked: drawn
@@ -142,22 +132,15 @@ const paladin: Record<string, () => FxRecipe> = {
 // ------------------------------------------------------------ dark knight
 
 const darkKnight: Record<string, () => FxRecipe> = {
-  // the blade drags a void behind it and the curse sinks into the wound
+  // the blade drags a void behind it and the curse sinks into the wound: drawn
   d_cursed_blade: () => skill('d_cursed_blade', 'shadow', 0.1, 0.85, [
-    s(0, 'slash', 'targetChest', { size: 3, angle: 0.65, thickness: 0.75, duration: 0.26 }, { element: 'shadow' }),
-    s(0.08, 'orb', 'targetChest', { radius: 0.75, duration: 0.42, implode: true, dark: true }, { element: 'shadow' }),
-    s(0.1, 'star', 'targetChest', { size: 1 }, { element: 'shadow' }),
-    s(0.14, 'motes', 'target', { count: 14, radius: 0.5, sink: true }, { element: 'shadow' }),
+    s(0, 'drawn', 'targetChest', { shape: 'cursedCut' }),
     lit(0.1, 'shadow', 10, 0.4),
     shake(0.1, 0.18, 0.14),
   ]),
-  // blood drawn out of the air into the knight's chest
+  // blood drawn out of the air into the knight's chest: drawn
   d_blood_pact: () => skill('d_blood_pact', 'blood', 0.5, 1.25, [
-    s(0, 'converge', 'source', { count: 40, radius: 2.8, duration: 0.55, height: 2.2, size: 0.12 }, { element: 'blood' }),
-    s(0.1, 'orb', 'sourceChest', { radius: 1.1, duration: 0.42, implode: true, dark: true }, { element: 'blood' }),
-    s(0.48, 'star', 'sourceChest', { size: 1.5 }, { element: 'blood' }),
-    s(0.5, 'glow', 'sourceChest', { size: 1.4, duration: 0.6 }, { element: 'blood' }),
-    s(0.54, 'motes', 'source', { count: 18, radius: 0.5, rise: 2.4 }, { element: 'blood' }),
+    s(0, 'drawn', 'sourceGround', { shape: 'bloodPact' }),
     lit(0.5, 'blood', 14, 0.6, 'sourceChest'),
   ]),
   // a black sun rises, swallows the light, and what it takes flows back to the knight
@@ -186,28 +169,21 @@ const darkKnight: Record<string, () => FxRecipe> = {
 // ------------------------------------------------------------ lancer
 
 const lancer: Record<string, () => FxRecipe> = {
-  // a needle of azure that goes through the target
+  // a needle of azure that goes through the target: drawn
   l_long_thrust: () => skill('l_long_thrust', 'sky', 0.08, 0.6, [
-    s(0.01, 'streak', 'sourceChest', { width: 0.3, duration: 0.2 }, { to: 'targetChest', element: 'sky' }),
-    s(0.08, 'star', 'targetChest', { size: 1 }, { element: 'sky' }),
-    s(0.08, 'burst', 'targetChest', { count: 16, speed: 6, up: 0.6, gravity: 2, size: 0.09, cone: 0.35, spray: 'through' }, { element: 'sky' }),
+    s(0.01, 'drawn', 'sourceChest', { shape: 'thrustLine', to: 'targetChest' }),
     lit(0.08, 'sky', 9, 0.3),
     shake(0.08, 0.16, 0.12),
   ]),
-  // the butt of the spear: a short dull knock, not a thrust
+  // the butt of the spear: a short dull knock, not a thrust: drawn
   l_haft_recoil: () => skill('l_haft_recoil', 'sky', 0.06, 0.5, [
-    s(0, 'slash', 'targetChest', { size: 1.7, angle: 1.45, thickness: 1.1, duration: 0.14 }, { element: 'sky' }),
-    s(0.06, 'star', 'targetChest', { size: 0.95 }, { element: 'steel' }),
-    s(0.06, 'burst', 'targetChest', { count: 10, speed: 2.6, up: 1, gravity: 6, size: 0.1 }, { element: 'steel' }),
+    s(0, 'drawn', 'targetChest', { shape: 'haftKnock' }),
     shake(0.06, 0.2, 0.12),
   ]),
-  // the griffon's dive: straight down from the sky, then feathers of light
+  // the griffon's dive: straight down from the sky, two wings of feathers open at the landing: drawn
   l_griffon_jump: () => skill('l_griffon_jump', 'sky', 0.08, 0.95, [
-    s(0, 'streak', 'sourceSky', { width: 0.55, duration: 0.16 }, { to: 'sourceGround', element: 'sky' }),
-    s(0.06, 'ring', 'sourceGround', { radius: 2.9, duration: 0.42 }, { element: 'sky' }),
-    s(0.08, 'burst', 'targetGround', { count: 10, speed: 2.4, up: 2.6, gravity: 8, size: 0.13 }, { cells: true, element: 'earth' }),
-    s(0.08, 'star', 'targetChest', { size: 1.4 }, { element: 'sky', each: true }),
-    s(0.1, 'burst', 'sourceChest', { count: 20, speed: 1.4, up: 3, gravity: 1, size: 0.12, life: 0.9, soft: true }, { element: 'sky' }),
+    s(0, 'drawn', 'sourceGround', { shape: 'griffonDive' }),
+    s(0.08, 'drawn', 'targetChest', { shape: 'griffonHit' }, { each: true }),
     lit(0.08, 'sky', 16, 0.45, 'sourceChest'),
     shake(0.08, 0.38, 0.22),
   ]),
