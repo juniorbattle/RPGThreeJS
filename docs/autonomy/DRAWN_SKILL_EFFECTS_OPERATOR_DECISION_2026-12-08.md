@@ -49,7 +49,7 @@ The operator found the result good but some effects not yet well structured (Bos
 
 ## Open
 
-Boss Quake (`boss_quake`) and Boss Apocalypse (`boss_apocalypse`) keep their recipes until the operator chooses. Every other skill keeps its recipe too. The drawn skills await the operator's judgement in play. A one-off frame of 33 to 166 ms shows at the very first use of some shapes (not reproduced on the second use).
+Boss Quake (`boss_quake`: a crack of violet light runs from the boss to its victim, rock teeth rise along it, then the victim's ground breaks) and Boss Apocalypse (`boss_apocalypse`: bands of red light in the sky, a red column on every other cell) are drawn too, at the operator's « Oui, dessine-les ». Every other skill keeps its recipe. The drawn skills await the operator's judgement in play. A one-off frame of 33 to 166 ms shows at the very first use of some shapes (not reproduced on the second use).
 
 ## Boundaries
 
