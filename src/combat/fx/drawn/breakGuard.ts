@@ -33,6 +33,7 @@ void draw(vec2 p) {
   piece(p, vec2(0.0, -0.72), vec2(-0.42, 0.0), ti);
   piece(p, vec2(-0.42, 0.0), vec2(-0.42, 0.62), ti);
   if (ti > 0.03) shine(strokeLens(p - vec2(0.55, 0.0), vec2(0.3, 0.5), vec2(-0.25, -0.4), 0.025), 0.025, (1.0 - smoothstep(0.1, 0.28, ti)));
+  burstL(p, vec2(0.55, 0.05), ti, 1.25, 1.0);
   if (ti > 0.0) shine(glintS(p, vec2(0.55, 0.05), 0.95, 0.05, 0.4), 0.05, exp(-pow(ti / 0.08, 2.0)));
   for (int i = 0; i < 9; i++) {
     float fi = float(i);

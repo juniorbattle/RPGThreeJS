@@ -37,14 +37,14 @@ void shine(vec3 s, float w, float k) {
   float strand = satL((n * 0.62 + fine * 0.38 - 0.5) * 2.1 + 0.5);
   float dense = mix(0.22, 1.0, smoothstep(0.0, 0.62, h));
   float fray = u + (strand - 0.5) * (2.7 - 1.7 * h);
-  float body = 1.0 - smoothstep(-0.85, 0.55, fray);
+  float body = 1.0 - smoothstep(-0.85, 0.95, fray);
   float t1 = (v - 0.46 + (n - 0.5) * 1.1) * 5.0, t2 = (v + 0.58 - (n - 0.5) * 1.1) * 6.5;
   float threads = (exp(-t1 * t1) + 0.8 * exp(-t2 * t2)) * (1.0 - smoothstep(0.15, 0.9, u));
-  float core = (1.0 - smoothstep(-0.98, -0.18, u + (strand - 0.5) * 0.55)) * smoothstep(0.06, 0.55, h);
+  float core = (1.0 - smoothstep(-1.05, -0.42, u + (strand - 0.5) * 0.5)) * smoothstep(0.06, 0.55, h);
   glowL(mix(gDeep, gVif, 0.3), exp(-max(u, 0.0) * 0.78) * 0.46 * k, 0.20);
-  glowL(gVif, body * (0.30 + 1.45 * strand) * 1.18 * dense * k, 0.42);
+  glowL(gVif, body * (0.42 + 1.5 * strand) * 1.4 * dense * k, 0.5);
   glowL(mix(gVif, gHot, 0.6), threads * 0.95 * dense * k, 0.15);
-  glowL(gHot, core * 2.35 * k, 0.34);
+  glowL(mix(gHot, gVif, 0.12), core * 2.2 * k, 0.34);
 }
 /** A blade from a to b, pointed at both ends, widest in the middle. */
 vec3 strokeLens(vec2 p, vec2 a, vec2 b, float w) {
@@ -102,5 +102,21 @@ vec3 strokeWave(vec2 p, float x0, float ph, float top, float w, float amp, float
     a = b;
   }
   return vec3(best - w * (1.0 - 0.55 * along), along, across);
+}
+/** The burst at the moment of contact: a hot disc and ten needles of two lengths. t = seconds since the blow. */
+void burstL(vec2 q, vec2 c, float t, float size, float k) {
+  if (t < 0.0 || k <= 0.0) return;
+  float life = (1.0 - smoothstep(0.1, 0.42, t)) * k;
+  if (life <= 0.0) return;
+  float grow = out3(t / 0.1);
+  float r = length(q - c);
+  glowL(mix(gHot, gVif, 0.1), exp(-r * r / (size * size * 0.1)) * 1.7 * life, 0.55);
+  for (int i = 0; i < 10; i++) {
+    float fi = float(i);
+    float a = fi * 0.6283 + 0.25 * hash(fi + 7.0) + 0.2;
+    float len = size * (0.5 + 0.5 * mod(fi, 2.0) + 0.2 * hash(fi + 3.0)) * grow;
+    vec2 dir = vec2(cos(a), sin(a));
+    shine(strokeLens(q, c + dir * size * 0.1, c + dir * len, 0.045 + 0.035 * mod(fi + 1.0, 2.0)), 0.06, life * 1.2);
+  }
 }
 `;

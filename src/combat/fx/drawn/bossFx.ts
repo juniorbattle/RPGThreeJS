@@ -8,7 +8,7 @@ import { LIGHT } from './lightFx';
  */
 const SLAM = /* glsl */ `${LIGHT}
 void draw(vec2 p) {
-  gHot = vec3(1.0, 0.82, 0.45); gVif = vec3(1.0, 0.42, 0.08); gVif2 = vec3(0.95, 0.6, 0.25); gDeep = vec3(0.45, 0.1, 0.02);
+  gHot = vec3(1.0, 0.8, 0.4); gVif = vec3(1.0, 0.34, 0.04); gVif2 = vec3(0.95, 0.52, 0.15); gDeep = vec3(0.5, 0.08, 0.01);
   float ti = uT - 0.1;
   if (ti < 0.0) return;
   float g = p.y - uGround;
@@ -57,6 +57,7 @@ void draw(vec2 p) {
     }
   }
   shine(glintS(vec2(p.x, g), vec2(0.0, 0.3), 1.8, 0.08, 0.0), 0.08, exp(-pow(ti / 0.08, 2.0)));
+  burstL(vec2(p.x, g), vec2(0.0, 0.95), ti, 1.7, 1.0);
 }
 `;
 
@@ -104,7 +105,7 @@ void draw(vec2 p) {
 
 const LANCE = /* glsl */ `${LIGHT}
 void draw(vec2 p) {
-  gHot = vec3(0.92, 0.98, 1.0); gVif = vec3(0.35, 0.75, 1.0); gVif2 = vec3(0.55, 0.88, 1.0); gDeep = vec3(0.05, 0.2, 0.6);
+  gHot = vec3(0.8, 0.95, 1.0); gVif = vec3(0.12, 0.55, 1.0); gVif2 = vec3(0.4, 0.78, 1.0); gDeep = vec3(0.02, 0.12, 0.55);
   vec2 q = vec2(p.x + uLen * 0.5, p.y);
   float f = clamp(uT / 0.28, 0.0, 1.0);
   float tip = uLen * f;
