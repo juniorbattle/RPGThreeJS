@@ -28,14 +28,14 @@ describe('boss signature choreographies', () => {
     }
   });
 
-  it('never teleport a body: no step is faster than a hard dash, for near and far targets', () => {
+  it('never teleport a body: the striker stays under 20 m/s on average per step, for near and far targets (the field is up to 9 m wide)', () => {
     for (const choreo of all) {
-      for (const distance of [1, 3, 6]) {
+      for (const distance of [1, 3, 6, 9]) {
         let along = 0;
         let y = 0;
         for (const step of strikerPath(choreo, distance, 0.9)) {
           expect(step.duration, choreo.id).toBeGreaterThan(0.02);
-          expect(Math.hypot(step.along - along, step.y - y) / step.duration, `${choreo.id} @${distance}`).toBeLessThan(30);
+          expect(Math.hypot(step.along - along, step.y - y) / step.duration, `${choreo.id} @${distance}`).toBeLessThan(20);
           along = step.along;
           y = step.y;
         }
@@ -62,9 +62,27 @@ describe('boss signature choreographies', () => {
     }
   });
 
+  it('use the four combat poses, one at a time, and the blow lands in the attack pose', () => {
+    for (const choreo of all) {
+      const steps = strikerPath(choreo, 6, 0.9);
+      const poses = steps.map((step) => step.pose).filter(Boolean);
+      for (const pose of ['windup', 'move', 'attack', 'cast']) expect(poses, choreo.id).toContain(pose);
+      expect(steps.find((step) => step.impact)?.pose, choreo.id).toBe('attack');
+      expect(poses.at(-1), choreo.id).toBe('idle');
+    }
+  });
+
+  it('turn away and back an even number of times, so the striker ends facing the way it started', () => {
+    for (const choreo of all) {
+      const turns = strikerPath(choreo, 6, 0.9).filter((step) => step.flip !== undefined).map((step) => step.flip);
+      expect(turns.at(-1), choreo.id).toBe(false);
+      expect(turns.filter((flip) => flip).length, choreo.id).toBe(turns.filter((flip) => !flip).length);
+    }
+  });
+
   it('keep the whole action under two seconds after the impact', () => {
     for (const choreo of all) {
-      expect(choreo.post.at(-1)!.t, choreo.id).toBeLessThanOrEqual(1.6);
+      expect(choreo.post.at(-1)!.t, choreo.id).toBeLessThanOrEqual(2);
       expect(choreo.target.at(-1)!.t, choreo.id).toBeLessThanOrEqual(1.6);
     }
   });

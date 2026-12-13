@@ -10,10 +10,14 @@
  * the recipe's impact time, so the blow lands when the recipe's drawn effect does. `post` runs after the impact: its times are
  * seconds. A place is a mark and metres along the line from it: `S` where the striker starts, `T` where the one struck stands
  * (positive toward the one struck, so `T` +1.6 is behind it). `y` is the height off the floor.
+ *
+ * Poses: a unit has four combat poses (prepare = `windup`, dash = `move`, `attack`, `cast`) and no frames between them, so a
+ * choreography is a sequence of poses held while the body slides between marks at a speed the eye can follow: the pose is the motion.
+ * A step that names a pose starts it with the step; `idle` is the pose at rest.
  */
 
 export type ChoreoEase = 'lin' | 'in' | 'out' | 'io';
-export type ChoreoPose = 'windup' | 'attack' | 'cast' | 'idle';
+export type ChoreoPose = 'windup' | 'move' | 'attack' | 'cast' | 'idle';
 
 export interface StrikerKey {
   /** a fraction of the impact time in `pre`, seconds after the impact in `post` */
@@ -25,7 +29,7 @@ export interface StrikerKey {
   ease: ChoreoEase;
   /** the pixel animation that starts with this key */
   pose?: ChoreoPose;
-  /** the sprite turns to face the other way from this key on */
+  /** the sprite turns (true: away from where it started, false: back) as this key starts; left out, it keeps its facing */
   flip?: boolean;
 }
 
@@ -69,21 +73,23 @@ export interface PathStep {
 }
 
 export const CHOREOGRAPHIES: Readonly<Record<string, Choreography>> = Object.freeze({
-  // The Execution: it draws back and hangs low, flares, then crosses the one it cuts to stand behind it, turns, and walks home.
-  // The one struck is thrown straight up, a little back toward where the striker came from, hangs, and comes down hard.
+  // The Execution, in its four poses. It crouches back (prepare), charges low across the field (dash), raises the hammer for the blow
+  // as it reaches the one struck and hops over it (attack), plants the hammer behind it (cast, with the landing's dust), turns, and
+  // walks home in the dash pose. The one struck is thrown straight up, hangs, and comes down hard as the boss turns.
   boss_execution: {
     id: 'boss_execution',
     pre: [
       { t: 0, mark: 'S', off: 0, y: 0, ease: 'lin' },
-      { t: 0.5, mark: 'S', off: -0.7, y: 0.3, ease: 'out', pose: 'cast' },
-      { t: 0.64, mark: 'S', off: -0.7, y: 0.35, ease: 'lin' },
-      { t: 1, mark: 'T', off: -0.4, y: 0.5, ease: 'in', pose: 'attack' },
+      { t: 0.25, mark: 'S', off: -0.6, y: 0, ease: 'out', pose: 'windup' },
+      { t: 0.78, mark: 'T', off: -1.6, y: 0, ease: 'lin', pose: 'move' },
+      { t: 1, mark: 'T', off: -0.3, y: 0.35, ease: 'lin', pose: 'attack' },
     ],
     post: [
-      { t: 0.2, mark: 'T', off: 1.3, y: 0.45, ease: 'lin' },
-      { t: 0.5, mark: 'T', off: 1.45, y: 0, ease: 'out', pose: 'idle', flip: true },
-      { t: 0.85, mark: 'T', off: 1.45, y: 0, ease: 'lin' },
-      { t: 1.45, mark: 'S', off: 0, y: 0, ease: 'io' },
+      { t: 0.22, mark: 'T', off: 1.4, y: 0, ease: 'lin' },
+      { t: 0.6, mark: 'T', off: 1.4, y: 0, ease: 'lin', pose: 'cast' },
+      { t: 0.76, mark: 'T', off: 1.4, y: 0, ease: 'lin', pose: 'move', flip: true },
+      { t: 1.66, mark: 'S', off: 0, y: 0, ease: 'io' },
+      { t: 1.82, mark: 'S', off: 0, y: 0, ease: 'lin', pose: 'idle', flip: false },
     ],
     target: [
       { t: 0.07, off: -0.05, y: 0.15, ease: 'out', tilt: 0.1 },
@@ -95,8 +101,8 @@ export const CHOREOGRAPHIES: Readonly<Record<string, Choreography>> = Object.fre
       { t: 1.25, off: 0, y: 0, ease: 'io', tilt: 0 },
     ],
     cues: [
-      { t: -0.38, do: 'glint', on: 'striker' },
-      { t: 0.3, do: 'quake', on: 'target' },
+      { t: -0.62, do: 'glint', on: 'striker' },
+      { t: 0.22, do: 'quake', on: 'striker' },
       { t: 0.7, do: 'quake', on: 'target' },
     ],
   },
@@ -116,14 +122,14 @@ export function strikerPath(choreo: Choreography, distance: number, impactTime: 
     const before = choreo.pre[i - 1]!;
     steps.push({
       duration: (key.t - before.t) * impactTime, along: place(key, distance), y: key.y, ease: key.ease,
-      ...(key.pose ? { pose: key.pose } : {}), ...(key.flip ? { flip: true } : {}), ...(i === choreo.pre.length - 1 ? { impact: true } : {}),
+      ...(key.pose ? { pose: key.pose } : {}), ...(key.flip !== undefined ? { flip: key.flip } : {}), ...(i === choreo.pre.length - 1 ? { impact: true } : {}),
     });
   });
   choreo.post.forEach((key, i) => {
     const before = i === 0 ? 0 : choreo.post[i - 1]!.t;
     steps.push({
       duration: key.t - before, along: place(key, distance), y: key.y, ease: key.ease,
-      ...(key.pose ? { pose: key.pose } : {}), ...(key.flip ? { flip: true } : {}),
+      ...(key.pose ? { pose: key.pose } : {}), ...(key.flip !== undefined ? { flip: key.flip } : {}),
     });
   });
   return steps;
@@ -131,7 +137,7 @@ export function strikerPath(choreo: Choreography, distance: number, impactTime: 
 
 export function easeOf(name: ChoreoEase): (p: number) => number {
   switch (name) {
-    case 'in': return (p) => p * p * p;
+    case 'in': return (p) => p * p;
     case 'out': return (p) => 1 - Math.pow(1 - p, 3);
     case 'io': return (p) => (p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2);
     default: return (p) => p;

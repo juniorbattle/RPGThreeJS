@@ -1559,11 +1559,12 @@ async function playChoreography(u,target,choreo,context={}){
   const at=step=>({x:baseline.group.x+dir.x*step.along,y:baseline.group.y+step.y,z:baseline.group.z+dir.z*step.along});
   G._choreoLaunch={source:u,target,dir,choreo};
   for(const c of choreo.cues)void wait(Math.max(0,lead+c.t)).then(()=>{ if(!current())return; const who=c.on==='striker'?u:target; if(c.do==='glint')vfx('hit',who.grp.position.clone().add(new THREE.Vector3(0,1.1,0))); else screenShake(0.34,0.22); });
-  let impactDone=null;
+  let impactDone=null,facingAway=false;
   try{
     for(const step of strikerPath(choreo,dist,lead)){
       if(step.pose)playPixelAnim(u,step.pose);
-      if(step.flip){ u.spr.scale.x=-baseline.spriteScale.x; if(u.outline&&baseline.outlineScale)u.outline.scale.x=-baseline.outlineScale.x; }
+      // a turn is the sprite narrowing to nothing and widening the other way, never an instant mirror
+      if(step.flip!==undefined&&step.flip!==facingAway){ facingAway=step.flip; const sign=facingAway?-1:1; tween(u.spr.scale,{x:sign*baseline.spriteScale.x},0.16,easeInOut); if(u.outline&&baseline.outlineScale)tween(u.outline.scale,{x:sign*baseline.outlineScale.x},0.16,easeInOut); }
       await tweenP(u.grp.position,at(step),step.duration,easeOf(step.ease)); if(!current())return;
       if(step.impact)impactDone=impact();
     }
@@ -3430,7 +3431,7 @@ async function main(){ applyGraphics(); disposeMotionPreference=onReducedMotionC
       return played&&{impactTime:played.impactTime,weight:played.weight,duration:fxEngine.time,owner:owner.name,targets:targets.length};
     };
     // Frozen FX clock for exact-moment captures: fxFreeze(true), then fxAdvance(seconds) in 1/60 steps.
-    _qaHelpers.unitVisuals=()=>G.units.map(u=>({name:u.name,alive:u.alive,vis:u.grp.visible,sprVis:u.spr?.visible,op:+(u.mat?.opacity??-1).toFixed(2),pos:u.grp.position.toArray().map(v=>+v.toFixed(2)),anim:u.pixelRig?.clock?.name??u._pixelAnim??null}));
+    _qaHelpers.unitVisuals=()=>G.units.map(u=>({name:u.name,alive:u.alive,vis:u.grp.visible,sprVis:u.spr?.visible,op:+(u.mat?.opacity??-1).toFixed(2),pos:u.grp.position.toArray().map(v=>+v.toFixed(2)),anim:u.pixel?.current??u.pixelRig?.clock?.name??u._pixelAnim??null}));
     _qaHelpers.spotlightState=()=>{ const shot=cameraDirector.shot; return {kind:G.spotlight?.kind??null,level:G.spotlight?.level??null,hold:Boolean(G.spotlight?.hold),fxTime:+fxEngine.time.toFixed(2),camera:cameraDirector.kind,moving:cameraDirector.moving,dist:+shot.dist.toFixed(3),height:+shot.height.toFixed(3),yaw:+shot.yaw.toFixed(3),vignette:+gradePass.uniforms.vig.value.toFixed(3),dim:+(G.arena?.dimLevel??1).toFixed(3),reduced:REDUCED_GRAPHICS,timeScale:G.timeScale||1}; };
     _qaHelpers.fxFreeze=(on=true)=>{ G.fxFrozen=Boolean(on); return G.fxFrozen; };
     _qaHelpers.fxInspect=()=>fxEngine.root.children.filter(o=>o.visible&&!o.isLight).map(o=>({type:o.type,order:o.renderOrder,pos:o.position.toArray().map(v=>+v.toFixed(2)),scale:o.scale.toArray().map(v=>+v.toFixed(2)),uniforms:o.material?.uniforms?Object.fromEntries(Object.entries(o.material.uniforms).filter(([,u])=>typeof u.value==='number').map(([k,u])=>[k,+u.value.toFixed(2)])):null}));
