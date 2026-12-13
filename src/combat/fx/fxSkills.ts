@@ -616,17 +616,14 @@ const fangs = (at: number, element: FxElement, size: number): Steps => [
 const enemies: Record<string, () => FxRecipe> = {
   // a club coming straight down: thick, slow, the dust jumps off the floor
   enemy_heavy_strike: () => skill('enemy_heavy_strike', 'blunt', 0.12, 0.75, [
-    s(0, 'slash', 'targetChest', { size: 3.4, angle: 0, thickness: 1.3, duration: 0.18 }, { element: 'blunt' }),
-    s(0.12, 'star', 'targetChest', { size: 1.3 }, { element: 'blunt' }),
-    s(0.12, 'ring', 'targetGround', { radius: 1.7, duration: 0.34 }, { element: 'blunt' }),
-    s(0.13, 'burst', 'targetGround', { count: 18, speed: 2.6, up: 2.2, gravity: 9, size: 0.13 }, { element: 'earth' }),
+    s(0, 'drawn', 'targetChest', { shape: 'heavyBlow' }),
+    lit(0.12, 'blunt', 14, 0.35),
     shake(0.12, 0.3, 0.18),
   ]),
   // both fists on the floor: the ground cracks around the brute
   enemy_crush: () => skill('enemy_crush', 'earth', 0.2, 1, [
     s(0, 'burst', 'sourceChest', { count: 10, speed: 1, up: 3, gravity: 7, size: 0.12 }, { element: 'earth' }),
-    s(0.18, 'fissure', 'sourceGround', { radius: 2.7, duration: 1.1 }, { element: 'blunt' }),
-    s(0.18, 'ring', 'sourceGround', { radius: 2.7, duration: 0.38 }, { element: 'earth' }),
+    s(0.18, 'drawn', 'sourceGround', { shape: 'crushWave' }),
     s(0.2, 'burst', 'targetGround', { count: 12, speed: 2.2, up: 2.6, gravity: 9, size: 0.13, stagger: 0.02 }, { cells: true, element: 'earth' }),
     s(0.2, 'star', 'targetChest', { size: 1.2 }, { element: 'blunt', each: true }),
     s(0.24, 'smoke', 'sourceGround', { count: 12, spread: 0.8 }),
@@ -635,38 +632,32 @@ const enemies: Record<string, () => FxRecipe> = {
   // a slow ball of night that trails smoke, nothing like the Dark Mage's straight bolt
   enemy_dark_bolt: () => skill('enemy_dark_bolt', 'shadow', 0.02, 0.85, [
     s(0, 'glow', 'sourceChest', { size: 1, duration: 0.24 }, { element: 'shadow' }),
-    s(0, 'orb', 'targetChest', { radius: 0.75, duration: 0.34, dark: true }, { element: 'shadow', afterHit: true }),
-    s(0, 'star', 'targetChest', { size: 1.05 }, { element: 'shadow', afterHit: true }),
-    s(0.02, 'burst', 'targetChest', { count: 14, speed: 2.8, size: 0.09 }, { element: 'shadow', afterHit: true }),
+    // the engine's projectile only keeps the flight time and its sound: the bolt itself is drawn (drawn/enemyFx.ts)
+    s(0.1, 'drawn', 'sourceChest', { shape: 'voidBolt', to: 'targetChest' }),
+    s(0, 'drawn', 'targetChest', { shape: 'voidBurst' }, { afterHit: true }),
     shake(0, 0.14, 0.12, { afterHit: true }),
-  ], { projectile: { at: 0.1, from: 'sourceChest', to: 'targetChest', element: 'shadow', speed: 13, size: 0.7, arc: 0.5, smoke: true } }),
+  ], { projectile: { at: 0.1, from: 'sourceChest', to: 'targetChest', element: 'shadow', speed: 16, size: 0.01, arc: 0, streak: true, trail: false } }),
   // no blow: a small seal, a red thread winding down, the curse sinks in
   enemy_hex: () => skill('enemy_hex', 'shadow', 0.36, 1.1, [
-    s(0, 'circle', 'targetGround', { radius: 0.95, duration: 0.62, spin: -2.4 }, { element: 'shadow' }),
-    s(0.04, 'orbit', 'target', { count: 10, radius: 0.62, duration: 0.62, rise: 1.7, spin: -6 }, { element: 'blood' }),
-    s(0.34, 'orb', 'targetChest', { radius: 0.7, duration: 0.34, implode: true, dark: true }, { element: 'blood' }),
-    s(0.38, 'motes', 'target', { count: 12, radius: 0.5, sink: true }, { element: 'shadow' }),
+    s(0, 'drawn', 'targetGround', { shape: 'hex' }),
+    lit(0.36, 'blood', 12, 0.5),
   ]),
   // fangs that close, then a green cloud on the wound
   enemy_venom_strike: () => skill('enemy_venom_strike', 'poison', 0.1, 0.95, [
-    ...fangs(0, 'poison', 1.9),
-    s(0.1, 'star', 'targetChest', { size: 0.85, duration: 0.18 }, { element: 'poison' }),
-    s(0.12, 'burst', 'targetChest', { count: 22, speed: 0.9, up: 1.2, gravity: -0.5, size: 0.16, life: 0.9, soft: true }, { element: 'poison' }),
-    s(0.16, 'motes', 'target', { count: 10, radius: 0.45, rise: 1.6 }, { element: 'poison' }),
+    s(0.02, 'drawn', 'targetGround', { shape: 'venomFang' }),
+    lit(0.1, 'poison', 12, 0.5),
     shake(0.1, 0.12, 0.1),
   ]),
   // weighted cords: they fly in and wind around the legs
   enemy_binding_shot: () => skill('enemy_binding_shot', 'steel', 0.02, 0.85, [
-    s(0, 'orbit', 'target', { count: 14, radius: 0.55, duration: 0.6, rise: 0.7, spin: 10, size: 0.09 }, { element: 'steel', afterHit: true }),
-    s(0, 'star', 'targetChest', { size: 0.8, duration: 0.16 }, { element: 'steel', afterHit: true }),
-    s(0.02, 'burst', 'targetGround', { count: 8, speed: 1.6, up: 1.2, gravity: 8, size: 0.09 }, { element: 'earth', afterHit: true }),
+    s(0, 'drawn', 'targetGround', { shape: 'bind' }, { afterHit: true }),
   ], { projectile: { at: 0.02, from: 'sourceChest', to: 'targetChest', element: 'steel', speed: 20, size: 0.34, arc: 0.5 } }),
   // a long roar of fire: the stream is thicker and hotter than any mage's flames
   enemy_dragon_breath: () => {
     const steps: Steps = [s(0, 'glow', 'sourceMouth', { size: 1.5, duration: 0.3 }, { element: 'fire' })];
-    for (let i = 0; i < 7; i++) steps.push(s(0.04 + i * 0.06, 'burst', 'sourceMouth', { count: 26, cone: 0.45, life: 0.4, size: 0.2, up: 0, reach: true, spray: 'target' }, { element: 'fire' }));
     steps.push(
-      s(0.22, 'flame', 'targetGround', { width: 1.04, height: 2.5, duration: 0.95, stagger: 0.05 }, { cells: true }),
+      s(0.04, 'drawn', 'sourceMouth', { shape: 'breath', to: 'farChest' }),
+      s(0.22, 'drawn', 'targetGround', { shape: 'flameColumn', stagger: 0.05 }, { cells: true }),
       s(0.36, 'star', 'targetChest', { size: 1.4 }, { element: 'fire', each: true }),
       s(0.5, 'burst', 'point', { count: 22, speed: 0.8, up: 2.4, gravity: -0.3, size: 0.09, life: 0.9, spread: 1.2, soft: true }, { element: 'gold' }),
       s(0.55, 'smoke', 'far', { count: 16, spread: 1.1, size: 0.8 }),

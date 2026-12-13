@@ -34,7 +34,14 @@ describe('drawn skill effects', () => {
     expect(shapesOf('boss_execution')).toEqual(['cut']);
     expect(shapesOf('boss_quake')).toEqual(['quake', 'quakeHit']);
     expect(shapesOf('boss_apocalypse')).toEqual(['redSky', 'bloodFall']);
-    for (const id of ['w_break_guard', 'p_oathwall', 'n_flame_wave', 'a_precise_shot', 'boss_slam', 'boss_guard', 'boss_freeze', 'boss_titan_slam', 'boss_inferno', 'boss_pin', 'boss_roar', 'boss_fortify', 'boss_regen', 'boss_celestial_bolt', 'boss_sentence', 'boss_broken_oath', 'boss_breach_grip', 'boss_execution', 'boss_quake', 'boss_apocalypse']) {
+    expect(shapesOf('enemy_heavy_strike')).toEqual(['heavyBlow']);
+    expect(shapesOf('enemy_crush')).toEqual(['crushWave']);
+    expect(shapesOf('enemy_dark_bolt')).toEqual(['voidBolt', 'voidBurst']);
+    expect(shapesOf('enemy_hex')).toEqual(['hex']);
+    expect(shapesOf('enemy_venom_strike')).toEqual(['venomFang']);
+    expect(shapesOf('enemy_binding_shot')).toEqual(['bind']);
+    expect(shapesOf('enemy_dragon_breath')).toEqual(['breath', 'flameColumn']);
+    for (const id of ['w_break_guard', 'p_oathwall', 'n_flame_wave', 'a_precise_shot', 'boss_slam', 'boss_guard', 'boss_freeze', 'boss_titan_slam', 'boss_inferno', 'boss_pin', 'boss_roar', 'boss_fortify', 'boss_regen', 'boss_celestial_bolt', 'boss_sentence', 'boss_broken_oath', 'boss_breach_grip', 'boss_execution', 'boss_quake', 'boss_apocalypse', 'enemy_heavy_strike', 'enemy_crush', 'enemy_dark_bolt', 'enemy_hex', 'enemy_venom_strike', 'enemy_binding_shot', 'enemy_dragon_breath']) {
       for (const shape of shapesOf(id)) expect(DRAWN_SHAPES.has(String(shape)), `${id}: ${String(shape)}`).toBe(true);
     }
   });
