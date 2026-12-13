@@ -75,8 +75,17 @@ describe('boss signature choreographies', () => {
   it('turn away and back an even number of times, so the striker ends facing the way it started', () => {
     for (const choreo of all) {
       const turns = strikerPath(choreo, 6, 0.9).filter((step) => step.flip !== undefined).map((step) => step.flip);
-      expect(turns.at(-1), choreo.id).toBe(false);
+      if (turns.length) expect(turns.at(-1), choreo.id).toBe(false);
       expect(turns.filter((flip) => flip).length, choreo.id).toBe(turns.filter((flip) => !flip).length);
+    }
+  });
+
+  it('never carry the striker through the one it strikes with a lunge from its own mark', () => {
+    for (const choreo of all) {
+      for (const distance of [1, 2, 3]) {
+        const reach = Math.max(...strikerPath(choreo, distance, 0.9).map((step) => step.along));
+        expect(reach, `${choreo.id} @${distance}`).toBeLessThanOrEqual(Math.max(0, distance - 0.8) + 1e-9);
+      }
     }
   });
 

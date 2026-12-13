@@ -1971,7 +1971,7 @@ function showSpeedLines(duration,color){
  */
 function cameraPunch(point,duration,hold=false){
   // a choreographed signature keeps its wide shot: the one struck is thrown up and a close-up would lose it
-  if(!G.spotlight||G.spotlight.kind!=='spotlight'||REDUCED_GRAPHICS||G._choreoLaunch)return;
+  if(!G.spotlight||G.spotlight.kind!=='spotlight'||REDUCED_GRAPHICS||G._choreoLaunch?.choreo.wide)return;
   const actor=unitShotPoint(G.active)||{x:point.x,z:point.z};
   void cameraDirector.goTo(shotFor('impact',cameraDirector.baseShot,actor,{x:point.x,y:Math.max(0,point.y-1),z:point.z}),0.1,'impact')
     .then(()=>wait(Math.max(0.12,duration*0.3)))
@@ -2518,7 +2518,7 @@ async function presentActionEnter(att,targets,spec,opts={}){
   stageTitleEl.querySelector('small').textContent=att.name+(etgt?'  \u2192  '+etgt.name:'');
   stageVigEl.classList.add('on'); stageTitleEl.classList.add('on'); dom.ui.classList.add('staging');
   // Reduced motion keeps the overview: the overlay and the dimmed light carry the spotlight, on the same beat.
-  await Promise.all([wait(feel.stageLeadIn||0.3),!REDUCED_GRAPHICS&&plan.moveCamera&&choreographyOf(spec.key)?cameraDirector.frame('action',unitShotPoint(att),unitShotPoint(target),plan.enterSeconds):plan.moveCamera?cameraDirector.frame('spotlight',unitShotPoint(att),unitShotPoint(target),plan.enterSeconds):wait(plan.releaseSeconds)]);
+  await Promise.all([wait(feel.stageLeadIn||0.3),!REDUCED_GRAPHICS&&plan.moveCamera&&choreographyOf(spec.key)?.wide?cameraDirector.frame('action',unitShotPoint(att),unitShotPoint(target),plan.enterSeconds):plan.moveCamera?cameraDirector.frame('spotlight',unitShotPoint(att),unitShotPoint(target),plan.enterSeconds):wait(plan.releaseSeconds)]);
 }
 async function presentActionExit(){
   const active=G.spotlight; if(!active)return;

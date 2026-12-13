@@ -53,6 +53,8 @@ export interface ChoreoCue {
 
 export interface Choreography {
   id: string;
+  /** keep the wide "action" camera shot and skip the impact close-up (for a choreography that sends the one struck far or high) */
+  wide?: boolean;
   pre: readonly StrikerKey[];
   post: readonly StrikerKey[];
   target: readonly TargetKey[];
@@ -73,37 +75,32 @@ export interface PathStep {
 }
 
 export const CHOREOGRAPHIES: Readonly<Record<string, Choreography>> = Object.freeze({
-  // The Execution, in its four poses. It crouches back (prepare), charges low across the field (dash), raises the hammer for the blow
-  // as it reaches the one struck and hops over it (attack), plants the hammer behind it (cast, with the landing's dust), turns, and
-  // walks home in the dash pose. The one struck is thrown straight up, hangs, and comes down hard as the boss turns.
+  // The Execution, sober: the boss stays where it stands, almost. The hammer planted and the flare (cast) as the drawn effect gathers, a short
+  // crouch (prepare), one lunge toward the hero (dash) and the blow with the hammer overhead (attack), the hammer planted again on the follow-through
+  // (cast), and a step back to its place. The one struck is shoved back and hops, then recovers: no throw, no crossing, the usual camera.
   boss_execution: {
     id: 'boss_execution',
     pre: [
       { t: 0, mark: 'S', off: 0, y: 0, ease: 'lin' },
-      { t: 0.25, mark: 'S', off: -0.6, y: 0, ease: 'out', pose: 'windup' },
-      { t: 0.78, mark: 'T', off: -1.6, y: 0, ease: 'lin', pose: 'move' },
-      { t: 1, mark: 'T', off: -0.3, y: 0.35, ease: 'lin', pose: 'attack' },
+      { t: 0.5, mark: 'S', off: 0, y: 0, ease: 'lin', pose: 'cast' },
+      { t: 0.72, mark: 'S', off: -0.4, y: 0, ease: 'out', pose: 'windup' },
+      { t: 0.9, mark: 'S', off: 1.2, y: 0, ease: 'lin', pose: 'move' },
+      { t: 1, mark: 'S', off: 1.8, y: 0.1, ease: 'out', pose: 'attack' },
     ],
     post: [
-      { t: 0.22, mark: 'T', off: 1.4, y: 0, ease: 'lin' },
-      { t: 0.6, mark: 'T', off: 1.4, y: 0, ease: 'lin', pose: 'cast' },
-      { t: 0.76, mark: 'T', off: 1.4, y: 0, ease: 'lin', pose: 'move', flip: true },
-      { t: 1.66, mark: 'S', off: 0, y: 0, ease: 'io' },
-      { t: 1.82, mark: 'S', off: 0, y: 0, ease: 'lin', pose: 'idle', flip: false },
+      { t: 0.3, mark: 'S', off: 1.8, y: 0, ease: 'lin' },
+      { t: 0.65, mark: 'S', off: 1.8, y: 0, ease: 'lin', pose: 'cast' },
+      { t: 1.2, mark: 'S', off: 0, y: 0, ease: 'io', pose: 'idle' },
     ],
     target: [
-      { t: 0.07, off: -0.05, y: 0.15, ease: 'out', tilt: 0.1 },
-      { t: 0.3, off: -0.35, y: 1.9, ease: 'out', tilt: 0.38 },
-      { t: 0.44, off: -0.45, y: 2.0, ease: 'lin', tilt: 0.38 },
-      { t: 0.7, off: -0.7, y: 0, ease: 'in', tilt: 0.1 },
-      { t: 0.8, off: -0.75, y: 0.18, ease: 'out', tilt: 0 },
-      { t: 0.9, off: -0.78, y: 0, ease: 'in', tilt: 0 },
-      { t: 1.25, off: 0, y: 0, ease: 'io', tilt: 0 },
+      { t: 0.08, off: 0.2, y: 0.1, ease: 'out', tilt: 0.1 },
+      { t: 0.24, off: 0.55, y: 0.3, ease: 'out', tilt: 0.22 },
+      { t: 0.46, off: 0.6, y: 0, ease: 'in', tilt: 0.08 },
+      { t: 0.8, off: 0, y: 0, ease: 'io', tilt: 0 },
     ],
     cues: [
-      { t: -0.62, do: 'glint', on: 'striker' },
-      { t: 0.22, do: 'quake', on: 'striker' },
-      { t: 0.7, do: 'quake', on: 'target' },
+      { t: -0.4, do: 'glint', on: 'striker' },
+      { t: 0.3, do: 'quake', on: 'striker' },
     ],
   },
 });
@@ -112,7 +109,9 @@ export function choreographyOf(skillKey: string | undefined): Choreography | und
   return skillKey ? CHOREOGRAPHIES[skillKey] : undefined;
 }
 
-const place = (key: Pick<StrikerKey, 'mark' | 'off'>, distance: number): number => (key.mark === 'S' ? key.off : distance + key.off);
+/** a lunge from the start mark never carries the striker through the one it strikes: it stops 0.8 m short of it */
+const place = (key: Pick<StrikerKey, 'mark' | 'off'>, distance: number): number =>
+  key.mark === 'T' ? distance + key.off : key.off > 0 ? Math.min(key.off, Math.max(0, distance - 0.8)) : key.off;
 
 /** The striker's path for a distance (metres) to the one struck and an impact time (seconds): one step per key after the first. */
 export function strikerPath(choreo: Choreography, distance: number, impactTime: number): PathStep[] {
