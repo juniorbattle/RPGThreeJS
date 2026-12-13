@@ -43,9 +43,11 @@ The operator found the first pass too plain next to the heroes' effects (« ce n
 
 Told « GO », the rest of the boss family followed in one batch, in a new file (`bossMore.ts`): Pin and Flurry throw drawn daggers that bite and quiver; Roar sends three crescents of voice; Fortify raises red tongues with gold sparks; Regeneration winds vines and leaves up the boss; Celestial Bolt is one forked white bolt with a star and scorched floor; Sentence turns copper lines on the floor under a lance of amber light; Broken Oath throws a ribbon of ink and shatters bonds of light round the victim; Breach Grip winds black ink ribbons that fall as drops; Execution is one tall rift with blood needles. Sounds, shakes, slow motion and timings are untouched.
 
+Looking at the result, the operator pointed at the other game's effects (« prend exemple de notre autre jeu »): light added over the scene, thin filaments with frayed edges and a white-hot core, no outline, where our shapes were flat paint with an ink outline, the look that game dropped as « autocollant » (its Passe VX11, « L'éclat »). A light toolkit (`lightFx.ts`: `shine`, strokes, glints) now exists and four boss skills are redrawn with it as a pilot: Roar, Fortify, Regeneration and Execution. The other drawn shapes keep the painted style until the operator confirms the direction.
+
 ## Open
 
-Boss Quake (`boss_quake`) and Boss Apocalypse (`boss_apocalypse`) keep their recipes until the operator chooses. Every other skill keeps its recipe too. The drawn skills await the operator's judgement in play. A one-off frame of 33 to 166 ms shows at the very first use of some shapes (not reproduced on the second use).
+Whether to convert every other drawn shape to the light style (about twenty). Boss Quake (`boss_quake`) and Boss Apocalypse (`boss_apocalypse`) keep their recipes until the operator chooses. Every other skill keeps its recipe too. The drawn skills await the operator's judgement in play. A one-off frame of 33 to 166 ms shows at the very first use of some shapes (not reproduced on the second use).
 
 ## Boundaries
 

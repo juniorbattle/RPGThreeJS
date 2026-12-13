@@ -1,4 +1,5 @@
 import type { DrawnShape } from './drawnFx';
+import { LIGHT } from './lightFx';
 
 /**
  * The other boss skills, drawn by hand (OD-2026-12-08-A): thrown daggers (Pin, Flurry), the roar's crescents, the red tongues
@@ -72,134 +73,122 @@ void draw(vec2 p) {
 }
 `;
 
-/** Three crescents of voice that travel from the mouth toward the foes. */
-const ROAR = /* glsl */ `${COMMON}
-const vec3 BLOOD = vec3(0.22, 0.012, 0.01);
-const vec3 BLOOD_L = vec3(0.5, 0.05, 0.025);
-
+/** Three waves of voice as light: arcs of filaments that leave the mouth and thin out. */
+const ROAR = /* glsl */ `${LIGHT}
 void wave(vec2 q, float start, float index) {
   float tau = uT - start;
-  if (tau < 0.0 || tau > 0.5) return;
-  float r = 0.35 + 0.75 * out3(tau / 0.4) + index * 0.2;
-  float cx = mix(0.35 + uLen * 0.5 * out3(tau / 0.45), 0.35 + index * 0.5, uReduced);
-  vec2 c = vec2(q.x - cx, q.y);
-  float outer = length(c) - r;
-  float inner = length(c - vec2(-0.34 * r, 0.0)) - r * 0.93;
-  float d = max(outer, -inner);
-  float life = 1.0 - smoothstep(0.28, 0.5, tau);
-  paint(INK, (1.0 - smoothstep(0.02, 0.07, d)) * life * 0.85);
-  paint(c.y > 0.0 ? BLOOD_L : BLOOD, (1.0 - smoothstep(-0.006, 0.006, d)) * life);
-  paint(vec3(0.75, 0.2, 0.1), (1.0 - smoothstep(0.004, 0.014, abs(d + 0.05))) * life * 0.7 * step(d, 0.0));
-  light(AMBER, (1.0 - smoothstep(0.0, 0.03, abs(d))) * life * 0.25);
+  if (tau < 0.0 || tau > 0.6) return;
+  float r = 0.45 + 0.8 * out3(tau / 0.4) + index * 0.18;
+  float cx = mix(uLen * 0.5 * out3(tau / 0.45), index * 0.5, uReduced);
+  float k = 1.0 - smoothstep(0.3, 0.6, tau);
+  float w = 0.13 * (1.0 - 0.45 * smoothstep(0.1, 0.45, tau));
+  vec2 c = vec2(cx - r * 0.55, 0.0);
+  vec2 rad = vec2(r * 0.75, r * 1.25);
+  shine(strokeBow(q, c, rad, 0.0, 0.85, w), w, k * 1.5);
+  shine(strokeBow(q, c - vec2(0.2, 0.0), rad * vec2(1.0, 0.92), 0.0, 0.7, w * 0.45), w * 0.45, k * 0.8);
+  for (int i = 0; i < 4; i++) {
+    float fi = float(i) - 1.5;
+    float lag = 0.12 + 0.05 * abs(fi);
+    vec2 a = vec2(cx - r * 0.55 + rad.x * cos(fi * 0.45) - lag, rad.y * sin(fi * 0.45));
+    shine(strokeBlade(q, a, a + vec2(0.6 + 0.25 * index, fi * 0.06), 0.035), 0.035, k);
+  }
 }
 
 void draw(vec2 p) {
+  gHot = vec3(1.0, 0.88, 0.75); gVif = vec3(1.0, 0.22, 0.08); gVif2 = vec3(0.95, 0.1, 0.18); gDeep = vec3(0.4, 0.02, 0.05);
   vec2 q = vec2(p.x + uLen * 0.5, p.y);
   wave(q, 0.12, 0.0);
   wave(q, 0.3, 1.0);
   wave(q, 0.46, 2.0);
+  float flare = exp(-pow((uT - 0.14) / 0.07, 2.0));
+  shine(glintS(q, vec2(0.05, 0.0), 0.7, 0.04, 0.0), 0.04, flare);
 }
 `;
 
-/** Red tongues climbing the body, gold sparks, the hot base torn away at the end. */
-const FORTIFY = /* glsl */ `${COMMON}
-const vec3 RED = vec3(0.22, 0.01, 0.008);
-const vec3 ORG = vec3(0.5, 0.07, 0.015);
-const vec3 GLD = vec3(0.95, 0.5, 0.08);
-
-void tongue(vec2 p, float g, float x0, float tall, float w, float delay, float k) {
+/** Tongues of red and gold light that climb the body. */
+const FORTIFY = /* glsl */ `${LIGHT}
+void tongue(vec2 p, float g, float x0, float tall, float delay, float k) {
   float tt = uT - delay;
-  if (tt < 0.0 || g < -0.03) return;
-  float h = tall * mix(out3(tt / 0.3), 1.0, uReduced);
-  float v = g / max(h, 0.01);
-  if (v > 1.0) return;
-  float sway = 0.12 * sin(g * 3.0 + k * 5.0 - uT * 7.0) * v;
-  float hw = w * pow(1.0 - v, 0.8) * (0.7 + 0.5 * smoothstep(0.0, 0.2, v));
-  float x = p.x - x0 - sway;
-  float d = abs(x) - hw;
-  float tear = step(smoothstep(0.55, 1.0, uT), fbm(vec2(x * 4.0, g * 3.0 - uT * 4.0) + k));
-  float inside = (1.0 - smoothstep(-0.008, 0.008, d)) * tear;
-  float vw = v + (noise(vec2(x * 5.0, g * 3.0 + k)) - 0.5) * 0.25;
-  paint(INK, (1.0 - smoothstep(0.01, 0.045, d)) * tear * 0.8);
-  paint(vw < 0.4 ? RED : ORG, inside);
-  paint(GLD, inside * step(0.62, vw) * (1.0 - smoothstep(hw * 0.35, hw * 0.55, abs(x))));
+  if (tt < 0.0) return;
+  float hgt = tall * mix(out3(tt / 0.3), 1.0, uReduced);
+  float life = 1.0 - smoothstep(0.6, 1.05, uT);
+  float w = 0.17 + 0.04 * hash(k);
+  vec2 tip = vec2(x0 + 0.14 * sin(uT * 7.0 + k * 3.0) * (1.0 - uReduced), hgt);
+  shine(strokeBlade(vec2(p.x, g), tip, vec2(x0, -0.1), w), w, life);
 }
 
 void draw(vec2 p) {
+  gHot = vec3(1.0, 0.72, 0.3); gVif = vec3(1.0, 0.3, 0.02); gVif2 = vec3(0.95, 0.12, 0.02); gDeep = vec3(0.5, 0.02, 0.0);
   float g = p.y - uGround;
-  // open arcs of red on the floor
-  vec2 e = vec2(p.x, g * 2.7);
-  float r = length(e), a = atan(e.y, e.x);
-  float radius = 1.3 * out3(uT / 0.25);
-  float window = smoothstep(0.4, 0.8, abs(sin(a * 2.0 + 0.4)));
-  float fade = 1.0 - smoothstep(0.7, 1.05, uT);
-  paint(INK, (1.0 - smoothstep(0.07, 0.13, abs(r - radius))) * window * 0.5 * fade);
-  paint(RED, (1.0 - smoothstep(0.025, 0.065, abs(r - radius))) * window * fade);
-  light(AMBER, (1.0 - smoothstep(0.0, 0.03, abs(r - radius))) * window * 0.5 * fade);
-  tongue(p, g, -1.0, 2.5, 0.2, 0.1, 1.0);
-  tongue(p, g, -0.5, 3.1, 0.24, 0.04, 2.0);
-  tongue(p, g, 0.0, 3.4, 0.26, 0.0, 3.0);
-  tongue(p, g, 0.5, 2.9, 0.24, 0.06, 4.0);
-  tongue(p, g, 1.0, 2.4, 0.2, 0.12, 5.0);
-  // gold sparks rising
-  for (int i = 0; i < 8; i++) {
+  float ring = out3(uT / 0.25);
+  float fade = 1.0 - smoothstep(0.65, 1.0, uT);
+  shine(strokeBow(vec2(p.x, g * 2.6), vec2(0.0), vec2(1.25 * ring), 1.57, 1.1, 0.05), 0.05, fade * 0.8);
+  shine(strokeBow(vec2(p.x, g * 2.6), vec2(0.0), vec2(1.25 * ring), -1.57, 1.1, 0.05), 0.05, fade * 0.8);
+  tongue(p, g, -0.95, 2.4, 0.1, 1.0);
+  tongue(p, g, -0.45, 3.0, 0.04, 2.0);
+  tongue(p, g, 0.0, 3.5, 0.0, 3.0);
+  tongue(p, g, 0.5, 2.9, 0.06, 4.0);
+  tongue(p, g, 0.95, 2.3, 0.12, 5.0);
+  for (int i = 0; i < 7; i++) {
     float fi = float(i);
-    float rise = (uT - 0.15) * (1.3 + hash(fi + 1.0)) + hash(fi + 2.0) * 0.5;
-    vec2 c = vec2((hash(fi + 3.0) - 0.5) * 2.3, rise);
-    vec2 n = seg(vec2(p.x, g), c, c + vec2(0.0, 0.2));
-    float on = 1.0 - smoothstep(0.0, 0.008 + 0.022 * (1.0 - n.y), n.x);
-    paint(GLD, on * step(0.0, rise) * step(rise, 3.4) * (1.0 - smoothstep(0.75, 1.0, uT)));
+    float rise = (uT - 0.15) * (1.4 + hash(fi + 1.0)) + hash(fi + 2.0) * 0.4;
+    vec2 c = vec2((hash(fi + 3.0) - 0.5) * 2.2, rise);
+    if (rise > 0.0 && rise < 3.6) shine(strokeBlade(vec2(p.x, g), c - vec2(0.0, 0.22), c, 0.02), 0.02, fade);
   }
-  light(AMBER, exp(-pow((uT - 0.3) / 0.06, 2.0)) * exp(-length(vec2(p.x, g * 2.0)) * 1.2) * 0.35);
+  float pulse = exp(-pow((uT - 0.3) / 0.07, 2.0));
+  shine(glintS(vec2(p.x, g), vec2(0.0, 1.5), 0.9, 0.05, 0.0), 0.05, pulse);
 }
 `;
 
-/** Green climbing the body: vines out of the floor and leaves spiralling up. */
-const REGEN = /* glsl */ `${COMMON}
-const vec3 LF_L = vec3(0.1, 0.45, 0.12);
-const vec3 LF_D = vec3(0.03, 0.2, 0.06);
+/** Green light that climbs the body: vines of filaments with leaves of light attached to them. */
+const REGEN = /* glsl */ `${LIGHT}
+vec2 vinePoint(float g, float x0, float k) { return vec2(x0 + 0.22 * sin(g * 2.4 + k * 2.0), g); }
 
-void leaf(vec2 p, float g, float i) {
-  float tt = uT - (0.04 + 0.05 * i);
-  if (tt < 0.0) return;
-  float rise = tt * 2.5;
-  if (rise > 3.4) return;
-  float ph = tt * 3.6 * (1.0 - 0.8 * uReduced) + i * 0.85;
-  float r = 0.7 + 0.35 * hash(i + 1.0);
-  vec2 c = vec2(r * cos(ph), rise);
-  float ang = atan(2.5, -r * sin(ph) * 3.6);
-  float depth = 0.85 + 0.3 * sin(ph);
-  float len = 0.75 * depth;
-  vec2 l = rot(vec2(p.x, g) - c, -ang);
-  float d = lens(vec2(l.x + len * 0.5, l.y), len, 0.12 * depth);
-  float alpha = smoothstep(0.0, 0.08, tt) * (1.0 - smoothstep(2.6, 3.4, rise));
-  paint(INK, (1.0 - smoothstep(0.01, 0.04, d)) * alpha * 0.85);
-  paint(l.y > 0.0 ? LF_L : LF_D, (1.0 - smoothstep(-0.005, 0.005, d)) * alpha);
-  paint(vec3(0.5, 0.8, 0.45), (1.0 - smoothstep(0.003, 0.01, abs(l.y))) * (1.0 - smoothstep(-0.005, 0.005, d)) * alpha * 0.8);
+vec3 vine(vec2 p, float x0, float k, float top, float w) {
+  float best = 10.0, along = 0.0, across = 0.0;
+  vec2 a = vinePoint(0.0, x0, k);
+  for (int i = 0; i < 8; i++) {
+    vec2 b = vinePoint(top * float(i + 1) / 8.0, x0, k);
+    vec2 pa = p - a, ba = b - a;
+    float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-6), 0.0, 1.0);
+    float d = length(pa - ba * h);
+    if (d < best) { best = d; along = (float(i) + h) / 8.0; across = (ba.x * pa.y - ba.y * pa.x) / (max(length(ba), 1e-4) * w); }
+    a = b;
+  }
+  return vec3(best - w * (1.0 - 0.55 * along), along, across);
 }
 
 void draw(vec2 p) {
+  gHot = vec3(0.9, 1.0, 0.8); gVif = vec3(0.22, 0.9, 0.28); gVif2 = vec3(0.5, 1.0, 0.35); gDeep = vec3(0.03, 0.3, 0.1);
   float g = p.y - uGround;
+  float life = 1.0 - smoothstep(0.85, 1.25, uT);
   for (int k = 0; k < 3; k++) {
     float fk = float(k);
-    float x0 = (fk - 1.0) * 0.8;
-    float h = 3.0 * mix(out3((uT - 0.02) / 0.45), 1.0, uReduced);
-    float xc = x0 + 0.22 * sin(g * 2.4 + fk * 2.0);
-    float width = mix(0.075, 0.02, clamp(g / max(h, 0.01), 0.0, 1.0));
-    float d = abs(p.x - xc) - width;
-    float on = step(0.0, g) * step(g, h) * step(smoothstep(0.8, 1.15, uT), fbm(vec2(p.x * 4.0, g * 3.0) + fk));
-    paint(INK, (1.0 - smoothstep(0.012, 0.045, d)) * on * 0.85);
-    paint(vec3(0.05, 0.28, 0.08), (1.0 - smoothstep(-0.005, 0.005, d)) * on);
+    float x0 = (fk - 1.0) * 0.75;
+    float top = 3.1 * mix(out3((uT - 0.02 - fk * 0.03) / 0.5), 1.0, uReduced);
+    if (top < 0.1) continue;
+    float w = 0.08;
+    shine(vine(vec2(p.x, g), x0, fk, top, w), w, life);
+    for (int j = 0; j < 4; j++) {
+      float fj = float(j);
+      float gj = 0.5 + 0.68 * fj + fk * 0.2;
+      float grown = clamp((top - gj) / 0.4, 0.0, 1.0);
+      if (grown <= 0.0) continue;
+      float side = mod(fj + fk, 2.0) < 1.0 ? 1.0 : -1.0;
+      vec2 base = vinePoint(gj, x0, fk);
+      vec2 tip = base + vec2(side * 0.5, 0.42) * grown;
+      float lw = 0.11 * grown;
+      shine(strokeLens(vec2(p.x, g), base, tip, lw), lw, life * 0.95);
+    }
   }
-  for (int i = 0; i < 9; i++) leaf(p, g, float(i));
-  for (int i = 0; i < 4; i++) {
+  for (int i = 0; i < 8; i++) {
     float fi = float(i);
-    vec2 r = vec2(p.x - (hash(fi + 5.0) - 0.5) * 1.8, g - (0.9 + hash(fi + 6.0) * 2.2));
-    float amount = exp(-pow((uT - 0.3 - fi * 0.12) / 0.06, 2.0)) * (1.0 - uReduced);
-    float cross_ = (1.0 - smoothstep(0.0, 0.012, abs(r.x))) * (1.0 - smoothstep(0.0, 0.2, abs(r.y)))
-      + (1.0 - smoothstep(0.0, 0.012, abs(r.y))) * (1.0 - smoothstep(0.0, 0.12, abs(r.x)));
-    light(vec3(0.7, 1.0, 0.7), cross_ * amount);
+    vec2 c = vec2((hash(fi + 5.0) - 0.5) * 2.0, (uT - 0.1) * (1.2 + hash(fi + 6.0)) + hash(fi + 7.0) * 0.8);
+    float tw = 0.5 + 0.5 * sin(uT * 14.0 + fi * 2.0);
+    shine(glintS(vec2(p.x, g), c, 0.16, 0.012, 0.0), 0.012, life * tw * step(0.0, c.y) * step(c.y, 3.3));
   }
+  float pulse = exp(-pow((uT - 0.55) / 0.12, 2.0));
+  glowL(gVif, exp(-length(vec2(p.x, g - 1.5)) * 1.5) * pulse * 0.6, 0.1);
 }
 `;
 
@@ -381,32 +370,31 @@ void draw(vec2 p) {
 }
 `;
 
-/** One cut from top to bottom: a rift with black in it and blood at its edges. */
-const CUT = /* glsl */ `${COMMON}
+/** One cut from top to bottom as a blade of light, a thin ghost behind it and blood sparks to both sides. */
+const CUT = /* glsl */ `${LIGHT}
 void draw(vec2 p) {
-  float tipY = mix(3.1, -3.1, out3(uT / 0.12));
-  float open = smoothstep(0.0, 0.1, uT) * (1.0 - smoothstep(0.35, 0.65, uT));
-  float y = clamp(p.y / 3.1, -1.0, 1.0);
-  float width = 0.32 * pow(max(1.0 - y * y, 0.0), 0.7) * open * mix(1.0, 0.5, uReduced);
-  float xc = 0.02 * p.y + (noise(vec2(p.y * 5.0, uSeed)) - 0.5) * 0.08;
-  float d = abs(p.x - xc) - width;
-  float on = step(tipY, p.y);
-  paint(vec3(0.5, 0.02, 0.02), (1.0 - smoothstep(0.0, 0.1, d)) * on * open * 0.9 * step(0.001, width));
-  paint(INK, (1.0 - smoothstep(-0.006, 0.006, d)) * on * step(0.001, width));
-  paint(WHITE, (1.0 - smoothstep(0.0, 0.012, abs(p.x - xc))) * on * open * 0.8 * (1.0 - abs(y)));
-  light(vec3(0.9, 0.08, 0.05), exp(-max(d, 0.0) * 16.0) * on * open * 0.7 * step(0.001, width));
-  // blood needles sprayed sideways
-  float since = uT - 0.12;
+  gHot = vec3(1.0, 0.92, 0.88); gVif = vec3(1.0, 0.14, 0.1); gVif2 = vec3(0.85, 0.05, 0.2); gDeep = vec3(0.35, 0.0, 0.04);
+  float head = out3(uT / 0.1);
+  float k = 1.0 - smoothstep(0.35, 0.72, uT);
+  float w = 0.14 * mix(1.0, 0.5, uReduced) * (1.0 - 0.55 * smoothstep(0.1, 0.5, uT));
+  vec2 q = vec2(p.x - (noise(vec2(p.y * 6.0, uSeed)) - 0.5) * 0.12 * (1.0 - uReduced), p.y);
+  vec2 a = vec2(0.0, 3.1);
+  vec2 b = mix(a, vec2(0.0, -3.1), head);
+  if (head > 0.01) shine(strokeLens(q, a, b, w), w, k * 1.3);
+  float h2 = out3((uT - 0.05) / 0.12);
+  if (h2 > 0.01) shine(strokeLens(q - vec2(0.16, 0.0), a, mix(a, vec2(0.0, -2.6), h2), w * 0.35), w * 0.35, k * 0.8);
+  float hit = exp(-pow((uT - 0.12) / 0.08, 2.0));
+  shine(glintS(q, vec2(0.0, 0.2), 1.1, 0.05, 0.0), 0.05, hit);
+  float since = uT - 0.1;
   if (since > 0.0) {
-    for (int i = 0; i < 12; i++) {
+    for (int i = 0; i < 10; i++) {
       float fi = float(i);
       float side = mod(fi, 2.0) < 1.0 ? 1.0 : -1.0;
-      vec2 c = vec2(0.0, (hash(fi + 1.0) - 0.5) * 3.0);
-      vec2 dir = normalize(vec2(side, (hash(fi + 2.0) - 0.5) * 0.6));
-      float len = out3(since / 0.1) * (0.6 + 0.9 * hash(fi + 3.0));
-      vec2 n = seg(p, c + dir * len * 0.2, c + dir * len);
-      float w = 0.04 * sin(n.y * 3.14159) + 0.004;
-      paint(vec3(0.55, 0.02, 0.02), (1.0 - smoothstep(w * 0.4, w, n.x)) * (1.0 - smoothstep(0.1, 0.3, since)));
+      float y = (hash(fi + 1.0) - 0.5) * 2.8;
+      float len = out3(since / 0.12) * (0.5 + 0.9 * hash(fi + 3.0));
+      vec2 s0 = vec2(side * 0.06, y);
+      vec2 s1 = vec2(side * (0.06 + len), y + (hash(fi + 2.0) - 0.5) * 0.4);
+      shine(strokeBlade(q, s0, s1, 0.022), 0.022, k * (1.0 - smoothstep(0.1, 0.4, since)));
     }
   }
 }
