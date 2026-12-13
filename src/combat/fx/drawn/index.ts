@@ -6,12 +6,21 @@ import { BREAK_GUARD } from './breakGuard';
 import { playDrawnShape, warmDrawnShapes, type DrawnPlace, type DrawnShape } from './drawnFx';
 import { FLAME_COLUMN, FLAME_STREAM } from './flameWave';
 import { BIND_BANDS, CRUSH_WAVE, DRAGON_BREATH, HEAVY_BLOW, HEX_SIGIL, VENOM_FANGS, VOID_BOLT, VOID_END } from './enemyFx';
+import { HERO_CASTER_SHAPES } from './heroCasters';
+import { HERO_FRONTLINE_SHAPES } from './heroFrontline';
+import { HERO_SKIRMISH_SHAPES } from './heroSkirmish';
 import { PROVOKED, RAMPART_SHIELD } from './oathwall';
 import { AIM_LOCK, ARROW_FLIGHT, PIERCE_SHOT } from './preciseShot';
 
-export const DRAWN_SHAPES: ReadonlyMap<string, DrawnShape> = new Map(
-  [BREAK_GUARD, RAMPART_SHIELD, PROVOKED, FLAME_STREAM, FLAME_COLUMN, AIM_LOCK, ARROW_FLIGHT, PIERCE_SHOT, BOSS_SLAM, BOSS_BULWARK, ICE_LANCE, FROST_CRYSTALS, THROWN_DAGGER, BOSS_ROAR, BOSS_FORTIFY, BOSS_REGEN, STORM_BOLT, BOSS_SENTENCE, BROKEN_OATH, INK_JET, BREACH_GRIP, EXECUTION_CUT, QUAKE_RUN, QUAKE_BREAK, SKY_BANDS, RED_COLUMN, HEAVY_BLOW, CRUSH_WAVE, VOID_BOLT, VOID_END, HEX_SIGIL, VENOM_FANGS, BIND_BANDS, DRAGON_BREATH].map((shape) => [shape.id, shape]),
-);
+/** Every drawn shape, in groups: one line per group so that the chantiers that fill them do not meet in this file. */
+export const ALL_DRAWN_SHAPES: readonly DrawnShape[] = [
+  BREAK_GUARD, RAMPART_SHIELD, PROVOKED, FLAME_STREAM, FLAME_COLUMN, AIM_LOCK, ARROW_FLIGHT, PIERCE_SHOT, BOSS_SLAM, BOSS_BULWARK, ICE_LANCE, FROST_CRYSTALS, THROWN_DAGGER, BOSS_ROAR, BOSS_FORTIFY, BOSS_REGEN, STORM_BOLT, BOSS_SENTENCE, BROKEN_OATH, INK_JET, BREACH_GRIP, EXECUTION_CUT, QUAKE_RUN, QUAKE_BREAK, SKY_BANDS, RED_COLUMN, HEAVY_BLOW, CRUSH_WAVE, VOID_BOLT, VOID_END, HEX_SIGIL, VENOM_FANGS, BIND_BANDS, DRAGON_BREATH,
+  ...HERO_FRONTLINE_SHAPES,
+  ...HERO_CASTER_SHAPES,
+  ...HERO_SKIRMISH_SHAPES,
+];
+
+export const DRAWN_SHAPES: ReadonlyMap<string, DrawnShape> = new Map(ALL_DRAWN_SHAPES.map((shape) => [shape.id, shape]));
 
 export function warmDrawnFx(engine: FxEngine): void {
   warmDrawnShapes(engine, [...DRAWN_SHAPES.values()]);
