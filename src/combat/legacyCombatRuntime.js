@@ -26,6 +26,7 @@ import { getSkillPresentation } from './skillPresentation';
 import { describeSkillFacts } from '../game/skillFacts';
 import { getBasicAttackVfxPreset } from './vfx/VfxActionRegistry';
 import { ACTION_PRESENTATION_TIERS, getActionVisualTier, getActionPresentationTuning } from './combatVfxPresentation';
+import { choreographyOf, easeOf, strikerPath } from './signatureChoreography';
 import { UNIT_MOTION_PRESETS, beginUnitMotion, cancelUnitMotion, createCanonicalUnitMotionBaseline, isUnitMotionCurrent, onceAsync } from './unitMotion';
 import { resolveCombatFeel } from './combatFeel';
 import { CombatCameraFeedback, applyAdditiveCameraShake, shakeSampleToUvOffset } from './combatCameraFeedback';
@@ -1396,6 +1397,9 @@ async function playUnitHitReaction(u,opts={}){
     const flashColor=critical?'#fff3b0':'#ff6a5a';
     playPixelAnim(u,'hurt'); if(u.pixel)u.pixel.flash(critical?0.85:0.55);
     if(u.mat){ u.mat.color.set(flashColor); setTimeout(()=>{if(u.alive&&u.mat)u.mat.color.set('#ffffff');},reduced?90:(critical?180:140)); }
+    // a boss signature's choreography throws the one it struck up and back instead of the plain recoil (signatureChoreography.ts)
+    const launch=G._choreoLaunch&&G._choreoLaunch.target===u&&opts.source===G._choreoLaunch.source&&!reduced?G._choreoLaunch:null;
+    if(launch){ await playTargetLaunch(u,baseline,launch,()=>isUnitMotionCurrent(u,epoch)); return; }
     const away=opts.source?motionDirection(u,{source:opts.source,reaction:true},true):{x:0,z:0};
     const hitDist=(critical?0.15:(isBoss?0.07:0.12))*(reduced?0.65:1);
     const squashAmt=(critical?0.055:(isBoss?0.025:0.045))*(reduced?0.6:1);
@@ -1541,6 +1545,40 @@ async function playSpriteMotion(u,presetId,context={}){
       await Promise.all([shake,squash]); if(!current())return; await spriteRecoil(u,baseline,preset.hitBack||0.12); await impactIfCurrent();
     } else await impactIfCurrent();
   } finally { if(current()){ spriteReturnBaseline(u,baseline); playPixelAnim(u,'idle'); } }
+}
+
+// The choreography of a boss signature (src/combat/signatureChoreography.ts, pilot of 2026-12-13): presentation only. The striker's sprite follows the
+// authored path along the line to the one struck, the action's own impact fires when it reaches the blow, and both sprites are returned to their
+// baseline at the end; where the arena believes the units stand never changes. The reduced motion setting never plays it.
+async function playChoreography(u,target,choreo,context={}){
+  const impact=onceAsync(async()=>{ if(typeof context.onImpact==='function')await context.onImpact(); });
+  if(!u||!u.grp||!u.spr||!target||!target.grp){ await impact(); return; }
+  const baseline=motionBaseline(u); killSpriteMotion(u); const epoch=beginUnitMotion(u); u._motionPlaying=true;
+  const current=()=>isUnitMotionCurrent(u,epoch);
+  const dx=target.grp.position.x-baseline.group.x,dz=target.grp.position.z-baseline.group.z,dist=Math.hypot(dx,dz)||1,dir={x:dx/dist,z:dz/dist},lead=Math.max(0.4,context.lead||0.9);
+  const at=step=>({x:baseline.group.x+dir.x*step.along,y:baseline.group.y+step.y,z:baseline.group.z+dir.z*step.along});
+  G._choreoLaunch={source:u,target,dir,choreo};
+  for(const c of choreo.cues)void wait(Math.max(0,lead+c.t)).then(()=>{ if(!current())return; const who=c.on==='striker'?u:target; if(c.do==='glint')vfx('hit',who.grp.position.clone().add(new THREE.Vector3(0,1.1,0))); else screenShake(0.34,0.22); });
+  let impactDone=null;
+  try{
+    for(const step of strikerPath(choreo,dist,lead)){
+      if(step.pose)playPixelAnim(u,step.pose);
+      if(step.flip){ u.spr.scale.x=-baseline.spriteScale.x; if(u.outline&&baseline.outlineScale)u.outline.scale.x=-baseline.outlineScale.x; }
+      await tweenP(u.grp.position,at(step),step.duration,easeOf(step.ease)); if(!current())return;
+      if(step.impact)impactDone=impact();
+    }
+    if(impactDone)await impactDone;
+  } finally { G._choreoLaunch=null; if(current()){ spriteReturnBaseline(u,baseline); playPixelAnim(u,'idle'); } }
+}
+async function playTargetLaunch(u,baseline,launch,current){
+  const {dir,choreo}=launch,lean=-(dir.x<0?-1:1); let before=0;
+  for(const key of choreo.target){
+    if(!current())return;
+    const duration=key.t-before,easing=easeOf(key.ease); before=key.t;
+    const rz=baseline.spriteRotationZ+lean*(key.tilt||0);
+    if(u.outline)tween(u.outline.rotation,{z:(baseline.outlineRotationZ||0)+lean*(key.tilt||0)},duration,easing);
+    await Promise.all([tweenP(u.grp.position,{x:baseline.group.x+dir.x*key.off,y:baseline.group.y+key.y,z:baseline.group.z+dir.z*key.off},duration,easing),tweenP(u.spr.rotation,{z:rz},duration,easing)]);
+  }
 }
 
 function orientMult(att,tgt){ const ax=(att.size>1?bossCenterGX(att):att.gx)-tgt.gx, az=(att.size>1?bossCenterGZ(att):att.gz)-tgt.gz; const len=Math.hypot(ax,az)||1; const d=tgt.facing.dx*(ax/len)+tgt.facing.dz*(az/len); if(d>0.55)return{m:1.0,lab:'face'}; if(d<-0.55)return{m:1.3,lab:'DOS'}; return{m:1.15,lab:'flanc'}; }
@@ -1931,7 +1969,8 @@ function showSpeedLines(duration,color){
  * single-target ultimate ends on its target.
  */
 function cameraPunch(point,duration,hold=false){
-  if(!G.spotlight||G.spotlight.kind!=='spotlight'||REDUCED_GRAPHICS)return;
+  // a choreographed signature keeps its wide shot: the one struck is thrown up and a close-up would lose it
+  if(!G.spotlight||G.spotlight.kind!=='spotlight'||REDUCED_GRAPHICS||G._choreoLaunch)return;
   const actor=unitShotPoint(G.active)||{x:point.x,z:point.z};
   void cameraDirector.goTo(shotFor('impact',cameraDirector.baseShot,actor,{x:point.x,y:Math.max(0,point.y-1),z:point.z}),0.1,'impact')
     .then(()=>wait(Math.max(0.12,duration*0.3)))
@@ -1993,10 +2032,10 @@ async function attackAnim(u,spec,cx,cz,targets=[],actionContext={}){ const ctr=n
   // Ultimates and boss signatures: the FX charge plays first (the actor powers
   // up in its cast pose), then the strike motion lands on the recipe impact.
   const fxVisualContext=()=>{ const origin=actionContext.origin; return spec.key==='ar_explosive_retreat'&&origin?{targetPoint:new THREE.Vector3(wX(origin.gx),tileTop(origin.gx,origin.gz),wZ(origin.gz))}:{}; };
-  let preFx=null,preFxStart=0;
+  let preFx=null,preFxStart=0,choreo=null;
   if((isUltimate||isBossSignature)&&spec.key!=='ro_tumble'){
     preFx=playActionFx(spec,u,targets,cx,cz,fxVisualContext());
-    if(preFx&&preFx.cinematic){ preFxStart=performance.now(); playPixelAnim(u,'cast'); floatText(u,isUltimate?'ULTIME':'SIGNATURE',isUltimate?'#ffd86a':'#ffb36a',true); await wait(Math.max(0,preFx.impactTime-0.34)); }
+    if(preFx&&preFx.cinematic){ preFxStart=performance.now(); playPixelAnim(u,'cast'); floatText(u,isUltimate?'ULTIME':'SIGNATURE',isUltimate?'#ffd86a':'#ffb36a',true); choreo=!REDUCED_GRAPHICS&&targets[0]&&targets[0].alive?choreographyOf(spec.key):null; if(!choreo)await wait(Math.max(0,preFx.impactTime-0.34)); }
     else preFx=null;
   }
   const impact=async()=>{
@@ -2024,7 +2063,7 @@ async function attackAnim(u,spec,cx,cz,targets=[],actionContext={}){ const ctr=n
     await resolveImpact();
     const impactHold=Math.max(feel.impactHold,tuning.afterEffectDelay); if(impactHold>0)await wait(impactHold);
   };
-  await playSpriteMotion(u,preset,{cx,cz,spec,target:targets[0],...tuning,motionDurationScale:tuning.motionDurationScale*feel.motionDurationScale,motionIntensity:tuning.motionIntensity*feel.motionIntensity,onImpact:impact});
+  if(choreo)await playChoreography(u,targets[0],choreo,{lead:preFx.impactTime,onImpact:impact}); else await playSpriteMotion(u,preset,{cx,cz,spec,target:targets[0],...tuning,motionDurationScale:tuning.motionDurationScale*feel.motionDurationScale,motionIntensity:tuning.motionIntensity*feel.motionIntensity,onImpact:impact});
   await resolveImpact();
 }
 async function doMove(u,spec,cx,cz){ setFacing(u,cx,cz); const c=cellAt(cx,cz); const dest=new THREE.Vector3(wX(cx),c.topY,wZ(cz)); const head=dest.clone().add(new THREE.Vector3(0,0.9,0));
@@ -2478,7 +2517,7 @@ async function presentActionEnter(att,targets,spec,opts={}){
   stageTitleEl.querySelector('small').textContent=att.name+(etgt?'  \u2192  '+etgt.name:'');
   stageVigEl.classList.add('on'); stageTitleEl.classList.add('on'); dom.ui.classList.add('staging');
   // Reduced motion keeps the overview: the overlay and the dimmed light carry the spotlight, on the same beat.
-  await Promise.all([wait(feel.stageLeadIn||0.3),plan.moveCamera?cameraDirector.frame('spotlight',unitShotPoint(att),unitShotPoint(target),plan.enterSeconds):wait(plan.releaseSeconds)]);
+  await Promise.all([wait(feel.stageLeadIn||0.3),!REDUCED_GRAPHICS&&plan.moveCamera&&choreographyOf(spec.key)?cameraDirector.frame('action',unitShotPoint(att),unitShotPoint(target),plan.enterSeconds):plan.moveCamera?cameraDirector.frame('spotlight',unitShotPoint(att),unitShotPoint(target),plan.enterSeconds):wait(plan.releaseSeconds)]);
 }
 async function presentActionExit(){
   const active=G.spotlight; if(!active)return;
