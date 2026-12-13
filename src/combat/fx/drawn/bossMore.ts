@@ -339,11 +339,11 @@ void draw(vec2 p) {
 
 export const THROWN_DAGGER: DrawnShape = { id: 'dagger', width: 1.6, height: 1.6, duration: 0.85, mode: 'span', body: DAGGER };
 export const BOSS_ROAR: DrawnShape = { id: 'roar', width: 1.6, height: 3.4, duration: 0.9, mode: 'span', body: ROAR };
-export const BOSS_FORTIFY: DrawnShape = { id: 'fortify', width: 3.4, height: 5.6, duration: 1.2, mode: 'upright', lift: 2.4, body: FORTIFY };
+export const BOSS_FORTIFY: DrawnShape = { id: 'fortify', width: 3.4, height: 6.1, duration: 1.2, mode: 'upright', lift: 2.15, body: FORTIFY };
 export const BOSS_REGEN: DrawnShape = { id: 'regen', width: 3.4, height: 5.2, duration: 1.3, mode: 'upright', lift: 2.2, body: REGEN };
 export const STORM_BOLT: DrawnShape = { id: 'bolt', width: 3.2, height: 6.0, duration: 0.95, mode: 'upright', lift: 2.75, body: BOLT };
-export const BOSS_SENTENCE: DrawnShape = { id: 'sentence', width: 4.4, height: 5.2, duration: 1.05, mode: 'upright', lift: 2.3, body: SENTENCE };
+export const BOSS_SENTENCE: DrawnShape = { id: 'sentence', width: 4.4, height: 5.9, duration: 1.05, mode: 'upright', lift: 1.95, body: SENTENCE };
 export const INK_JET: DrawnShape = { id: 'inkjet', width: 1.6, height: 1.6, duration: 0.5, mode: 'span', body: INKJET };
 export const BROKEN_OATH: DrawnShape = { id: 'oath', width: 3.4, height: 3.4, duration: 0.8, mode: 'upright', lift: 0, body: OATH };
-export const BREACH_GRIP: DrawnShape = { id: 'grip', width: 3.0, height: 5.0, duration: 1.15, mode: 'upright', lift: 2.1, body: GRIP };
+export const BREACH_GRIP: DrawnShape = { id: 'grip', width: 3.0, height: 5.4, duration: 1.15, mode: 'upright', lift: 1.9, body: GRIP };
 export const EXECUTION_CUT: DrawnShape = { id: 'cut', width: 2.6, height: 6.6, duration: 0.8, mode: 'upright', lift: 0, body: CUT };

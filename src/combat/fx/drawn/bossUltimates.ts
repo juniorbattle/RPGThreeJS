@@ -59,7 +59,7 @@ void draw(vec2 p) {
   float spread = out3(ti / 0.16);
   float ck = (1.0 - smoothstep(0.45, 0.95, ti)) * 1.2;
   float cr = length(f) / (1.2 + 1.3 * spread);
-  glowL(vec3(0.08, 0.02, 0.16), (1.0 - smoothstep(0.5, 1.0, cr)) * 1.4 * (1.0 - smoothstep(0.55, 1.0, ti)), 0.9);
+  glowL(vec3(0.1, 0.03, 0.2), (1.0 - smoothstep(0.35, 1.0, cr)) * 0.85 * (1.0 - smoothstep(0.55, 1.0, ti)), 0.9);
   for (int i = 0; i < 5; i++) {
     float fi = float(i);
     float a = 0.5 + fi * 1.257;
@@ -146,6 +146,6 @@ void draw(vec2 p) {
 `;
 
 export const QUAKE_RUN: DrawnShape = { id: 'quake', width: 1.6, height: 3.0, duration: 1.0, mode: 'span', body: QUAKE };
-export const QUAKE_BREAK: DrawnShape = { id: 'quakeHit', width: 5, height: 4, duration: 1.0, mode: 'upright', lift: 1.4, body: QUAKE_HIT };
+export const QUAKE_BREAK: DrawnShape = { id: 'quakeHit', width: 6.4, height: 4.8, duration: 1.0, mode: 'upright', lift: 1.0, body: QUAKE_HIT };
 export const SKY_BANDS: DrawnShape = { id: 'redSky', width: 14, height: 7, duration: 1.5, mode: 'upright', lift: 0, body: RED_SKY };
-export const RED_COLUMN: DrawnShape = { id: 'bloodFall', width: 1.8, height: 4.6, duration: 0.65, mode: 'upright', lift: 2.0, body: BLOOD_FALL };
+export const RED_COLUMN: DrawnShape = { id: 'bloodFall', width: 3.4, height: 5.2, duration: 0.65, mode: 'upright', lift: 1.7, body: BLOOD_FALL };

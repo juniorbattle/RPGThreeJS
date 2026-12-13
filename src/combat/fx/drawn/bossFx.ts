@@ -201,7 +201,7 @@ void draw(vec2 p) {
 }
 `;
 
-export const BOSS_SLAM: DrawnShape = { id: 'slam', width: 7.4, height: 4.4, duration: 1.3, mode: 'upright', lift: 1.6, body: SLAM };
-export const BOSS_BULWARK: DrawnShape = { id: 'bulwark', width: 5.6, height: 4.6, duration: 1.3, mode: 'upright', lift: 1.9, body: BULWARK };
+export const BOSS_SLAM: DrawnShape = { id: 'slam', width: 9, height: 5.6, duration: 1.3, mode: 'upright', lift: 1.0, body: SLAM };
+export const BOSS_BULWARK: DrawnShape = { id: 'bulwark', width: 5.6, height: 5.4, duration: 1.3, mode: 'upright', lift: 1.5, body: BULWARK };
 export const ICE_LANCE: DrawnShape = { id: 'iceLance', width: 1.6, height: 1.6, duration: 0.72, mode: 'span', body: LANCE };
-export const FROST_CRYSTALS: DrawnShape = { id: 'frost', width: 3.4, height: 4.2, duration: 1.0, mode: 'upright', lift: 1.7, body: FROST };
+export const FROST_CRYSTALS: DrawnShape = { id: 'frost', width: 5, height: 4.9, duration: 1.0, mode: 'upright', lift: 1.35, body: FROST };

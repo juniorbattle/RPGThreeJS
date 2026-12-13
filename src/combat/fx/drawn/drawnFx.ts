@@ -75,7 +75,7 @@ void main() {
   p.x *= uDir;
   draw(p);
   vec2 border = min(vUv, 1.0 - vUv) * uSize;
-  gl_FragColor = vec4(col, cover) * smoothstep(0.0, 0.18, min(border.x, border.y));
+  gl_FragColor = vec4(col, cover) * smoothstep(0.0, 0.4, min(border.x, border.y));
 }
 `;
 

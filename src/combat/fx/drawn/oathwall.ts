@@ -75,5 +75,5 @@ void draw(vec2 p) {
 }
 `;
 
-export const RAMPART_SHIELD: DrawnShape = { id: 'rampart', width: 3.5, height: 3.8, duration: 1.25, mode: 'upright', lift: 1.55, body: RAMPART };
+export const RAMPART_SHIELD: DrawnShape = { id: 'rampart', width: 3.5, height: 4.35, duration: 1.25, mode: 'upright', lift: 1.275, body: RAMPART };
 export const PROVOKED: DrawnShape = { id: 'taunt', width: 2.4, height: 2.4, duration: 0.7, mode: 'upright', lift: 0.55, body: TAUNT };
