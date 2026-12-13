@@ -12,7 +12,7 @@ import { LIGHT } from './lightFx';
 /** A thrown dagger of light that bites and quivers. `main` 1 is the quick flight of the Flurry. */
 const DAGGER = /* glsl */ `${LIGHT}
 void draw(vec2 p) {
-  gHot = vec3(1.0); gVif = vec3(0.55, 0.72, 1.0); gVif2 = vec3(0.8, 0.9, 1.0); gDeep = vec3(0.08, 0.12, 0.4);
+  gHot = vec3(1.0, 0.98, 0.95); gVif = vec3(0.35, 0.6, 1.0); gVif2 = vec3(0.7, 0.85, 1.0); gDeep = vec3(0.05, 0.1, 0.5);
   float flight = mix(0.2, 0.12, uMain);
   float f = clamp((uT - 0.02) / flight, 0.0, 1.0);
   float arrived = step(1.0, f);
@@ -23,20 +23,26 @@ void draw(vec2 p) {
   float quiver = 0.14 * sin(since * 70.0) * exp(-since * 9.0) * arrived;
   float ang = mix(yoff / max(uLen, 0.5), tilt * 0.6 + quiver, arrived);
   vec2 q = vec2(p.x + uLen * 0.5, p.y);
+  vec2 dir = rotL(vec2(1.0, 0.0), ang);
   vec2 b = vec2(tip, yoff * clamp(tip / max(uLen, 0.5), 0.0, 1.0));
-  vec2 a = b - rotL(vec2(1.15, 0.0), ang);
+  vec2 a = b - dir * 1.3;
   float k = (1.0 - smoothstep(0.55, 0.8, uT)) * step(0.02, uT);
-  shine(strokeBlade(q, a, b, 0.1), 0.1, k * 1.3);
-  shine(strokeBlade(q, a - rotL(vec2(1.4, 0.0), ang) * (1.0 - arrived), b - rotL(vec2(0.4, 0.0), ang), 0.045), 0.045, k * 0.6 * (1.0 - arrived));
-  shine(strokeLens(q, b - rotL(vec2(0.95, 0.0), ang) + rotL(vec2(0.0, -0.16), ang), b - rotL(vec2(0.95, 0.0), ang) + rotL(vec2(0.0, 0.16), ang), 0.025), 0.025, k * arrived);
-  shine(strokeLens(q, b - rotL(vec2(0.95, 0.0), ang) + rotL(vec2(0.0, -0.26), ang), b - rotL(vec2(0.95, 0.0), ang) + rotL(vec2(0.0, 0.26), ang), 0.04), 0.04, k);
+  for (int i = 1; i < 4; i++) {
+    float fi = float(i);
+    shine(strokeBlade(q, a - dir * fi * 0.55, b - dir * fi * 0.55, 0.13 - 0.025 * fi), 0.13 - 0.025 * fi, k * (0.55 - 0.15 * fi) * (1.0 - arrived));
+  }
+  shine(strokeBlade(q, a, b, 0.16), 0.16, k * 1.35);
+  shine(strokeBlade(q, a + dir * 0.35, b - dir * 0.05, 0.06), 0.06, k * 1.4);
+  vec2 g0 = b - dir * 1.0;
+  shine(strokeLens(q, g0 + rotL(vec2(0.0, -0.3), ang), g0 + rotL(vec2(0.0, 0.3), ang), 0.05), 0.05, k * 1.2);
+  shine(glintS(q, a, 0.3, 0.025, 0.0), 0.025, k);
   if (arrived > 0.5) {
-    shine(glintS(q, b, 0.5, 0.03, 0.4), 0.03, exp(-pow(since / 0.06, 2.0)));
+    burstL(q, b, since, 1.0, 1.0);
     for (int i = 0; i < 5; i++) {
       float fi = float(i);
       float s = (hash(fi + uSeed) - 0.5) * 2.4;
       vec2 d = vec2(cos(s), sin(s));
-      shine(strokeBlade(q, b + d * 0.05, b + d * out3(since / 0.1) * (0.2 + 0.3 * hash(fi + 7.0)), 0.02), 0.02, 1.0 - smoothstep(0.08, 0.22, since));
+      shine(strokeBlade(q, b + d * 0.05, b + d * out3(since / 0.1) * (0.25 + 0.35 * hash(fi + 7.0)), 0.03), 0.03, 1.0 - smoothstep(0.08, 0.22, since));
     }
   }
 }

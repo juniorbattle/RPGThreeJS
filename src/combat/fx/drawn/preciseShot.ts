@@ -36,9 +36,9 @@ void draw(vec2 p) {
   wind();
   float k = 1.0 - smoothstep(0.08, 0.26, uT);
   if (k > 0.0) {
-    lance(p, 0.0, 2.2, 0.11, k);
-    lance(p, 0.2, 1.5, 0.06, k);
-    lance(p, -0.27, 1.2, 0.065, k);
+    lance(p, 0.0, 2.4, 0.17, k * 1.2);
+    lance(p, 0.2, 1.6, 0.09, k);
+    lance(p, -0.27, 1.3, 0.095, k);
     lance(p, 1.5708, 0.55, 0.05, k * 0.8);
     lance(p, -1.5708, 0.45, 0.045, k * 0.8);
   }
@@ -58,7 +58,8 @@ void draw(vec2 p) {
     }
   }
   float shaft = 1.0 - smoothstep(0.3, 0.55, uT);
-  shine(strokeBlade(p, vec2(-1.0, 0.03 * sin(uT * 80.0) * exp(-uT * 8.0)), vec2(0.1, 0.0), 0.03), 0.03, shaft);
+  shine(strokeBlade(p, vec2(-1.2, 0.03 * sin(uT * 80.0) * exp(-uT * 8.0)), vec2(0.1, 0.0), 0.055), 0.055, shaft * 1.3);
+  burstL(p, vec2(0.1, 0.0), uT, 1.25, 1.0);
   shine(glintS(p, vec2(0.05, 0.0), 0.8, 0.04, 0.0), 0.04, exp(-pow(uT / 0.07, 2.0)));
 }
 `;

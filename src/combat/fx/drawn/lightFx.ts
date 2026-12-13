@@ -110,7 +110,7 @@ void burstL(vec2 q, vec2 c, float t, float size, float k) {
   if (life <= 0.0) return;
   float grow = out3(t / 0.1);
   float r = length(q - c);
-  glowL(mix(gHot, gVif, 0.1), exp(-r * r / (size * size * 0.1)) * 1.7 * life, 0.55);
+  glowL(mix(gHot, gVif, 0.28), exp(-r * r / (size * size * 0.1)) * 1.7 * life, 0.55);
   for (int i = 0; i < 10; i++) {
     float fi = float(i);
     float a = fi * 0.6283 + 0.25 * hash(fi + 7.0) + 0.2;

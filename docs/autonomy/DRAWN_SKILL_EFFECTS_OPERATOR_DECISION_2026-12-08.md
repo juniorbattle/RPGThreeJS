@@ -49,6 +49,8 @@ The operator found the result good but some effects not yet well structured (Bos
 
 The operator found Quake and Apocalypse « pas mal » and asked for better. Compared with the other game's sheet, the strokes were thin and pale and the hit had no burst: the light strokes now have a thicker, more saturated body and a narrower hot core, a burst of light marks the contact of Slam, Quake and Break Guard, Quake's crack wanders, widens toward its victim and lights the floor, Apocalypse opens a vast rune circle in the sky from which the red lances fall, and the ice is bluer.
 
+The operator then listed the effects still weak, and Claude reworked them: Ice Lance (a wide faceted spear with barbs and a mist trail, Frost with eight crystals and a frozen floor patch), Slam (a dark scorched crater under the glowing cracks, readable on a bright floor), the daggers of Pin and Flurry (a heavy blade with afterimages and a burst where it lands), Rampart of the Oath (a plainer thicker shield with a stronger veil, two swords and a burst when it settles) and Precise Shot (thicker lances and a burst at contact).
+
 ## Open
 
 Boss Quake (`boss_quake`: a crack of violet light runs from the boss to its victim, rock teeth rise along it, then the victim's ground breaks) and Boss Apocalypse (`boss_apocalypse`: bands of red light in the sky, a red column on every other cell) are drawn too, at the operator's « Oui, dessine-les ». Every other skill keeps its recipe. The drawn skills await the operator's judgement in play. A one-off frame of 33 to 166 ms shows at the very first use of some shapes (not reproduced on the second use).

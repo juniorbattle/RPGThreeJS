@@ -58,6 +58,8 @@ void draw(vec2 p) {
   vec2 f = vec2(p.x, g * 2.4);
   float spread = out3(ti / 0.16);
   float ck = (1.0 - smoothstep(0.45, 0.95, ti)) * 1.2;
+  float cr = length(f) / (1.2 + 1.3 * spread);
+  glowL(vec3(0.08, 0.02, 0.16), (1.0 - smoothstep(0.5, 1.0, cr)) * 1.4 * (1.0 - smoothstep(0.55, 1.0, ti)), 0.9);
   for (int i = 0; i < 5; i++) {
     float fi = float(i);
     float a = 0.5 + fi * 1.257;
