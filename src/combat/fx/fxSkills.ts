@@ -386,18 +386,16 @@ const archer: Record<string, () => FxRecipe> = {
   ], { projectile: { at: 0.2, from: 'sourceChest', to: 'targetChest', element: 'wind', speed: 30, size: 0.01, arc: 0, streak: true, trail: false } }),
   // the bowstring sings, the wind fills the hawk's wings
   a_hawk_leap: () => skill('a_hawk_leap', 'wind', 0.1, 0.8, [
-    s(0, 'orbit', 'source', { count: 8, radius: 0.6, duration: 0.7, rise: 1.8, spin: 6 }, { element: 'wind' }),
-    s(0.05, 'glow', 'sourceChest', { size: 1.3, duration: 0.45 }, { element: 'wind' }),
+    // the hawk drops onto its landing, wings wide, and the floor answers with wind: drawn (drawn/heroSkirmish.ts)
+    s(0, 'drawn', 'sourceGround', { shape: 'hawkLeap' }),
   ]),
   // three arrows go up, the volley falls on every cell of the zone. A heavy skill (4 AP): a denser volley, every cell
   // kicks up dust and sparks, and the zone lights up on the blow (rank audit, OD-2026-11-13-F remark).
   a_arrow_rain: () => skill('a_arrow_rain', 'wind', 0.5, 1.25, [
-    s(0, 'glow', 'sourceChest', { size: 1.2, duration: 0.3 }, { element: 'wind' }),
-    ...[0, 0.06, 0.12].map((at, i) => s(at, 'streak', 'sourceChest', { width: 0.14, duration: 0.2, ox: (i - 1) * 0.4 }, { to: 'sourceSky', element: 'wind' })),
-    s(0.34, 'rain', 'targetGround', { count: 5, gap: 0.05, width: 0.12, stagger: 0.03, origin: 'point' }, { cells: true, element: 'wind' }),
-    s(0.48, 'burst', 'targetGround', { count: 12, speed: 2.4, up: 1.4, gravity: 6, size: 0.13, stagger: 0.03, origin: 'point', soft: true }, { cells: true, element: 'earth' }),
-    s(0.5, 'star', 'targetChest', { size: 1.3, duration: 0.22 }, { element: 'wind', each: true }),
-    s(0.5, 'burst', 'targetChest', { count: 14, speed: 3.2, size: 0.09 }, { element: 'wind', each: true }),
+    // three arrows climb out of the bow, seven fall slanted on every cell and stand in the floor, the bodies keep their share: drawn
+    s(0, 'drawn', 'sourceChest', { shape: 'rainUp' }),
+    s(0.28, 'drawn', 'targetGround', { shape: 'rainFall', stagger: 0.03, origin: 'point' }, { cells: true }),
+    s(0.5, 'drawn', 'targetChest', { shape: 'rainHit' }, { each: true }),
     lit(0.5, 'wind', 18, 0.5, 'point'),
     shake(0.5, 0.28, 0.24),
   ]),
@@ -427,28 +425,24 @@ const archer: Record<string, () => FxRecipe> = {
 const ninja: Record<string, () => FxRecipe> = {
   // two tiny cuts and a green drip that stays on the wound
   ni_venom_blade: () => skill('ni_venom_blade', 'poison', 0.1, 0.85, [
-    s(0, 'slash', 'targetChest', { size: 2, angle: -0.95, thickness: 0.5, duration: 0.14 }, { element: 'poison' }),
-    s(0.05, 'slash', 'targetChest', { size: 2, angle: 0.95, flip: true, thickness: 0.5, duration: 0.14 }, { element: 'poison' }),
-    s(0.1, 'star', 'targetChest', { size: 0.8, duration: 0.18 }, { element: 'poison' }),
-    s(0.12, 'burst', 'targetChest', { count: 16, speed: 1, up: 1.4, gravity: -0.5, size: 0.13, life: 0.85, soft: true }, { element: 'poison' }),
-    s(0.14, 'burst', 'targetChest', { count: 10, speed: 0.8, up: 0.3, gravity: 6, size: 0.08, life: 0.6 }, { element: 'poison' }),
+    // two crossing cuts, the dark wound, drops and bubbles of venom: drawn
+    s(0, 'drawn', 'targetChest', { shape: 'venomCut' }),
     shake(0.1, 0.12, 0.1),
   ]),
   // cut from behind, thin and dark, gone at once
   ni_shadow_step: () => skill('ni_shadow_step', 'shadow', 0.12, 0.65, [
-    s(0.02, 'slash', 'targetChest', { size: 3, angle: 1.1, thickness: 0.4, duration: 0.14 }, { element: 'shadow' }),
-    s(0.07, 'slash', 'targetChest', { size: 2.6, angle: -1, flip: true, thickness: 0.4, duration: 0.14 }, { element: 'blood' }),
-    s(0.12, 'star', 'targetChest', { size: 0.85, duration: 0.18 }, { element: 'blood' }),
+    // a long red line with a dark smear behind it, a second one against it, blood flung forward: drawn
+    s(0, 'drawn', 'targetChest', { shape: 'shadowCut' }),
     shake(0.12, 0.18, 0.1),
   ]),
   // a lobbed flask breaks, smoke fills the zone cell by cell and a screen covers the ninja: no venom in it
   ni_smoke_bomb: () => skill('ni_smoke_bomb', 'smoke', 0.3, 1.35, [
-    s(0, 'smoke', 'targetGround', { count: 10, spread: 0.5, size: 1, life: 1.3, stagger: 0.04, origin: 'point' }, { cells: true, afterHit: true }),
-    s(0, 'burst', 'point', { count: 12, speed: 2.4, up: 1.4, gravity: 5, size: 0.09 }, { element: 'steel', afterHit: true }),
-    s(0.12, 'dome', 'sourceGround', { radius: 1.05, duration: 0.8 }, { element: 'steel', afterHit: true }),
-    s(0.06, 'motes', 'target', { count: 12, radius: 0.6, sink: true }, { element: 'shadow', each: true, afterHit: true }),
+    // the flask spins over its arc, grey billows swell on every cell, the veil closes on the caster: drawn
+    s(0.02, 'drawn', 'sourceChest', { shape: 'smokeFlask', to: 'point' }),
+    s(0, 'drawn', 'targetGround', { shape: 'smokeCloud', stagger: 0.04, origin: 'point' }, { cells: true, afterHit: true }),
+    s(0.12, 'drawn', 'sourceGround', { shape: 'smokeVeil' }, { afterHit: true }),
     shake(0, 0.12, 0.14, { afterHit: true }),
-  ], { projectile: { at: 0.02, from: 'sourceChest', to: 'point', element: 'smoke', speed: 10, size: 0.4, arc: 1.2 } }),
+  ], { projectile: { at: 0.02, from: 'sourceChest', to: 'point', element: 'smoke', speed: 10, size: 0.01, arc: 0, streak: true, trail: false } }),
   // the world goes dark, six cuts nobody sees land, then one blinding thin line
   ni_silent_assassin: () => {
     const steps: Steps = [
@@ -475,19 +469,15 @@ const ninja: Record<string, () => FxRecipe> = {
 const rogue: Record<string, () => FxRecipe> = {
   // a single jab at the vital point: one small bright stab
   ro_sneak_attack: () => skill('ro_sneak_attack', 'steel', 0.06, 0.55, [
-    s(0, 'slash', 'targetChest', { size: 1.5, angle: -1.25, thickness: 0.45, duration: 0.12 }, { element: 'steel' }),
-    s(0.05, 'star', 'targetChest', { size: 0.95, duration: 0.2 }, { element: 'blood' }),
-    s(0.06, 'burst', 'targetChest', { count: 12, speed: 3.4, size: 0.08 }, { element: 'blood' }),
+    // the ring closes on the vital point, the needle goes in, the red comes out behind: drawn
+    s(0, 'drawn', 'targetChest', { shape: 'sneakJab' }),
     shake(0.06, 0.14, 0.1),
   ]),
   // a thrown trap: steel teeth snap shut on the target
   ro_jaw_trap: () => skill('ro_jaw_trap', 'steel', 0.24, 0.9, [
-    s(0, 'shot', 'sourceChest', { size: 0.32, duration: 0.16, arc: 1 }, { to: 'targetGround', element: 'steel' }),
-    s(0.16, 'slash', 'target', { size: 2.3, angle: 0, oy: 1, thickness: 0.9, duration: 0.12 }, { element: 'steel' }),
-    s(0.16, 'slash', 'target', { size: 2.3, angle: 3.14, oy: 0.1, thickness: 0.9, duration: 0.12 }, { element: 'steel' }),
-    s(0.24, 'star', 'targetChest', { size: 1.1, duration: 0.2 }, { element: 'steel' }),
-    s(0.24, 'shards', 'targetGround', { count: 8, radius: 0.5, height: 0.8, duration: 0.65 }, { element: 'steel' }),
-    s(0.25, 'burst', 'targetGround', { count: 12, speed: 2, up: 2.4, gravity: 8, size: 0.1 }, { element: 'earth' }),
+    // the trap spins over to the foot, the toothed jaws spring from both sides and shut: drawn
+    s(0, 'drawn', 'sourceChest', { shape: 'trapFlight', to: 'targetGround' }),
+    s(0.16, 'drawn', 'targetGround', { shape: 'trapJaws' }),
     shake(0.24, 0.22, 0.14),
   ]),
   // one hammering blow: the floor gives way in amber cracks and everything on the target shatters
@@ -513,33 +503,27 @@ const rogue: Record<string, () => FxRecipe> = {
 const gunner: Record<string, () => FxRecipe> = {
   // muzzle flash, a bright slug, a spark on the hit
   ar_calibrated_shot: () => skill('ar_calibrated_shot', 'fire', 0.02, 0.65, [
-    s(0, 'star', 'sourceChest', { size: 1, duration: 0.14 }, { element: 'fire' }),
-    s(0.02, 'smoke', 'sourceChest', { count: 7, spread: 0.2, size: 0.4, life: 0.7 }),
-    s(0, 'star', 'targetChest', { size: 0.95, duration: 0.2 }, { element: 'steel', afterHit: true }),
-    s(0, 'burst', 'targetChest', { count: 12, speed: 3.8, size: 0.08, gravity: 8 }, { element: 'fire', afterHit: true }),
+    // muzzle flare and a hot tracer, then a white bloom with embers on the target: drawn
+    s(0.02, 'drawn', 'sourceChest', { shape: 'calShot', to: 'targetChest' }),
+    s(0, 'drawn', 'targetChest', { shape: 'calImpact' }, { afterHit: true }),
     shake(0, 0.14, 0.1, { afterHit: true }),
-  ], { projectile: { at: 0.02, from: 'sourceChest', to: 'targetChest', element: 'fire', speed: 36, size: 0.42, arc: 0.03, streak: true } }),
+  ], { projectile: { at: 0.02, from: 'sourceChest', to: 'targetChest', element: 'fire', speed: 36, size: 0.01, arc: 0, streak: true, trail: false } }),
   // the charge left behind goes off on the empty cell
   ar_explosive_retreat: () => skill('ar_explosive_retreat', 'fire', 0.08, 1, [
-    s(0.06, 'orb', 'point', { radius: 1.25, duration: 0.42, oy: 0.7 }, { element: 'fire' }),
-    s(0.06, 'star', 'point', { size: 2, oy: 0.7 }, { element: 'fire' }),
-    s(0.06, 'ring', 'point', { radius: 2.4, duration: 0.42 }, { element: 'fire' }),
-    s(0.08, 'burst', 'point', { count: 30, speed: 4.4, up: 3.4, gravity: 9, size: 0.14, oy: 0.3 }, { element: 'earth' }),
-    s(0.1, 'smoke', 'point', { count: 16, spread: 0.7, size: 0.8, oy: 0.5 }),
-    s(0.1, 'decal', 'point', { radius: 1 }, { element: 'fire' }),
+    // a ball of fire, rays, a double shock ring, debris, dark smoke and a scorch on the empty cell: drawn
+    s(0.06, 'drawn', 'point', { shape: 'retreatBlast' }),
     lit(0.08, 'fire', 24, 0.55, 'point'),
     shake(0.08, 0.32, 0.24),
   ]),
   // a lobbed grenade, a dry blast, the fire spreads on the cells
   ar_incendiary_grenade: () => skill('ar_incendiary_grenade', 'fire', 0.02, 1.25, [
-    s(0, 'orb', 'point', { radius: 0.95, duration: 0.34, oy: 0.6 }, { element: 'fire', afterHit: true }),
-    s(0, 'star', 'point', { size: 1.5, oy: 0.6 }, { element: 'fire', afterHit: true }),
-    s(0.02, 'burst', 'point', { count: 18, speed: 3.4, up: 2.6, gravity: 9, size: 0.11, oy: 0.3 }, { element: 'fire', afterHit: true }),
-    s(0.06, 'flame', 'targetGround', { width: 1, height: 1.7, duration: 0.95, stagger: 0.08, origin: 'point' }, { cells: true, afterHit: true }),
-    s(0.1, 'smoke', 'point', { count: 12, spread: 0.9, oy: 0.4 }, { afterHit: true }),
+    // the shell spins over its arc, bursts on its point, and a carpet of low flames spreads on every cell: drawn
+    s(0.05, 'drawn', 'sourceChest', { shape: 'grenadeArc', to: 'point' }),
+    s(0, 'drawn', 'point', { shape: 'grenadePop' }, { afterHit: true }),
+    s(0.06, 'drawn', 'targetGround', { shape: 'grenadeBlaze', stagger: 0.08, origin: 'point' }, { cells: true, afterHit: true }),
     lit(0, 'fire', 20, 0.8, 'point', { afterHit: true }),
     shake(0, 0.24, 0.2, { afterHit: true }),
-  ], { projectile: { at: 0.05, from: 'sourceChest', to: 'point', element: 'fire', speed: 11, size: 0.42, arc: 1.5 } }),
+  ], { projectile: { at: 0.05, from: 'sourceChest', to: 'point', element: 'fire', speed: 11, size: 0.01, arc: 0, streak: true, trail: false } }),
   // three shots, three muzzle flashes, three shells falling apart from each other
   ar_artillery_barrage: () => {
     const steps: Steps = [
