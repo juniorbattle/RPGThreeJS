@@ -23,7 +23,16 @@ describe('drawn skill effects', () => {
     expect(shapesOf('boss_freeze')).toEqual(['iceLance', 'frost']);
     expect(shapesOf('boss_titan_slam')).toEqual(['slam']);
     expect(shapesOf('boss_inferno')).toEqual(['flameColumn']);
-    for (const id of ['w_break_guard', 'p_oathwall', 'n_flame_wave', 'a_precise_shot', 'boss_slam', 'boss_guard', 'boss_freeze', 'boss_titan_slam', 'boss_inferno']) {
+    expect(shapesOf('boss_pin')).toEqual(['dagger', 'dagger']);
+    expect(shapesOf('boss_roar')).toEqual(['roar']);
+    expect(shapesOf('boss_fortify')).toEqual(['fortify']);
+    expect(shapesOf('boss_regen')).toEqual(['regen']);
+    expect(shapesOf('boss_celestial_bolt')).toEqual(['bolt']);
+    expect(shapesOf('boss_sentence')).toEqual(['sentence']);
+    expect(shapesOf('boss_broken_oath')).toEqual(['inkjet', 'oath']);
+    expect(shapesOf('boss_breach_grip')).toEqual(['grip']);
+    expect(shapesOf('boss_execution')).toEqual(['cut']);
+    for (const id of ['w_break_guard', 'p_oathwall', 'n_flame_wave', 'a_precise_shot', 'boss_slam', 'boss_guard', 'boss_freeze', 'boss_titan_slam', 'boss_inferno', 'boss_pin', 'boss_roar', 'boss_fortify', 'boss_regen', 'boss_celestial_bolt', 'boss_sentence', 'boss_broken_oath', 'boss_breach_grip', 'boss_execution']) {
       for (const shape of shapesOf(id)) expect(DRAWN_SHAPES.has(String(shape)), `${id}: ${String(shape)}`).toBe(true);
     }
   });

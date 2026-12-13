@@ -1,5 +1,6 @@
 import type { FxEngine } from '../FxEngine';
 import { BOSS_BULWARK, BOSS_SLAM, FROST_CRYSTALS, ICE_LANCE } from './bossFx';
+import { BOSS_FORTIFY, BOSS_REGEN, BOSS_ROAR, BOSS_SENTENCE, BREACH_GRIP, BROKEN_OATH, INK_JET, EXECUTION_CUT, STORM_BOLT, THROWN_DAGGER } from './bossMore';
 import { BREAK_GUARD } from './breakGuard';
 import { playDrawnShape, warmDrawnShapes, type DrawnPlace, type DrawnShape } from './drawnFx';
 import { FLAME_COLUMN, FLAME_STREAM } from './flameWave';
@@ -7,7 +8,7 @@ import { PROVOKED, RAMPART_SHIELD } from './oathwall';
 import { AIM_LOCK, ARROW_FLIGHT, PIERCE_SHOT } from './preciseShot';
 
 export const DRAWN_SHAPES: ReadonlyMap<string, DrawnShape> = new Map(
-  [BREAK_GUARD, RAMPART_SHIELD, PROVOKED, FLAME_STREAM, FLAME_COLUMN, AIM_LOCK, ARROW_FLIGHT, PIERCE_SHOT, BOSS_SLAM, BOSS_BULWARK, ICE_LANCE, FROST_CRYSTALS].map((shape) => [shape.id, shape]),
+  [BREAK_GUARD, RAMPART_SHIELD, PROVOKED, FLAME_STREAM, FLAME_COLUMN, AIM_LOCK, ARROW_FLIGHT, PIERCE_SHOT, BOSS_SLAM, BOSS_BULWARK, ICE_LANCE, FROST_CRYSTALS, THROWN_DAGGER, BOSS_ROAR, BOSS_FORTIFY, BOSS_REGEN, STORM_BOLT, BOSS_SENTENCE, BROKEN_OATH, INK_JET, BREACH_GRIP, EXECUTION_CUT].map((shape) => [shape.id, shape]),
 );
 
 export function warmDrawnFx(engine: FxEngine): void {

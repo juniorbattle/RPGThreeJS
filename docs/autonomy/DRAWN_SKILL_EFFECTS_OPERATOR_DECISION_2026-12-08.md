@@ -41,9 +41,11 @@ Asked to go on (« continue ton job »), the same family took two more: Titan Sl
 
 The operator found the first pass too plain next to the heroes' effects (« ce n'est pas beau pour le moment »), so the three were redrawn the next day and judged against a real boss: stone teeth and painted dust, a ribbed cage of steel with bevelled plates, and a faceted lance with crystals that break across a slanted fracture.
 
+Told « GO », the rest of the boss family followed in one batch, in a new file (`bossMore.ts`): Pin and Flurry throw drawn daggers that bite and quiver; Roar sends three crescents of voice; Fortify raises red tongues with gold sparks; Regeneration winds vines and leaves up the boss; Celestial Bolt is one forked white bolt with a star and scorched floor; Sentence turns copper lines on the floor under a lance of amber light; Broken Oath throws a ribbon of ink and shatters bonds of light round the victim; Breach Grip winds black ink ribbons that fall as drops; Execution is one tall rift with blood needles. Sounds, shakes, slow motion and timings are untouched.
+
 ## Open
 
-Which skills are drawn next, if any. Every other skill keeps its recipe until the operator chooses. The four drawn skills await the operator's judgement in play.
+Boss Quake (`boss_quake`) and Boss Apocalypse (`boss_apocalypse`) keep their recipes until the operator chooses. Every other skill keeps its recipe too. The drawn skills await the operator's judgement in play. A one-off frame of 33 to 166 ms shows at the very first use of some shapes (not reproduced on the second use).
 
 ## Boundaries
 

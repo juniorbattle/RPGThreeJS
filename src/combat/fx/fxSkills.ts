@@ -728,7 +728,8 @@ const enemies: Record<string, () => FxRecipe> = {
   boss_roar: () => ultimate('boss_roar', 'blood', 0.62, 1.45, [
     s(0.1, 'speedLines', undefined, { duration: 0.6 }, { element: 'blood' }),
     shake(0.1, 0.22, 0.5),
-    ...[0.12, 0.3, 0.46].map((at, i) => s(at, 'ring', 'sourceChest', { radius: 1.8 + i * 0.7, duration: 0.3, ground: false, from: 0.2 }, { element: 'blood' })),
+    // three crescents of voice, drawn: they leave the mouth at 0.12, 0.3 and 0.46 s
+    s(0, 'drawn', 'sourceChest', { shape: 'roar', to: 'farChest' }),
     s(0.62, 'orb', 'targetChest', { radius: 0.75, duration: 0.34, implode: true, dark: true }, { element: 'blood', each: true }),
     s(0.62, 'punch', 'sourceChest', { duration: 0.42 }),
     s(0.62, 'flash', undefined, { opacity: 0.12 }, { element: 'blood' }),
@@ -744,14 +745,14 @@ const enemies: Record<string, () => FxRecipe> = {
   // living green drawn out of the ground into the wounds
   boss_regen: () => skill('boss_regen', 'nature', 0.4, 1.3, [
     s(0, 'converge', 'source', { count: 36, radius: 2.6, duration: 0.45, height: 0.5, size: 0.12 }, { element: 'nature' }),
-    s(0.32, 'orbit', 'source', { count: 14, radius: 0.9, duration: 0.9, rise: 2.4, spin: 3, soft: true }, { element: 'nature' }),
+    s(0, 'drawn', 'sourceGround', { shape: 'regen' }),
     s(0.4, 'glow', 'sourceChest', { size: 1.5, duration: 0.7 }, { element: 'nature' }),
     lit(0.4, 'nature', 14, 0.8, 'sourceChest'),
   ]),
   // red power climbing up the body, gold sparks round it
   boss_fortify: () => skill('boss_fortify', 'blood', 0.35, 1.2, [
     s(0, 'converge', 'source', { count: 30, radius: 2, duration: 0.36, height: 1.4 }, { element: 'gold' }),
-    s(0.25, 'pillar', 'source', { radius: 0.28, height: 5, duration: 0.6 }, { element: 'blood' }),
+    s(0, 'drawn', 'sourceGround', { shape: 'fortify' }),
     s(0.3, 'orbit', 'source', { count: 12, radius: 0.75, duration: 0.85, rise: 2, spin: 6 }, { element: 'gold' }),
     s(0.35, 'star', 'sourceChest', { size: 1.1, duration: 0.22 }, { element: 'blood' }),
     lit(0.35, 'blood', 14, 0.6, 'sourceChest'),
@@ -772,8 +773,8 @@ const enemies: Record<string, () => FxRecipe> = {
   // and the impact flashes and cracks the ground under the pinned foe, no longer the size of a light shot (rank audit).
   boss_pin: () => skill('boss_pin', 'steel', 0.3, 1.1, [
     s(0, 'star', 'sourceChest', { size: 1, duration: 0.18 }, { element: 'steel' }),
-    s(0.04, 'shot', 'sourceChest', { size: 1.1, duration: 0.22, arc: 0.1, streak: true, ox: -0.2 }, { to: 'targetChest', element: 'steel' }),
-    s(0.1, 'shot', 'sourceChest', { size: 1.1, duration: 0.22, arc: 0.1, streak: true, ox: 0.2 }, { to: 'targetChest', element: 'steel' }),
+    s(0.04, 'drawn', 'sourceChest', { shape: 'dagger', to: 'targetChest' }),
+    s(0.1, 'drawn', 'sourceChest', { shape: 'dagger', to: 'targetChest' }),
     s(0.28, 'shards', 'targetGround', { count: 6, radius: 0.45, height: 1.4, duration: 0.7 }, { element: 'steel' }),
     s(0.3, 'star', 'targetChest', { size: 1.6 }, { element: 'blood' }),
     s(0.31, 'burst', 'targetChest', { count: 18, speed: 3.6, size: 0.1 }, { element: 'blood' }),
@@ -788,7 +789,7 @@ const enemies: Record<string, () => FxRecipe> = {
     s(0, 'glow', 'sourceChest', { size: 1.3, duration: 0.36 }, { element: 'ice' }),
     s(0.05, 'orbit', 'targetSky', { count: 14, radius: 0.9, duration: 0.42, rise: 0.2, spin: 4, soft: true }, { element: 'smoke' }),
     s(0.3, 'star', 'targetSky', { size: 1.2, duration: 0.14 }, { element: 'lightning' }),
-    s(0.36, 'bolt', 'targetChest', { duration: 0.32, width: 0.11 }, { to: 'targetSky', element: 'lightning' }),
+    s(0.34, 'drawn', 'targetGround', { shape: 'bolt' }),
     s(0.42, 'star', 'targetChest', { size: 1.9 }, { element: 'lightning' }),
     s(0.42, 'flash', undefined, { opacity: 0.08 }, { element: 'lightning' }),
     s(0.43, 'burst', 'targetChest', { count: 24, speed: 4, gravity: 6, size: 0.1 }, { element: 'sky' }),
@@ -800,10 +801,8 @@ const enemies: Record<string, () => FxRecipe> = {
   // strikes from above and amber dust settles round the silenced foe.
   boss_sentence: () => skill('boss_sentence', 'fire', 0.42, 1.3, [
     s(0, 'glow', 'sourceChest', { size: 1.2, duration: 0.34 }, { element: 'gold' }),
-    s(0.02, 'circle', 'targetGround', { radius: 1, duration: 0.5, spin: 1.6 }, { element: 'gold' }),
+    s(0.02, 'drawn', 'targetGround', { shape: 'sentence' }),
     s(0.08, 'orbit', 'target', { count: 16, radius: 0.85, duration: 0.42, rise: 1.2, spin: 6, soft: true }, { element: 'earth' }),
-    s(0.34, 'streak', 'targetSky', { width: 0.45, duration: 0.1 }, { to: 'targetChest', element: 'gold' }),
-    s(0.4, 'pillar', 'targetGround', { radius: 0.32, height: 3.2, duration: 0.36 }, { element: 'gold' }),
     s(0.42, 'star', 'targetChest', { size: 2.1 }, { element: 'fire' }),
     s(0.43, 'burst', 'targetChest', { count: 22, speed: 3.6, gravity: 7, size: 0.1 }, { element: 'gold' }),
     s(0.46, 'motes', 'target', { count: 16, radius: 0.8, sink: true }, { element: 'earth' }),
@@ -814,12 +813,10 @@ const enemies: Record<string, () => FxRecipe> = {
   // shatter into white shards round it, then the ink closes on it and fades. Ink and cold white, never purple.
   boss_broken_oath: () => skill('boss_broken_oath', 'blood', 0.4, 1.3, [
     s(0, 'smoke', 'sourceChest', { count: 6, spread: 0.3, size: 0.5 }),
-    s(0.04, 'shot', 'sourceChest', { size: 1.1, duration: 0.34, arc: 0.3, streak: true }, { to: 'targetChest', element: 'smoke' }),
-    s(0.34, 'orbit', 'target', { count: 12, radius: 0.75, duration: 0.3, rise: 0.6, spin: 7 }, { element: 'ice' }),
+    s(0.04, 'drawn', 'sourceChest', { shape: 'inkjet', to: 'targetChest' }),
+    s(0.34, 'drawn', 'targetChest', { shape: 'oath' }),
     s(0.4, 'star', 'targetChest', { size: 2 }, { element: 'ice' }),
     s(0.41, 'burst', 'targetChest', { count: 30, speed: 4.2, gravity: 6, size: 0.11 }, { element: 'ice' }),
-    s(0.42, 'orb', 'targetChest', { radius: 1.25, duration: 0.5, implode: true, dark: true }, { element: 'smoke' }),
-    s(0.5, 'smoke', 'target', { count: 12, spread: 0.5, size: 0.75 }),
     lit(0.4, 'ice', 18, 0.5),
     shake(0.4, 0.3, 0.2),
   ]),
@@ -827,12 +824,10 @@ const enemies: Record<string, () => FxRecipe> = {
   // the breach's cold white, tighten, then dissolve into drops.
   boss_breach_grip: () => skill('boss_breach_grip', 'ice', 0.42, 1.35, [
     s(0, 'glow', 'sourceChest', { size: 1.2, duration: 0.3 }, { element: 'ice' }),
-    s(0.06, 'burst', 'targetGround', { count: 14, speed: 0.6, up: 2.4, gravity: -0.2, size: 0.14, life: 0.6, spread: 0.5, soft: true }, { element: 'smoke' }),
-    s(0.14, 'orbit', 'target', { count: 26, radius: 0.9, duration: 0.5, rise: 2, spin: -5, size: 0.14 }, { element: 'smoke' }),
+    s(0.06, 'drawn', 'targetGround', { shape: 'grip' }),
     s(0.2, 'orbit', 'target', { count: 14, radius: 0.95, duration: 0.45, rise: 1.8, spin: -5, size: 0.08 }, { element: 'ice' }),
     s(0.4, 'orb', 'targetChest', { radius: 1.1, duration: 0.45, implode: true, dark: true }, { element: 'smoke' }),
     s(0.42, 'star', 'targetChest', { size: 1.9 }, { element: 'ice' }),
-    s(0.43, 'shards', 'targetGround', { count: 10, radius: 0.65, height: 1.9, duration: 0.85 }, { element: 'smoke' }),
     s(0.6, 'motes', 'target', { count: 16, radius: 0.7, sink: true }, { element: 'smoke' }),
     lit(0.42, 'ice', 18, 0.5),
     shake(0.42, 0.3, 0.22),
@@ -841,7 +836,7 @@ const enemies: Record<string, () => FxRecipe> = {
   boss_execution: () => ultimate('boss_execution', 'blood', 0.9, 1.7, [
     s(0.05, 'converge', 'source', { count: 34, radius: 2.4, duration: 0.7, height: 2.4 }, { element: 'blood' }),
     s(0.5, 'flash', undefined, { opacity: 0.22, dark: true }),
-    s(0.78, 'slash', 'targetChest', { size: 6, angle: 0.02, thickness: 0.9, duration: 0.2 }, { element: 'blood' }),
+    s(0.78, 'drawn', 'targetChest', { shape: 'cut' }),
     s(0.9, 'star', 'targetChest', { size: 2.8, duration: 0.34 }, { element: 'blood' }),
     s(0.9, 'slowmo', undefined, { scale: 0.2, duration: 0.3 }),
     s(0.9, 'punch', 'targetChest', { duration: 0.46, hold: true }),
@@ -861,7 +856,7 @@ const enemies: Record<string, () => FxRecipe> = {
     for (let i = 0; i < 6; i++) {
       const at = 0.42 + i * 0.07;
       steps.push(
-        s(at, 'shot', 'sourceChest', { size: 0.8, duration: 0.14, arc: 0.1 * (i % 3 - 1), streak: true, oy: (i % 3 - 1) * 0.3 }, { to: 'targetChest', element: 'steel' }),
+        s(at, 'drawn', 'sourceChest', { shape: 'dagger', to: 'targetChest', main: 1 }),
         s(at + 0.14, 'star', 'targetChest', { size: 1.1, duration: 0.16, jitter: 0.5 }, { element: 'gold' }),
         shake(at + 0.14, 0.14, 0.06),
       );
