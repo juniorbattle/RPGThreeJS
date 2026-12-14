@@ -1,6 +1,6 @@
 # Séquences d'entrée de plateau — décision de l'opérateur (2026-12-14)
 
-Statut : `APPROVED DECISION` pour la forme, la portée, les textes de l'Ours et le verdict sur la maquette. `PENDING` pour l'amendement 1.25.0, qui n'est pas appliqué aux contrats : il attend la relecture indépendante, puis l'approbation de l'opérateur sur son texte final. Aucun contrat n'est modifié par cette décision.
+Statut : `APPROVED DECISION` pour la forme, la portée, les textes de l'Ours et le verdict sur la maquette. `APPROVED DECISION` aussi pour l'amendement 1.25.0 : relu deux fois par `contracts-guardian` (PASS), approuvé par l'opérateur (« Oui, applique-le ») et appliqué aux contrats par le commit `a2792a4c31e9a6ff9c64ee77dce3ac2c29aa7acb`, base immuable du set 1.25.0. Le jeu ne joue encore aucune séquence.
 
 ## OD-2026-12-14-A — Séquences d'entrée de plateau
 
@@ -18,8 +18,8 @@ Statut : `APPROVED DECISION` pour la forme, la portée, les textes de l'Ours et 
 **Livré** : la [proposition d'amendement](CHAPTER_SEQUENCES_AMENDMENT_PROPOSAL_2026-12-14.md), la maquette de l'Ours (`src/ui/living/chapterSequences.ts`, `src/campaign/plateaux/bear/bearEntrySequence.ts`, boutons « Entrée Ours · … » du labo QA), et le [patch de l'amendement 1.25.0](CHAPTER_SEQUENCES_AMENDMENT_1.25.0.patch) qui nomme les quatre séquences par identifiant.
 
 **Ce qui reste, dans l'ordre**
-1. Relecture indépendante du patch sur le diff réel (`contracts-guardian`), puis approbation du texte par l'opérateur.
-2. Commit d'amendement, puis un commit opérationnel qui consigne son SHA comme base immuable.
+1. ~~Relecture indépendante du patch, approbation et commit d'amendement~~ : fait (`a2792a4c`), SHA consigné comme base immuable.
+2. (Réservé.)
 3. Branchement de la séquence de l'Ours dans `GameApp.continueIntoNextPlateau`, avec manette, saut, anglais validé et mouvement réduit.
 4. Textes des trois autres séquences validés mot à mot, puis leurs tableaux.
 5. Parcours complet de la chronique en test et dans le navigateur.

@@ -1,6 +1,6 @@
 # Documentation authority
 
-The [game constitution](game/GAME_CONSTITUTION.md) and [locked production contracts](contracts/README.md) record the operator's approved target. Current set **1.24.0**, approved dedicated amendment **PRODUCTION-CONTRACTS-TABLEAU-EXTRAS-1** / [OD-2026-11-13-G](autonomy/TABLEAU_EXTRAS_OPERATOR_DECISION_2026-11-13.md), immutable baseline `133814bac45cc31c8eda7aa0fa1acb16a9ca7e35`. Earlier sets stay in force where later sets do not supersede them; the [contracts index](contracts/README.md) lists them. The POI V2 decision permanently retires the physical engine; the original lock remains historical.
+The [game constitution](game/GAME_CONSTITUTION.md) and [locked production contracts](contracts/README.md) record the operator's approved target. Current set **1.25.0**, approved dedicated amendment **PRODUCTION-CONTRACTS-CHAPTER-SEQUENCES-1** / [OD-2026-12-14-A](autonomy/CHAPTER_SEQUENCES_OPERATOR_DECISION_2026-12-14.md), immutable baseline `a2792a4c31e9a6ff9c64ee77dce3ac2c29aa7acb`. Earlier sets stay in force where later sets do not supersede them; the [contracts index](contracts/README.md) lists them. The POI V2 decision permanently retires the physical engine; the original lock remains historical.
 
 1. **Explicit operator decisions and locked contracts are the approved target.** Current source describes implementation and may still drift from that target.
 2. **Production source and runtime are executable evidence.** Verify current behavior against checked-out source and a production run.
