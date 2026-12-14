@@ -680,5 +680,11 @@
   ", vers {0}": ", toward {0}",
   "sur {0}": "on {0}",
   ", position actuelle": ", current position",
-  ", voyage rapide possible": ", fast travel available"
+  ", voyage rapide possible": ", fast travel available",
+  "Entrée Ours · honneur, Bois-Clair sauvé": "Bear entry · honour, Clearwood saved",
+  "Entrée Ours · honneur": "Bear entry · honour",
+  "Entrée Ours · force, coffres emportés": "Bear entry · force, chests carried off",
+  "Entrée Ours · force": "Bear entry · force",
+  "Séquences d’entrée de plateau (maquette)": "Plateau entry sequences (mock-up)",
+  "Entrée dans les Montagnes de la Résilience": "Entering the Mountains of Resilience"
 }

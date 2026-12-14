@@ -45,7 +45,7 @@ const HALL_LIGHT: FigureLight = {
   shadowFrom: { x: 836, y: 240 }, shadowReach: 0.34, shadowAlpha: 0.24,
 };
 
-function hallPainter(sheets: SheetBook, actors: readonly Walker[], seed: number): ShotPainter {
+export function hallPainter(sheets: SheetBook, actors: readonly Walker[], seed: number): ShotPainter {
   const fires = paintedFires(BRAZIERS, seed);
   const layer = new PropLayer();
   const cast = new FigureCast(HALL_LIGHT);

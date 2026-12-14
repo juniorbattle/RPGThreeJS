@@ -3,6 +3,7 @@ import { pixelFigure } from '../opening/openingLayer';
 import { cameraAt, OPENING_FRAME, type CameraKey, type ImageFrame, type ViewCamera } from '../opening/openingShots';
 import { resolveCharacterVisualProfile } from '../../render/CharacterVisualRegistry';
 import { prefersReducedMotion } from '../ReducedMotion';
+import { tr } from '../../i18n/i18n';
 import './living-tableau.css';
 
 /** One shot of a living tableau: an existing approved painted tableau, how long it holds and how the camera moves. */
@@ -16,6 +17,8 @@ export interface LivingShot {
   vanishing: { x: number; y: number };
   /** The painting's size in image pixels when it is not the Lion's 1672 × 941 (the post-demo tableaux are 1536 × 1024). */
   frame?: ImageFrame;
+  /** Words laid over the shot, each from its second (chapter-entry sequences, set 1.25.0 proposal). The living tableaux of dialogues have none. */
+  lines?: readonly { at: number; text: string }[];
 }
 
 /**
@@ -86,6 +89,7 @@ export class LivingTableauPlayer {
   private ratio = 1;
   private bar = 0;
   private missing = false;
+  private lineText = '';
   private leaving: HTMLElement | null = null;
   private leavingTimer = 0;
 
@@ -111,6 +115,7 @@ export class LivingTableauPlayer {
       <div class="living-tableau__veil is-down" data-veil></div>
       <div class="living-tableau__bar living-tableau__bar--top" aria-hidden="true"></div>
       <div class="living-tableau__bar living-tableau__bar--bottom" aria-hidden="true"></div>
+      ${script.shots.some(shot => shot.lines?.length) ? '<p class="living-tableau__line" data-line aria-live="polite"></p>' : ''}
       <button class="living-tableau__skip" type="button" data-skip>Passer</button>`;
     this.root.append(element);
     this.element = element;
@@ -210,6 +215,9 @@ export class LivingTableauPlayer {
     if (!next) { this.finish(this.index < 0 ? 'skipped' : 'played'); return; }
     this.index += 1;
     this.seconds = 0;
+    this.lineText = '';
+    const lineElement = element.querySelector<HTMLElement>('[data-line]');
+    if (lineElement) lineElement.textContent = '';
     element.dataset.shot = next.id;
     this.painter = script.painter(next.id, this.sheets);
     for (const [id, plate] of this.plates) plate.root.classList.toggle('is-visible', id === next.id);
@@ -236,9 +244,24 @@ export class LivingTableauPlayer {
     this.placePlate(shot, camera, progress);
     const last = this.script?.shots.at(-1) === shot;
     element.querySelector<HTMLElement>('[data-veil]')!.classList.toggle('is-down', !last && shot.seconds - this.seconds < CUT_SECONDS || this.seconds < 0.05);
+    this.paintLine(shot);
     if (!this.ctx) return;
     this.clearCanvas();
     this.painter?.({ ctx: this.ctx, width: this.width, height: this.height, seconds: this.seconds, dt, camera, reduced: this.reduced });
+  }
+
+  /** The words of the shot: each line from its second, all together and still under reduced motion. Never blocks the shot. */
+  private paintLine(shot: LivingShot): void {
+    const line = this.element?.querySelector<HTMLElement>('[data-line]');
+    if (!line || !shot.lines?.length) return;
+    const shown = this.reduced ? shot.lines : shot.lines.filter(entry => entry.at <= this.seconds);
+    const text = shown.map(entry => tr(entry.text)).join(' ');
+    if (text !== this.lineText) {
+      this.lineText = text;
+      line.textContent = text;
+      if (!this.reduced && text) line.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 650, easing: 'ease-out' });
+    }
+    line.classList.toggle('is-out', shot.seconds - this.seconds < CUT_SECONDS + 0.3);
   }
 
   private clearCanvas(): void {

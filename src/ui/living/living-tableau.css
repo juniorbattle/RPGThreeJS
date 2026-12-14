@@ -28,6 +28,24 @@
 .living-tableau__bar { position: absolute; left: 0; right: 0; height: var(--living-bar); background: #04050a; }
 .living-tableau__bar--top { top: 0; }
 .living-tableau__bar--bottom { bottom: 0; }
+.living-tableau__line {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: min(900px, calc(100% - 48px));
+  height: var(--living-bar);
+  margin: 0;
+  transform: translateX(-50%);
+  color: #efe5cf;
+  font: 400 clamp(16px, 1.45vw, 23px)/1.42 var(--ui-font-body, Inter, sans-serif);
+  text-align: center;
+  text-wrap: balance;
+  transition: opacity .4s ease;
+}
+.living-tableau__line.is-out { opacity: 0; }
 .living-tableau__skip {
   position: absolute;
   top: max(18px, env(safe-area-inset-top));

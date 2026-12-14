@@ -1,6 +1,6 @@
 # Séquence d'entrée de l'Ours : textes proposés
 
-**PROPOSED — rien n'est approuvé, rien n'est codé.** Lot 1 de la [proposition d'amendement](CHAPTER_SEQUENCES_AMENDMENT_PROPOSAL_2026-12-14.md). Chaque ligne ci-dessous est du canon : elle n'entre dans le jeu qu'une fois validée mot à mot par l'opérateur. Aucune ne contient de point-virgule (OD-2026-12-03-B). La séquence parle de « la compagnie » : le joueur reste le « vous » que l'on ne voit pas (OD-2026-11-14-B).
+**APPROVED word for word — 2026-12-14.** L'opérateur a répondu « Valider tel quel » à toutes les lignes ci-dessous et aux cinq points (retenus tels que recommandés : rappel de Bois-Clair gardé, « La route monte », plan 4 avec la réplique de Séraphine, « selon la loi du Lion », environ 25 s). La séquence est maquettée dans le labo QA (dev seulement) ; elle n'entre pas dans le jeu avant l'approbation du set 1.25.0. Texte d'origine : Lot 1 de la [proposition d'amendement](CHAPTER_SEQUENCES_AMENDMENT_PROPOSAL_2026-12-14.md). Chaque ligne ci-dessous est du canon : elle n'entre dans le jeu qu'une fois validée mot à mot par l'opérateur. Aucune ne contient de point-virgule (OD-2026-12-03-B). La séquence parle de « la compagnie » : le joueur reste le « vous » que l'on ne voit pas (OD-2026-11-14-B).
 
 ## Ce que la séquence peut dire, et d'où cela vient
 
