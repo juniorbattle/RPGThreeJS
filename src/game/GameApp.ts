@@ -1354,10 +1354,34 @@ export class GameApp {
     return words ? { terminal: words } : {};
   }
 
+  /**
+   * The chapter-entry sequence (set 1.25.0, OD-2026-12-14-A): a code-animated living tableau between the end panel of the
+   * plateau that closes and the first scene of the one that opens, framed by the black curtain. It reads one snapshot of
+   * the recorded facts and writes nothing; skip, Escape, a missing image or a failure all open the next scene as without it.
+   */
+  private async playChapterEntry(): Promise<void> {
+    try {
+      const { chapterEntryFor } = await import('../ui/living/chapterSequences');
+      const entry = chapterEntryFor(runPlateauId(this.state), this.state.flags);
+      if (!entry || this.disposed) return;
+      const covered = await sceneTransition.cover({ variant: 'fade' });
+      this.disposeJourney();
+      await this.presentLivingScript(entry.script, entry.followingDialogueId);
+      if (!covered || this.disposed) return;
+      // Closes under black again: the curtain of the opening may still be lifting.
+      for (let waited = 0; sceneTransition.isActive && waited < 2000; waited += 50) await new Promise((resolve) => window.setTimeout(resolve, 50));
+      await sceneTransition.cover({ variant: 'fade' });
+    } catch (error) {
+      console.warn('[Campaign] Chapter-entry sequence skipped.', error);
+    }
+  }
+
   /** Continues the campaign into the next plateau. Returns true when the same Journey boundary should be presented again. */
   private async continueIntoNextPlateau(): Promise<boolean> {
     if (!continueCampaign(this.state)) return true;
     this.saves.saveAuto(this.state);
+    // Set 1.25.0: the entry sequence of the plateau just entered plays here only, after the autosave and before its first scene.
+    await this.playChapterEntry();
     this.disposeJourney();
     // The final act opens on the Tournament (post-demo Lot 4).
     if (runPlateauId(this.state) === 'finale') { this.setMode('RESULT'); await this.enterCampaignPresentation(); return false; }

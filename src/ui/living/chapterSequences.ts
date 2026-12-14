@@ -1,5 +1,5 @@
 import { BEAR_PROVISIONAL_SCENES } from '../../campaign/plateaux/bear/bearPresentation';
-import { bearEntryLines, type BearEntryVariant } from '../../campaign/plateaux/bear/bearEntrySequence';
+import { bearEntryLines, bearEntryVariantOf, type BearEntryVariant } from '../../campaign/plateaux/bear/bearEntrySequence';
 import type { LivingScript, LivingShot } from './LivingTableauPlayer';
 import { hallPainter } from './lionJudgement';
 import { celestialGlow, driftingPuffs } from './livingAtmosphere';
@@ -35,8 +35,7 @@ const at = (lines: readonly string[], seconds: readonly number[]) => lines.map((
  * threshold and the title on the mountain path. A line shows from 0.4 s into each plan, so there is movement and words
  * before the black curtain has settled (OD-2026-11-14-A).
  */
-export function bearEntrySequence(variant: BearEntryVariant): LivingScript {
-  const words = bearEntryLines(variant);
+export function bearEntrySequence(variant: BearEntryVariant): LivingScript {  const words = bearEntryLines(variant);
   const shots: readonly LivingShot[] = [
     { id: 'entry_closing', image: LION_HALL, seconds: 6, from: { x: 836, y: 300, zoom: 1.36 }, to: { x: 836, y: 400, zoom: 1.16 }, vanishing: { x: 836, y: 560 }, lines: at(words.closing, [0.4, 3.2]) },
     { id: 'entry_changes', image: LION_HALL, seconds: 6.5, from: { x: 836, y: 650, zoom: 1.14 }, to: { x: 836, y: 580, zoom: 1.0 }, vanishing: { x: 836, y: 560 }, lines: at(words.changes, [0.4, 3.4]) },
@@ -56,4 +55,25 @@ export function bearEntrySequence(variant: BearEntryVariant): LivingScript {
         : momentPainter(MOUNTAIN_SCENE, sheets, [], [], 9111);
     },
   };
+}
+
+/** The chapter-entry sequence of a plateau and the scene it precedes (its mood and part), or null when none is registered. */
+export interface ChapterEntry {
+  readonly script: LivingScript;
+  /** The first scene of the plateau: the sequence takes its mood and music part, through the existing tables. */
+  readonly followingDialogueId: string;
+}
+
+/**
+ * Picks the sequence of the plateau the campaign enters, from one read-only snapshot of RunSystem's recorded facts
+ * (set 1.25.0). It returns null when the plateau has no sequence yet or when no fact selects a variant: nothing plays.
+ * Only the Bear's is built; the Dragon, the Scorpion and the final act follow once their words are approved.
+ */
+export function chapterEntryFor(plateauId: string, flags: Readonly<Record<string, boolean>>): ChapterEntry | null {
+  const snapshot = Object.freeze({ ...flags });
+  if (plateauId === 'bear') {
+    const variant = bearEntryVariantOf(snapshot);
+    return variant ? { script: bearEntrySequence(variant), followingDialogueId: 'bear_arrival' } : null;
+  }
+  return null;
 }

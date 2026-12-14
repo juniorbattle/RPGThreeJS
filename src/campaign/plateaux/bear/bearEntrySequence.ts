@@ -34,12 +34,14 @@ const BOIS_CLAIR: Readonly<Record<Exclude<BearEntryBoisClair, 'none'>, string>> 
 
 export const BEAR_ENTRY_TITLE = 'Les Montagnes de la Résilience.';
 
-/** The variant RunSystem's recorded facts name: the Lion's outcome and Borin's reading of Bois-Clair, in his order. */
-export function bearEntryVariantOf(flags: Readonly<Record<string, boolean>>): BearEntryVariant {
-  return {
-    lion: flags.serpentGeneralDefeated ? 'honour' : flags.lionTrialWon ? 'force' : 'honour',
-    boisClair: flags.missionSuccess ? 'saved' : flags.missionGreed ? 'greed' : 'none',
-  };
+/**
+ * The variant RunSystem's recorded facts name: the Lion's outcome and Borin's reading of Bois-Clair, in his order. When
+ * neither the Lion's honour nor its trial is recorded no fact selects a variant and nothing plays (set 1.25.0).
+ */
+export function bearEntryVariantOf(flags: Readonly<Record<string, boolean>>): BearEntryVariant | null {
+  const lion: BearEntryLionOutcome | null = flags.serpentGeneralDefeated ? 'honour' : flags.lionTrialWon ? 'force' : null;
+  if (!lion) return null;
+  return { lion, boisClair: flags.missionSuccess ? 'saved' : flags.missionGreed ? 'greed' : 'none' };
 }
 
 export function bearEntryLines(variant: BearEntryVariant): BearEntryLines {

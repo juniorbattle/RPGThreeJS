@@ -20,7 +20,7 @@ Statut : `APPROVED DECISION` pour la forme, la portée, les textes de l'Ours et 
 **Ce qui reste, dans l'ordre**
 1. ~~Relecture indépendante du patch, approbation et commit d'amendement~~ : fait (`a2792a4c`), SHA consigné comme base immuable.
 2. (Réservé.)
-3. Branchement de la séquence de l'Ours dans `GameApp.continueIntoNextPlateau`, avec manette, saut, anglais validé et mouvement réduit.
+3. ~~Branchement de la séquence de l'Ours dans `GameApp.continueIntoNextPlateau`~~ : fait le 2026-12-14 (`GameApp.playChapterEntry`, `chapterEntryFor`), après l'autosave, entre deux rideaux noirs, Passer, Échap et manette, mouvement réduit, aucun variant sans résultat du Lion. Vérifié dans le navigateur (honneur et force, normal et réduit, Échap, Passer, Entrée) et par tests. Reste : les lignes anglaises validées par l'opérateur (les miennes sont dans `src/i18n/en/bear.json`) et son jugement artistique.
 4. Textes des trois autres séquences validés mot à mot, puis leurs tableaux.
 5. Parcours complet de la chronique en test et dans le navigateur.
 

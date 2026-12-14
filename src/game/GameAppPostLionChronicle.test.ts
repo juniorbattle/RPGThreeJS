@@ -36,6 +36,7 @@ interface Owner {
   applyEffects(effects: NarrativeEffect[]): Promise<void>;
   playNarrativeDialogue(sequence: DialogueSequence, options: unknown): Promise<void>;
   playLivingTableau(...args: unknown[]): Promise<boolean>;
+  presentLivingScript(script: { id: string }, followingDialogueId: string): Promise<boolean>;
   playJourneyCinematic(...args: unknown[]): Promise<void>;
   playStandaloneCinematic(...args: unknown[]): Promise<void>;
   runRefugeServices(...args: unknown[]): Promise<void>;
@@ -51,6 +52,8 @@ interface Trace {
   fights: { chapter: string; id: string }[];
   terminals: { chapter: string; title?: string; caption?: string; continueLabel?: string }[];
   firstScenes: string[];
+  /** The chapter-entry sequences played (set 1.25.0): the scene each precedes and the plateau the autosave already held. */
+  entries: { chapter: string; id: string; before: string; savedChapter: string | undefined }[];
 }
 
 /** A real GameApp with only its drawing leaves replaced (see the file header). */
@@ -63,7 +66,7 @@ function mountChronicle(plan: ChroniclePlan, lionEnd: GameState): { app: GameApp
   document.body.append(root);
   const app = new GameApp(root, document.createElement('canvas'));
   const owner = app as unknown as Owner;
-  const trace: Trace = { dialogues: [], fights: [], terminals: [], firstScenes: [] };
+  const trace: Trace = { dialogues: [], fights: [], terminals: [], firstScenes: [], entries: [] };
   const chapter = () => runPlateauId(owner.state);
 
   owner.playNarrativeDialogue = async (sequence, options) => {
@@ -85,6 +88,11 @@ function mountChronicle(plan: ChroniclePlan, lionEnd: GameState): { app: GameApp
     }
   };
   vi.spyOn(owner, 'playLivingTableau').mockResolvedValue(false);
+  // The chapter-entry sequence draws nothing here; its start, its place and the autosave before it are recorded.
+  vi.spyOn(owner, 'presentLivingScript').mockImplementation(async (script, before) => {
+    trace.entries.push({ chapter: chapter(), id: script.id, before, savedChapter: (() => { const saved = new SaveRepository().loadLatest(); return saved ? runPlateauId(saved) : undefined; })() });
+    return true;
+  });
   vi.spyOn(owner, 'playJourneyCinematic').mockResolvedValue();
   vi.spyOn(owner, 'playStandaloneCinematic').mockResolvedValue();
   vi.spyOn(owner, 'runRefugeServices').mockResolvedValue();
@@ -153,6 +161,11 @@ describe('GameApp after the Lion, from "Continuer" to the end panel (OD-2026-11-
       expect(trace.terminals.slice(0, 4).map((panel) => panel.continueLabel))
         .toEqual(POST_LION_CHAPTERS.map((chapterId) => `Continuer : ${getPlateau(chapterId).label}`));
       expect(trace.terminals.at(-1)).toMatchObject({ title: expect.any(String), caption: expect.stringContaining('la Voie des Sceaux s’achève') });
+      // Set 1.25.0: the Bear's entry sequence played once, on the Lion's continuation only, after the autosave that holds the Bear.
+      expect(trace.entries).toHaveLength(1);
+      expect(trace.entries[0]).toMatchObject({ chapter: 'bear', before: 'bear_arrival' });
+      expect(trace.entries[0]!.id).toMatch(/^chapter_bear_entry_(honour|force)_(saved|greed|none)$/);
+      expect(trace.entries[0]!.savedChapter).toBe('bear');
       // Each plateau opens on its first POI's scene, played by GameApp right after "Continuer".
       for (const chapterId of ['bear', 'dragon', 'scorpion'] as const) {
         expect(trace.dialogues.find((entry) => entry.chapter === chapterId)?.id).toBe(driven.chapters[chapterId].lines[0]!.dialogueId);
