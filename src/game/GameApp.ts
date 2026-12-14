@@ -166,10 +166,16 @@ const POST_DEMO_QA_MOMENTS: readonly (readonly [string, string])[] = [
   ['finale_betrayal_moment', 'Trahison'], ['finale_respect_moment', 'Respect'], ['finale_fear_moment', 'Crainte'], ['finale_balance_moment', 'Équilibre'],
 ];
 
-/** The QA lab's buttons for the Bear's entry sequence mock-up (proposed set 1.25.0), by Lion outcome and Bois-Clair reading. */
-const CHAPTER_ENTRY_QA: readonly (readonly [string, string])[] = [
-  ['honour:saved', 'Entrée Ours · honneur, Bois-Clair sauvé'], ['honour:none', 'Entrée Ours · honneur'],
-  ['force:greed', 'Entrée Ours · force, coffres emportés'], ['force:none', 'Entrée Ours · force'],
+/** The QA lab's mock-ups of the chapter-entry sequences: a label, the plateau entered and the recorded facts that pick the variant. */
+const CHAPTER_ENTRY_QA: readonly (readonly [label: string, plateau: string, facts: readonly string[]])[] = [
+  ['Entrée Ours · honneur, Bois-Clair sauvé', 'bear', ['serpentGeneralDefeated', 'missionSuccess']], ['Entrée Ours · honneur', 'bear', ['serpentGeneralDefeated']],
+  ['Entrée Ours · force, coffres emportés', 'bear', ['lionTrialWon', 'missionGreed']], ['Entrée Ours · force', 'bear', ['lionTrialWon']],
+  ['Entrée Dragon · honneur, galeries rendues', 'dragon', ['bearMasterSpyDefeated', 'bearMinesRestored']], ['Entrée Dragon · force, filon gardé', 'dragon', ['bearTrialWon', 'bearMinesSeized']],
+  ['Entrée Dragon · force, galeries laissées au Corbeau', 'dragon', ['bearTrialWon', 'bearMinesAbandoned']],
+  ['Entrée Scorpion · honneur, Cristal rapporté', 'scorpion', ['dragonShadowShamanDefeated', 'dragonCrystalRecovered']], ['Entrée Scorpion · force, Cristal gardé', 'scorpion', ['dragonTrialWon', 'dragonCrystalKept']],
+  ['Entrée Scorpion · force, Cristal laissé au Loup', 'scorpion', ['dragonTrialWon', 'dragonWolfAlliance']],
+  ['Entrée acte final · honneur, codex rapporté', 'finale', ['scorpionShadowProphetDefeated', 'scorpionCodexDelivered']], ['Entrée acte final · force, codex gardé', 'finale', ['scorpionTrialWon', 'scorpionCodexKept']],
+  ['Entrée acte final · force, codex laissé au Phénix', 'finale', ['scorpionTrialWon', 'scorpionCodexProtected']],
 ];
 
 export class GameApp {
@@ -513,7 +519,7 @@ export class GameApp {
         <p class="qa-lab__lead">Mode QA isolé : aucun résultat, récompense, PV ou objet consommé n'est appliqué à la chronique.</p>
         <div class="qa-lab__header-actions" aria-label="Tableaux vivants"><button type="button" data-qa-living="bois_clair_arrival">Tableau vivant · Arrivée à Bois-Clair</button><button type="button" data-qa-living="bois_clair_saved">Bois-Clair sauvé</button><button type="button" data-qa-living="bois_clair_sacrificed">Bois-Clair sacrifié</button><button type="button" data-qa-living="lion_judgement">Jugement du Lion</button><button type="button" data-qa-living="alaric_audience_arrival">Audience d’Alaric</button><button type="button" data-qa-living="serpent_route_ending">Fin Serpent</button><button type="button" data-qa-living="lion_trial_route_ending">Fin de l’épreuve</button></div>
         <div class="qa-lab__header-actions" aria-label="Tableaux vivants de l’après-démo">${POST_DEMO_QA_MOMENTS.map(([id, label]) => `<button type="button" data-qa-living-postdemo="${id}">${label}</button>`).join('')}</div>
-        <div class="qa-lab__header-actions" aria-label="Séquences d’entrée de plateau (maquette)">${CHAPTER_ENTRY_QA.map(([key, label]) => `<button type="button" data-qa-chapter-entry="${key}">${label}</button>`).join('')}</div>
+        <div class="qa-lab__header-actions" aria-label="Séquences d’entrée de plateau (maquette)">${CHAPTER_ENTRY_QA.map(([label], index) => `<button type="button" data-qa-chapter-entry="${index}">${label}</button>`).join('')}</div>
         <div class="qa-lab__header-actions" aria-label="Après-démo"><button type="button" data-qa-postdemo="honour">Ours · depuis une fin du Lion par l’honneur</button><button type="button" data-qa-postdemo="force">Ours · depuis une fin du Lion par la force</button><button type="button" data-qa-postdemo="dragon-honour">Dragon · depuis une fin de l’Ours par l’honneur</button><button type="button" data-qa-postdemo="dragon-force">Dragon · depuis une fin de l’Ours par la force</button><button type="button" data-qa-postdemo="scorpion-honour">Scorpion · depuis une fin du Dragon par l’honneur</button><button type="button" data-qa-postdemo="scorpion-force">Scorpion · depuis une fin du Dragon par la force</button><button type="button" data-qa-postdemo="finale-honour">Acte final · depuis une fin du Scorpion par l’honneur</button><button type="button" data-qa-postdemo="finale-force">Acte final · depuis une fin du Scorpion par la force</button><button type="button" data-qa-postdemo="ending-respect">Fin · le Respect</button><button type="button" data-qa-postdemo="ending-fear">Fin · la Crainte</button><button type="button" data-qa-postdemo="ending-balance">Fin · l’Équilibre</button></div>
         ${message ? `<p class="qa-lab__result">${message}</p>` : ''}
         <div class="qa-lab__params">
@@ -594,13 +600,16 @@ export class GameApp {
         this.renderQaLab();
       });
     }));
-    // Dev-only mock-up of the chapter-entry sequences (proposed set 1.25.0): the Bear's, before its first scene.
+    // Dev-only review of the chapter-entry sequences (set 1.25.0), through the same selector the game uses.
     this.chrome.querySelectorAll<HTMLButtonElement>('[data-qa-chapter-entry]').forEach((button) => button.addEventListener('click', () => {
       if (!import.meta.env.DEV) return;
-      const [lion, boisClair] = (button.dataset.qaChapterEntry ?? '').split(':');
-      if ((lion !== 'honour' && lion !== 'force') || (boisClair !== 'saved' && boisClair !== 'greed' && boisClair !== 'none')) return;
+      const entry = CHAPTER_ENTRY_QA[Number(button.dataset.qaChapterEntry)];
+      if (!entry) return;
       const before = this.uiSounds.musicSnapshot().context;
-      void import('../ui/living/chapterSequences').then(({ bearEntrySequence }) => this.presentLivingScript(bearEntrySequence({ lion, boisClair }), 'bear_arrival')).then(() => {
+      void import('../ui/living/chapterSequences').then(({ chapterEntryFor }) => {
+        const found = chapterEntryFor(entry[1], Object.fromEntries(entry[2].map((fact) => [fact, true])));
+        return found ? this.presentLivingScript(found.script, found.followingDialogueId) : false;
+      }).then(() => {
         this.uiSounds.setMusicContext(before);
         this.renderQaLab();
       });

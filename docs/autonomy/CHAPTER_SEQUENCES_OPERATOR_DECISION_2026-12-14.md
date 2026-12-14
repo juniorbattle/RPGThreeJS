@@ -21,7 +21,7 @@ Statut : `APPROVED DECISION` pour la forme, la portée, les textes de l'Ours et 
 1. ~~Relecture indépendante du patch, approbation et commit d'amendement~~ : fait (`a2792a4c`), SHA consigné comme base immuable.
 2. (Réservé.)
 3. ~~Branchement de la séquence de l'Ours dans `GameApp.continueIntoNextPlateau`~~ : fait le 2026-12-14 (`GameApp.playChapterEntry`, `chapterEntryFor`), après l'autosave, entre deux rideaux noirs, Passer, Échap et manette, mouvement réduit, aucun variant sans résultat du Lion. Vérifié dans le navigateur (honneur et force, normal et réduit, Échap, Passer, Entrée) et par tests. Reste : les lignes anglaises validées par l'opérateur (les miennes sont dans `src/i18n/en/bear.json`) et son jugement artistique.
-4. Textes des trois autres séquences validés mot à mot, puis leurs tableaux.
+4. ~~Textes des trois autres séquences validés mot à mot, puis leurs tableaux~~ : textes approuvés le 2026-12-14 (« Valider tel quel »), tableaux du Dragon, du Scorpion et de l'acte final branchés le même jour (`postDemoEntrySequences.ts`, `chapterSequences.ts`), vérifiés dans le navigateur par le vrai parcours. Reste : son jugement artistique et les lignes anglaises (miennes).
 5. Parcours complet de la chronique en test et dans le navigateur.
 
 **Ce qui ne change pas** : zéro vidéo active, aucune image ou vidéo générée, l'ouverture de 55 s, les sauvegardes V6, la vérité du jeu au RunSystem, la règle des visages couverts.

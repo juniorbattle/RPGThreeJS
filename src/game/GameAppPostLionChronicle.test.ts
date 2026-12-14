@@ -161,11 +161,13 @@ describe('GameApp after the Lion, from "Continuer" to the end panel (OD-2026-11-
       expect(trace.terminals.slice(0, 4).map((panel) => panel.continueLabel))
         .toEqual(POST_LION_CHAPTERS.map((chapterId) => `Continuer : ${getPlateau(chapterId).label}`));
       expect(trace.terminals.at(-1)).toMatchObject({ title: expect.any(String), caption: expect.stringContaining('la Voie des Sceaux s’achève') });
-      // Set 1.25.0: the Bear's entry sequence played once, on the Lion's continuation only, after the autosave that holds the Bear.
-      expect(trace.entries).toHaveLength(1);
-      expect(trace.entries[0]).toMatchObject({ chapter: 'bear', before: 'bear_arrival' });
-      expect(trace.entries[0]!.id).toMatch(/^chapter_bear_entry_(honour|force)_(saved|greed|none)$/);
-      expect(trace.entries[0]!.savedChapter).toBe('bear');
+      // Set 1.25.0: each entry sequence played once, on its plateau's continuation only, after the autosave that holds the plateau.
+      expect(trace.entries.map((entry) => entry.chapter)).toEqual(['bear', 'dragon', 'scorpion', 'finale']);
+      expect(trace.entries.map((entry) => entry.before)).toEqual(['bear_arrival', 'dragon_arrival', 'scorpion_arrival', 'finale_arrival']);
+      trace.entries.forEach((entry) => {
+        expect(entry.id).toMatch(new RegExp(`^chapter_${entry.chapter}_entry_(honour|force)(_pact)?_(A|B|C|none|saved|greed)$`));
+        expect(entry.savedChapter).toBe(entry.chapter);
+      });
       // Each plateau opens on its first POI's scene, played by GameApp right after "Continuer".
       for (const chapterId of ['bear', 'dragon', 'scorpion'] as const) {
         expect(trace.dialogues.find((entry) => entry.chapter === chapterId)?.id).toBe(driven.chapters[chapterId].lines[0]!.dialogueId);

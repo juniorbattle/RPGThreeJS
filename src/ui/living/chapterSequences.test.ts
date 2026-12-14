@@ -1,11 +1,12 @@
 // @vitest-environment happy-dom
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   BEAR_ENTRY_TITLE, bearEntryLines, bearEntryVariantOf, type BearEntryBoisClair, type BearEntryLionOutcome,
 } from '../../campaign/plateaux/bear/bearEntrySequence';
 import { LivingTableauPlayer } from './LivingTableauPlayer';
-import { bearEntrySequence, chapterEntryFor } from './chapterSequences';
+import { bearEntrySequence, chapterEntryFor, postDemoEntrySequence } from './chapterSequences';
+import { entryLines, entrySpecOf, entryVariantOf, type EntryPlateau, type EntryVariant } from '../../campaign/plateaux/postDemoEntrySequences';
 
 class TestImage {
   onload: (() => void) | null = null;
@@ -132,10 +133,17 @@ describe('chapter entry selection (set 1.25.0)', () => {
     expect(chapterEntryFor('bear', { lionTrialWon: true, missionGreed: true })?.script.id).toBe('chapter_bear_entry_force_greed');
   });
 
-  it('plays none when no fact selects a variant, and none for a plateau without a built sequence', () => {
+  it('plays none when no fact selects a variant, and none for the Lion, which opens no sequence', () => {
     expect(chapterEntryFor('bear', {})).toBeNull();
     expect(chapterEntryFor('lion', { serpentGeneralDefeated: true })).toBeNull();
+    // The Bear's facts do not select the Dragon's entry before the Bear's outcome is recorded.
     for (const plateau of ['dragon', 'scorpion', 'finale']) expect(chapterEntryFor(plateau, { serpentGeneralDefeated: true, bearMinesAbandoned: true })).toBeNull();
+  });
+
+  it('names the three later entries and the first scene each precedes', () => {
+    expect(chapterEntryFor('dragon', { bearMasterSpyDefeated: true, bearMinesRestored: true })).toMatchObject({ followingDialogueId: 'dragon_arrival', script: { id: 'chapter_dragon_entry_honour_A' } });
+    expect(chapterEntryFor('scorpion', { dragonTrialWon: true, dragonWolfAlliance: true })).toMatchObject({ followingDialogueId: 'scorpion_arrival', script: { id: 'chapter_scorpion_entry_force_pact_C' } });
+    expect(chapterEntryFor('finale', { scorpionTrialWon: true })).toMatchObject({ followingDialogueId: 'finale_arrival', script: { id: 'chapter_finale_entry_force_none' } });
   });
 });
 
@@ -222,5 +230,99 @@ describe('living tableau player surfaces for a chapter entry', () => {
     await player.ready;
     player.start();
     expect(await done).toBe('missing');
+  });
+});
+
+const PLATEAUX: readonly EntryPlateau[] = ['dragon', 'scorpion', 'finale'];
+const FACTS: Readonly<Record<EntryPlateau, { honour: string; force: string; pact: string; reminders: readonly string[] }>> = {
+  dragon: { honour: 'bearMasterSpyDefeated', force: 'bearTrialWon', pact: 'bearMinesAbandoned', reminders: ['bearMinesRestored', 'bearMinesSeized', 'bearMinesAbandoned'] },
+  scorpion: { honour: 'dragonShadowShamanDefeated', force: 'dragonTrialWon', pact: 'dragonWolfAlliance', reminders: ['dragonCrystalRecovered', 'dragonCrystalKept', 'dragonWolfAlliance'] },
+  finale: { honour: 'scorpionShadowProphetDefeated', force: 'scorpionTrialWon', pact: 'scorpionCodexProtected', reminders: ['scorpionCodexDelivered', 'scorpionCodexKept', 'scorpionCodexProtected'] },
+};
+const ENTRY_VARIANTS: readonly EntryVariant[] = PLATEAUX.flatMap((plateau) => [
+  ...(['A', 'B', 'C', null] as const).map((reminder) => ({ plateau, outcome: 'honour' as const, pact: false, reminder })),
+  ...(['A', 'B', 'C', null] as const).map((reminder) => ({ plateau, outcome: 'force' as const, pact: false, reminder })),
+  { plateau, outcome: 'force' as const, pact: true, reminder: 'C' as const },
+]);
+
+describe('Dragon, Scorpion and final act entry words (approved word for word on 2026-12-14)', () => {
+  it('says the Seal and the outcome first, then the relations, the road, the threshold and the title', () => {
+    const dragon = entryLines({ plateau: 'dragon', outcome: 'honour', pact: false, reminder: 'A' });
+    expect(dragon.closing).toEqual(['Le Sceau de l’Ours est obtenu.', 'Borin a scellé l’alliance de l’Ours avec la compagnie, et le Maître Espion du Corbeau est tombé.']);
+    expect(dragon.changes).toEqual(['Le Clan de l’Ours est son allié. Le Corbeau est son ennemi.', 'Dans les mines sacrées, les galeries ont été rendues à l’Ours.']);
+    expect([dragon.road, dragon.threshold, dragon.title]).toEqual([['La route monte vers les Pics Célestes.'], ['Le Clan du Dragon garde ici des savoirs anciens.'], ['Les Pics Célestes']]);
+    const scorpion = entryLines({ plateau: 'scorpion', outcome: 'force', pact: true, reminder: 'C' });
+    expect(scorpion.closing[1]).toBe('Le Sceau a été pris par l’épreuve, et les Pics l’ont vu.');
+    expect(scorpion.changes).toEqual(['Le Clan du Dragon est son ennemi. Le Loup est son allié.', 'Sur les Pics, le Cristal d’Écho a été laissé au Loup.']);
+    expect(scorpion.road).toEqual(['La route mène aux Déserts Arides.']);
+    const finale = entryLines({ plateau: 'finale', outcome: 'force', pact: false, reminder: 'B' });
+    expect(finale.closing[1]).toBe('Le Sceau a été pris par l’épreuve, et les érudits du Scorpion l’ont consigné.');
+    expect(finale.changes).toEqual(['Le Clan du Scorpion est son ennemi. Le Phénix l’est aussi.', 'Au temple du Phénix, le codex a été gardé par la compagnie.']);
+    expect([finale.road, finale.threshold, finale.title]).toEqual([['La route du Tournoi des Grands est ouverte.'], ['Chaque clan croisé se souviendra de la manière dont elle a été gagnée.'], ['L’acte final']]);
+  });
+
+  it('shows the pact’s own relation under the force outcome, never a rival that is no longer an enemy', () => {
+    for (const plateau of PLATEAUX) {
+      const pact = entryLines({ plateau, outcome: 'force', pact: true, reminder: 'C' }).changes[0]!;
+      const plain = entryLines({ plateau, outcome: 'force', pact: false, reminder: 'A' }).changes[0]!;
+      expect(pact).toMatch(/est son allié\.$/);
+      expect(plain).toMatch(/l’est aussi\.$/);
+    }
+  });
+
+  it('carries no semicolon, and no word of the first scenes, the arena, the Seals count or the ending', () => {
+    for (const variant of ENTRY_VARIANTS) {
+      const text = Object.values(entryLines(variant)).flat().join(' ');
+      expect(text).not.toContain(';');
+      for (const word of ['Deux Sceaux', 'Trois Sceaux', 'Quatre Sceaux', 'Arène', 'requête', 'mandat', 'brèche', 'Maelor', 'trahison']) expect(text, word).not.toContain(word);
+    }
+  });
+
+  it('has an English text for every line of every variant', () => {
+    const catalog: Record<string, string> = Object.assign({}, ...readdirSync('src/i18n/en').filter(file => file.endsWith('.json')).map(file => JSON.parse(readFileSync(`src/i18n/en/${file}`, 'utf8'))));
+    const bear = (['honour', 'force'] as const).flatMap((lion) => (['saved', 'greed', 'none'] as const).map((boisClair) => Object.values(bearEntryLines({ lion, boisClair })).flat()));
+    for (const line of [...bear.flat(), ...ENTRY_VARIANTS.flatMap((variant) => Object.values(entryLines(variant)).flat())]) {
+      expect(catalog[line], line).toBeTruthy();
+      expect(catalog[line], line).not.toBe(line);
+    }
+  });
+});
+
+describe('Dragon, Scorpion and final act variants read RunSystem’s recorded facts', () => {
+  it.each(PLATEAUX)('%s: names honour or force from the plateau just closed, and nothing without them', (plateau) => {
+    const facts = FACTS[plateau];
+    expect(entryVariantOf(plateau, {})).toBeNull();
+    expect(entryVariantOf(plateau, { [facts.reminders[0]!]: true })).toBeNull();
+    expect(entryVariantOf(plateau, { [facts.honour]: true, [facts.reminders[0]!]: true })).toEqual({ plateau, outcome: 'honour', pact: false, reminder: 'A' });
+    expect(entryVariantOf(plateau, { [facts.force]: true, [facts.reminders[1]!]: true })).toEqual({ plateau, outcome: 'force', pact: false, reminder: 'B' });
+    expect(entryVariantOf(plateau, { [facts.force]: true, [facts.pact]: true, [facts.reminders[2]!]: true })).toEqual({ plateau, outcome: 'force', pact: true, reminder: 'C' });
+    expect(entryVariantOf(plateau, { [facts.force]: true })).toEqual({ plateau, outcome: 'force', pact: false, reminder: null });
+    expect(entrySpecOf(plateau).title).toBeTruthy();
+  });
+});
+
+describe('Dragon, Scorpion and final act entry scripts', () => {
+  it.each(ENTRY_VARIANTS)('runs about 26 seconds over five plans, each with words before half a second ($plateau $outcome $reminder)', (variant) => {
+    const script = postDemoEntrySequence(variant);
+    expect(script.shots).toHaveLength(5);
+    const total = script.shots.reduce((sum, shot) => sum + shot.seconds, 0);
+    expect(total).toBeGreaterThanOrEqual(24);
+    expect(total).toBeLessThanOrEqual(30);
+    for (const shot of script.shots) {
+      expect(shot.lines?.length, shot.id).toBeGreaterThan(0);
+      expect(shot.lines![0]!.at, shot.id).toBeLessThanOrEqual(0.5);
+      for (const line of shot.lines!) expect(line.at, line.text).toBeLessThan(shot.seconds - 2);
+    }
+    expect(script.sheets).toEqual([]);
+    expect(script.portraits).toEqual([]);
+    for (const shot of script.shots) expect(typeof script.painter(shot.id, new Map())).toBe('function');
+  });
+
+  it('uses only paintings that already exist, those of the plateau that closes then of the one that opens', () => {
+    const images = (plateau: EntryPlateau) => [...new Set(postDemoEntrySequence({ plateau, outcome: 'honour', pact: false, reminder: null }).shots.map(shot => shot.image))];
+    for (const plateau of PLATEAUX) for (const image of images(plateau)) expect(existsSync(`public${image}`), image).toBe(true);
+    expect(images('dragon')).toEqual(['/assets/generated/post-demo/bear/scenes/bear_epilogue.webp', '/assets/generated/post-demo/dragon/scenes/dragon_arrival.webp']);
+    expect(images('scorpion')).toEqual(['/assets/generated/post-demo/dragon/scenes/dragon_epilogue.webp', '/assets/generated/post-demo/scorpion/scenes/scorpion_arrival.webp']);
+    expect(images('finale')).toEqual(['/assets/generated/post-demo/scorpion/scenes/scorpion_epilogue.webp', '/assets/generated/post-demo/finale/scenes/finale_arrival.webp']);
   });
 });
