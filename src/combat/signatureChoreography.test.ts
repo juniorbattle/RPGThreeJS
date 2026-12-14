@@ -3,18 +3,23 @@ import { CHOREOGRAPHIES, choreographyOf, easeOf, strikerPath } from './signature
 import { getSkillPresentation } from './skillPresentation';
 import { skillFxRecipe } from './fx/fxSkills';
 
-/** the seconds before the blow lands, from the skill's own recipe: the choreography's pre path is stretched to it */
-const leadOf = (id: string): number => skillFxRecipe(id)!.impactAt;
+/** the seconds before the blow lands, from the skill's own recipe: the choreography's pre path is stretched to it. The Meteor's recipe lands at 0.02 s
+ * because its timing rides on an invisible shot: the rock really lands about 1.53 s after the cast starts (measured in the arena). */
+const MEASURED_LEAD: Record<string, number> = { n_dark_meteor: 1.53 };
+const leadOf = (id: string): number => MEASURED_LEAD[id] ?? skillFxRecipe(id)!.impactAt;
 
-describe('boss signature choreographies', () => {
+describe('boss signature and hero Ultimate choreographies', () => {
   const all = Object.values(CHOREOGRAPHIES);
 
-  it('belong to a boss signature, one each', () => {
+  it('belong to a boss signature or a hero Ultimate, one each, and every one of the twelve Ultimates and eight signatures has its own', () => {
     expect(all.length).toBeGreaterThan(0);
     for (const choreo of all) {
       expect(choreographyOf(choreo.id)).toBe(choreo);
-      expect(getSkillPresentation({ key: choreo.id })?.visualTier, choreo.id).toBe(6);
+      const presentation = getSkillPresentation({ key: choreo.id });
+      expect(presentation?.visualTier === 6 || presentation?.ultimate === true, choreo.id).toBe(true);
     }
+    expect(all.filter((choreo) => choreo.id.startsWith('boss_'))).toHaveLength(8);
+    expect(all.filter((choreo) => !choreo.id.startsWith('boss_'))).toHaveLength(12);
   });
 
   it('start and end where the unit stands, on the floor, and run forward in time', () => {

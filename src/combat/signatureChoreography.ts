@@ -1,5 +1,5 @@
 /**
- * Choreographies of boss signatures (pilot of 2026-12-13, after the study of RPG-ArtByCode's `cineMoves.ts`).
+ * Choreographies of boss signatures (pilot of 2026-12-13, after the study of RPG-ArtByCode's `cineMoves.ts`) and of the twelve hero Ultimates (2026-12-14).
  *
  * Presentation only: pure data and arithmetic, no three, no page. A choreography moves the sprites of the striker and of the one
  * struck along the line that joins them, and never changes where the arena believes a unit stands, nor when the action resolves:
@@ -227,6 +227,224 @@ export const CHOREOGRAPHIES: Readonly<Record<string, Choreography>> = Object.fre
     post: [
       { t: 0.5, mark: 'S', off: 0.3, y: 0.15, ease: 'lin' },
       { t: 1.2, mark: 'S', off: 0, y: 0, ease: 'io', pose: 'idle' },
+    ],
+    target: [],
+    cues: [],
+  },
+
+  // ---- The twelve hero Ultimates (2026-12-14), the same sober method: in place, on the four poses, one beat per beat of the drawn effect. ----
+
+  // Lion's Surge: the roar (cast), a crouch (prepare), one lunge (dash) and the blow (attack), then the head thrown up for a last roar (cast).
+  w_lion_surge: {
+    id: 'w_lion_surge',
+    pre: [
+      { t: 0, mark: 'S', off: 0, y: 0, ease: 'lin' },
+      { t: 0.3, mark: 'S', off: 0, y: 0, ease: 'lin', pose: 'cast' },
+      { t: 0.6, mark: 'S', off: -0.3, y: 0, ease: 'out', pose: 'windup' },
+      { t: 0.85, mark: 'S', off: 0.9, y: 0, ease: 'lin', pose: 'move' },
+      { t: 1, mark: 'S', off: 1.5, y: 0.1, ease: 'out', pose: 'attack' },
+    ],
+    post: [
+      { t: 0.35, mark: 'S', off: 1.5, y: 0, ease: 'lin' },
+      { t: 0.75, mark: 'S', off: 1.5, y: 0, ease: 'lin', pose: 'cast' },
+      { t: 1.3, mark: 'S', off: 0, y: 0, ease: 'io', pose: 'idle' },
+    ],
+    target: [],
+    cues: [],
+  },
+  // Radiant Judgement: no blow, a sentence. A brace (prepare), then a slow rise as the crown of light opens (cast), held while the column falls, a slow descent.
+  p_radiant_judgement: {
+    id: 'p_radiant_judgement',
+    pre: [
+      { t: 0, mark: 'S', off: 0, y: 0, ease: 'lin' },
+      { t: 0.25, mark: 'S', off: 0, y: 0, ease: 'lin', pose: 'windup' },
+      { t: 0.6, mark: 'S', off: 0, y: 0.3, ease: 'io', pose: 'cast' },
+      { t: 0.92, mark: 'S', off: 0, y: 0.34, ease: 'lin' },
+      { t: 1, mark: 'S', off: 0.2, y: 0.3, ease: 'out' },
+    ],
+    post: [
+      { t: 0.6, mark: 'S', off: 0.2, y: 0.3, ease: 'lin' },
+      { t: 1.4, mark: 'S', off: 0, y: 0, ease: 'io', pose: 'idle' },
+    ],
+    target: [],
+    cues: [],
+  },
+  // Devouring Eclipse: a crouch while the black sun rises (prepare), the knight lifts off the floor a little as it swells (cast), then drops into the stroke (attack)
+  // as it collapses, and rises a hand's breadth again as what it took flows back (cast).
+  d_devouring_eclipse: {
+    id: 'd_devouring_eclipse',
+    pre: [
+      { t: 0, mark: 'S', off: 0, y: 0, ease: 'lin' },
+      { t: 0.3, mark: 'S', off: 0, y: 0, ease: 'lin', pose: 'windup' },
+      { t: 0.62, mark: 'S', off: 0, y: 0.15, ease: 'io', pose: 'cast' },
+      { t: 0.9, mark: 'S', off: 0.2, y: 0.18, ease: 'lin' },
+      { t: 1, mark: 'S', off: 0.7, y: 0, ease: 'in', pose: 'attack' },
+    ],
+    post: [
+      { t: 0.4, mark: 'S', off: 0.7, y: 0, ease: 'lin' },
+      { t: 0.9, mark: 'S', off: 0.7, y: 0.1, ease: 'io', pose: 'cast' },
+      { t: 1.6, mark: 'S', off: 0, y: 0, ease: 'io', pose: 'idle' },
+    ],
+    target: [],
+    cues: [],
+  },
+  // Firmament Lance: a deep crouch (prepare), a leap with the lance aloft (cast), the thrust at the top of the leap (attack) and the fall onto the line as the star lands.
+  l_firmament_lance: {
+    id: 'l_firmament_lance',
+    pre: [
+      { t: 0, mark: 'S', off: 0, y: 0, ease: 'lin' },
+      { t: 0.25, mark: 'S', off: 0, y: 0, ease: 'lin', pose: 'windup' },
+      { t: 0.5, mark: 'S', off: 0.3, y: 0.45, ease: 'out', pose: 'cast' },
+      { t: 0.8, mark: 'S', off: 0.6, y: 0.5, ease: 'lin', pose: 'attack' },
+      { t: 1, mark: 'S', off: 0.9, y: 0, ease: 'in' },
+    ],
+    post: [
+      { t: 0.4, mark: 'S', off: 0.9, y: 0, ease: 'lin' },
+      { t: 1.1, mark: 'S', off: 0, y: 0, ease: 'io', pose: 'idle' },
+    ],
+    target: [],
+    cues: [],
+  },
+  // Dark Meteor: a lean as the fall is gathered (prepare), a rise with the staff high while the seal marks the zone (cast), and a recoil as the rock lands (attack).
+  n_dark_meteor: {
+    id: 'n_dark_meteor',
+    pre: [
+      { t: 0, mark: 'S', off: 0, y: 0, ease: 'lin' },
+      { t: 0.15, mark: 'S', off: 0, y: 0, ease: 'lin', pose: 'windup' },
+      { t: 0.4, mark: 'S', off: 0, y: 0.25, ease: 'io', pose: 'cast' },
+      { t: 0.85, mark: 'S', off: 0, y: 0.3, ease: 'lin' },
+      { t: 1, mark: 'S', off: -0.3, y: 0.1, ease: 'out', pose: 'attack' },
+    ],
+    post: [
+      { t: 0.5, mark: 'S', off: -0.3, y: 0.1, ease: 'lin' },
+      { t: 1.2, mark: 'S', off: 0, y: 0, ease: 'io', pose: 'idle' },
+    ],
+    target: [],
+    cues: [],
+  },
+  // Miracle: nothing strikes. A bowed head (prepare), a slow rise into the light (cast), held while it falls on the allies, a slow descent.
+  w_miracle: {
+    id: 'w_miracle',
+    pre: [
+      { t: 0, mark: 'S', off: 0, y: 0, ease: 'lin' },
+      { t: 0.2, mark: 'S', off: 0, y: 0, ease: 'lin', pose: 'windup' },
+      { t: 0.55, mark: 'S', off: 0, y: 0.3, ease: 'io', pose: 'cast' },
+      { t: 1, mark: 'S', off: 0, y: 0.35, ease: 'lin' },
+    ],
+    post: [
+      { t: 0.7, mark: 'S', off: 0, y: 0.35, ease: 'lin' },
+      { t: 1.4, mark: 'S', off: 0, y: 0, ease: 'io', pose: 'idle' },
+    ],
+    target: [],
+    cues: [],
+  },
+  // Perfect Duality: the two orbs take shape (cast), both arms drawn back (prepare), the clash (attack), then the mending (cast).
+  r_perfect_duality: {
+    id: 'r_perfect_duality',
+    pre: [
+      { t: 0, mark: 'S', off: 0, y: 0, ease: 'lin' },
+      { t: 0.25, mark: 'S', off: 0, y: 0, ease: 'lin', pose: 'cast' },
+      { t: 0.55, mark: 'S', off: -0.2, y: 0.05, ease: 'out', pose: 'windup' },
+      { t: 1, mark: 'S', off: 0.5, y: 0.08, ease: 'out', pose: 'attack' },
+    ],
+    post: [
+      { t: 0.35, mark: 'S', off: 0.5, y: 0, ease: 'lin' },
+      { t: 0.7, mark: 'S', off: 0.5, y: 0, ease: 'lin', pose: 'cast' },
+      { t: 1.1, mark: 'S', off: 0, y: 0, ease: 'io', pose: 'idle' },
+    ],
+    target: [],
+    cues: [],
+  },
+  // Absolute Harmony: a conductor, not a fighter. A breath (prepare), then two slow sways, left and right, as the note rings and the threads reach the allies (cast).
+  e_absolute_harmony: {
+    id: 'e_absolute_harmony',
+    pre: [
+      { t: 0, mark: 'S', off: 0, y: 0, ease: 'lin' },
+      { t: 0.2, mark: 'S', off: 0, y: 0, ease: 'lin', pose: 'windup' },
+      { t: 0.4, mark: 'S', off: -0.15, y: 0.06, ease: 'io', pose: 'cast' },
+      { t: 0.65, mark: 'S', off: 0.15, y: 0.1, ease: 'io', pose: 'windup' },
+      { t: 0.88, mark: 'S', off: -0.1, y: 0.14, ease: 'io', pose: 'cast' },
+      { t: 1, mark: 'S', off: 0.1, y: 0.14, ease: 'io' },
+    ],
+    post: [
+      { t: 0.6, mark: 'S', off: 0.1, y: 0.14, ease: 'lin' },
+      { t: 1.3, mark: 'S', off: 0, y: 0, ease: 'io', pose: 'idle' },
+    ],
+    target: [],
+    cues: [],
+  },
+  // Zenith Arrow: the bow drawn (prepare), the arrow loosed into the sky with a small recoil (attack), then stillness, the pose held, eyes on the star until it returns.
+  a_zenith_arrow: {
+    id: 'a_zenith_arrow',
+    pre: [
+      { t: 0, mark: 'S', off: 0, y: 0, ease: 'lin' },
+      { t: 0.12, mark: 'S', off: 0, y: 0, ease: 'lin', pose: 'windup' },
+      { t: 0.3, mark: 'S', off: -0.15, y: 0, ease: 'out', pose: 'attack' },
+      { t: 1, mark: 'S', off: -0.15, y: 0, ease: 'lin' },
+    ],
+    post: [
+      { t: 0.5, mark: 'S', off: -0.15, y: 0, ease: 'lin' },
+      { t: 1.1, mark: 'S', off: 0, y: 0, ease: 'io', pose: 'idle' },
+    ],
+    target: [],
+    cues: [],
+  },
+  // Silent Assassin: a low crouch as the world darkens (prepare), two cuts nobody sees (attack, prepare, attack), one dash and the last cut (dash, attack),
+  // then the assassin turns its back on what it struck, and walks home.
+  ni_silent_assassin: {
+    id: 'ni_silent_assassin',
+    pre: [
+      { t: 0, mark: 'S', off: 0, y: 0, ease: 'lin' },
+      { t: 0.2, mark: 'S', off: 0, y: 0, ease: 'lin', pose: 'windup' },
+      { t: 0.4, mark: 'S', off: 0.3, y: 0, ease: 'out', pose: 'attack' },
+      { t: 0.52, mark: 'S', off: -0.1, y: 0, ease: 'out', pose: 'windup' },
+      { t: 0.64, mark: 'S', off: 0.4, y: 0, ease: 'out', pose: 'attack' },
+      { t: 0.82, mark: 'S', off: 1.2, y: 0, ease: 'lin', pose: 'move' },
+      { t: 1, mark: 'S', off: 1.8, y: 0.05, ease: 'out', pose: 'attack' },
+    ],
+    post: [
+      { t: 0.3, mark: 'S', off: 1.8, y: 0, ease: 'lin' },
+      { t: 0.45, mark: 'S', off: 1.8, y: 0, ease: 'lin', flip: true },
+      { t: 0.95, mark: 'S', off: 1.8, y: 0, ease: 'lin' },
+      { t: 1.5, mark: 'S', off: 0, y: 0, ease: 'io', pose: 'idle', flip: false },
+    ],
+    target: [],
+    cues: [],
+  },
+  // Fault Breaker: the hammer is lifted (prepare), raised high with a hop (cast), and brought down in one blow (attack), planted again on the follow-through (cast).
+  ro_fault_breaker: {
+    id: 'ro_fault_breaker',
+    pre: [
+      { t: 0, mark: 'S', off: 0, y: 0, ease: 'lin' },
+      { t: 0.4, mark: 'S', off: -0.2, y: 0.1, ease: 'out', pose: 'windup' },
+      { t: 0.75, mark: 'S', off: -0.2, y: 0.25, ease: 'io', pose: 'cast' },
+      { t: 1, mark: 'S', off: 1, y: 0, ease: 'in', pose: 'attack' },
+    ],
+    post: [
+      { t: 0.3, mark: 'S', off: 1, y: 0, ease: 'lin' },
+      { t: 0.7, mark: 'S', off: 1, y: 0, ease: 'lin', pose: 'cast' },
+      { t: 1.15, mark: 'S', off: 0, y: 0, ease: 'io', pose: 'idle' },
+    ],
+    target: [],
+    cues: [],
+  },
+  // Artillery Barrage: a brace (prepare), then the volleys, each a recoil (attack) and a recovery (prepare), and one heavier recoil on the finale.
+  ar_artillery_barrage: {
+    id: 'ar_artillery_barrage',
+    pre: [
+      { t: 0, mark: 'S', off: 0, y: 0, ease: 'lin' },
+      { t: 0.12, mark: 'S', off: 0, y: 0, ease: 'lin', pose: 'windup' },
+      { t: 0.3, mark: 'S', off: -0.2, y: 0, ease: 'out', pose: 'attack' },
+      { t: 0.45, mark: 'S', off: -0.05, y: 0, ease: 'io', pose: 'windup' },
+      { t: 0.6, mark: 'S', off: -0.2, y: 0, ease: 'out', pose: 'attack' },
+      { t: 0.75, mark: 'S', off: -0.05, y: 0, ease: 'io', pose: 'windup' },
+      { t: 1, mark: 'S', off: -0.2, y: 0, ease: 'out', pose: 'attack' },
+    ],
+    post: [
+      { t: 0.25, mark: 'S', off: -0.05, y: 0, ease: 'io', pose: 'windup' },
+      { t: 0.4, mark: 'S', off: -0.3, y: 0.04, ease: 'out', pose: 'attack' },
+      { t: 0.8, mark: 'S', off: -0.3, y: 0, ease: 'lin' },
+      { t: 1.3, mark: 'S', off: 0, y: 0, ease: 'io', pose: 'idle' },
     ],
     target: [],
     cues: [],
