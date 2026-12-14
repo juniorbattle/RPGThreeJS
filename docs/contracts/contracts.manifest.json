@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "lockId": "PRODUCTION-CONTRACTS-LOCK-1",
   "lockedAt": "2026-10-01",
-  "contractSetVersion": "1.24.0",
+  "contractSetVersion": "1.25.0",
   "approvedAmendments": [
     {
       "taskId": "PRODUCTION-CONTRACTS-MANUAL-PLAYTEST-1",
@@ -363,6 +363,19 @@
       "constitutionChanged": false,
       "supersededRule": "Extras only in the code-animated living tableaux and their animated backdrops (the implicit scope of the \"Cast\" and \"Animated backdrop\" bullets of sets 1.13.0, 1.14.0 and 1.20.0), the ordinary dialogue tableaux showing only their speakers; ordinary dialogue tableaux approved by id may now show at most twelve silent extras behind the narrative actors, from the existing civilian masters of their part only, never carrying game truth and never saved",
       "implementationAcceptance": "PENDING; runtime, tests, browser check per dressed part and operator acceptance by viewing"
+    },
+    {
+      "taskId": "PRODUCTION-CONTRACTS-CHAPTER-SEQUENCES-1",
+      "operatorDecisionId": "OD-2026-12-14-A",
+      "operatorDecisionPath": "docs/autonomy/CHAPTER_SEQUENCES_OPERATOR_DECISION_2026-12-14.md",
+      "approvedAt": "2026-12-14",
+      "changedContracts": [
+        "AUTHORING_AND_QA",
+        "PRESENTATION_AND_MEDIA"
+      ],
+      "constitutionChanged": false,
+      "supersededRule": "No new cinematic production including pilot generalization, and no video delay or empty replacement interlude; the sentence that the living tableaux of sets 1.13.0 and 1.14.0 are the only exception; and, for these four sequences only, the 'no captions' rule of the living tableaux: four code-animated chapter-entry sequences (chapter_bear_entry, chapter_dragon_entry, chapter_scorpion_entry, chapter_finale_entry) play once at each entry into the Bear, the Dragon, the Scorpion and the final act, on existing approved paintings only, with operator-approved on-screen lines, a variant picked from facts that RunSystem already recorded, no save field, no extra, no generated image or video, no new music key and no ninth video slot",
+      "implementationAcceptance": "PENDING; runtime, tests, browser check per entry in normal and reduced motion and operator acceptance by viewing"
     }
   ],
   "status": "LOCKED",
