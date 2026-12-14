@@ -204,28 +204,25 @@ const darkMage: Record<string, () => FxRecipe> = {
     shake(0.34, 0.32, 0.28),
   ]),
   // a seal under the zone, a burning rock, one blast. Then only smoke and embers.
+  // drawn (drawn/ultimateCasters.ts, OD-2026-12-08-A): the caster gathers the fall, a heptagram marks the zone, a black rock with a tail of fire
+  // falls along the line from the sky and lands where the engine's invisible shot lands (the shot keeps the flight time, the rock is drawn on
+  // the same clock), a dome of fire opens, and the bodies it caught are branded. Smoke, debris and the scorch stay with the engine.
   n_dark_meteor: () => ultimate('n_dark_meteor', 'fire', 0.02, 1.9, [
-    s(0.05, 'orbit', 'source', { count: 22, radius: 1, duration: 1.1, rise: 2.8, spin: 3.4 }, { element: 'shadow' }),
-    s(0.05, 'orbit', 'source', { count: 12, radius: 0.55, duration: 1.1, rise: 2, spin: -5 }, { element: 'fire' }),
-    s(0.2, 'circle', 'point', { radius: 2.7, duration: 1.3, spin: -1.1 }, { element: 'fire' }),
-    s(0.3, 'orb', 'sky', { radius: 1.8, duration: 0.7 }, { element: 'fire' }),
-    s(0.34, 'orb', 'sky', { radius: 1.15, duration: 0.65, dark: true }, { element: 'shadow' }),
+    s(0.02, 'drawn', 'sourceGround', { shape: 'meteorCall' }),
+    s(0.1, 'drawn', 'point', { shape: 'meteorSeal' }),
+    s(0.85, 'drawn', 'sky', { shape: 'meteorFall', to: 'point' }),
     s(0, 'flash', undefined, { opacity: 0.26 }, { element: 'fire', afterHit: true }),
     s(0, 'slowmo', undefined, { scale: 0.32, duration: 0.3 }, { afterHit: true }),
     s(0, 'punch', 'point', { duration: 0.55 }, { afterHit: true }),
-    s(0, 'orb', 'point', { radius: 3.2, duration: 0.55, oy: 0.9 }, { element: 'fire', afterHit: true }),
-    s(0, 'star', 'point', { size: 4.6, duration: 0.42, oy: 0.9 }, { element: 'fire', afterHit: true }),
+    s(0, 'drawn', 'point', { shape: 'meteorBlast' }, { afterHit: true }),
     s(0, 'ring', 'point', { radius: 5.2, duration: 0.62, from: 0.08 }, { element: 'fire', afterHit: true }),
     s(0, 'decal', 'point', { radius: 2.8, duration: 2.6 }, { element: 'fire', afterHit: true }),
     shake(0, 0.78, 0.5, { afterHit: true }),
     lit(0, 'fire', 60, 1.1, 'point', { afterHit: true }),
-    s(0.02, 'burst', 'point', { count: 46, speed: 6.4, up: 5, gravity: 11, size: 0.2, spread: 0.7, oy: 0.3 }, { element: 'earth', afterHit: true }),
-    s(0.05, 'flame', 'targetGround', { width: 1.05, height: 2.6, duration: 1.05, stagger: 0.05, origin: 'point' }, { cells: true, afterHit: true }),
+    s(0.02, 'burst', 'point', { count: 30, speed: 6.4, up: 5, gravity: 11, size: 0.2, spread: 0.7, oy: 0.3 }, { element: 'earth', afterHit: true }),
+    s(0.06, 'drawn', 'targetGround', { shape: 'meteorBrand' }, { element: 'shadow', each: true, afterHit: true }),
     s(0.12, 'smoke', 'point', { count: 40, spread: 1.8, size: 1.1, life: 1.6, oy: 0.6 }, { afterHit: true }),
-    s(0.34, 'burst', 'point', { count: 26, speed: 0.8, up: 2.6, gravity: -0.3, size: 0.09, life: 1.2, spread: 1.8, soft: true }, { element: 'fire', afterHit: true }),
-    s(0.16, 'orbit', 'target', { count: 16, radius: 0.65, duration: 1.15, rise: 2, spin: 5, size: 0.16 }, { element: 'shadow', each: true, afterHit: true }),
-    s(0.3, 'motes', 'target', { count: 10, radius: 0.5, sink: true }, { element: 'shadow', each: true, afterHit: true }),
-  ], { projectile: { at: 0.85, from: 'sky', to: 'point', element: 'fire', speed: 16, size: 2.4, arc: 0, smoke: true, dark: true } satisfies FxProjectile, flashElement: 'fire' }),
+  ], { projectile: { at: 0.85, from: 'sky', to: 'point', element: 'fire', speed: 16, size: 0.01, arc: 0, trail: false, dark: true } satisfies FxProjectile, flashElement: 'fire' }),
 };
 
 // ------------------------------------------------------------ white mage
@@ -252,16 +249,14 @@ const whiteMage: Record<string, () => FxRecipe> = {
     lit(0.3, 'nature', 16, 1, 'point'),
   ]),
   // the gentlest ultimate: no shake, no slow motion. Light rains down and everything rises.
+  // drawn (drawn/ultimateCasters.ts, OD-2026-12-08-A): the heavens open over the zone (halo, two wings of feathers, a veil of light falling
+  // through it), then a soft pillar, rings and ribbons of light rise round every ally it reaches. Nothing strikes.
   w_miracle: () => ultimate('w_miracle', 'heal', 1.0, 2.2, [
-    s(0.1, 'burst', 'pointSky', { count: 56, speed: 0.4, up: -1.4, gravity: 2, size: 0.11, life: 1.7, spread: 2.2, soft: true }, { element: 'heal' }),
-    s(0.25, 'circle', 'point', { radius: 2, duration: 1, spin: 0.45 }, { element: 'heal' }),
-    s(0.62, 'pillar', 'targetGround', { radius: 0.62, height: 13, duration: 1.45 }, { element: 'heal', each: true }),
-    s(0.7, 'orbit', 'target', { count: 16, radius: 0.85, duration: 1.3, rise: 3.2, spin: 2.6, soft: true, size: 0.13 }, { element: 'heal', each: true }),
-    s(0.82, 'glow', 'targetChest', { size: 2.8, duration: 1.1 }, { element: 'holy', each: true }),
+    s(0.1, 'drawn', 'point', { shape: 'miracleHeaven' }),
+    s(0.7, 'drawn', 'targetGround', { shape: 'miracleRise' }, { each: true }),
     s(1.0, 'flash', undefined, { opacity: 0.12 }, { element: 'heal' }),
     s(1.0, 'punch', 'targetChest', { duration: 0.5, hold: true }),
     lit(1.0, 'heal', 40, 1.2),
-    s(1.05, 'motes', 'target', { count: 26, radius: 0.8, rise: 3 }, { element: 'heal', each: true }),
   ], { flashElement: 'heal' }),
 };
 
@@ -289,28 +284,22 @@ const redMage: Record<string, () => FxRecipe> = {
     lit(0.36, 'blood', 22, 0.6, 'point'),
     shake(0.36, 0.22, 0.2),
   ]),
-  // two orbs, scarlet and white, leave the caster apart and collide: every cell answers in turn
+  // two orbs, scarlet and white, leave the caster apart and collide: every foe answers, every ally is mended
+  // drawn (drawn/ultimateCasters.ts, OD-2026-12-08-A): a seal in two opposed halves on the zone, the two orbs in opposite arcs, a crossed
+  // scarlet and azure blow, a scarlet and azure mark on each foe, a ribbon of each colour mending each ally, a ward of two meridians on the caster.
   r_perfect_duality: () => ultimate('r_perfect_duality', 'blood', 0.95, 2.0, [
-    s(0.08, 'circle', 'point', { radius: 3, duration: 0.92, spin: 1.1 }, { element: 'arcane' }),
-    s(0.3, 'orb', 'sourceChest', { radius: 0.5, duration: 0.42, ox: -0.9, oy: 0.8 }, { element: 'blood' }),
-    s(0.3, 'orb', 'sourceChest', { radius: 0.5, duration: 0.42, ox: 0.9, oy: 0.8 }, { element: 'ice' }),
-    s(0.56, 'shot', 'sourceChest', { size: 0.9, duration: 0.39, arc: 2.6, ox: -0.9, oy: 0.8 }, { to: 'point', element: 'blood' }),
-    s(0.56, 'shot', 'sourceChest', { size: 0.9, duration: 0.39, arc: -2.6, ox: 0.9, oy: 0.8 }, { to: 'point', element: 'ice' }),
-    s(0.9, 'slash', 'point', { size: 5, angle: -0.8, oy: 1, duration: 0.34, thickness: 0.6 }, { element: 'blood' }),
-    s(0.93, 'slash', 'point', { size: 5, angle: 0.8, flip: true, oy: 1, duration: 0.34, thickness: 0.6 }, { element: 'ice' }),
-    s(0.95, 'star', 'point', { size: 3.4, duration: 0.36, oy: 1 }, { element: 'arcane' }),
+    s(0.08, 'drawn', 'point', { shape: 'dualitySeal' }),
+    s(0.3, 'drawn', 'sourceChest', { shape: 'dualityOrbs', to: 'point' }),
+    s(0.95, 'drawn', 'point', { shape: 'dualityClash' }),
     s(0.95, 'ring', 'point', { radius: 4.2, duration: 0.62 }, { element: 'blood' }),
     s(0.95, 'slowmo', undefined, { scale: 0.34, duration: 0.28 }),
     s(0.95, 'punch', 'point', { duration: 0.5 }),
     s(0.95, 'flash', undefined, { opacity: 0.2 }, { element: 'arcane' }),
     shake(0.95, 0.46, 0.34),
     lit(0.95, 'arcane', 46, 0.9, 'point'),
-    s(1.02, 'orb', 'targetGround', { radius: 0.62, duration: 0.4, oy: 0.8, stagger: 0.07, origin: 'point' }, { cells: true, alternate: ['blood', 'ice'] }),
-    s(1.08, 'burst', 'targetGround', { count: 8, speed: 2.2, up: 2, size: 0.1, oy: 0.6, stagger: 0.07, origin: 'point' }, { cells: true, alternate: ['ice', 'blood'] }),
-    // the allies are mended and a ward closes on the caster
-    s(1, 'glow', 'targetChest', { size: 1.9, duration: 0.85 }, { element: 'heal', each: true, side: 'ally' }),
-    s(1.05, 'motes', 'target', { count: 18, radius: 0.55, rise: 2.4 }, { element: 'heal', each: true, side: 'ally' }),
-    s(1.1, 'dome', 'sourceGround', { radius: 1.1, duration: 0.85 }, { element: 'arcane' }),
+    s(1.0, 'drawn', 'targetGround', { shape: 'dualityHit' }, { each: true, side: 'foe' }),
+    s(1.0, 'drawn', 'targetGround', { shape: 'dualityMend' }, { element: 'heal', each: true, side: 'ally' }),
+    s(1.1, 'drawn', 'sourceGround', { shape: 'dualityWard' }),
   ], { flashElement: 'arcane' }),
 };
 
@@ -334,13 +323,14 @@ const enchanter: Record<string, () => FxRecipe> = {
     shake(0.36, 0.2, 0.16),
   ]),
   // no blow at all: a slow seal, a thread of light to each ally, rune orbits and domes
+  // drawn (drawn/ultimateCasters.ts, OD-2026-12-08-A): a note rings out of the caster, a seal of nested rings and counter-turning triangles
+  // lies under the zone, a standing wave of violet and gold runs to each ally, and each ally is closed in a turning sphere of meridians,
+  // climbed by chevrons of gold and green motes. Nothing strikes.
   e_absolute_harmony: () => ultimate('e_absolute_harmony', 'arcane', 0.9, 2.05, [
-    s(0.05, 'orbit', 'source', { count: 24, radius: 1, duration: 0.85, rise: 2, spin: 3 }, { element: 'arcane' }),
-    s(0.15, 'circle', 'point', { radius: 3.3, duration: 1.6, spin: 0.5 }, { element: 'arcane' }),
-    s(0.55, 'shot', 'sourceChest', { size: 0.34, duration: 0.3, arc: 0.8 }, { to: 'targetChest', element: 'gold', each: true }),
-    s(0.85, 'dome', 'targetGround', { radius: 1.2, duration: 1.15 }, { element: 'arcane', each: true }),
-    s(0.88, 'orbit', 'target', { count: 14, radius: 1, duration: 1.1, rise: 2.4, spin: 3.6 }, { element: 'gold', each: true }),
-    s(0.9, 'motes', 'target', { count: 16, radius: 0.7, rise: 2.2 }, { element: 'heal', each: true }),
+    s(0.05, 'drawn', 'sourceChest', { shape: 'harmonyCall' }),
+    s(0.05, 'drawn', 'point', { shape: 'harmonySeal' }),
+    s(0.55, 'drawn', 'sourceChest', { shape: 'harmonyThread', to: 'targetChest' }, { each: true }),
+    s(0.88, 'drawn', 'targetGround', { shape: 'harmonyAura' }, { each: true }),
     s(0.9, 'flash', undefined, { opacity: 0.12 }, { element: 'arcane' }),
     s(0.9, 'punch', 'point', { duration: 0.5, hold: true }),
     lit(0.9, 'arcane', 34, 1.1, 'point'),
