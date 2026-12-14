@@ -364,24 +364,20 @@ const archer: Record<string, () => FxRecipe> = {
     lit(0.5, 'wind', 18, 0.5, 'point'),
     shake(0.5, 0.28, 0.24),
   ]),
-  // one arrow into the sky. Silence. A star high up. It comes back, alone.
+  // one arrow into the sky. Silence. A star high up. It comes back, alone: drawn (drawn/ultimateSkirmish.ts, OD-2026-12-08-A)
   a_zenith_arrow: () => ultimate('a_zenith_arrow', 'wind', 1.05, 1.9, [
-    s(0, 'converge', 'sourceChest', { count: 26, radius: 1.5, duration: 0.5, height: 0.8 }, { element: 'wind' }),
-    s(0.5, 'star', 'sourceChest', { size: 1.5, duration: 0.2 }, { element: 'wind' }),
-    s(0.52, 'streak', 'sourceChest', { width: 0.2, duration: 0.24 }, { to: 'sourceSky', element: 'wind' }),
-    s(0.54, 'burst', 'sourceGround', { count: 14, speed: 2.2, up: 0.5, gravity: 3, size: 0.12, soft: true }, { element: 'earth' }),
-    s(0.84, 'star', 'targetSky', { size: 2.2, duration: 0.2, oy: -3 }, { element: 'wind' }),
-    s(0.97, 'streak', 'targetSky', { width: 0.42, duration: 0.2 }, { to: 'targetChest', element: 'wind' }),
-    s(1.05, 'star', 'targetChest', { size: 3, duration: 0.34 }, { element: 'wind' }),
-    s(1.05, 'ring', 'targetGround', { radius: 2.1, duration: 0.4 }, { element: 'wind' }),
+    // the archer draws (a ring closes, needles rise), looses, and the arrow climbs out of the picture in two turns of wind
+    s(0, 'drawn', 'sourceGround', { shape: 'zenRise' }),
+    lit(0.5, 'wind', 12, 0.4, 'sourceChest'),
+    // a star lights above the target, a lance falls out of it and stands in the target as a column
+    s(0.6, 'drawn', 'targetGround', { shape: 'zenFall' }),
+    // the blow: a white cross, shocks on the floor, a crown of lances
+    s(1.03, 'drawn', 'targetGround', { shape: 'zenBlow' }),
     s(1.05, 'slowmo', undefined, { scale: 0.25, duration: 0.24 }),
     s(1.05, 'punch', 'targetChest', { duration: 0.42, hold: true }),
     s(1.05, 'flash', undefined, { opacity: 0.16 }, { element: 'wind' }),
     shake(1.05, 0.44, 0.28),
     lit(1.05, 'wind', 34, 0.7),
-    s(1.06, 'burst', 'targetGround', { count: 26, speed: 3, up: 3, gravity: 9, size: 0.15 }, { element: 'earth' }),
-    s(1.08, 'decal', 'targetGround', { radius: 1.1 }, { element: 'earth' }),
-    s(1.12, 'rain', 'targetGround', { count: 7, gap: 0.035, width: 0.08, spread: 1.15 }, { element: 'wind' }),
   ]),
 };
 
@@ -408,25 +404,17 @@ const ninja: Record<string, () => FxRecipe> = {
     s(0.12, 'drawn', 'sourceGround', { shape: 'smokeVeil' }, { afterHit: true }),
     shake(0, 0.12, 0.14, { afterHit: true }),
   ], { projectile: { at: 0.02, from: 'sourceChest', to: 'point', element: 'smoke', speed: 10, size: 0.01, arc: 0, streak: true, trail: false } }),
-  // the world goes dark, six cuts nobody sees land, then one blinding thin line
-  ni_silent_assassin: () => {
-    const steps: Steps = [
-      s(0, 'smoke', 'source', { count: 16, spread: 0.5, size: 0.7 }),
-      s(0.05, 'orb', 'sourceChest', { radius: 1, duration: 0.5, implode: true, dark: true }, { element: 'shadow' }),
-      s(0.52, 'flash', undefined, { opacity: 0.28, dark: true }),
-    ];
-    for (let i = 0; i < 6; i++) steps.push(s(0.56 + i * 0.065, 'slash', 'targetChest', { size: 2.8, angle: (i * 1.31) % 3.1 - 1.5, flip: i % 2 === 1, thickness: 0.32, duration: 0.13 }, { element: i % 2 ? 'blood' : 'shadow' }));
-    steps.push(
-      s(1.0, 'slash', 'targetChest', { size: 5.4, angle: 1.45, thickness: 0.22, duration: 0.2 }, { element: 'blood' }),
-      s(1.05, 'slowmo', undefined, { scale: 0.14, duration: 0.36 }),
-      s(1.05, 'punch', 'targetChest', { duration: 0.46, hold: true }),
-      shake(1.05, 0.34, 0.2),
-      s(1.08, 'burst', 'targetChest', { count: 30, speed: 4.2, up: 1.2, gravity: 8, size: 0.11, life: 0.7 }, { element: 'blood' }),
-      s(1.1, 'smoke', 'targetChest', { count: 18, spread: 0.45, size: 0.6 }),
-      s(1.1, 'smoke', 'target', { count: 12, spread: 0.5, size: 0.7 }),
-    );
-    return ultimate('ni_silent_assassin', 'shadow', 1.05, 1.85, steps);
-  },
+  // the world goes dark, six cuts nobody sees land, then one blinding thin line: drawn (drawn/ultimateSkirmish.ts, OD-2026-12-08-A)
+  ni_silent_assassin: () => ultimate('ni_silent_assassin', 'shadow', 1.05, 1.85, [
+    // a dark tunnel closes on the target with an iris of filaments, cold stars in the dark
+    s(0, 'drawn', 'targetChest', { shape: 'silDark' }),
+    s(0.52, 'flash', undefined, { opacity: 0.28, dark: true }),
+    // six after-images of cuts, a hairline across the field, then the seam opens and bleeds light
+    s(0.56, 'drawn', 'targetChest', { shape: 'silCuts' }),
+    s(1.05, 'slowmo', undefined, { scale: 0.14, duration: 0.36 }),
+    s(1.05, 'punch', 'targetChest', { duration: 0.46, hold: true }),
+    shake(1.05, 0.34, 0.2),
+  ]),
 };
 
 // ------------------------------------------------------------ rogue
@@ -445,21 +433,17 @@ const rogue: Record<string, () => FxRecipe> = {
     s(0.16, 'drawn', 'targetGround', { shape: 'trapJaws' }),
     shake(0.24, 0.22, 0.14),
   ]),
-  // one hammering blow: the floor gives way in amber cracks and everything on the target shatters
+  // one hammering blow: the floor gives way in amber cracks and everything on the target shatters: drawn (drawn/ultimateSkirmish.ts, OD-2026-12-08-A)
   ro_fault_breaker: () => ultimate('ro_fault_breaker', 'earth', 0.95, 1.9, [
-    s(0.02, 'burst', 'sourceGround', { count: 26, speed: 2.8, up: 0.6, gravity: 3, size: 0.14, soft: true }, { element: 'earth' }),
-    s(0.3, 'burst', 'sourceChest', { count: 18, speed: 1.2, up: 2.4, gravity: 3, size: 0.1 }, { element: 'gold' }),
-    s(0.82, 'slash', 'targetChest', { size: 4.2, angle: 0, thickness: 1.2, duration: 0.2 }, { element: 'earth' }),
-    s(0.95, 'fissure', 'targetGround', { radius: 4.4, duration: 1.8 }, { element: 'gold' }),
-    s(0.95, 'star', 'targetChest', { size: 3, duration: 0.34 }, { element: 'gold' }),
+    // cracks creep from the rogue's feet and amber closes on its hands, an arc cocks behind the target and comes down through it
+    s(0, 'drawn', 'sourceGround', { shape: 'fbGather' }),
+    s(0.5, 'drawn', 'targetChest', { shape: 'fbSwing' }),
+    // the ground gives way, the guard of the target shatters
+    s(0.93, 'drawn', 'targetGround', { shape: 'fbBreak' }),
     s(0.95, 'slowmo', undefined, { scale: 0.26, duration: 0.26 }),
     s(0.95, 'punch', 'targetChest', { duration: 0.46, hold: true }),
     shake(0.95, 0.74, 0.44),
     lit(0.95, 'gold', 36, 0.8),
-    s(0.96, 'shards', 'targetGround', { count: 10, radius: 1.25, height: 1.8, duration: 0.9 }, { element: 'earth' }),
-    s(0.97, 'burst', 'targetChest', { count: 44, speed: 5.4, up: 3, gravity: 10, size: 0.17 }, { element: 'earth' }),
-    s(0.99, 'burst', 'targetChest', { count: 24, speed: 4, up: 2, gravity: 4, size: 0.1 }, { element: 'gold' }),
-    s(1.02, 'smoke', 'targetGround', { count: 14, spread: 0.9, size: 0.8 }),
   ]),
 };
 
@@ -489,23 +473,17 @@ const gunner: Record<string, () => FxRecipe> = {
     lit(0, 'fire', 20, 0.8, 'point', { afterHit: true }),
     shake(0, 0.24, 0.2, { afterHit: true }),
   ], { projectile: { at: 0.05, from: 'sourceChest', to: 'point', element: 'fire', speed: 11, size: 0.01, arc: 0, streak: true, trail: false } }),
-  // three shots, three muzzle flashes, three shells falling apart from each other
+  // three shots, three muzzle flashes, three shells falling apart from each other: drawn (drawn/ultimateSkirmish.ts, OD-2026-12-08-A)
   ar_artillery_barrage: () => {
-    const steps: Steps = [
-      s(0.02, 'burst', 'sourceGround', { count: 18, speed: 2, up: 0.5, gravity: 3, size: 0.13, soft: true }, { element: 'earth' }),
-    ];
+    const steps: Steps = [];
     [0.14, 0.5, 0.86].forEach((pick, i) => {
       const fired = 0.38 + i * 0.17, landed = fired + 0.42;
       steps.push(
-        s(fired, 'star', 'sourceChest', { size: 1.5, duration: 0.15 }, { element: 'fire' }),
-        s(fired, 'smoke', 'sourceChest', { count: 9, spread: 0.25, size: 0.5, life: 0.8 }),
+        // the muzzle throws a flare up and forward, the shell climbs out of the picture
+        s(fired, 'drawn', 'sourceChest', { shape: 'arMuzzle' }),
         shake(fired, 0.14, 0.1),
-        s(fired, 'shot', 'sourceChest', { size: 0.5, duration: 0.42, arc: 2.2, smoke: true, pickTo: pick }, { to: 'cell', element: 'fire' }),
-        s(landed, 'orb', 'cell', { radius: 1.2, duration: 0.42, oy: 0.8, pick }, { element: 'fire' }),
-        s(landed, 'star', 'cell', { size: 3, oy: 0.8, pick }, { element: 'fire' }),
-        s(landed, 'burst', 'cell', { count: 30, speed: 4.6, up: 3.8, gravity: 10, size: 0.15, oy: 0.3, pick }, { element: 'earth' }),
-        s(landed + 0.04, 'smoke', 'cell', { count: 16, spread: 0.7, size: 0.85, life: 1.2, oy: 0.5, pick }),
-        s(landed, 'decal', 'cell', { radius: 1.05, pick }, { element: 'fire' }),
+        // it falls on its cell from the caster's side, a mark closes on the floor, then the blast
+        s(fired + 0.06, 'drawn', 'cell', { shape: 'arShell', pick }),
         lit(landed, 'fire', 34, 0.5, 'cell', { p: { intensity: 34, duration: 0.5, pick } }),
         shake(landed, 0.44, 0.24),
       );
@@ -514,7 +492,8 @@ const gunner: Record<string, () => FxRecipe> = {
       s(1.0, 'slowmo', undefined, { scale: 0.5, duration: 0.2 }),
       s(1.0, 'punch', 'point', { duration: 0.42 }),
       s(1.22, 'flash', undefined, { opacity: 0.16 }, { element: 'fire' }),
-      s(1.3, 'flame', 'targetGround', { width: 0.95, height: 1.5, duration: 0.7, stagger: 0.05, origin: 'point' }, { cells: true }),
+      // the finale: a carpet of fire on every cell of the field
+      s(1.3, 'drawn', 'targetGround', { shape: 'arPyre', stagger: 0.05, origin: 'point' }, { cells: true }),
     );
     return ultimate('ar_artillery_barrage', 'fire', 1.0, 2.15, steps, { flashElement: 'fire' });
   },
@@ -940,9 +919,10 @@ const MOVE_RECIPES: Readonly<Record<string, Partial<Record<FxMovePhase, () => Fx
     arrive: () => move('ni_shadow_step_arrive', 'shadow', [s(0, 'smoke', 'source', { count: 8, spread: 0.3, size: 0.5 })]),
   },
   ni_smoke_bomb: {},
+  // the body is shredded into dark strips and violet needles, then the needles close on it again: drawn (drawn/ultimateSkirmish.ts)
   ni_silent_assassin: {
-    depart: () => move('ni_silent_assassin_depart', 'shadow', [s(0, 'smoke', 'source', { count: 22, spread: 0.5, size: 0.7 })]),
-    arrive: () => move('ni_silent_assassin_arrive', 'shadow', [s(0, 'smoke', 'source', { count: 10, spread: 0.35, size: 0.5 })]),
+    depart: () => move('ni_silent_assassin_depart', 'shadow', [s(0, 'drawn', 'sourceGround', { shape: 'silDepart' })]),
+    arrive: () => move('ni_silent_assassin_arrive', 'shadow', [s(0, 'drawn', 'sourceGround', { shape: 'silArrive' })]),
   },
   ro_tumble: {
     depart: () => move('ro_tumble_depart', 'earth', [dust(0, 14)]),
