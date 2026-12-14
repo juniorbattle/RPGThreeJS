@@ -1,0 +1,27 @@
+# Séquences d'entrée de plateau — décision de l'opérateur (2026-12-14)
+
+Statut : `APPROVED DECISION` pour la forme, la portée, les textes de l'Ours et le verdict sur la maquette. `PENDING` pour l'amendement 1.25.0, qui n'est pas appliqué aux contrats : il attend la relecture indépendante, puis l'approbation de l'opérateur sur son texte final. Aucun contrat n'est modifié par cette décision.
+
+## OD-2026-12-14-A — Séquences d'entrée de plateau
+
+**Demande de l'opérateur** : « intégrer de nouveau cinematics runtime dans notre jeu, précisément à chaque début de nouveau chapitre (plateau) qui nous permet de clôturer ce que nous avons accompli et introduire la suite de notre aventure à venir ».
+
+**Choix de l'opérateur**
+
+| Question | Réponse |
+| --- | --- |
+| Forme | « Tableaux animés par le code » : le modèle de l'ouverture de 55 s, des images déjà approuvées, aucune vidéo, aucune génération (OD-2026-10-24-A tenue) |
+| Portée | « Chaque entrée de plateau » : l'Ours, le Dragon, le Scorpion et l'acte final, soit quatre séquences |
+| Textes de l'Ours | « Valider tel quel » : les lignes et les cinq points du [brouillon](CHAPTER_SEQUENCE_BEAR_TEXTS_DRAFT_2026-12-14.md), mot à mot |
+| Maquette de l'Ours (labo QA, dev seulement) | « Elle convainc » |
+
+**Livré** : la [proposition d'amendement](CHAPTER_SEQUENCES_AMENDMENT_PROPOSAL_2026-12-14.md), la maquette de l'Ours (`src/ui/living/chapterSequences.ts`, `src/campaign/plateaux/bear/bearEntrySequence.ts`, boutons « Entrée Ours · … » du labo QA), et le [patch de l'amendement 1.25.0](CHAPTER_SEQUENCES_AMENDMENT_1.25.0.patch) qui nomme les quatre séquences par identifiant.
+
+**Ce qui reste, dans l'ordre**
+1. Relecture indépendante du patch sur le diff réel (`contracts-guardian`), puis approbation du texte par l'opérateur.
+2. Commit d'amendement, puis un commit opérationnel qui consigne son SHA comme base immuable.
+3. Branchement de la séquence de l'Ours dans `GameApp.continueIntoNextPlateau`, avec manette, saut, anglais validé et mouvement réduit.
+4. Textes des trois autres séquences validés mot à mot, puis leurs tableaux.
+5. Parcours complet de la chronique en test et dans le navigateur.
+
+**Ce qui ne change pas** : zéro vidéo active, aucune image ou vidéo générée, l'ouverture de 55 s, les sauvegardes V6, la vérité du jeu au RunSystem, la règle des visages couverts.

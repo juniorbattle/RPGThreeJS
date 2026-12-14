@@ -1,0 +1,72 @@
+diff --git a/docs/contracts/PRESENTATION_AND_MEDIA.md b/docs/contracts/PRESENTATION_AND_MEDIA.md
+--- a/docs/contracts/PRESENTATION_AND_MEDIA.md
++++ b/docs/contracts/PRESENTATION_AND_MEDIA.md
+@@ -136,3 +136,16 @@
+ - **Truth.** Extras carry no game truth: they read no route, choice, reputation, relation, resource or outcome, and create none. They come from a presentation-side table keyed by the authored dialogue id and by the painting they were placed on; over any other picture, none show. They are never saved, and nothing transient is serialized.
+ - **Motion.** An extra stands and breathes, or passes slowly. Reduced motion keeps those who stand, still, and removes those who pass. A missing image leaves its place empty and never delays the dialogue.
+ - **Unchanged.** Dialogue text, staging, the four-actor cap, the living tableaux and their backdrops, zero video and every other rule.
++
++## Chapter-entry sequences — OD-2026-12-14-A
++
++Dedicated `PRODUCTION-CONTRACTS-CHAPTER-SEQUENCES-1`, set 1.25.0. For code-animated sequences on existing approved paintings only, it narrows a second time, as set 1.13.0 did, two rules of the cinematic retirement section: "Stop new cinematic … production, including pilot generalization" and "No video delay or empty replacement interlude". Four sequences, one at each entry into a plateau after the Lion's, close what the company accomplished and introduce the plateau that opens.
++- **Moments.** Exactly four, by id: `chapter_bear_entry`, `chapter_dragon_entry`, `chapter_scorpion_entry` and `chapter_finale_entry`. Each plays once per entry, between the end panel of the plateau that closes and the first scene of the one that opens, from the single point where the campaign continues into the next plateau. A new chronicle, a loaded save and every other route into a plateau play none. A sequence that the operator has not approved does not play.
++- **Matter.** Existing approved paintings of the plateau that closes and of the one that opens, light, atmosphere, a camera that eases in and out, and on-screen lines. No generated or new image, no video, no WebGL, no figure that is not an already approved sprite, and no face (OD-2026-11-11-G). A missing image ends the sequence at once and never delays the next scene.
++- **Words.** On-screen lines are canon. Each one restates a fact that the game already says, cites its source, and is approved by the operator word for word before it plays. None says what the next scene says first, none carries a semicolon, and each is translated through the English catalog like every player text.
++- **Truth.** Presentation only. A sequence reads facts that RunSystem already recorded (the closing plateau's outcome, the company's clan relations, the choices that an approved line recalls) to pick among its approved variants. It writes nothing, creates no outcome, resource or relation, adds no save field and serializes nothing transient. V6 saves and durable ids are unchanged.
++- **Cast.** At most four visible narrative actors, unchanged. A sequence may show none.
++- **Pace.** At most 35 seconds. A click, Enter or the gamepad's confirm moves to the next plan, and Passer or Escape closes the sequence. Each plan shows movement or words before 0.5 seconds and none leaves more than 4 seconds without a new event. The game's black curtain frames it: it opens from black and closes to black, with no hard cut.
++- **Motion.** Reduced motion, the in-game setting alone, holds the camera, shows a plan's lines together and keeps light and weather moving.
++- **Audio.** The music context of the scene that follows. No ambience, voice or new sound.
++- **Unchanged.** The opening's 55-second sequence and its own decision, the living tableaux, zero active video, the eight historical identities and every other rule of the cinematic retirement.
+--- a/docs/contracts/AUTHORING_AND_QA.md
++++ b/docs/contracts/AUTHORING_AND_QA.md
+@@ -110,3 +110,7 @@
+ ## Tableau extras evidence — OD-2026-11-13-G
+ 
+ Dedicated `PRODUCTION-CONTRACTS-TABLEAU-EXTRAS-1`, set 1.24.0. Required before acceptance: a focused test that every dressed dialogue exists, lists at most twelve extras drawn from its own part's civilian masters, and names the painting that its tableau shows; the four-actor test unchanged and green; a surface test that extras add no actor, focus or text and that reduced motion keeps only those who stand; types, the suite and a build; one browser check with a real gesture through several dressed dialogues of each dressed part, in normal and reduced motion. Operator artistic acceptance is by viewing.
++
++## Chapter-entry sequences evidence — OD-2026-12-14-A
++
++Dedicated `PRODUCTION-CONTRACTS-CHAPTER-SEQUENCES-1`, set 1.25.0. Required before acceptance: a focused test that each of the four sequences lists lines that the operator approved word for word, with no semicolon, with an English text for each, and with a named source fact for each variant; that every painting exists, no sequence lasts more than 35 seconds, and each plan shows words or movement before 0.5 seconds; a test that the sequences are started from the single point where the campaign continues into the next plateau, play once per entry and play on no other route, and that no save field is added (the V6 round trip unchanged and green); a surface test that reduced motion holds the camera and joins each plan's lines; types, the suite and a build; one browser check with a real gesture through each entry, in normal and reduced motion, with the black curtain before and after. Operator artistic acceptance is by viewing.
+--- a/docs/contracts/README.md
++++ b/docs/contracts/README.md
+@@ -19,6 +19,8 @@
+ 
+ ## Approved amendment history
+ 
++Contract set **1.25.0** / `PRODUCTION-CONTRACTS-CHAPTER-SEQUENCES-1` / [OD-2026-12-14-A](../autonomy/CHAPTER_SEQUENCES_OPERATOR_DECISION_2026-12-14.md) opens four code-animated chapter-entry sequences on existing approved paintings, one at each entry into the Bear, the Dragon, the Scorpion and the final act: they close what the company accomplished and introduce the plateau that opens, with on-screen lines approved word for word, reading only facts that RunSystem already recorded, writing nothing, adding no save field and showing no generated image or video (PRESENTATION_AND_MEDIA, AUTHORING_AND_QA). Constitution unchanged. Order: independent actual-diff review, operator approval, amendment commit, then a following operational commit that records its SHA as the immutable baseline before the game plays them.
++
+ Contract set **1.24.0** / `PRODUCTION-CONTRACTS-TABLEAU-EXTRAS-1` / [OD-2026-11-13-G](../autonomy/TABLEAU_EXTRAS_OPERATOR_DECISION_2026-11-13.md) lets the ordinary dialogue tableaux that the operator approves by id show silent extras under the living tableaux' cast rule: at most twelve, behind the four narrative actors, without line, focus, facing relation or planner input, drawn only from the existing civilian masters of the dialogue's part with covered faces, placed only where the dialogue's lines already put civilians, carrying no game truth and never saved (PRESENTATION_AND_MEDIA, AUTHORING_AND_QA). Constitution unchanged. Order: independent actual-diff review, operator approval, amendment commit, then a following operational commit that records its SHA as the immutable baseline before the game shows them.
+ 
+ Contract set **1.23.0** / `PRODUCTION-CONTRACTS-PLATEAU-MUSIC-1` / [OD-2026-11-13-E](../autonomy/PLATEAU_MUSIC_OPERATOR_DECISION_2026-11-13.md) gives each part of the game its own music: the Bear, the Dragon, the Scorpion and the final act have their own map, refuge, tension, drama, combat and boss tracks, read only from the durable id prefix of the presented surface, dialogue or combat scene, while title, victory and defeat stay shared and the Lion's tracks stay byte-identical (PRESENTATION_AND_MEDIA, AUTHORING_AND_QA). Constitution unchanged. Order: independent actual-diff review, operator approval, amendment commit, then a following operational commit that records its SHA as the immutable baseline before the game asks the plateaux's tracks.
+--- a/docs/contracts/contracts.manifest.json
++++ b/docs/contracts/contracts.manifest.json
+@@ -2,7 +2,7 @@
+   "schemaVersion": 1,
+   "lockId": "PRODUCTION-CONTRACTS-LOCK-1",
+   "lockedAt": "2026-10-01",
+-  "contractSetVersion": "1.24.0",
++  "contractSetVersion": "1.25.0",
+   "approvedAmendments": [
+     {
+       "taskId": "PRODUCTION-CONTRACTS-MANUAL-PLAYTEST-1",
+@@ -363,6 +363,19 @@
+       "constitutionChanged": false,
+       "supersededRule": "Extras only in the code-animated living tableaux and their animated backdrops (the implicit scope of the \"Cast\" and \"Animated backdrop\" bullets of sets 1.13.0, 1.14.0 and 1.20.0), the ordinary dialogue tableaux showing only their speakers; ordinary dialogue tableaux approved by id may now show at most twelve silent extras behind the narrative actors, from the existing civilian masters of their part only, never carrying game truth and never saved",
+       "implementationAcceptance": "PENDING; runtime, tests, browser check per dressed part and operator acceptance by viewing"
++    },
++    {
++      "taskId": "PRODUCTION-CONTRACTS-CHAPTER-SEQUENCES-1",
++      "operatorDecisionId": "OD-2026-12-14-A",
++      "operatorDecisionPath": "docs/autonomy/CHAPTER_SEQUENCES_OPERATOR_DECISION_2026-12-14.md",
++      "approvedAt": "2026-12-14",
++      "changedContracts": [
++        "AUTHORING_AND_QA",
++        "PRESENTATION_AND_MEDIA"
++      ],
++      "constitutionChanged": false,
++      "supersededRule": "No new cinematic production including pilot generalization, and no video delay or empty replacement interlude, for the four code-animated chapter-entry sequences (chapter_bear_entry, chapter_dragon_entry, chapter_scorpion_entry, chapter_finale_entry) played once at each entry into a plateau after the Lion's, on existing approved paintings only, with operator-approved on-screen lines, reading RunSystem's recorded facts and writing nothing, adding no save field and showing no generated image or video",
++      "implementationAcceptance": "PENDING; runtime, tests, browser check per entry in normal and reduced motion and operator acceptance by viewing"
+     }
+   ],
+   "status": "LOCKED",
