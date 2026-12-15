@@ -24,4 +24,12 @@ Statut : `APPROVED DECISION` pour la forme, la portée, les textes de l'Ours et 
 4. ~~Textes des trois autres séquences validés mot à mot, puis leurs tableaux~~ : textes approuvés le 2026-12-14 (« Valider tel quel »), tableaux du Dragon, du Scorpion et de l'acte final branchés le même jour (`postDemoEntrySequences.ts`, `chapterSequences.ts`), vérifiés dans le navigateur par le vrai parcours. Reste : son jugement artistique et les lignes anglaises (miennes).
 5. Parcours complet de la chronique en test et dans le navigateur.
 
+**Différenciation des entrées, 2026-12-14 (retour de l'opérateur : « trop similaire, plus de subtilité et d'innovation », direction « un procédé par entrée »)**
+Les quatre entrées partageaient le même squelette. Chacune a désormais sa manière, tirée du clan qu'elle ouvre, sans nouvelle image ni nouveau mot (les lignes jouées sont un sous-ensemble des lignes approuvées) :
+- **Ours** : inchangée, la référence (cinq plans, paysage, lignes en bas).
+- **Dragon** (~20 s, 3 plans) : une seule ascension, du seuil de l'Ours à la mer de nuages, les plans fondus l'un dans l'autre ; chaque ligne résonne en écho (le Cristal d'Écho). Quatre lignes : le Sceau, la relation de l'Ours (avec sa variante de pacte), la route, le titre. Retirées : l'issue, le rappel des mines, le seuil.
+- **Scorpion** (~27 s, 3 plans) : un registre écrit à l'encre sur le tableau de fin du Dragon (Sceau, issue, relation, rappel du Cristal), puis le vent de sable l'efface entrée par entrée sur le désert et la route et le seuil s'écrivent à leur place, avant le titre.
+- **Acte final** (~33 s, 4 plans) : le Sceau et l'issue du Scorpion, puis l'entrée dans l'arène où les huit bannières montrent, l'une après l'autre, la relation enregistrée de chaque clan, sans phrase de relation : allié = bannière éclairée et auréolée, ennemi = bannière assombrie, neutre ou inconnu = bannière laissée telle que peinte. Lignes : le Sceau, l'issue, la route, le seuil, le titre.
+**Tableau des variantes des bannières à approuver** (lecture seule des relations de `state.campaign.clanRelations`, ordre de gauche à droite de la peinture) : Lion, Ours, Dragon, Scorpion, Corbeau, Loup, Phénix, Serpent × {allié, neutre, ennemi}. Réserve : l'entrée montre ainsi, avant Alistair, le bilan que le ralliement des clans révèle plus tard.
+
 **Ce qui ne change pas** : zéro vidéo active, aucune image ou vidéo générée, l'ouverture de 55 s, les sauvegardes V6, la vérité du jeu au RunSystem, la règle des visages couverts.

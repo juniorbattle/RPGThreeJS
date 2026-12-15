@@ -63,3 +63,30 @@
 .living-tableau__skip:focus-visible { outline: 2px solid #f4d98b; outline-offset: 3px; }
 /* The backdrop of the dialogue that follows: inside its environment layer, under its gradient. */
 .living-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* Chapter-entry sequences (set 1.25.0): a plan dissolved from the previous one, the Dragon's echo and the Scorpion's ledger. */
+.living-tableau[data-cut="dissolve"] .living-tableau__plate { transition: opacity 1.2s ease; }
+.living-tableau__line { position: absolute; }
+.living-tableau__line > span:first-child { position: relative; z-index: 1; }
+.living-tableau__echo { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; pointer-events: none; transform-origin: 50% 50%; text-shadow: 0 0 14px rgba(190, 214, 255, .5); }
+.living-tableau__ledger {
+  position: absolute;
+  left: 7vw;
+  bottom: calc(var(--living-bar) + 3.5vh);
+  width: min(46vw, 640px);
+  display: grid;
+  gap: .55em;
+  padding: 1.1em 1.4em;
+  isolation: isolate;
+  color: #f3e6c4;
+  font: italic 400 clamp(15px, 1.5vw, 24px)/1.35 "Cormorant Garamond", "EB Garamond", Georgia, serif;
+  letter-spacing: .01em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .7);
+  pointer-events: none;
+}
+.living-tableau__ledger::before { content: ""; position: absolute; inset: -.6em -2.4em; z-index: -1; background: rgba(14, 9, 4, .5); -webkit-mask-image: radial-gradient(ellipse at 40% 50%, #000 40%, transparent 78%); mask-image: radial-gradient(ellipse at 40% 50%, #000 40%, transparent 78%); }
+.living-tableau__ledger:empty { display: none; }
+.living-tableau__entry { margin: 0; }
+.living-tableau__entry[hidden] { display: none; }
+.living-tableau__entry[data-state="hidden"] { visibility: hidden; }
+.living-tableau__entry > span { display: inline-block; }

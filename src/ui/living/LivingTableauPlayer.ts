@@ -18,8 +18,15 @@ export interface LivingShot {
   /** The painting's size in image pixels when it is not the Lion's 1672 × 941 (the post-demo tableaux are 1536 × 1024). */
   frame?: ImageFrame;
   /** Words laid over the shot, each from its second (chapter-entry sequences, set 1.25.0 proposal). The living tableaux of dialogues have none. */
-  lines?: readonly { at: number; text: string }[];
+  lines?: readonly LivingLine[];
+  /** How the words show: plain (the default), ringing with an echo, or written in ink in a ledger (the Scorpion's entry). */
+  lineStyle?: 'plain' | 'echo' | 'ink';
+  /** How the shot is reached: through the veil (the default), or dissolved from the previous plan with no dip to black. */
+  cut?: 'dip' | 'dissolve';
 }
+
+/** A line of words, shown from its second. In a ledger it may also be written already (carried over) and wiped at `until`. */
+export interface LivingLine { at: number; text: string; until?: number; written?: boolean }
 
 /**
  * A living tableau (set 1.13.0, OD-2026-11-04-A): a short sequence animated by code before an existing dialogue. It
@@ -90,6 +97,7 @@ export class LivingTableauPlayer {
   private bar = 0;
   private missing = false;
   private lineText = '';
+  private entryStates: ('hidden' | 'written' | 'erased')[] = [];
   private leaving: HTMLElement | null = null;
   private leavingTimer = 0;
 
@@ -115,7 +123,8 @@ export class LivingTableauPlayer {
       <div class="living-tableau__veil is-down" data-veil></div>
       <div class="living-tableau__bar living-tableau__bar--top" aria-hidden="true"></div>
       <div class="living-tableau__bar living-tableau__bar--bottom" aria-hidden="true"></div>
-      ${script.shots.some(shot => shot.lines?.length) ? '<p class="living-tableau__line" data-line aria-live="polite"></p>' : ''}
+      ${script.shots.some(shot => shot.lines?.length && shot.lineStyle !== 'ink') ? '<p class="living-tableau__line" data-line aria-live="polite"></p>' : ''}
+      ${script.shots.some(shot => shot.lineStyle === 'ink') ? '<div class="living-tableau__ledger" data-ledger aria-live="polite"></div>' : ''}
       <button class="living-tableau__skip" type="button" data-skip>Passer</button>`;
     this.root.append(element);
     this.element = element;
@@ -218,7 +227,9 @@ export class LivingTableauPlayer {
     this.lineText = '';
     const lineElement = element.querySelector<HTMLElement>('[data-line]');
     if (lineElement) lineElement.textContent = '';
+    this.buildLedger(next);
     element.dataset.shot = next.id;
+    element.dataset.cut = next.cut ?? 'dip';
     this.painter = script.painter(next.id, this.sheets);
     for (const [id, plate] of this.plates) plate.root.classList.toggle('is-visible', id === next.id);
     this.clearCanvas();
@@ -243,7 +254,10 @@ export class LivingTableauPlayer {
     const camera = cameraAt(shot, progress, this.width, this.height, this.bar, shot.frame);
     this.placePlate(shot, camera, progress);
     const last = this.script?.shots.at(-1) === shot;
-    element.querySelector<HTMLElement>('[data-veil]')!.classList.toggle('is-down', !last && shot.seconds - this.seconds < CUT_SECONDS || this.seconds < 0.05);
+    const following = this.script?.shots[this.index + 1];
+    const dipsOut = !last && following?.cut !== 'dissolve' && shot.seconds - this.seconds < CUT_SECONDS;
+    const dipsIn = (shot.cut !== 'dissolve' || this.index === 0) && this.seconds < 0.05;
+    element.querySelector<HTMLElement>('[data-veil]')!.classList.toggle('is-down', dipsOut || dipsIn);
     this.paintLine(shot);
     if (!this.ctx) return;
     this.clearCanvas();
@@ -252,16 +266,84 @@ export class LivingTableauPlayer {
 
   /** The words of the shot: each line from its second, all together and still under reduced motion. Never blocks the shot. */
   private paintLine(shot: LivingShot): void {
+    if (shot.lineStyle === 'ink') { this.paintLedger(shot); return; }
     const line = this.element?.querySelector<HTMLElement>('[data-line]');
     if (!line || !shot.lines?.length) return;
-    const shown = this.reduced ? shot.lines : shot.lines.filter(entry => entry.at <= this.seconds);
+    const started = shot.lines.filter(entry => entry.at <= this.seconds);
+    // An echo rings one line at a time; every other style, and reduced motion, lets a plan's lines stand together.
+    const shown = this.reduced ? shot.lines : shot.lineStyle === 'echo' ? started.slice(-1) : started;
     const text = shown.map(entry => tr(entry.text)).join(' ');
     if (text !== this.lineText) {
       this.lineText = text;
       line.textContent = text;
       if (!this.reduced && text) line.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 650, easing: 'ease-out' });
+      if (!this.reduced && text && shot.lineStyle === 'echo') this.ring(line, text);
     }
     line.classList.toggle('is-out', shot.seconds - this.seconds < CUT_SECONDS + 0.3);
+  }
+
+  /** The Dragon's echo: a line rings back twice, each time larger and paler, from the Crystal's own quality. */
+  private ring(line: HTMLElement, text: string): void {
+    line.replaceChildren();
+    const main = document.createElement('span');
+    main.textContent = text;
+    line.append(main);
+    [0, 1].forEach((index) => {
+      const ghost = document.createElement('span');
+      ghost.className = 'living-tableau__echo';
+      ghost.setAttribute('aria-hidden', 'true');
+      ghost.textContent = text;
+      line.append(ghost);
+      ghost.animate?.([{ opacity: 0.34 - index * 0.12, transform: 'scale(1)' }, { opacity: 0, transform: `scale(${1.12 + index * 0.1})` }],
+        { duration: 2300, delay: 550 + index * 700, easing: 'ease-out', fill: 'both' });
+    });
+  }
+
+  /** The Scorpion's ledger: one row per line, written in ink from its second, wiped by the wind at its end. */
+  private buildLedger(shot: LivingShot): void {
+    const ledger = this.element?.querySelector<HTMLElement>('[data-ledger]');
+    if (!ledger) return;
+    ledger.replaceChildren();
+    this.entryStates = [];
+    if (shot.lineStyle !== 'ink') return;
+    for (const entry of shot.lines ?? []) {
+      // Under reduced motion a wiped line is not shown: the plan before it showed it, and the ledger shows the plan's lines together.
+      if (this.reduced && entry.until !== undefined) continue;
+      const row = document.createElement('p');
+      row.className = 'living-tableau__entry';
+      const span = document.createElement('span');
+      span.textContent = tr(entry.text);
+      row.append(span);
+      // A carried entry (already written in the plan before) and every entry under reduced motion stand written from the first frame.
+      const state = this.reduced || entry.written ? 'written' : 'hidden';
+      row.dataset.state = state;
+      ledger.append(row);
+      this.entryStates.push(state);
+    }
+  }
+
+  private paintLedger(shot: LivingShot): void {
+    const rows = this.element?.querySelectorAll<HTMLElement>('.living-tableau__entry');
+    if (!rows?.length || !shot.lines) return;
+    const entries = shot.lines.filter(entry => !(this.reduced && entry.until !== undefined));
+    entries.forEach((entry, index) => {
+      const row = rows[index], span = row?.firstElementChild as HTMLElement | null;
+      if (!row || !span) return;
+      const state = entry.until !== undefined && this.seconds >= entry.until ? 'erased'
+        : this.reduced || entry.written || this.seconds >= entry.at ? 'written' : 'hidden';
+      if (state === this.entryStates[index]) return;
+      const before = this.entryStates[index];
+      this.entryStates[index] = state;
+      row.dataset.state = state;
+      if (this.reduced) return;
+      if (state === 'written' && before === 'hidden' && !entry.written) {
+        span.animate?.([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 400 + entry.text.length * 38, easing: 'steps(28, end)', fill: 'both' });
+      } else if (state === 'erased') {
+        const wipe = span.animate?.([{ opacity: 1, filter: 'blur(0px)', transform: 'translateX(0)' }, { opacity: 0, filter: 'blur(7px)', transform: 'translateX(70px) skewX(-18deg)' }], { duration: 1500, easing: 'ease-in', fill: 'both' });
+        // The wiped row gives its place back once the sand has taken it.
+        if (wipe) wipe.onfinish = () => { row.hidden = true; };
+      }
+    });
   }
 
   private clearCanvas(): void {

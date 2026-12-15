@@ -167,15 +167,18 @@ const POST_DEMO_QA_MOMENTS: readonly (readonly [string, string])[] = [
 ];
 
 /** The QA lab's mock-ups of the chapter-entry sequences: a label, the plateau entered and the recorded facts that pick the variant. */
-const CHAPTER_ENTRY_QA: readonly (readonly [label: string, plateau: string, facts: readonly string[]])[] = [
+/** The final act's banners in the QA lab: every clan allied (honour all along), or the pacts held and the Lion neutral (force). */
+const ALL_ALLIED = { lion: 'ally', bear: 'ally', dragon: 'ally', scorpion: 'ally', serpent: 'enemy', raven: 'enemy', wolf: 'enemy', phoenix: 'enemy' } as const;
+const PACTS_HELD = { lion: 'neutral', bear: 'enemy', dragon: 'enemy', scorpion: 'enemy', serpent: 'enemy', raven: 'ally', wolf: 'ally', phoenix: 'ally' } as const;
+const CHAPTER_ENTRY_QA: readonly (readonly [label: string, plateau: string, facts: readonly string[], relations?: Readonly<Record<string, 'ally' | 'neutral' | 'enemy'>>])[] = [
   ['Entrée Ours · honneur, Bois-Clair sauvé', 'bear', ['serpentGeneralDefeated', 'missionSuccess']], ['Entrée Ours · honneur', 'bear', ['serpentGeneralDefeated']],
   ['Entrée Ours · force, coffres emportés', 'bear', ['lionTrialWon', 'missionGreed']], ['Entrée Ours · force', 'bear', ['lionTrialWon']],
   ['Entrée Dragon · honneur, galeries rendues', 'dragon', ['bearMasterSpyDefeated', 'bearMinesRestored']], ['Entrée Dragon · force, filon gardé', 'dragon', ['bearTrialWon', 'bearMinesSeized']],
   ['Entrée Dragon · force, galeries laissées au Corbeau', 'dragon', ['bearTrialWon', 'bearMinesAbandoned']],
   ['Entrée Scorpion · honneur, Cristal rapporté', 'scorpion', ['dragonShadowShamanDefeated', 'dragonCrystalRecovered']], ['Entrée Scorpion · force, Cristal gardé', 'scorpion', ['dragonTrialWon', 'dragonCrystalKept']],
   ['Entrée Scorpion · force, Cristal laissé au Loup', 'scorpion', ['dragonTrialWon', 'dragonWolfAlliance']],
-  ['Entrée acte final · honneur, codex rapporté', 'finale', ['scorpionShadowProphetDefeated', 'scorpionCodexDelivered']], ['Entrée acte final · force, codex gardé', 'finale', ['scorpionTrialWon', 'scorpionCodexKept']],
-  ['Entrée acte final · force, codex laissé au Phénix', 'finale', ['scorpionTrialWon', 'scorpionCodexProtected']],
+  ['Entrée acte final · honneur, codex rapporté', 'finale', ['scorpionShadowProphetDefeated', 'scorpionCodexDelivered'], ALL_ALLIED], ['Entrée acte final · force, codex gardé', 'finale', ['scorpionTrialWon', 'scorpionCodexKept'], { ...PACTS_HELD, phoenix: 'enemy', raven: 'enemy', wolf: 'enemy' }],
+  ['Entrée acte final · force, codex laissé au Phénix', 'finale', ['scorpionTrialWon', 'scorpionCodexProtected'], PACTS_HELD],
 ];
 
 export class GameApp {
@@ -607,7 +610,7 @@ export class GameApp {
       if (!entry) return;
       const before = this.uiSounds.musicSnapshot().context;
       void import('../ui/living/chapterSequences').then(({ chapterEntryFor }) => {
-        const found = chapterEntryFor(entry[1], Object.fromEntries(entry[2].map((fact) => [fact, true])));
+        const found = chapterEntryFor(entry[1], Object.fromEntries(entry[2].map((fact) => [fact, true])), entry[3]);
         return found ? this.presentLivingScript(found.script, found.followingDialogueId) : false;
       }).then(() => {
         this.uiSounds.setMusicContext(before);
@@ -1363,6 +1366,13 @@ export class GameApp {
     return words ? { terminal: words } : {};
   }
 
+  /** A read-only snapshot of the clans' recorded relations, for the final act's banners. A clan not met reads as neutral. */
+  private recordedRelations(): Record<string, 'ally' | 'neutral' | 'enemy'> {
+    const relations: Record<string, 'ally' | 'neutral' | 'enemy'> = {};
+    for (const [clan, record] of Object.entries(this.state.campaign?.clanRelations ?? {})) if (record) relations[clan] = record.stance;
+    return relations;
+  }
+
   /**
    * The chapter-entry sequence (set 1.25.0, OD-2026-12-14-A): a code-animated living tableau between the end panel of the
    * plateau that closes and the first scene of the one that opens, framed by the black curtain. It reads one snapshot of
@@ -1371,7 +1381,7 @@ export class GameApp {
   private async playChapterEntry(): Promise<void> {
     try {
       const { chapterEntryFor } = await import('../ui/living/chapterSequences');
-      const entry = chapterEntryFor(runPlateauId(this.state), this.state.flags);
+      const entry = chapterEntryFor(runPlateauId(this.state), this.state.flags, this.recordedRelations());
       if (!entry || this.disposed) return;
       const covered = await sceneTransition.cover({ variant: 'fade' });
       this.disposeJourney();

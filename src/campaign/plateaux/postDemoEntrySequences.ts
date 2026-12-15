@@ -10,12 +10,18 @@ export type EntryOutcome = 'honour' | 'force';
 /** The plateau's own « Bois-Clair »: its mines, its Crystal, its codex, as the lord of the plateau judged them. */
 export type EntryReminder = 'A' | 'B' | 'C';
 
+/** A clan's recorded relation to the company, as RunSystem keeps it. */
+export type EntryStance = 'ally' | 'neutral' | 'enemy';
+export type EntryRelations = Readonly<Partial<Record<string, EntryStance>>>;
+
 export interface EntryVariant {
   readonly plateau: EntryPlateau;
   readonly outcome: EntryOutcome;
   /** The choice that kept the rival clan allied under the force outcome (the Raven, the Wolf, the Phoenix). */
   readonly pact: boolean;
   readonly reminder: EntryReminder | null;
+  /** The recorded relation of each clan, read only for the final act's banners (a clan not met reads as neutral). */
+  readonly relations?: EntryRelations;
 }
 
 export interface EntryLines {
@@ -118,12 +124,12 @@ export function entrySpecOf(plateau: EntryPlateau): EntrySpec { return SPECS[pla
  * the plateau just closed is recorded, no fact selects a variant and nothing plays. The pact keeps its own relation under
  * the force outcome (`relationSetByChoice`): the line reads it, not only the outcome.
  */
-export function entryVariantOf(plateau: EntryPlateau, flags: Readonly<Record<string, boolean>>): EntryVariant | null {
+export function entryVariantOf(plateau: EntryPlateau, flags: Readonly<Record<string, boolean>>, relations?: EntryRelations): EntryVariant | null {
   const spec = SPECS[plateau];
   const outcome: EntryOutcome | null = flags[spec.honourFact] ? 'honour' : flags[spec.forceFact] ? 'force' : null;
   if (!outcome) return null;
   const reminder = (['A', 'B', 'C'] as const).find((key) => flags[spec.reminderFacts[key]]) ?? null;
-  return { plateau, outcome, pact: outcome === 'force' && Boolean(flags[spec.pactFact]), reminder };
+  return { plateau, outcome, pact: outcome === 'force' && Boolean(flags[spec.pactFact]), reminder, ...(plateau === 'finale' && relations ? { relations } : {}) };
 }
 
 export function entryLines(variant: EntryVariant): EntryLines {

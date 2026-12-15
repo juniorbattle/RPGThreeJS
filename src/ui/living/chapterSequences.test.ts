@@ -302,20 +302,44 @@ describe('Dragon, Scorpion and final act variants read RunSystem’s recorded fa
 });
 
 describe('Dragon, Scorpion and final act entry scripts', () => {
-  it.each(ENTRY_VARIANTS)('runs about 26 seconds over five plans, each with words before half a second ($plateau $outcome $reminder)', (variant) => {
+  const SHAPE: Readonly<Record<EntryPlateau, { shots: number; min: number; max: number }>> = {
+    dragon: { shots: 3, min: 18, max: 22 }, scorpion: { shots: 3, min: 25, max: 29 }, finale: { shots: 4, min: 31, max: 35 },
+  };
+
+  it.each(ENTRY_VARIANTS)('has its own length and plans, never over 35 seconds, always moving ($plateau $outcome $reminder)', (variant) => {
     const script = postDemoEntrySequence(variant);
-    expect(script.shots).toHaveLength(5);
+    const shape = SHAPE[variant.plateau];
+    expect(script.shots).toHaveLength(shape.shots);
     const total = script.shots.reduce((sum, shot) => sum + shot.seconds, 0);
-    expect(total).toBeGreaterThanOrEqual(24);
-    expect(total).toBeLessThanOrEqual(30);
+    expect(total).toBeGreaterThanOrEqual(shape.min);
+    expect(total).toBeLessThanOrEqual(shape.max);
     for (const shot of script.shots) {
+      // A visible camera move from the first frame, and words in each plan (atmosphere always moves: weather and light).
+      expect(shot.from === shot.to || (shot.from.x === shot.to.x && shot.from.y === shot.to.y && shot.from.zoom === shot.to.zoom), shot.id).toBe(false);
       expect(shot.lines?.length, shot.id).toBeGreaterThan(0);
-      expect(shot.lines![0]!.at, shot.id).toBeLessThanOrEqual(0.5);
       for (const line of shot.lines!) expect(line.at, line.text).toBeLessThan(shot.seconds - 2);
     }
     expect(script.sheets).toEqual([]);
     expect(script.portraits).toEqual([]);
     for (const shot of script.shots) expect(typeof script.painter(shot.id, new Map())).toBe('function');
+  });
+
+  it('gives each entry its own manner: echo for the Dragon, ink for the Scorpion, banners for the final act', () => {
+    const dragon = postDemoEntrySequence({ plateau: 'dragon', outcome: 'honour', pact: false, reminder: 'A' });
+    expect(dragon.shots.map(shot => shot.lineStyle)).toEqual(['echo', 'echo', 'echo']);
+    expect(dragon.shots.map(shot => shot.cut ?? 'dip')).toEqual(['dip', 'dissolve', 'dissolve']);
+    const scorpion = postDemoEntrySequence({ plateau: 'scorpion', outcome: 'honour', pact: false, reminder: 'A' });
+    expect(scorpion.shots.map(shot => shot.lineStyle ?? 'plain')).toEqual(['ink', 'ink', 'plain']);
+    const archive = scorpion.shots[0]!.lines!, wind = scorpion.shots[1]!.lines!;
+    expect(archive.map(line => line.text)).toEqual(entryLines({ plateau: 'scorpion', outcome: 'honour', pact: false, reminder: 'A' }).closing.concat(entryLines({ plateau: 'scorpion', outcome: 'honour', pact: false, reminder: 'A' }).changes));
+    // What the wind wipes is what the archive wrote, already written, and each goes before the road is written.
+    expect(wind.filter(line => line.until !== undefined).map(line => line.text)).toEqual(archive.map(line => line.text));
+    expect(wind.filter(line => line.until !== undefined).every(line => line.written && line.until! < wind.find(other => other.until === undefined)!.at)).toBe(true);
+    const finale = postDemoEntrySequence({ plateau: 'finale', outcome: 'honour', pact: false, reminder: 'A', relations: { lion: 'ally', raven: 'enemy' } });
+    expect(finale.shots.map(shot => shot.id)).toEqual(['entry_closing', 'entry_road', 'entry_banners', 'entry_title']);
+    // The relations are read on the banners, not said: no line of the final act speaks of a clan's standing.
+    const spoken = finale.shots.flatMap(shot => shot.lines ?? []).map(line => line.text).join(' ');
+    expect(spoken).not.toMatch(/allié|ennemi|neutre/);
   });
 
   it('uses only paintings that already exist, those of the plateau that closes then of the one that opens', () => {
@@ -324,5 +348,62 @@ describe('Dragon, Scorpion and final act entry scripts', () => {
     expect(images('dragon')).toEqual(['/assets/generated/post-demo/bear/scenes/bear_epilogue.webp', '/assets/generated/post-demo/dragon/scenes/dragon_arrival.webp']);
     expect(images('scorpion')).toEqual(['/assets/generated/post-demo/dragon/scenes/dragon_epilogue.webp', '/assets/generated/post-demo/scorpion/scenes/scorpion_arrival.webp']);
     expect(images('finale')).toEqual(['/assets/generated/post-demo/scorpion/scenes/scorpion_epilogue.webp', '/assets/generated/post-demo/finale/scenes/finale_arrival.webp']);
+  });
+});
+
+describe('living tableau player manners (set 1.25.0)', () => {
+  async function play(variant: EntryVariant, options: { reducedMotion?: boolean } = {}) {
+    vi.stubGlobal('Image', TestImage);
+    const root = document.createElement('div');
+    document.body.append(root);
+    const player = new LivingTableauPlayer(root);
+    const done = player.open(postDemoEntrySequence(variant), options);
+    await player.ready;
+    player.start();
+    return { root, player, done };
+  }
+  const press = (key: string) => document.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+  const scorpion: EntryVariant = { plateau: 'scorpion', outcome: 'honour', pact: false, reminder: 'A' };
+
+  it('writes the Scorpion’s ledger one row per line, hidden until its second', async () => {
+    const { root, player, done } = await play(scorpion);
+    const rows = [...root.querySelectorAll<HTMLElement>('.living-tableau__entry')];
+    expect(rows).toHaveLength(4);
+    expect(rows.every(row => row.dataset.state === undefined || row.dataset.state === 'hidden')).toBe(true);
+    expect(root.querySelector('[data-line]')!.textContent).toBe('');
+    player.close();
+    await done;
+  });
+
+  it('shows the whole ledger at once under reduced motion, and leaves out what the wind wipes in the next plan', async () => {
+    const { root, player, done } = await play(scorpion, { reducedMotion: true });
+    const rows = () => [...root.querySelectorAll<HTMLElement>('.living-tableau__entry')];
+    expect(rows().map(row => row.dataset.state)).toEqual(['written', 'written', 'written', 'written']);
+    expect(rows()[0]!.textContent).toBe('Le Sceau du Dragon est obtenu.');
+    press('Enter');
+    expect(root.querySelector<HTMLElement>('[data-living-tableau]')!.dataset.shot).toBe('entry_wind');
+    // Only the road and the threshold: the four wiped entries were shown in the plan before.
+    expect(rows().map(row => row.textContent)).toEqual(['La route mène aux Déserts Arides.', 'Le Clan du Scorpion garde ici des secrets anciens.']);
+    player.close();
+    await done;
+  });
+
+  it('dissolves between the Dragon’s plans instead of dipping to black, and rings each line in the echo', async () => {
+    const { root, player, done } = await play({ plateau: 'dragon', outcome: 'force', pact: true, reminder: 'C' });
+    const living = root.querySelector<HTMLElement>('[data-living-tableau]')!;
+    expect(living.dataset.cut).toBe('dip');
+    press('Enter');
+    expect(living.dataset.shot).toBe('entry_road');
+    expect(living.dataset.cut).toBe('dissolve');
+    player.close();
+    await done;
+  });
+
+  it('reads no relation on the final act’s opening plan, and carries the recorded relations only to the banners', async () => {
+    const { root, player, done } = await play({ plateau: 'finale', outcome: 'force', pact: true, reminder: 'C', relations: { raven: 'ally', lion: 'neutral' } }, { reducedMotion: true });
+    expect(root.querySelector('[data-ledger]')).toBeNull();
+    expect(root.querySelector('[data-line]')!.textContent).toBe('Le Sceau du Scorpion est obtenu. Le Sceau a été pris par l’épreuve, et les érudits du Scorpion l’ont consigné.');
+    player.close();
+    await done;
   });
 });

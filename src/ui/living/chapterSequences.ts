@@ -2,8 +2,9 @@ import { BEAR_PROVISIONAL_SCENES } from '../../campaign/plateaux/bear/bearPresen
 import { DRAGON_PROVISIONAL_SCENES } from '../../campaign/plateaux/dragon/dragonPresentation';
 import { SCORPION_PROVISIONAL_SCENES } from '../../campaign/plateaux/scorpion/scorpionPresentation';
 import { FINALE_PROVISIONAL_SCENES } from '../../campaign/plateaux/finale/finalePresentation';
-import { entryLines, entryVariantOf, type EntryPlateau, type EntryVariant } from '../../campaign/plateaux/postDemoEntrySequences';
-import type { Rgb } from '../opening/openingLayer';
+import { entryLines, entryVariantOf, type EntryPlateau, type EntryRelations, type EntryStance, type EntryVariant } from '../../campaign/plateaux/postDemoEntrySequences';
+import { glow, type Rgb } from '../opening/openingLayer';
+import type { ShotPainter } from '../opening/openingPainters';
 import type { CameraKey } from '../opening/openingShots';
 import { bearEntryLines, bearEntryVariantOf, type BearEntryVariant } from '../../campaign/plateaux/bear/bearEntrySequence';
 import type { LivingScript, LivingShot } from './LivingTableauPlayer';
@@ -75,25 +76,28 @@ export interface ChapterEntry {
  * (set 1.25.0). It returns null when the plateau has no sequence yet or when no fact selects a variant: nothing plays.
  * The Bear's, the Dragon's, the Scorpion's and the final act's entries are built.
  */
-export function chapterEntryFor(plateauId: string, flags: Readonly<Record<string, boolean>>): ChapterEntry | null {
+export function chapterEntryFor(plateauId: string, flags: Readonly<Record<string, boolean>>, relations: EntryRelations = {}): ChapterEntry | null {
   const snapshot = Object.freeze({ ...flags });
   if (plateauId === 'bear') {
     const variant = bearEntryVariantOf(snapshot);
     return variant ? { script: bearEntrySequence(variant), followingDialogueId: 'bear_arrival' } : null;
   }
   if (plateauId === 'dragon' || plateauId === 'scorpion' || plateauId === 'finale') {
-    const variant = entryVariantOf(plateauId, snapshot);
+    const variant = entryVariantOf(plateauId, snapshot, Object.freeze({ ...relations }));
     return variant ? { script: postDemoEntrySequence(variant), followingDialogueId: `${plateauId}_arrival` } : null;
   }
   return null;
 }
 
 // ---- The Dragon's, the Scorpion's and the final act's entries (set 1.25.0) --------------------------------------------
-// Same plans as the Bear's: the plateau that closes on its own epilogue painting, the one that opens on its arrival painting.
+// Each has its own manner, drawn from the clan it opens on (OD-2026-12-14-A, operator: « plus de subtilité et d'innovation »):
+// the Dragon's words ring back like an echo over a continuous ascent, the Scorpion's are written in ink in a ledger and wiped
+// by the sand, and the final act reads the clans' relations on the eight banners of the arena. The Bear's stays the reference.
 
+const SUN: Rgb = [255, 214, 150];
 const sky = (image: string, weather: MomentScene['weather'], motes?: MomentScene['motes'], sway?: MomentScene['sway']): MomentScene =>
   ({ image, depth: () => 1, light: MOUNTAIN_SCENE.light, weather, motes, sway });
-const SUN: Rgb = [255, 214, 150];
+const clamp01 = (value: number) => Math.max(0, Math.min(1, value));
 
 const BEAR_EPILOGUE_SCENE = sky(BEAR_PROVISIONAL_SCENES.bear_epilogue!.image!, (seed) => [
   celestialGlow(1225, 210, 260, SUN, 0.3),
@@ -107,70 +111,140 @@ const DRAGON_EPILOGUE_SCENE = sky(DRAGON_PROVISIONAL_SCENES.dragon_epilogue!.ima
   celestialGlow(1135, 222, 280, SUN, 0.3),
   driftingPuffs({ seed: seed + 1, count: 10, region: { x0: 250, x1: 1500, y0: 380, y1: 600 }, size: [160, 320], speed: 5, color: [255, 226, 214], alpha: 0.2 }),
 ]);
-const SCORPION_ARRIVAL_SCENE = sky(SCORPION_PROVISIONAL_SCENES.scorpion_arrival!.image!, (seed) => [
-  celestialGlow(1130, 45, 300, [255, 240, 200], 0.26),
-  driftingPuffs({ seed: seed + 1, count: 9, region: { x0: 0, x1: 1536, y0: 300, y1: 520 }, size: [180, 340], speed: 9, color: [244, 214, 150], alpha: 0.12 }),
-], { count: 70, color: [236, 200, 140], amount: 0.5 });
 const SCORPION_EPILOGUE_SCENE = sky(SCORPION_PROVISIONAL_SCENES.scorpion_epilogue!.image!, (seed) => [
   celestialGlow(1127, 160, 260, [255, 196, 120], 0.3),
   driftingPuffs({ seed: seed + 1, count: 9, region: { x0: 0, x1: 1536, y0: 300, y1: 560 }, size: [180, 340], speed: 8, color: [244, 206, 140], alpha: 0.12 }),
 ], { count: 60, color: [236, 200, 140], amount: 0.45 });
-const FINALE_BANNERS = [236, 358, 490, 645, 806, 946, 1086, 1240].map((x) => ({ x, y: 125, width: 58, height: 125, amplitude: 3 }));
+/** The desert's sand: a calm breeze, or a wind that rises over the shot and wipes the ledger. */
+const scorpionArrival = (rising: boolean) => sky(SCORPION_PROVISIONAL_SCENES.scorpion_arrival!.image!, (seed) => {
+  const sand = driftingPuffs({ seed: seed + 1, count: 12, region: { x0: 0, x1: 1536, y0: 280, y1: 620 }, size: [180, 340], speed: 9, color: [244, 214, 150], alpha: 0.12 });
+  return [
+    celestialGlow(1130, 45, 300, [255, 240, 200], 0.26),
+    (frame) => sand(frame, rising ? 1 + 2.6 * clamp01(frame.seconds / 3.8) : 1),
+  ];
+}, { count: 70, color: [236, 200, 140], amount: 0.5 });
+const SCORPION_CALM = scorpionArrival(false), SCORPION_WIND = scorpionArrival(true);
+
+/** Each banner's cloth in the painting's pixels (x, y, width, height), left to right: the wall curves, so the middle ones hang lower. */
+const FINALE_BANNER_CLOTH = [
+  [236, 125, 60, 120], [360, 155, 58, 95], [492, 178, 60, 107], [646, 185, 60, 110], [808, 185, 62, 110], [950, 175, 62, 105], [1090, 160, 62, 115], [1240, 125, 60, 125],
+] as const;
+/** The arena's banners, left to right: the clans of the Tournament (the painting's own order). */
+const FINALE_BANNER_CLANS = ['lion', 'bear', 'dragon', 'scorpion', 'raven', 'wolf', 'phoenix', 'serpent'] as const;
+const FINALE_BANNERS = FINALE_BANNER_CLOTH.map(([x, y, width, height]) => ({ x, y, width, height, amplitude: 3 }));
 const FINALE_ARRIVAL_SCENE = sky(FINALE_PROVISIONAL_SCENES.finale_arrival!.image!, (seed) => [
   driftingPuffs({ seed: seed + 1, count: 9, region: { x0: 220, x1: 1320, y0: 20, y1: 200 }, size: [140, 280], speed: 6, color: [236, 238, 248], alpha: 0.16 }),
 ], { count: 40, color: [236, 214, 170], amount: 0.4 }, FINALE_BANNERS);
 
-interface EntryPlan {
-  readonly label: string;
-  readonly closing: MomentScene;
-  readonly opening: MomentScene;
-  /** Camera of the five plans: closing, what it changed, the road, the threshold, the title. */
-  readonly cameras: readonly [readonly [CameraKey, CameraKey], readonly [CameraKey, CameraKey], readonly [CameraKey, CameraKey], readonly [CameraKey, CameraKey], readonly [CameraKey, CameraKey]];
-  readonly vanishing: { readonly closing: { x: number; y: number }; readonly opening: { x: number; y: number } };
+/**
+ * The banners, read as a memory of the road: a clan that stands with the company has its banner lit, one that stands
+ * against it has its banner darkened, a neutral or unmet one is left as painted. Each takes its turn when `staggered`,
+ * otherwise all stand as they will remain. Presentation only: the relations are the ones RunSystem recorded.
+ */
+function bannerMemory(relations: Readonly<Partial<Record<string, EntryStance>>>, staggered: boolean, base: ShotPainter): ShotPainter {
+  return (frame) => {
+    base(frame);
+    const { ctx, camera, seconds } = frame;
+    FINALE_BANNER_CLANS.forEach((clan, index) => {
+      const stance = relations[clan] ?? 'neutral';
+      if (stance === 'neutral') return;
+      const shown = staggered ? clamp01((seconds - (1.6 + index * 1.7)) / 1.3) : 1;
+      if (shown <= 0) return;
+      const [bx, by, bw, bh] = FINALE_BANNER_CLOTH[index]!;
+      const x = bx * camera.scale + camera.x, y = by * camera.scale + camera.y, w = bw * camera.scale, h = bh * camera.scale;
+      if (stance === 'ally') {
+        // A soft halo round the cloth, then the light on the cloth itself.
+        ctx.globalCompositeOperation = 'lighter';
+        glow(ctx, x + w / 2, y + h * 0.5, Math.max(w, h) * 1.25, [255, 214, 140], 0.2 * shown);
+        ctx.globalCompositeOperation = 'source-over';
+      }
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(x, y, w, h);
+      ctx.clip();
+      if (stance === 'ally') {
+        ctx.globalCompositeOperation = 'lighter';
+        glow(ctx, x + w / 2, y + h * 0.45, Math.max(w, h) * 0.8, [255, 226, 160], 0.55 * shown * (0.9 + 0.1 * Math.sin(seconds * 1.6 + index)));
+      } else {
+        ctx.fillStyle = `rgba(4, 6, 16, ${0.6 * shown})`;
+        ctx.fillRect(x, y, w, h);
+      }
+      ctx.restore();
+    });
+  };
 }
 
 const k = (x: number, y: number, zoom: number): CameraKey => ({ x, y, zoom });
-const TITLE_CAMERA = [k(768, 520, 1.08), k(768, 500, 1)] as const;
-const ENTRY_PLANS: Readonly<Record<EntryPlateau, EntryPlan>> = {
-  dragon: {
-    label: 'Entrée dans les Pics Célestes', closing: BEAR_EPILOGUE_SCENE, opening: DRAGON_ARRIVAL_SCENE,
-    cameras: [[k(520, 380, 1.5), k(600, 470, 1.25)], [k(1050, 280, 1.45), k(880, 460, 1.12)], [k(480, 860, 1.3), k(640, 560, 1.1)], [k(1050, 380, 1.5), k(1000, 430, 1.25)], TITLE_CAMERA],
-    vanishing: { closing: { x: 700, y: 700 }, opening: { x: 640, y: 480 } },
-  },
-  scorpion: {
-    label: 'Entrée dans les Déserts Arides', closing: DRAGON_EPILOGUE_SCENE, opening: SCORPION_ARRIVAL_SCENE,
-    cameras: [[k(1000, 260, 1.5), k(900, 380, 1.2)], [k(420, 420, 1.4), k(640, 520, 1.1)], [k(700, 880, 1.3), k(850, 560, 1.1)], [k(1000, 260, 1.5), k(1100, 330, 1.25)], TITLE_CAMERA],
-    vanishing: { closing: { x: 760, y: 640 }, opening: { x: 850, y: 470 } },
-  },
-  finale: {
-    label: 'Entrée dans l’acte final', closing: SCORPION_EPILOGUE_SCENE, opening: FINALE_ARRIVAL_SCENE,
-    cameras: [[k(1000, 240, 1.5), k(900, 380, 1.2)], [k(460, 560, 1.4), k(700, 520, 1.1)], [k(768, 880, 1.35), k(768, 700, 1.1)], [k(768, 200, 1.5), k(768, 260, 1.2)], TITLE_CAMERA],
-    vanishing: { closing: { x: 760, y: 640 }, opening: { x: 768, y: 620 } },
-  },
-};
+const shotOf = (id: string, image: string, seconds: number, from: CameraKey, to: CameraKey, vanishing: { x: number; y: number }, extra: Partial<LivingShot>): LivingShot =>
+  ({ id, image, seconds, from, to, vanishing, frame: POST_DEMO_FRAME, ...extra });
+const idOf = (variant: EntryVariant) => `chapter_${variant.plateau}_entry_${variant.outcome}${variant.pact ? '_pact' : ''}_${variant.reminder ?? 'none'}`;
 
 /**
- * The entry of the Dragon, the Scorpion or the final act: about 26 seconds over five plans, on the epilogue painting of
- * the plateau that closes then the arrival painting of the one that opens. No figure; lines from 0.4 s into each plan.
+ * The Dragon's entry, about 20 seconds: one ascent from the Bear's door to the clouds, the words ringing back like an
+ * echo (the Dragon keeps the Echo Crystal). Four lines: the Seal, the Bear's relation, the road and the title.
  */
-export function postDemoEntrySequence(variant: EntryVariant): LivingScript {
-  const plan = ENTRY_PLANS[variant.plateau];
+function dragonEntrySequence(variant: EntryVariant): LivingScript {
   const words = entryLines(variant);
-  const shot = (index: number, id: string, image: string, seconds: number, vanishing: { x: number; y: number }, lines: LivingShot['lines']): LivingShot =>
-    ({ id, image, seconds, from: plan.cameras[index]![0], to: plan.cameras[index]![1], vanishing, frame: POST_DEMO_FRAME, lines });
-  const closing = plan.closing.image, opening = plan.opening.image;
+  const bear = BEAR_PROVISIONAL_SCENES.bear_epilogue!.image!, dragon = DRAGON_PROVISIONAL_SCENES.dragon_arrival!.image!;
   return {
-    id: `chapter_${variant.plateau}_entry_${variant.outcome}${variant.pact ? '_pact' : ''}_${variant.reminder ?? 'none'}`,
-    label: plan.label,
+    id: idOf(variant), label: 'Entrée dans les Pics Célestes', sheets: [], portraits: [],
     shots: [
-      shot(0, 'entry_closing', closing, 6, plan.vanishing.closing, at(words.closing, [0.4, 3.2])),
-      shot(1, 'entry_changes', closing, 6.5, plan.vanishing.closing, at(words.changes, [0.4, 3.4])),
-      shot(2, 'entry_road', opening, 5, plan.vanishing.opening, at(words.road, [0.4])),
-      shot(3, 'entry_threshold', opening, 5, plan.vanishing.opening, at(words.threshold, [0.4])),
-      shot(4, 'entry_title', opening, 4, plan.vanishing.opening, at(words.title, [0.5])),
+      shotOf('entry_closing', bear, 7, k(560, 760, 1.5), k(900, 280, 1.12), { x: 700, y: 700 }, { lineStyle: 'echo', lines: [{ at: 0.4, text: words.closing[0]! }, { at: 3.6, text: words.changes[0]! }] }),
+      shotOf('entry_road', dragon, 7, k(430, 920, 1.4), k(800, 340, 1.08), { x: 640, y: 480 }, { lineStyle: 'echo', cut: 'dissolve', lines: [{ at: 0.4, text: words.road[0]! }] }),
+      shotOf('entry_title', dragon, 6, k(1050, 560, 1.3), k(1000, 230, 1), { x: 640, y: 480 }, { lineStyle: 'echo', cut: 'dissolve', lines: [{ at: 0.6, text: words.title[0]! }] }),
     ],
-    sheets: [],
-    portraits: [],
-    painter: (shotId, sheets) => momentPainter(shotId === 'entry_closing' || shotId === 'entry_changes' ? plan.closing : plan.opening, sheets, [], [], 9201),
+    painter: (shotId, sheets) => momentPainter(shotId === 'entry_closing' ? BEAR_EPILOGUE_SCENE : DRAGON_ARRIVAL_SCENE, sheets, [], [], 9201),
   };
+}
+
+/**
+ * The Scorpion's entry, about 27 seconds: the Dragon is written into a ledger in ink, entry by entry, then the sand wind
+ * wipes it and the road and the Scorpion's threshold are written in its place, before the title.
+ */
+function scorpionEntrySequence(variant: EntryVariant): LivingScript {
+  const words = entryLines(variant);
+  const record = [...words.closing, ...words.changes];
+  const writtenAt = [0.8, 3.6, 6.4, 9.2];
+  const wiped = [1.2, 2.1, 3.0, 3.9];
+  const archive = record.map((text, index) => ({ at: writtenAt[index]!, text }));
+  const carried = record.map((text, index) => ({ at: 0, text, written: true, until: wiped[index]! }));
+  const dragon = DRAGON_PROVISIONAL_SCENES.dragon_epilogue!.image!, scorpion = SCORPION_PROVISIONAL_SCENES.scorpion_arrival!.image!;
+  return {
+    id: idOf(variant), label: 'Entrée dans les Déserts Arides', sheets: [], portraits: [],
+    shots: [
+      shotOf('entry_archive', dragon, 13, k(1000, 300, 1.45), k(640, 520, 1.12), { x: 760, y: 640 }, { lineStyle: 'ink', lines: archive }),
+      shotOf('entry_wind', scorpion, 10, k(850, 700, 1.3), k(880, 520, 1.1), { x: 850, y: 470 }, { lineStyle: 'ink', cut: 'dissolve', lines: [...carried, { at: 4.8, text: words.road[0]! }, { at: 7.4, text: words.threshold[0]! }] }),
+      shotOf('entry_title', scorpion, 4, k(768, 520, 1.08), k(768, 500, 1), { x: 850, y: 470 }, { cut: 'dissolve', lines: [{ at: 0.5, text: words.title[0]! }] }),
+    ],
+    painter: (shotId, sheets) => momentPainter(shotId === 'entry_archive' ? DRAGON_EPILOGUE_SCENE : shotId === 'entry_wind' ? SCORPION_WIND : SCORPION_CALM, sheets, [], [], 9211),
+  };
+}
+
+/**
+ * The final act's entry, about 33 seconds: the Scorpion closes, then the company walks into the arena and the eight
+ * banners show, one by one, how each clan stands with it. The only words are the Seal, the outcome, the road, the
+ * threshold and the title: the relations are read on the banners, not said.
+ */
+function finaleEntrySequence(variant: EntryVariant): LivingScript {
+  const words = entryLines(variant);
+  const relations = variant.relations ?? {};
+  const scorpion = SCORPION_PROVISIONAL_SCENES.scorpion_epilogue!.image!, arena = FINALE_PROVISIONAL_SCENES.finale_arrival!.image!;
+  return {
+    id: idOf(variant), label: 'Entrée dans l’acte final', sheets: [], portraits: [],
+    shots: [
+      shotOf('entry_closing', scorpion, 6.5, k(1000, 240, 1.5), k(900, 380, 1.2), { x: 760, y: 640 }, { lines: [{ at: 0.4, text: words.closing[0]! }, { at: 3.2, text: words.closing[1]! }] }),
+      shotOf('entry_road', arena, 5.5, k(768, 900, 1.5), k(768, 640, 1.05), { x: 768, y: 620 }, { cut: 'dissolve', lines: [{ at: 0.4, text: words.road[0]! }] }),
+      shotOf('entry_banners', arena, 17, k(300, 200, 1.9), k(1236, 200, 1.9), { x: 768, y: 620 }, { cut: 'dissolve', lines: [{ at: 0.4, text: words.threshold[0]! }] }),
+      shotOf('entry_title', arena, 4, k(768, 520, 1.08), k(768, 500, 1), { x: 768, y: 620 }, { cut: 'dissolve', lines: [{ at: 0.5, text: words.title[0]! }] }),
+    ],
+    painter: (shotId, sheets) => {
+      if (shotId === 'entry_closing') return momentPainter(SCORPION_EPILOGUE_SCENE, sheets, [], [], 9221);
+      return bannerMemory(relations, shotId === 'entry_banners', momentPainter(FINALE_ARRIVAL_SCENE, sheets, [], [], 9222));
+    },
+  };
+}
+
+/** The entry of the Dragon, the Scorpion or the final act, each in its own manner. */
+export function postDemoEntrySequence(variant: EntryVariant): LivingScript {
+  return variant.plateau === 'dragon' ? dragonEntrySequence(variant) : variant.plateau === 'scorpion' ? scorpionEntrySequence(variant) : finaleEntrySequence(variant);
 }
