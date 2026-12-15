@@ -339,7 +339,14 @@ describe('Dragon, Scorpion and final act entry scripts', () => {
     expect(wind.filter(line => line.until !== undefined).map(line => line.text)).toEqual(archive.map(line => line.text));
     expect(wind.filter(line => line.until !== undefined).every(line => line.written && line.until! < wind.find(other => other.until === undefined)!.at)).toBe(true);
     const finale = postDemoEntrySequence({ plateau: 'finale', outcome: 'honour', pact: false, reminder: 'A', relations: { lion: 'ally', raven: 'enemy' } });
-    expect(finale.shots.map(shot => shot.id)).toEqual(['entry_closing', 'entry_road', 'entry_company', 'entry_banners', 'entry_title']);
+    expect(finale.shots.map(shot => shot.id)).toEqual(['entry_closing', 'entry_road', 'entry_banners', 'entry_company', 'entry_title']);
+    // The banners light up before the camera comes down on the company; the light is painted over the plate, so the cut into them is a dip, never a dissolve.
+    const cuts = Object.fromEntries(finale.shots.map(shot => [shot.id, shot.cut ?? 'dip']));
+    expect(cuts).toMatchObject({ entry_banners: 'dip', entry_company: 'dissolve', entry_title: 'dissolve' });
+    // The camera of the descent starts where the banners' pan ends, and ends where the title starts.
+    const [banners, company, title] = ['entry_banners', 'entry_company', 'entry_title'].map(id => finale.shots.find(shot => shot.id === id)!);
+    expect(company!.from).toEqual(banners!.to);
+    expect(title!.from).toEqual(company!.to);
     // The relations are read on the banners, not said: no line of the final act speaks of a clan's standing.
     const spoken = finale.shots.flatMap(shot => shot.lines ?? []).map(line => line.text).join(' ');
     expect(spoken).not.toMatch(/allié|ennemi|neutre/);

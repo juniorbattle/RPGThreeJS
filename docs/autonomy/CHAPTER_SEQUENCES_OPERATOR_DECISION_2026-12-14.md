@@ -37,6 +37,12 @@ Les quatre entrées jouent désormais la compagnie sur les peintures, avec les s
 - **Scorpion** : Kestrel, Séraphine et Maelor se tiennent devant le soleil couchant du Dragon, pendant que le registre s'écrit, puis marchent dans le désert quand le vent se lève.
 - **Acte final** : Alistair, Séraphine, Kestrel et Marian marchent sur la corniche du Scorpion, entrent dans l'arène par la porte et regardent les bannières, vers lesquelles la caméra s'élève (nouveau plan « compagnie », sans ligne).
 
+**Consolidation, 2026-12-15** (revue image par image des treize variantes du labo, en mouvement normal et réduit) :
+- Acte final : les bannières s'allument d'abord une à une (plan « bannières », entré par un fondu au noir, car la lumière est peinte sur le plan), puis la caméra redescend de la dernière bannière sur la compagnie debout sur le sable, puis le titre ; la lumière et l'ombre suivent la forme du tissu et non un rectangle ; la compagnie s'arrête plus haut sur le sable pour rester dans le cadre du titre. Durée 33,5 s.
+- Scorpion : le plan du registre s'ouvre sur toute la composition (le soleil et la compagnie) avant de rentrer en zoom ; le registre est plus étroit pour ne pas toucher la compagnie.
+- Ours : dans la salle du Lion, la compagnie fait un pas vers la sortie pendant que la caméra recule, et reste dans le cadre en mouvement réduit.
+- Limite connue : en mouvement réduit, la caméra tient sa position finale, si bien que le plan des bannières n'en montre que la moitié droite ; les huit bannières se voient aux plans suivants.
+
 **Tableau des variantes des bannières à approuver** (lecture seule des relations de `state.campaign.clanRelations`, ordre de gauche à droite de la peinture) : Lion, Ours, Dragon, Scorpion, Corbeau, Loup, Phénix, Serpent × {allié, neutre, ennemi}. Réserve : l'entrée montre ainsi, avant Alistair, le bilan que le ralliement des clans révèle plus tard.
 
 **Ce qui ne change pas** : zéro vidéo active, aucune image ou vidéo générée, l'ouverture de 55 s, les sauvegardes V6, la vérité du jeu au RunSystem, la règle des visages couverts.

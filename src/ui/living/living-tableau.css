@@ -73,7 +73,7 @@
   position: absolute;
   left: 7vw;
   bottom: calc(var(--living-bar) + 3.5vh);
-  width: min(46vw, 640px);
+  width: min(38vw, 520px);
   display: grid;
   gap: .55em;
   padding: 1.1em 1.4em;

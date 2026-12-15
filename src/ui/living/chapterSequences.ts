@@ -57,11 +57,11 @@ export function bearEntrySequence(variant: BearEntryVariant): LivingScript {  co
     shots,
     sheets: ['alistair', 'marian'],
     portraits: ['sage_seraphine', 'maelor'],
-    // The company stands in the Lion's hall, walks out of it, climbs the mountain path and stops on it.
+    // The company stands in the Lion's hall, steps toward the way out as the camera draws back, climbs the mountain path and stops on it.
     painter(shotId, sheets) {
       const hall = JUDGEMENT_ACTORS.filter(walker => walker.id !== 'alaric');
       if (shotId === 'entry_closing') return hallPainter(sheets, hall.map(walker => standing(walker.id, 0.05 + hall.indexOf(walker) * 0.2, walker.to[0], walker.to[1], walker.facing)), 9101);
-      if (shotId === 'entry_changes') return hallPainter(sheets, hall.map((walker, index) => ({ ...walker, at: 0.3 + index * 0.5, from: walker.to, to: walker.from })), 9102);
+      if (shotId === 'entry_changes') return hallPainter(sheets, hall.map((walker, index) => ({ ...walker, at: 0.3 + index * 0.4, from: walker.to, to: [walker.to[0], walker.to[1] + 70] as const, speed: 28 })), 9102);
       if (shotId === 'entry_road') return momentPainter(BEAR_PATH_SCENE, sheets, company(BEAR_COMPANY, [880, 1010], [640, 560], 'LEFT', [70, 40], 80), [], 9111);
       if (shotId === 'entry_title') return momentPainter(BEAR_PATH_SCENE, sheets, halted(BEAR_COMPANY, [640, 560], 'LEFT', [70, 40]), [], 9112);
       return momentPainter(MOUNTAIN_SCENE, sheets, [], [], 9113);
@@ -191,15 +191,25 @@ function bannerMemory(relations: Readonly<Partial<Record<string, EntryStance>>>,
         glow(ctx, x + w / 2, y + h * 0.5, Math.max(w, h) * 1.25, [255, 214, 140], 0.2 * shown);
         ctx.globalCompositeOperation = 'source-over';
       }
+      // The cloth's own shape, a pennant with a pointed foot, so the light and the shade follow it and not a box.
       ctx.save();
       ctx.beginPath();
-      ctx.rect(x, y, w, h);
+      ctx.moveTo(x, y);
+      ctx.lineTo(x + w, y);
+      ctx.lineTo(x + w, y + h * 0.86);
+      ctx.lineTo(x + w / 2, y + h);
+      ctx.lineTo(x, y + h * 0.86);
+      ctx.closePath();
       ctx.clip();
       if (stance === 'ally') {
+        // Warm the cloth without washing out its device, then a soft glow on top.
+        ctx.globalCompositeOperation = 'soft-light';
+        ctx.fillStyle = `rgba(255, 206, 120, ${0.75 * shown})`;
+        ctx.fillRect(x, y, w, h);
         ctx.globalCompositeOperation = 'lighter';
-        glow(ctx, x + w / 2, y + h * 0.45, Math.max(w, h) * 0.8, [255, 226, 160], 0.55 * shown * (0.9 + 0.1 * Math.sin(seconds * 1.6 + index)));
+        glow(ctx, x + w / 2, y + h * 0.45, Math.max(w, h) * 0.75, [255, 226, 160], 0.26 * shown * (0.9 + 0.1 * Math.sin(seconds * 1.6 + index)));
       } else {
-        ctx.fillStyle = `rgba(4, 6, 16, ${0.6 * shown})`;
+        ctx.fillStyle = `rgba(4, 6, 16, ${0.58 * shown})`;
         ctx.fillRect(x, y, w, h);
       }
       ctx.restore();
@@ -222,10 +232,10 @@ const SCORPION_COMPANY = ['kestrel', 'sage_seraphine', 'maelor'] as const;
 const FINALE_COMPANY = ['alistair', 'sage_seraphine', 'kestrel', 'marian'] as const;
 /** The four come through the gate from the viewer, abreast, and stop on the sand; the later shots find them where they stopped. */
 const ARENA_ENTRY: readonly Walker[] = [
-  { id: 'alistair', at: 0.3, from: [770, 1150], to: [770, 860], facing: 'RIGHT', speed: 85 },
-  { id: 'sage_seraphine', at: 0.9, from: [900, 1160], to: [905, 880], facing: 'LEFT', speed: 85 },
-  { id: 'kestrel', at: 1.3, from: [640, 1165], to: [645, 885], facing: 'RIGHT', speed: 85 },
-  { id: 'marian', at: 1.8, from: [1040, 1170], to: [1030, 890], facing: 'LEFT', speed: 85 },
+  { id: 'alistair', at: 0.3, from: [770, 1120], to: [770, 800], facing: 'RIGHT', speed: 90 },
+  { id: 'sage_seraphine', at: 0.9, from: [900, 1130], to: [905, 822], facing: 'LEFT', speed: 90 },
+  { id: 'kestrel', at: 1.3, from: [640, 1135], to: [645, 826], facing: 'RIGHT', speed: 90 },
+  { id: 'marian', at: 1.8, from: [1040, 1140], to: [1030, 832], facing: 'LEFT', speed: 90 },
 ];
 const ARENA_STANDING: readonly Walker[] = ARENA_ENTRY.map((walker) => standing(walker.id, 0.05, walker.to[0], walker.to[1], walker.facing));
 
@@ -263,7 +273,7 @@ function scorpionEntrySequence(variant: EntryVariant): LivingScript {
   return {
     id: idOf(variant), label: 'Entrée dans les Déserts Arides', sheets: ['kestrel'], portraits: ['sage_seraphine', 'maelor'],
     shots: [
-      shotOf('entry_archive', dragon, 13, k(1000, 300, 1.45), k(700, 560, 1.15), { x: 760, y: 640 }, { lineStyle: 'ink', lines: archive }),
+      shotOf('entry_archive', dragon, 13, k(940, 480, 1), k(800, 540, 1.15), { x: 760, y: 640 }, { lineStyle: 'ink', lines: archive }),
       shotOf('entry_wind', scorpion, 10, k(850, 700, 1.3), k(880, 520, 1.1), { x: 850, y: 470 }, { lineStyle: 'ink', cut: 'dissolve', lines: [...carried, { at: 4.8, text: words.road[0]! }, { at: 7.4, text: words.threshold[0]! }] }),
       shotOf('entry_title', scorpion, 4, k(768, 520, 1.08), k(768, 500, 1), { x: 850, y: 470 }, { cut: 'dissolve', lines: [{ at: 0.5, text: words.title[0]! }] }),
     ],
@@ -290,10 +300,11 @@ function finaleEntrySequence(variant: EntryVariant): LivingScript {
     shots: [
       shotOf('entry_closing', scorpion, 6.5, k(760, 650, 1.4), k(960, 640, 1.2), { x: 760, y: 640 }, { lines: [{ at: 0.4, text: words.closing[0]! }, { at: 3.2, text: words.closing[1]! }] }),
       shotOf('entry_road', arena, 5.5, k(768, 900, 1.5), k(768, 640, 1.05), { x: 768, y: 620 }, { cut: 'dissolve', lines: [{ at: 0.4, text: words.road[0]! }] }),
-      // The company stands on the sand and looks up: the camera rises to the banners.
-      shotOf('entry_company', arena, 4, k(768, 800, 1.2), k(300, 200, 1.9), { x: 768, y: 620 }, { cut: 'dissolve', lines: [] }),
-      shotOf('entry_banners', arena, 13, k(300, 200, 1.9), k(1236, 200, 1.9), { x: 768, y: 620 }, { cut: 'dissolve', lines: [{ at: 0.4, text: words.threshold[0]! }] }),
-      shotOf('entry_title', arena, 4, k(768, 520, 1.08), k(768, 500, 1), { x: 768, y: 620 }, { cut: 'dissolve', lines: [{ at: 0.5, text: words.title[0]! }] }),
+      // The banners remember, one by one; then the camera comes down from the last of them to the company on the sand.
+      // A dip, not a dissolve: the banners' light is painted over the plate, and the camera jumps from the sand to the wall.
+      shotOf('entry_banners', arena, 13, k(300, 200, 1.9), k(1236, 200, 1.9), { x: 768, y: 620 }, { lines: [{ at: 0.4, text: words.threshold[0]! }] }),
+      shotOf('entry_company', arena, 4.5, k(1236, 200, 1.9), k(768, 505, 1.04), { x: 768, y: 620 }, { cut: 'dissolve', lines: [] }),
+      shotOf('entry_title', arena, 4, k(768, 505, 1.04), k(768, 490, 1), { x: 768, y: 620 }, { cut: 'dissolve', lines: [{ at: 0.5, text: words.title[0]! }] }),
     ],
     painter: (shotId, sheets) => {
       if (shotId === 'entry_closing') return momentPainter(SCORPION_EPILOGUE_SCENE, sheets, company(FINALE_COMPANY, [300, 820], [900, 790], 'RIGHT', [-85, 12], 95), [], 9221);
