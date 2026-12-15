@@ -212,7 +212,7 @@ const lairSeizureDepth = (y: number): number => Math.max(0.3, 0.6 + (y - 560) * 
 const LAIR_SEIZURE_SCENE: MomentScene = {
   image: LAIR_SEIZURE,
   depth: lairSeizureDepth,
-  presence: 1.3,
+  presence: 1.75,
   light: { ...LAIR_LIGHT, shadowFrom: { x: 565, y: 235 } },
   lights: [
     { x: 282, y: 505, radius: 90, color: FIRE, power: 0.26, seed: 71 }, { x: 906, y: 482, radius: 80, color: FIRE, power: 0.24, seed: 72 },
@@ -244,7 +244,7 @@ export const DRAGON_LAIR_SEIZURE = momentScript({
     // The company comes up to the foot of the steps, within reach of the Crystal, and stops; the camera pushes in.
     { id: 'lair_reach', seconds: 12, from: { x: 600, y: 510, zoom: 1.12 }, to: { x: 590, y: 560, zoom: 1.3 }, vanishing: { x: 565, y: 400 }, cast: true },
   ],
-  actors: [walk('maelor', 0.05, [470, 940], [495, 690], 52), walk('marian', 0.3, [610, 980], [650, 700], 52, 'LEFT'), walk('elara', 0.6, [560, 1010], [570, 740], 52)],
+  actors: [walk('maelor', 0.05, [440, 940], [420, 690], 52), walk('marian', 0.3, [700, 980], [740, 700], 52, 'LEFT'), walk('elara', 0.6, [560, 1010], [575, 745], 52)],
   sheets: ['marian', 'elara'],
   portraits: ['maelor'],
   seed: 9401,

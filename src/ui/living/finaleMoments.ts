@@ -36,7 +36,7 @@ const arenaDepth = (y: number) => 0.8 + Math.max(0, y - 700) * 0.004;
 const ARENA_SCENE: MomentScene = {
   image: ARENA,
   depth: arenaDepth,
-  presence: 1.9,
+  presence: 1.5,
   light: OVERCAST,
   lights: STAND_FIRES,
   sway: ARENA_BANNERS,

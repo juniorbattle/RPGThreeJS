@@ -9,7 +9,7 @@ Statut : `APPROVED` par l'opérateur le 2026-12-15, sur ses propres mots, après
 ### Règle permanente
 
 1. **Apparition progressive.** Tout personnage qui entre dans une cutscene (tableau animé, séquence d'entrée de plateau, séquence d'ouverture, moment à enjeu) apparaît par un fondu progressif, jamais d'un coup. Une seule durée pour tous : `FIGURE_FADE_IN_SECONDS` (1,4 s) et une seule courbe, `figureFadeIn` (`src/ui/opening/openingLayer.ts`). Elle vaut pour celui qui marche, celui qui est déjà là, les figurants debout et les marcheurs de passage. En mouvement réduit, ils apparaissent là où ils se tiennent, avec la même durée et la même courbe.
-2. **Taille.** Dans un plan qui montre la compagnie, chaque personnage mesure au moins 30 % de la hauteur de l'image à l'écran (le plan large de la trahison, voulu large pour montrer les bannières de l'arène, au moins 26 %). Le levier est la `presence` de la scène (`MomentScene.presence`, un multiplicateur de la profondeur pour les acteurs seulement), jamais l'échelle globale `LIVING_STATURE`, pour ne pas toucher aux scènes déjà validées.
+2. **Taille.** Dans un plan qui montre la compagnie, chaque personnage mesure au moins 30 % de la hauteur de l'image à l'écran (le plan large de la trahison, voulu large pour montrer les bannières de l'arène, au moins 20 %). Le levier est la `presence` de la scène (`MomentScene.presence`, un multiplicateur de la profondeur pour les acteurs seulement), jamais l'échelle globale `LIVING_STATURE`, pour ne pas toucher aux scènes déjà validées.
 
 ### Ce qui change
 

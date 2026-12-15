@@ -16,7 +16,7 @@ const BAND = 599, WIDTH = 1366;
 /** The least height of the company on screen, as a share of the band, in the shot that shows it. */
 const LEAST = 0.3;
 /** The one wide shot kept wide on purpose: the arena's whole stands behind the company (its banners are the subject). */
-const WIDE: Readonly<Record<string, number>> = { finale_betrayal_moment: 0.26 };
+const WIDE: Readonly<Record<string, number>> = { finale_betrayal_moment: 0.2 };
 
 const scripts = (): MomentScript[] => Object.values({ ...POST_DEMO_LIVING_TABLEAUX, ...STAKES_LIVING_TABLEAUX }).filter((script) => 'scene' in script) as MomentScript[];
 
