@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "lockId": "PRODUCTION-CONTRACTS-LOCK-1",
   "lockedAt": "2026-10-01",
-  "contractSetVersion": "1.25.0",
+  "contractSetVersion": "1.26.0",
   "approvedAmendments": [
     {
       "taskId": "PRODUCTION-CONTRACTS-MANUAL-PLAYTEST-1",
@@ -376,6 +376,19 @@
       "constitutionChanged": false,
       "supersededRule": "No new cinematic production including pilot generalization, and no video delay or empty replacement interlude; the sentence that the living tableaux of sets 1.13.0 and 1.14.0 are the only exception; and, for these four sequences only, the 'no captions' rule of the living tableaux: four code-animated chapter-entry sequences (chapter_bear_entry, chapter_dragon_entry, chapter_scorpion_entry, chapter_finale_entry) play once at each entry into the Bear, the Dragon, the Scorpion and the final act, on existing approved paintings only, with operator-approved on-screen lines, a variant picked from facts that RunSystem already recorded, no save field, no extra, no generated image or video, no new music key and no ninth video slot",
       "implementationAcceptance": "PENDING; runtime, tests, browser check per entry in normal and reduced motion and operator acceptance by viewing"
+    },
+    {
+      "taskId": "PRODUCTION-CONTRACTS-STAKES-MOMENTS-1",
+      "operatorDecisionId": "OD-2026-12-15-A",
+      "operatorDecisionPath": "docs/autonomy/STAKES_MOMENTS_OPERATOR_DECISION_2026-12-15.md",
+      "approvedAt": "2026-12-15",
+      "changedContracts": [
+        "AUTHORING_AND_QA",
+        "PRESENTATION_AND_MEDIA"
+      ],
+      "constitutionChanged": false,
+      "supersededRule": "No new cinematic production including pilot generalization, and no video delay or empty replacement interlude; the exhaustive lists of living-tableau moments of sets 1.13.0, 1.14.0 and 1.20.0 and of chapter-entry sequences of set 1.25.0, and the sentence that these are the only exceptions: nine silent code-animated stakes moments (bear_mines_defense_moment, bear_mines_seizure_moment, dragon_lair_assault_moment, dragon_lair_seizure_moment, scorpion_temple_assault_moment, scorpion_temple_seizure_moment, finale_arena_chaos_moment, finale_breach_confrontation_moment, finale_breach_aftermath_moment) play once, before the aftermath of each plateau's two combat forks and before three dialogues at the end of the final act, on existing approved paintings only, with no caption, no save field, no generated image or video, no new music key and no ninth video slot",
+      "implementationAcceptance": "PENDING; pilot bear_mines_seizure_moment first, runtime, tests, browser check in normal and reduced motion and operator acceptance by viewing"
     }
   ],
   "status": "LOCKED",

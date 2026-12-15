@@ -1,8 +1,8 @@
 # Moments à enjeu en tableaux animés — décision de l'opérateur (2026-12-15)
 
-Statut : `PROPOSED`, en attente de l'approbation de l'opérateur pour le tableau des moments et le texte d'amendement ci-dessous. Aucun contrat n'est modifié tant qu'il n'a pas dit oui. Le jeu ne joue encore aucun de ces moments.
+Statut : `APPROVED` par l'opérateur le 2026-12-15 (« Approuver et appliquer » : le tableau des neuf moments, le remplacement d'« Avant les épilogues » par la confrontation avec Maelor, et le pilote). L'amendement 1.26.0 est écrit dans les contrats, relu par `contracts-guardian` (sans bloquant) ; son SHA devient la base immuable dans le commit suivant. Le jeu ne joue encore aucun de ces moments : le pilote est en construction.
 
-## OD-2026-12-15-A (proposée) — Moments à enjeu
+## OD-2026-12-15-A — Moments à enjeu
 
 **Demande de l'opérateur** : « continuer à intégrer quelques cutscenes runtime dans le jeu à des endroits essentiels du jeu, comme celui de Bois-Clair, afin de mettre en avant les enjeux ou finalités importantes ».
 
@@ -36,21 +36,15 @@ Chacun joue **avant** le dialogue nommé, sur **la peinture approuvée de ce dia
 
 **Pilote proposé** : `bear_mines_seizure_moment` (« Le filon pris »), l'équivalent, pour la force, de Bois-Clair sacrifié : prendre pour soi ce qui appartient à l'Ours, avec l'avertissement de Marian qui suit. Les huit autres suivent le même procédé une fois la manière jugée.
 
-## Texte d'amendement proposé (set 1.26.0, `PRODUCTION-CONTRACTS-STAKES-MOMENTS-1`)
+## Amendement appliqué (set 1.26.0, `PRODUCTION-CONTRACTS-STAKES-MOMENTS-1`)
 
-À insérer dans `PRESENTATION_AND_MEDIA` après « Chapter-entry sequences », avec l'identifiant de décision OD-2026-12-15-A, les fiches du manifeste et du README, la note de preuve dans `AUTHORING_AND_QA`, et la base immuable déplacée sur le commit d'amendement.
+Le texte qui fait foi est celui de [PRESENTATION_AND_MEDIA](../contracts/PRESENTATION_AND_MEDIA.md), section « Stakes moments — OD-2026-12-15-A » (avec la preuve exigée dans [AUTHORING_AND_QA](../contracts/AUTHORING_AND_QA.md), la fiche du manifeste et le README), et non une copie ici. Il rétrécit une troisième fois les deux règles de la retraite (« Stop new cinematic … production, including pilot generalization » et « No video delay or empty replacement interlude ») pour ces neuf moments seulement.
 
-> **Stakes moments — OD-2026-12-15-A.** Dedicated `PRODUCTION-CONTRACTS-STAKES-MOMENTS-1`, set 1.26.0. It extends the moments listed exhaustively by sets 1.13.0, 1.14.0, 1.20.0 and 1.25.0 with nine code-animated moments, for those moments only, under the same medium, length, agency, canon, cast, backdrop, reduced-motion, audio and ownership rules, and "No new text" applies unchanged: no captions.
-> - **Moments, exhaustively.** `bear_mines_defense_moment`, before `bear_mines_defense_aftermath`; `bear_mines_seizure_moment`, before `bear_mines_seizure_aftermath`; `dragon_lair_assault_moment`, before `dragon_lair_assault_aftermath`; `dragon_lair_seizure_moment`, before `dragon_lair_seizure_aftermath`; `scorpion_temple_assault_moment`, before `scorpion_temple_assault_aftermath`; `scorpion_temple_seizure_moment`, before `scorpion_temple_seizure_aftermath`; `finale_arena_chaos_moment`, before `finale_arena_chaos`; `finale_breach_confrontation_moment`, before `finale_breach_confrontation`; `finale_breach_aftermath_moment`, before `finale_breach_aftermath`. Each lasts at most 30 seconds, plays on the approved painting of the dialogue it precedes, and plays only when that dialogue opens live for the first time.
-> - **Facts.** The moment table that the operator approves in OD-2026-12-15-A lists the facts each moment shows and what it leaves to the dialogue. A moment never plays what the dialogue says first, and never plays a choice, outcome, verdict or consequence before its canonical owner resolves it: the combat victory, the choice that follows `finale_arena_chaos`, the fall of Maelor and of the entity.
-> - **Approved tableaux only, fallback and agency.** A moment plays only on an approved painted tableau; a missing image or a script failure goes straight to the dialogue, which opens on the same first step. Click, Enter, the visible skip control and the gamepad move to the dialogue. A moment never blocks input, and never delays a save, reward, choice, combat or defeat recovery.
-> - **Truth.** It reads no route, choice, reputation, relation or outcome beyond the existing presentation trigger, creates none, and serializes nothing.
-> - **Order.** `bear_mines_seizure_moment` is built first and judged in motion by the operator; the eight others follow only on his acceptance of its manner.
-> - **Unchanged.** Dialogue text, choices, staging, the four-actor cap, zero active video, the eight historical identities and every other rule.
+Ce que la relecture indépendante a fait préciser, sans bloquant : les deux règles de la retraite nommées en tête de section, la phrase de renvoi de la retraite mise à jour, la fiche du manifeste qui cite aussi les entrées de chapitre, une puce de mouvement (mouvement réduit, 0,5 s, 4 s), la foule de l'arène classée en figurants existants avec aucune figure adverse dessinée (les démons, le champion et l'entité n'apparaissent que tels que la peinture les montre), aucun décor ajouté au dialogue, et les tests de plafonds, de sprites existants et d'absence de nouvelle clé sonore.
 
 ## Ce qui reste, dans l'ordre
 
-1. Approbation par l'opérateur du tableau, de la liste et du pilote.
-2. Amendement 1.26.0 appliqué aux contrats et validé (`npm run contracts:validate`, barrière), SHA consigné comme base immuable ; la décision ajoutée à `OPERATOR_DECISIONS.md` et à `AGENTS.md`.
+1. Fait : approbation par l'opérateur du tableau, de la liste et du pilote.
+2. Amendement 1.26.0 appliqué aux contrats et validé (`npm run contracts:validate`), puis SHA consigné comme base immuable ; la décision ajoutée à `OPERATOR_DECISIONS.md` et à `AGENTS.md`.
 3. Pilote `bear_mines_seizure_moment` : branchement sur le point d'ouverture du dialogue, mouvement normal et réduit, Passer, Échap, manette, repli, tests, vérification dans le navigateur.
 4. Jugement de l'opérateur, puis les huit autres moments.
