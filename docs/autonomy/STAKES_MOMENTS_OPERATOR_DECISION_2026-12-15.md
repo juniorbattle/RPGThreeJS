@@ -1,6 +1,6 @@
 # Moments à enjeu en tableaux animés — décision de l'opérateur (2026-12-15)
 
-Statut : `APPROVED` par l'opérateur le 2026-12-15 (« Approuver et appliquer » : le tableau des neuf moments, le remplacement d'« Avant les épilogues » par la confrontation avec Maelor, et le pilote). L'amendement 1.26.0 est écrit dans les contrats, relu par `contracts-guardian` (sans bloquant) ; son SHA devient la base immuable dans le commit suivant. Le jeu ne joue encore aucun de ces moments : le pilote est en construction.
+Statut : `APPROVED` par l'opérateur le 2026-12-15 (« Approuver et appliquer » : le tableau des neuf moments, le remplacement d'« Avant les épilogues » par la confrontation avec Maelor, et le pilote). L'amendement 1.26.0 est appliqué par le commit `73b898d5` (relu par `contracts-guardian`, sans bloquant), qui est la base immuable. Le pilote « Le filon pris » est livré ; les huit autres moments attendent le jugement de l'opérateur.
 
 ## OD-2026-12-15-A — Moments à enjeu
 
@@ -46,5 +46,17 @@ Ce que la relecture indépendante a fait préciser, sans bloquant : les deux rè
 
 1. Fait : approbation par l'opérateur du tableau, de la liste et du pilote.
 2. Amendement 1.26.0 appliqué aux contrats et validé (`npm run contracts:validate`), puis SHA consigné comme base immuable ; la décision ajoutée à `OPERATOR_DECISIONS.md` et à `AGENTS.md`.
-3. Pilote `bear_mines_seizure_moment` : branchement sur le point d'ouverture du dialogue, mouvement normal et réduit, Passer, Échap, manette, repli, tests, vérification dans le navigateur.
-4. Jugement de l'opérateur, puis les huit autres moments.
+3. Fait : pilote `bear_mines_seizure_moment` (branchement dans la résolution du combat, mouvement normal et réduit vérifiés dans le navigateur, repli, tests).
+4. Jugement de l'opérateur en mouvement (salle QA, `/?qa=1`, bouton « Ours · le filon pris »), puis les huit autres moments.
+
+## Pilote « Le filon pris » (2026-12-15)
+
+Construit après l'amendement, pour que l'opérateur le juge en mouvement avant les huit autres.
+
+- **Déclencheur** : à la victoire d'un combat de fourche, une fois la récompense créditée et le nœud résolu, avant le dialogue de conséquence (`GameApp.resolveCombat`, au même endroit que Bois-Clair). Il ne lit que l'identifiant du dialogue de conséquence et n'écrit rien : une partie qui le joue et une partie qui le saute ont le même état. Si le script manque ou échoue, le dialogue s'ouvre sans délai sur sa première réplique. Défaite, combat ordinaire, reprise et rechargement : rien ne joue.
+- **Contenu** (17,5 s, aucun mot) : le filon sombre au fond de la galerie, ses éclats qui s'allument et s'éteignent, la poussière dans la lumière des braseros, une lanterne et la chaîne de la caisse qui bougent à peine ; la caméra recule dans la galerie (5,5 s) ; Maelor, qui parle en premier, puis Marian entrent par les rails et s'arrêtent au pied des chariots, face au filon, la caméra s'avançant sur eux (12 s). Seuls les deux locuteurs du dialogue sont montrés, visages couverts. Pas de bannière plantée : le dialogue la dit.
+- **Mouvement réduit** : caméra tenue, figures qui apparaissent où elles s'arrêtent, feu, lumière et éclats qui continuent de bouger.
+- **Fichiers** : `src/campaign/plateaux/stakesMoments.ts` (table des neuf moments, faits et laissé au dialogue), `src/ui/living/stakesMoments.ts` (le script), bouton « Ours · le filon pris » dans la salle QA (`/?qa=1`, dev seulement).
+- **Limites honnêtes** : le rythme, l'ambiance et le jugement artistique sont à l'opérateur, en mouvement. Les petites flammes des torches murales gardent leur flamme peinte, sans calque animé : un calque aussi petit recouvrait la tête de la torche. La compagnie montrée se limite aux deux locuteurs du dialogue.
+
+Les huit autres moments ne sont construits qu'après son accord sur la manière.

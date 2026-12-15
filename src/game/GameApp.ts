@@ -45,6 +45,7 @@ import { chronicleEndWords, type ChronicleEndWords } from './chronicleEndWords';
 import { FINALE_TOURNAMENT_ARRIVAL } from '../campaign/plateaux/finale/finaleTournament';
 import { FINALE_TOURNAMENT_BOARD_IMAGE } from '../campaign/plateaux/finale/finalePresentation';
 import { POST_DEMO_MOMENTS, postDemoMomentAfter, postDemoMomentBefore } from '../campaign/plateaux/postDemoPresentation';
+import { STAKES_MOMENTS, stakesMomentBefore } from '../campaign/plateaux/stakesMoments';
 import { provisionalMark } from './postDemoContent';
 import { sceneMood, type NarrativeMood } from '../audio/moods';
 import { gameMusicWhere, PLATEAU_MUSIC_IN_GAME } from '../audio/music/parts';
@@ -164,6 +165,11 @@ const POST_DEMO_QA_MOMENTS: readonly (readonly [string, string])[] = [
   ['dragon_arrival_moment', 'Dragon · arrivée'], ['dragon_honour_moment', 'Dragon · honneur'], ['dragon_force_moment', 'Dragon · force'],
   ['scorpion_arrival_moment', 'Scorpion · arrivée'], ['scorpion_honour_moment', 'Scorpion · honneur'], ['scorpion_force_moment', 'Scorpion · force'],
   ['finale_betrayal_moment', 'Trahison'], ['finale_respect_moment', 'Respect'], ['finale_fear_moment', 'Crainte'], ['finale_balance_moment', 'Équilibre'],
+];
+
+/** The QA lab's buttons for the stakes moments whose script is built (set 1.26.0), by moment. */
+const STAKES_QA_MOMENTS: readonly (readonly [string, string])[] = [
+  ['bear_mines_seizure_moment', 'Ours · le filon pris'],
 ];
 
 /** The QA lab's mock-ups of the chapter-entry sequences: a label, the plateau entered and the recorded facts that pick the variant. */
@@ -522,6 +528,7 @@ export class GameApp {
         <p class="qa-lab__lead">Mode QA isolé : aucun résultat, récompense, PV ou objet consommé n'est appliqué à la chronique.</p>
         <div class="qa-lab__header-actions" aria-label="Tableaux vivants"><button type="button" data-qa-living="bois_clair_arrival">Tableau vivant · Arrivée à Bois-Clair</button><button type="button" data-qa-living="bois_clair_saved">Bois-Clair sauvé</button><button type="button" data-qa-living="bois_clair_sacrificed">Bois-Clair sacrifié</button><button type="button" data-qa-living="lion_judgement">Jugement du Lion</button><button type="button" data-qa-living="alaric_audience_arrival">Audience d’Alaric</button><button type="button" data-qa-living="serpent_route_ending">Fin Serpent</button><button type="button" data-qa-living="lion_trial_route_ending">Fin de l’épreuve</button></div>
         <div class="qa-lab__header-actions" aria-label="Tableaux vivants de l’après-démo">${POST_DEMO_QA_MOMENTS.map(([id, label]) => `<button type="button" data-qa-living-postdemo="${id}">${label}</button>`).join('')}</div>
+        <div class="qa-lab__header-actions" aria-label="Moments à enjeu">${STAKES_QA_MOMENTS.map(([id, label]) => `<button type="button" data-qa-living-stakes="${id}">${label}</button>`).join('')}</div>
         <div class="qa-lab__header-actions" aria-label="Séquences d’entrée de plateau (maquette)">${CHAPTER_ENTRY_QA.map(([label], index) => `<button type="button" data-qa-chapter-entry="${index}">${label}</button>`).join('')}</div>
         <div class="qa-lab__header-actions" aria-label="Après-démo"><button type="button" data-qa-postdemo="honour">Ours · depuis une fin du Lion par l’honneur</button><button type="button" data-qa-postdemo="force">Ours · depuis une fin du Lion par la force</button><button type="button" data-qa-postdemo="dragon-honour">Dragon · depuis une fin de l’Ours par l’honneur</button><button type="button" data-qa-postdemo="dragon-force">Dragon · depuis une fin de l’Ours par la force</button><button type="button" data-qa-postdemo="scorpion-honour">Scorpion · depuis une fin du Dragon par l’honneur</button><button type="button" data-qa-postdemo="scorpion-force">Scorpion · depuis une fin du Dragon par la force</button><button type="button" data-qa-postdemo="finale-honour">Acte final · depuis une fin du Scorpion par l’honneur</button><button type="button" data-qa-postdemo="finale-force">Acte final · depuis une fin du Scorpion par la force</button><button type="button" data-qa-postdemo="ending-respect">Fin · le Respect</button><button type="button" data-qa-postdemo="ending-fear">Fin · la Crainte</button><button type="button" data-qa-postdemo="ending-balance">Fin · l’Équilibre</button></div>
         ${message ? `<p class="qa-lab__result">${message}</p>` : ''}
@@ -596,6 +603,17 @@ export class GameApp {
     this.chrome.querySelectorAll<HTMLButtonElement>('[data-qa-living-postdemo]').forEach((button) => button.addEventListener('click', () => {
       if (!import.meta.env.DEV) return;
       const moment = POST_DEMO_MOMENTS.find((candidate) => candidate.id === button.dataset.qaLivingPostdemo);
+      if (!moment) return;
+      const before = this.uiSounds.musicSnapshot().context;
+      void this.playLivingTableau(moment.id, moment.beforeDialogueId).then(() => {
+        this.uiSounds.setMusicContext(before);
+        this.renderQaLab();
+      });
+    }));
+    // Dev-only preview of each stakes moment (set 1.26.0), with the mood of the dialogue it precedes.
+    this.chrome.querySelectorAll<HTMLButtonElement>('[data-qa-living-stakes]').forEach((button) => button.addEventListener('click', () => {
+      if (!import.meta.env.DEV) return;
+      const moment = STAKES_MOMENTS.find((candidate) => candidate.id === button.dataset.qaLivingStakes);
       if (!moment) return;
       const before = this.uiSounds.musicSnapshot().context;
       void this.playLivingTableau(moment.id, moment.beforeDialogueId).then(() => {
@@ -869,9 +887,11 @@ export class GameApp {
    * and writes no game state; a missing picture skips it. Returns whether it was shown.
    */
   private async playLivingTableau(id: string, followingDialogueId: string): Promise<boolean> {
-    const [{ LIVING_TABLEAUX }, { POST_DEMO_LIVING_TABLEAUX }] = await Promise.all([import('../ui/living/livingTableaux'), import('../ui/living/postDemoLiving')]);
-    // The Lion's seven moments, then the post-demo moments whose script is registered (set 1.20.0).
-    const script = LIVING_TABLEAUX[id] ?? POST_DEMO_LIVING_TABLEAUX[id];
+    const [{ LIVING_TABLEAUX }, { POST_DEMO_LIVING_TABLEAUX }, { STAKES_LIVING_TABLEAUX }] = await Promise.all([
+      import('../ui/living/livingTableaux'), import('../ui/living/postDemoLiving'), import('../ui/living/stakesMoments'),
+    ]);
+    // The Lion's seven moments, then the post-demo moments whose script is registered (set 1.20.0), then the stakes moments (set 1.26.0).
+    const script = LIVING_TABLEAUX[id] ?? POST_DEMO_LIVING_TABLEAUX[id] ?? STAKES_LIVING_TABLEAUX[id];
     return script ? this.presentLivingScript(script, followingDialogueId) : false;
   }
 
@@ -1968,6 +1988,10 @@ export class GameApp {
     const aftermathDialogue = anyCombatConfig(result.combatId)?.postCombatDialogueId;
     const livedAftermath = boisClairAftermath && aftermathDialogue ? await this.playLivingTableau(boisClairAftermath, aftermathDialogue) : false;
     if (!livedAftermath) await this.playJourneyCinematic(boisClairAftermath, result.victory ? 'Conséquence' : 'Défaite');
+    // Set 1.26.0: a fork's aftermath opens with its silent stakes moment, once, when the combat has just been won live.
+    // It reads nothing but the post-combat dialogue's id and writes nothing; a missing script goes straight to the dialogue.
+    const stakes = !onBoard && aftermathDialogue ? stakesMomentBefore(aftermathDialogue) : undefined;
+    if (stakes) await this.playLivingTableau(stakes.id, stakes.beforeDialogueId);
     if (node.type === 'boss') {
       this.state.run.status = 'completed';
       secureRunLoot(this.state);

@@ -97,9 +97,10 @@ export const CHIEF_STATURE = 0.56;
  * A shot of a moment; `scene` lets one shot change what lives in the same painting (the betrayal's rising wind).
  * `cast`: `true` shows the actors and extras; `'waiting'` only those already in place before the company comes in, the
  * actors who stand where they are and the extras (an arrival's chief and his guards, 2026-11-14). `openingGust` puts
- * the wind in the painting's cloth from the first image, settling over its first seconds.
+ * the wind in the painting's cloth from the first image, settling over its first seconds. `held` is the camera kept under
+ * reduced motion in place of `to` (a shot that moves toward its subject holds on the subject).
  */
-export interface MomentShot { id: string; seconds: number; from: CameraKey; to: CameraKey; vanishing: { x: number; y: number }; cast?: boolean | 'waiting'; openingGust?: boolean; scene?: MomentScene }
+export interface MomentShot { id: string; seconds: number; from: CameraKey; to: CameraKey; vanishing: { x: number; y: number }; cast?: boolean | 'waiting'; openingGust?: boolean; scene?: MomentScene; held?: CameraKey }
 
 /** The actors a shot shows: all of them, those already in place, or none. */
 export function castOf(shot: Pick<MomentShot, 'cast'>, actors: readonly Walker[]): readonly Walker[] {
