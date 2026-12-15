@@ -62,7 +62,7 @@ function chained(steps: (DialogueStep | null)[]): DialogueStep[] {
 
 export const DRAGON_STATIC_DIALOGUES: readonly DialogueSequence[] = Object.freeze([
   scene('dragon_arrival', 'forest_fork', 'Pied des Pics Célestes', chained([
-    say('1', ELARA, 'Pics Célestes', 'Les Pics Célestes. Deux Sceaux dans notre coffre, et la montagne la plus haute que nous ayons jamais gravie.', null, { expression: 'stern' }),
+    say('1', ELARA, 'Pics Célestes', 'Deux Sceaux dans notre coffre, et la montagne la plus haute que nous ayons jamais gravie.', null, { expression: 'stern' }),
     say('2', SERAPHINE, 'Sage', 'Le Clan du Dragon garde ici des savoirs plus anciens que tous les clans des plaines. Il écoute peu, et il pèse longtemps ce qu’il entend.', null, { expression: 'mystical' }),
     say('3', MAELOR, 'Intendant', 'Un clan si sage qu’il n’a besoin de personne. Voyons ce qu’il nous demandera quand même.'),
   ])),

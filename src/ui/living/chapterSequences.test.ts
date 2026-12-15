@@ -4,6 +4,9 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   BEAR_ENTRY_TITLE, bearEntryLines, bearEntryVariantOf, type BearEntryBoisClair, type BearEntryLionOutcome,
 } from '../../campaign/plateaux/bear/bearEntrySequence';
+import { BEAR_STATIC_DIALOGUES } from '../../campaign/plateaux/bear/bearDialogues';
+import { DRAGON_STATIC_DIALOGUES } from '../../campaign/plateaux/dragon/dragonDialogues';
+import { SCORPION_STATIC_DIALOGUES } from '../../campaign/plateaux/scorpion/scorpionDialogues';
 import { LivingTableauPlayer } from './LivingTableauPlayer';
 import { bearEntrySequence, chapterEntryFor, postDemoEntrySequence } from './chapterSequences';
 import { entryLines, entrySpecOf, entryVariantOf, type EntryPlateau, type EntryVariant } from '../../campaign/plateaux/postDemoEntrySequences';
@@ -362,6 +365,22 @@ describe('Dragon, Scorpion and final act entry scripts', () => {
     expect(images('dragon')).toEqual(['/assets/generated/post-demo/bear/scenes/bear_epilogue.webp', '/assets/generated/post-demo/dragon/scenes/dragon_arrival.webp']);
     expect(images('scorpion')).toEqual(['/assets/generated/post-demo/dragon/scenes/dragon_epilogue.webp', '/assets/generated/post-demo/scorpion/scenes/scorpion_arrival.webp']);
     expect(images('finale')).toEqual(['/assets/generated/post-demo/scorpion/scenes/scorpion_epilogue.webp', '/assets/generated/post-demo/finale/scenes/finale_arrival.webp']);
+  });
+});
+
+describe('the title card and the first line of the plateau', () => {
+  it('never repeat each other: the title names the place, the first line of the arrival does not say it again', () => {
+    const firstLine = (dialogues: readonly { id: string; steps: readonly { text: string }[] }[], id: string) => dialogues.find(sequence => sequence.id === id)!.steps[0]!.text;
+    const titleOf = (plateau: EntryPlateau) => entryLines({ plateau, outcome: 'honour', pact: false, reminder: null }).title[0]!;
+    const cases: readonly (readonly [string, string, string])[] = [
+      ['Bear', BEAR_ENTRY_TITLE, firstLine(BEAR_STATIC_DIALOGUES, 'bear_arrival')],
+      ['Dragon', titleOf('dragon'), firstLine(DRAGON_STATIC_DIALOGUES, 'dragon_arrival')],
+      ['Scorpion', titleOf('scorpion'), firstLine(SCORPION_STATIC_DIALOGUES, 'scorpion_arrival')],
+    ];
+    for (const [name, title, line] of cases) {
+      expect(line.toLowerCase().startsWith(title.replace(/[.]$/, '').toLowerCase()), name).toBe(false);
+      expect(line.length, name).toBeGreaterThan(20);
+    }
   });
 });
 

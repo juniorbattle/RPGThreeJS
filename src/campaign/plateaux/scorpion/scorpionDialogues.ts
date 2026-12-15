@@ -60,7 +60,7 @@ function chained(steps: (DialogueStep | null)[]): DialogueStep[] {
 
 export const SCORPION_STATIC_DIALOGUES: readonly DialogueSequence[] = Object.freeze([
   scene('scorpion_arrival', 'forest_fork', 'Bord des Déserts Arides', chained([
-    say('1', KESTREL, 'Déserts Arides', 'Les Déserts Arides. Trois Sceaux dans notre coffre, et un soleil qui ne pardonne rien.', null, { expression: 'stern' }),
+    say('1', KESTREL, 'Déserts Arides', 'Trois Sceaux dans notre coffre, et un soleil qui ne pardonne rien.', null, { expression: 'stern' }),
     say('2', SERAPHINE, 'Sage', 'Le Clan du Scorpion garde ici des secrets plus anciens que ses dunes. Ses érudits savent beaucoup, et ils ne disent jamais tout.', null, { expression: 'mystical' }),
     say('3', MAELOR, 'Intendant', 'Un clan qui collectionne les secrets. Voyons ce qu’il est prêt à échanger contre les nôtres.'),
   ])),

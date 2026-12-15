@@ -58,7 +58,7 @@ function chained(steps: (DialogueStep | null)[]): DialogueStep[] {
 
 export const BEAR_STATIC_DIALOGUES: readonly DialogueSequence[] = Object.freeze([
   scene('bear_arrival', 'forest_fork', 'Pied des Montagnes', chained([
-    say('1', MARIAN, 'Montagnes de la Résilience', 'Les Montagnes de la Résilience. Le Sceau du Lion pèse dans notre coffre, et pourtant ici personne ne nous attend.', null, { expression: 'stern' }),
+    say('1', MARIAN, 'Montagnes de la Résilience', 'Le Sceau du Lion pèse dans notre coffre, et pourtant ici personne ne nous attend.', null, { expression: 'stern' }),
     say('2', SERAPHINE, 'Sage', 'Le Clan de l’Ours garde ces pentes depuis plus longtemps que nos chroniques. Il ne juge pas un étranger sur un Sceau, mais sur ce qu’il fait de sa montagne.', null, { expression: 'mystical' }),
     say('3', MAELOR, 'Intendant', 'Alors montrons-lui ce que nous valons, et voyons ce que sa montagne peut nous donner en retour.'),
   ])),
