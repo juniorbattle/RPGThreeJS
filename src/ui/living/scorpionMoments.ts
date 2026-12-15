@@ -22,7 +22,6 @@ const LAMPS = [
 const ARCHIVES_SCENE: MomentScene = {
   image: ARCHIVES,
   depth: archivesDepth,
-  presence: 1.15,
   // Hard sunlight from the lattices above, warm on top; the copper lamps around.
   light: {
     top: [255, 236, 200], middle: [230, 200, 170], bottom: [130, 110, 112], rim: [255, 220, 150], rimAlpha: 0.5, rimOffset: [0, -1],
@@ -76,7 +75,6 @@ const CREST = SCORPION_PROVISIONAL_SCENES.scorpion_prophet_aftermath!.image!;
 const CREST_SCENE: MomentScene = {
   image: CREST,
   depth: (y) => 0.45 + (y - 300) * 0.0025,
-  presence: 1.3,
   // The sun low ahead: the figures against the light, rimmed with gold.
   light: {
     top: [255, 206, 152], middle: [226, 172, 132], bottom: [120, 86, 82], rim: [255, 200, 120], rimAlpha: 0.6, rimOffset: [0, -1],

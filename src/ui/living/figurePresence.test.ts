@@ -4,38 +4,45 @@ import { resolvePixelSheet } from '../../combat/pixel/PixelSpriteSheets';
 import { FIGURE_FADE_IN_SECONDS, figureFadeIn } from '../opening/openingLayer';
 import { LIVING_STATURE, placeWalker, type Walker } from './livingFigures';
 import { POST_DEMO_LIVING_TABLEAUX } from './postDemoLiving';
-import { castOf, type MomentScript } from './postDemoScenes';
+import { type MomentScript } from './postDemoScenes';
 import { STAKES_LIVING_TABLEAUX } from './stakesMoments';
 
 /**
- * OD-2026-12-15-B: the figures of a cutscene stand big enough in their painting, and they all enter the same way, with a
- * progressive fade-in. The size is read the way the screen shows it: at 1366 px wide the picture is a 599 px band, and a
- * figure's height is its cell height, its painting's depth, the living stature and the camera's zoom at the end of its shot.
+ * OD-2026-12-15-B: a figure is the size of its painting, not of the screen. Where a painting shows an object of known
+ * size at the figure's ground line (a door, an arch), a standing person is read against it: about 1.75 m against a door of
+ * about 3 m. The scene's depth, its presence and the living stature must give that height within the allowance the living
+ * stature already grants (a little taller than life, never shorter). Heights are in painting pixels.
  */
-const BAND = 599, WIDTH = 1366;
-/** The least height of the company on screen, as a share of the band, in the shot that shows it. */
-const LEAST = 0.3;
-/** The one wide shot kept wide on purpose: the arena's whole stands behind the company (its banners are the subject). */
-const WIDE: Readonly<Record<string, number>> = { finale_betrayal_moment: 0.2 };
+const PERSON = 1.75, DOOR = 3;
+/** A hero's body in its idle frame, in sprite pixels: the height every depth is read against. */
+const BODY = (() => { const bounds = resolvePixelSheet('alistair')!.idleBoundsPx; return bounds.bottom - bounds.top; })();
+interface Reference { readonly script: string; readonly what: string; readonly y: number; readonly objectPx: number; readonly objectMetres: number }
+const REFERENCES: readonly Reference[] = [
+  { script: 'finale_betrayal_moment', what: 'the arena\'s side door, at the foot of its wall', y: 718, objectPx: 113, objectMetres: DOOR },
+  { script: 'finale_arena_chaos_moment', what: 'the burning arena\'s side door, at the foot of its wall', y: 752, objectPx: 127, objectMetres: DOOR },
+];
+const ALLOWANCE = [0.9, 1.3] as const;
 
-const scripts = (): MomentScript[] => Object.values({ ...POST_DEMO_LIVING_TABLEAUX, ...STAKES_LIVING_TABLEAUX }).filter((script) => 'scene' in script) as MomentScript[];
+const scripts = (): Record<string, MomentScript> => ({ ...POST_DEMO_LIVING_TABLEAUX, ...STAKES_LIVING_TABLEAUX }) as unknown as Record<string, MomentScript>;
 
-describe('the company’s presence in the post-demo and stakes cutscenes (OD-2026-12-15-B)', () => {
-  it('stands at least 30 % of the band high on screen where it is shown, chiefs and portraits aside', () => {
-    let seen = 0;
-    for (const script of scripts()) {
-      for (const shot of script.shots as readonly (MomentScript['shots'][number] & { scene: MomentScript['scene']; to: { zoom: number } })[]) {
-        const company = castOf(shot as never, script.actors).filter((actor) => !actor.stature && !script.portraits.includes(actor.id) && script.sheets.includes(actor.id));
-        for (const actor of company) {
-          const cell = resolvePixelSheet(actor.id)!.cell[1];
-          const scene = shot.scene ?? script.scene;
-          const height = cell * scene.depth(actor.to[1]) * (scene.presence ?? 1) * LIVING_STATURE * shot.to.zoom * (WIDTH / 1536);
-          expect(height / BAND, `${script.id}/${shot.id} ${actor.id}`).toBeGreaterThanOrEqual(WIDE[script.id] ?? LEAST);
-          seen += 1;
-        }
-      }
+describe('the size of the figures against their painting (OD-2026-12-15-B)', () => {
+  for (const reference of REFERENCES) {
+    it(`stands a person of ${PERSON} m against ${reference.what}`, () => {
+      const script = scripts()[reference.script]!;
+      const scene = script.scene;
+      const person = (reference.objectPx / reference.objectMetres) * PERSON;
+      const height = BODY * scene.depth(reference.y) * (scene.presence ?? 1) * LIVING_STATURE;
+      expect(height / person).toBeGreaterThanOrEqual(ALLOWANCE[0]);
+      expect(height / person).toBeLessThanOrEqual(ALLOWANCE[1]);
+    });
+  }
+
+  it('stands the arena company on the sand in front of its door line, nearer the camera and so a little taller', () => {
+    const betrayal = scripts().finale_betrayal_moment!;
+    for (const actor of betrayal.actors) {
+      expect(actor.to[1], actor.id).toBeGreaterThan(718);
+      expect(betrayal.scene.depth(actor.to[1]), actor.id).toBeGreaterThan(betrayal.scene.depth(718));
     }
-    expect(seen).toBeGreaterThan(30);
   });
 });
 

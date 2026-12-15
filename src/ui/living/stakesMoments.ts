@@ -53,7 +53,6 @@ const MINES_DEPTH = (y: number): number => Math.max(0.3, 0.7 + (y - 500) * 0.003
 const MINES_SCENE: MomentScene = {
   image: MINES,
   depth: MINES_DEPTH,
-  presence: 1.2,
   // Torchlight from the sides and above; the ore's cold edge on the side of every figure that faces it.
   light: {
     top: [212, 182, 158], middle: [166, 142, 134], bottom: [76, 68, 82], rim: [150, 178, 255], rimAlpha: 0.42, rimOffset: [1, -1],
@@ -110,7 +109,6 @@ const GALLERIES = BEAR_PROVISIONAL_SCENES.bear_mines_defense_aftermath!.image!;
 const GALLERIES_SCENE: MomentScene = {
   image: GALLERIES,
   depth: MINES_DEPTH,
-  presence: 1.2,
   light: MINES_SCENE.light,
   lights: [
     { x: 87, y: 205, radius: 100, color: FIRE, power: 0.24, seed: 51 }, { x: 320, y: 270, radius: 86, color: FIRE, power: 0.2, seed: 52 },
@@ -167,7 +165,7 @@ const lairAssaultDepth = (y: number): number => Math.max(0.3, 0.58 + (y - 560) *
 const LAIR_ASSAULT_SCENE: MomentScene = {
   image: LAIR_ASSAULT,
   depth: lairAssaultDepth,
-  presence: 1.3,
+  presence: 1.75,
   light: LAIR_LIGHT,
   lights: [
     { x: 261, y: 560, radius: 90, color: FIRE, power: 0.26, seed: 61 }, { x: 1235, y: 590, radius: 90, color: FIRE, power: 0.26, seed: 62 },
@@ -263,7 +261,6 @@ const templeAssaultDepth = (y: number): number => Math.max(0.4, 0.95 + (y - 600)
 const TEMPLE_ASSAULT_SCENE: MomentScene = {
   image: TEMPLE_ASSAULT,
   depth: templeAssaultDepth,
-  presence: 1.1,
   light: TEMPLE_LIGHT,
   lights: [
     { x: 767, y: 330, radius: 220, color: FIRE, power: 0.3, seed: 81 },
@@ -385,7 +382,6 @@ function waveringGlow(x: number, y: number, radius: number, color: Rgb, power: n
 const CHAOS_SCENE: MomentScene = {
   image: CHAOS,
   depth: chaosDepth,
-  presence: 1.4,
   light: ARENA_LIGHT,
   lights: CHAOS_LIGHTS,
   sway: CHAOS_BANNERS,
@@ -451,7 +447,6 @@ const confrontationDepth = (y: number): number => Math.max(0.3, 0.45 + (y - 560)
 const CONFRONTATION_SCENE: MomentScene = {
   image: CONFRONTATION,
   depth: confrontationDepth,
-  presence: 1.2,
   light: BREACH_LIGHT,
   lights: [
     { x: 518, y: 250, radius: 96, color: FIRE, power: 0.22, seed: 141 }, { x: 641, y: 286, radius: 80, color: FIRE, power: 0.18, seed: 142 },
@@ -500,7 +495,6 @@ const AFTERMATH_LIGHT: FigureLight = {
 const AFTERMATH_SCENE: MomentScene = {
   image: AFTERMATH,
   depth: confrontationDepth,
-  presence: 1.2,
   light: AFTERMATH_LIGHT,
   lights: [
     { x: 78, y: 224, radius: 70, color: FIRE, power: 0.16, seed: 151 }, { x: 240, y: 290, radius: 60, color: FIRE, power: 0.14, seed: 152 },

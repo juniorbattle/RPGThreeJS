@@ -30,13 +30,16 @@ const ARENA_BANNERS: readonly Banner[] = [
   { x: 1240, y: 115, width: 58, height: 130, amplitude: 2 }, { x: 1425, y: 60, width: 58, height: 145, amplitude: 2 },
 ];
 const STAND_FIRES = [240, 420, 710, 885, 1100, 1290, 1480].map((x, index) => ({ x, y: 572, radius: 40, color: FIRE, power: 0.12, seed: 81 + index }));
-/** The arena is vast: the company stands small on its sand. */
-const arenaDepth = (y: number) => 0.8 + Math.max(0, y - 700) * 0.004;
+/**
+ * The arena is vast: the company stands small on its sand, and to the size of its doors (OD-2026-12-15-B). The side door
+ * stands 113 px high at the foot of the wall (y 718) and is about three metres, so a person of 1.75 m there is about 66 px;
+ * with the living stature that is a depth of 0.66, growing gently toward the camera.
+ */
+const arenaDepth = (y: number) => 0.66 + (y - 718) * 0.0022;
 
 const ARENA_SCENE: MomentScene = {
   image: ARENA,
   depth: arenaDepth,
-  presence: 1.5,
   light: OVERCAST,
   lights: STAND_FIRES,
   sway: ARENA_BANNERS,
@@ -68,10 +71,10 @@ export const FINALE_BETRAYAL = momentScript({
     { id: 'finale_banners', seconds: 6, from: { x: 768, y: 200, zoom: 1.35 }, to: { x: 768, y: 380, zoom: 1.0 }, vanishing: { x: 800, y: 660 } },
     // The company on the sand facing the far gate; the wind rises and the light turns, before Maelor steps forward.
     // The camera widens as the wind rises, so the banners it whips are in view.
-    { id: 'finale_sand', seconds: 12, from: { x: 790, y: 580, zoom: 1.14 }, to: { x: 790, y: 400, zoom: 1.0 }, vanishing: { x: 800, y: 660 }, cast: true, scene: GUST_SCENE },
+    { id: 'finale_sand', seconds: 12, from: { x: 790, y: 560, zoom: 1.15 }, to: { x: 790, y: 620, zoom: 1.4 }, vanishing: { x: 800, y: 660 }, cast: true, scene: GUST_SCENE },
   ],
   // No Maelor, no artefact, no breach, no champion changed: the dialogue says them first. The defeated champion does not appear.
-  actors: [standing('alistair', 0.05, 790, 712, 'RIGHT'), standing('sage_seraphine', 0.25, 930, 716, 'LEFT'), standing('kestrel', 0.45, 650, 722, 'RIGHT')],
+  actors: [standing('alistair', 0.05, 790, 800, 'RIGHT'), standing('sage_seraphine', 0.25, 940, 806, 'LEFT'), standing('kestrel', 0.45, 640, 812, 'RIGHT')],
   sheets: ['alistair', 'kestrel'],
   portraits: ['sage_seraphine'],
   seed: 7901,
@@ -85,7 +88,6 @@ const dawnDepth = (y: number) => 1.0 + Math.max(0, y - 760) * 0.004;
 const DAWN_SCENE: MomentScene = {
   image: DAWN,
   depth: dawnDepth,
-  presence: 1.6,
   // Ash light of dawn from above, the fires of the city warm from below.
   light: {
     top: [214, 206, 214], middle: [196, 170, 162], bottom: [140, 92, 82], rim: [255, 162, 104], rimAlpha: 0.5, rimOffset: [0, -1],

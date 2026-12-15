@@ -18,7 +18,6 @@ const GALLERY_SCENE: MomentScene = {
   image: GALLERY,
   // The gallery floor recedes to the railing over the void.
   depth: (y) => 0.7 * (y - 440) / 120,
-  presence: 1.15,
   // Cold dusk from the opening behind, the sun's edge on every figure, the lanterns warm in front.
   light: {
     top: [214, 196, 206], middle: [174, 164, 184], bottom: [84, 82, 106], rim: [255, 192, 140], rimAlpha: 0.55, rimOffset: [1, -1],
@@ -73,7 +72,6 @@ const TERRACE_SCENE: MomentScene = {
   image: TERRACE,
   // Whoever stands on the stairs before the doors keeps one size; the terrace recedes to the foot of the stairs.
   depth: (y) => (y < 600 ? 1.15 : 1.15 + (y - 600) * 0.0042),
-  presence: 1.1,
   // The setting sun behind on the right, gold; its edge on the right of every figure.
   light: {
     top: [255, 214, 178], middle: [214, 172, 152], bottom: [110, 94, 114], rim: [255, 196, 120], rimAlpha: 0.55, rimOffset: [1, -1],
