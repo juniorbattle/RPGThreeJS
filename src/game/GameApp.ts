@@ -45,6 +45,7 @@ import { chronicleEndWords, type ChronicleEndWords } from './chronicleEndWords';
 import { FINALE_TOURNAMENT_ARRIVAL } from '../campaign/plateaux/finale/finaleTournament';
 import { FINALE_TOURNAMENT_BOARD_IMAGE } from '../campaign/plateaux/finale/finalePresentation';
 import { POST_DEMO_MOMENTS, postDemoMomentAfter, postDemoMomentBefore } from '../campaign/plateaux/postDemoPresentation';
+import { BOSS_REVEALS, bossRevealAfter, bossRevealBefore } from '../campaign/plateaux/bossReveals';
 import { STAKES_MOMENTS, stakesMomentBefore } from '../campaign/plateaux/stakesMoments';
 import { provisionalMark } from './postDemoContent';
 import { sceneMood, type NarrativeMood } from '../audio/moods';
@@ -121,6 +122,11 @@ interface NarrativeDialogueOptions {
   cinematicId?: string;
   /** The beat opens live for the first time (set 1.13.0): only then may its living tableau play. Never on a resume. */
   live?: boolean;
+  /**
+   * Set 1.27.0: the combat this dialogue opens was reached live, so its boss reveal may play. A combat that a live dialogue
+   * chose (a fork, a judgement) is started without `live`, which would also wake the Lion's beats; this flag wakes the reveals only.
+   */
+  bossReveal?: boolean;
   tableau?: NarrativeTableauSpec;
   preserveBackdrop?: boolean;
 }
@@ -178,6 +184,11 @@ const STAKES_QA_MOMENTS: readonly (readonly [string, string])[] = [
   ['finale_arena_chaos_moment', 'Finale · la brèche s’ouvre'],
   ['finale_breach_confrontation_moment', 'Finale · la brèche'],
   ['finale_breach_aftermath_moment', 'Finale · la brèche vacille'],
+];
+
+/** The QA lab's buttons for the boss reveals whose script is built (set 1.27.0), by reveal. */
+const BOSS_QA_REVEALS: readonly (readonly [string, string])[] = [
+  ['bear_borin_reveal', 'Ours · Borin paraît'],
 ];
 
 /** The QA lab's mock-ups of the chapter-entry sequences: a label, the plateau entered and the recorded facts that pick the variant. */
@@ -538,6 +549,7 @@ export class GameApp {
         <p class="qa-lab__lead">Mode QA isolé : aucun résultat, récompense, PV ou objet consommé n'est appliqué à la chronique.</p>
         <div class="qa-lab__header-actions" aria-label="Tableaux vivants"><button type="button" data-qa-living="bois_clair_arrival">Tableau vivant · Arrivée à Bois-Clair</button><button type="button" data-qa-living="bois_clair_saved">Bois-Clair sauvé</button><button type="button" data-qa-living="bois_clair_sacrificed">Bois-Clair sacrifié</button><button type="button" data-qa-living="lion_judgement">Jugement du Lion</button><button type="button" data-qa-living="alaric_audience_arrival">Audience d’Alaric</button><button type="button" data-qa-living="serpent_route_ending">Fin Serpent</button><button type="button" data-qa-living="lion_trial_route_ending">Fin de l’épreuve</button></div>
         <div class="qa-lab__header-actions" aria-label="Tableaux vivants de l’après-démo">${POST_DEMO_QA_MOMENTS.map(([id, label]) => `<button type="button" data-qa-living-postdemo="${id}">${label}</button>`).join('')}</div>
+        <div class="qa-lab__header-actions" aria-label="Révélations de Boss">${BOSS_QA_REVEALS.map(([id, label]) => `<button type="button" data-qa-living-boss="${id}">${label}</button>`).join('')}</div>
         <div class="qa-lab__header-actions" aria-label="Moments à enjeu">${STAKES_QA_MOMENTS.map(([id, label]) => `<button type="button" data-qa-living-stakes="${id}">${label}</button>`).join('')}</div>
         <div class="qa-lab__header-actions" aria-label="Séquences d’entrée de plateau (maquette)">${CHAPTER_ENTRY_QA.map(([label], index) => `<button type="button" data-qa-chapter-entry="${index}">${label}</button>`).join('')}</div>
         <div class="qa-lab__header-actions" aria-label="Après-démo"><button type="button" data-qa-postdemo="honour">Ours · depuis une fin du Lion par l’honneur</button><button type="button" data-qa-postdemo="force">Ours · depuis une fin du Lion par la force</button><button type="button" data-qa-postdemo="dragon-honour">Dragon · depuis une fin de l’Ours par l’honneur</button><button type="button" data-qa-postdemo="dragon-force">Dragon · depuis une fin de l’Ours par la force</button><button type="button" data-qa-postdemo="scorpion-honour">Scorpion · depuis une fin du Dragon par l’honneur</button><button type="button" data-qa-postdemo="scorpion-force">Scorpion · depuis une fin du Dragon par la force</button><button type="button" data-qa-postdemo="finale-honour">Acte final · depuis une fin du Scorpion par l’honneur</button><button type="button" data-qa-postdemo="finale-force">Acte final · depuis une fin du Scorpion par la force</button><button type="button" data-qa-postdemo="ending-respect">Fin · le Respect</button><button type="button" data-qa-postdemo="ending-fear">Fin · la Crainte</button><button type="button" data-qa-postdemo="ending-balance">Fin · l’Équilibre</button></div>
@@ -627,6 +639,17 @@ export class GameApp {
       if (!moment) return;
       const before = this.uiSounds.musicSnapshot().context;
       void this.playLivingTableau(moment.id, moment.beforeDialogueId).then(() => {
+        this.uiSounds.setMusicContext(before);
+        this.renderQaLab();
+      });
+    }));
+    // Dev-only preview of each boss reveal (set 1.27.0), with the mood of the dialogue it belongs to.
+    this.chrome.querySelectorAll<HTMLButtonElement>('[data-qa-living-boss]').forEach((button) => button.addEventListener('click', () => {
+      if (!import.meta.env.DEV) return;
+      const reveal = BOSS_REVEALS.find((candidate) => candidate.id === button.dataset.qaLivingBoss);
+      if (!reveal) return;
+      const before = this.uiSounds.musicSnapshot().context;
+      void this.playLivingTableau(reveal.id, reveal.dialogueId).then(() => {
         this.uiSounds.setMusicContext(before);
         this.renderQaLab();
       });
@@ -897,11 +920,11 @@ export class GameApp {
    * and writes no game state; a missing picture skips it. Returns whether it was shown.
    */
   private async playLivingTableau(id: string, followingDialogueId: string): Promise<boolean> {
-    const [{ LIVING_TABLEAUX }, { POST_DEMO_LIVING_TABLEAUX }, { STAKES_LIVING_TABLEAUX }] = await Promise.all([
-      import('../ui/living/livingTableaux'), import('../ui/living/postDemoLiving'), import('../ui/living/stakesMoments'),
+    const [{ LIVING_TABLEAUX }, { POST_DEMO_LIVING_TABLEAUX }, { STAKES_LIVING_TABLEAUX }, { BOSS_LIVING_TABLEAUX }] = await Promise.all([
+      import('../ui/living/livingTableaux'), import('../ui/living/postDemoLiving'), import('../ui/living/stakesMoments'), import('../ui/living/bossReveals'),
     ]);
-    // The Lion's seven moments, then the post-demo moments whose script is registered (set 1.20.0), then the stakes moments (set 1.26.0).
-    const script = LIVING_TABLEAUX[id] ?? POST_DEMO_LIVING_TABLEAUX[id] ?? STAKES_LIVING_TABLEAUX[id];
+    // The Lion's seven moments, then the post-demo moments whose script is registered (set 1.20.0), then the stakes moments (set 1.26.0) and the boss reveals (set 1.27.0).
+    const script = LIVING_TABLEAUX[id] ?? POST_DEMO_LIVING_TABLEAUX[id] ?? STAKES_LIVING_TABLEAUX[id] ?? BOSS_LIVING_TABLEAUX[id];
     return script ? this.presentLivingScript(script, followingDialogueId) : false;
   }
 
@@ -917,6 +940,21 @@ export class GameApp {
     if (!moment || shown.has(key)) return false;
     const lived = await this.playLivingTableau(moment.id, moment.beforeDialogueId);
     if (lived) shown.add(key);
+    return lived;
+  }
+
+  /**
+   * Set 1.27.0: the silent reveal of a boss, before its pre-combat dialogue (`before`, keyed by the dialogue) or after it,
+   * just before the fight (`after`, keyed by the combat), at most once per reveal and run in this session (a retry after a
+   * defeat does not replay it). It reads only an id and writes nothing; a missing script goes straight on.
+   */
+  private async playBossReveal(placement: 'before' | 'after', key: string | undefined): Promise<boolean> {
+    const reveal = placement === 'before' ? bossRevealBefore(key) : bossRevealAfter(key);
+    const shown = (this.stakesShown ??= new Set<string>());
+    const mark = reveal ? `${this.state.run.id}:${reveal.id}` : '';
+    if (!reveal || shown.has(mark)) return false;
+    const lived = await this.playLivingTableau(reveal.id, reveal.dialogueId);
+    if (lived) shown.add(mark);
     return lived;
   }
 
@@ -1155,7 +1193,7 @@ export class GameApp {
     this.liveBoardDialogueId = null;
     await this.playDialogue(dialogueId, entry.label, live ? { live: true } : {});
     if (live && step.action === 'after') this.carryLiveToBoardOpening();
-    if (this.pendingCombatId) { await this.flushPendingCombat(node); return; }
+    if (this.pendingCombatId) { await this.flushPendingCombat(node, live); return; }
     await this.enterCampaignPresentation();
   }
 
@@ -1610,7 +1648,7 @@ export class GameApp {
     if (node.type === 'combat' || node.type === 'boss') {
       if (!anyCombatConfig(node.contentId)) {
         await this.playDialogue(node.contentId, node.label, { live: !initial });
-        if (this.pendingCombatId) await this.flushPendingCombat(node);
+        if (this.pendingCombatId) await this.flushPendingCombat(node, !initial);
         else {
           this.markResolved(node.id);
           if (await this.playPostNodeNarrative(node.id, node)) return;
@@ -1627,7 +1665,7 @@ export class GameApp {
     }
     await this.playDialogue(node.contentId, node.label, { live: !initial });
     if (this.pendingCombatId) {
-      await this.flushPendingCombat(node);
+      await this.flushPendingCombat(node, !initial);
     } else {
       this.markResolved(node.id);
       if (await this.playPostNodeNarrative(node.id, node)) return;
@@ -1832,7 +1870,8 @@ export class GameApp {
       // Set 1.20.0: a post-demo arrival, the Tournament betrayal or an epilogue opens with its moment, when it has one.
       const livingId = options.live ? options.cinematicId ?? postDemoMomentBefore(sequence.id)?.id : undefined;
       if (livingId) await this.playLivingTableau(livingId, sequence.id);
-      else if (options.live) await this.playStakesMoment(sequence.id);
+      else if (options.live && await this.playStakesMoment(sequence.id)) { /* the stakes moment played */ }
+      else if (options.live || options.bossReveal) await this.playBossReveal('before', sequence.id);
       const firstPresentation = stepPresentation(sequence.steps[0]!);
       await stage.presentDialogueTableau(
         tableau?.stillImage ?? resolveDialogueBackdrop(sequence),
@@ -1894,10 +1933,11 @@ export class GameApp {
     }
   }
 
-  private async flushPendingCombat(node: RunNode): Promise<void> {
+  private async flushPendingCombat(node: RunNode, live = false): Promise<void> {
     const combatId = this.pendingCombatId;
     this.pendingCombatId = null;
-    if (combatId) await this.startCombat(combatId, node);
+    // A combat chosen by a live dialogue shows its boss reveal (set 1.27.0), nothing else of `live`; a resume never does.
+    if (combatId) await this.startCombat(combatId, node, false, live);
     else await this.enterCampaignPresentation();
   }
 
@@ -1906,7 +1946,7 @@ export class GameApp {
     return initial ? [] : [true];
   }
 
-  private async startCombat(combatId: string, node: RunNode, live = false): Promise<void> {
+  private async startCombat(combatId: string, node: RunNode, live = false, bossReveal = live): Promise<void> {
     // A dialogue may have prepared a passive Journey snapshot. Combat never owns that backdrop.
     this.disposeJourney();
     this.disposeNarrativeStage();
@@ -1929,12 +1969,15 @@ export class GameApp {
         ...(narrativeCinematicId ? { cinematicId: narrativeCinematicId } : {}),
         ...(narrativeTableau ? { tableau: narrativeTableau } : {}),
         ...(live ? { live: true } : {}),
+        ...(bossReveal ? { bossReveal: true } : {}),
         preserveBackdrop: false,
       });
       if (this.pendingCombatId) {
-        await this.flushPendingCombat(node);
+        await this.flushPendingCombat(node, bossReveal);
         return;
       }
+      // Set 1.27.0: a boss whose dialogue presents the ally and the mission is shown after it, just before the fight.
+      if (bossReveal) await this.playBossReveal('after', combatId);
     }
     const variant: TransitionVariant = config.encounterRank === 'boss' ? 'boss' : 'combat';
     const combatants = this.state.clan.members.filter((unit) => unit.currentHealth > 0).map((unit) => toCombatant(unit));
