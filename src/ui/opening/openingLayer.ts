@@ -14,6 +14,13 @@ export function seeded(seed: number): () => number {
 
 export const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 export const smooth = (value: number) => { const p = clamp01(value); return p * p * (3 - 2 * p); };
+/**
+ * How long anyone takes to appear in a cutscene (OD-2026-12-15-B): a progressive fade-in, the same everywhere a figure
+ * enters (living tableaux, the opening sequence), walking in or already standing, normal motion or reduced.
+ */
+export const FIGURE_FADE_IN_SECONDS = 1.4;
+/** A figure's opacity `since` seconds after it enters: slow at the start and at the end, never a pop. */
+export const figureFadeIn = (since: number): number => smooth(since / FIGURE_FADE_IN_SECONDS);
 export const flicker = (t: number, seed: number) => 0.78 + 0.14 * Math.sin(t * 7.3 + seed) + 0.08 * Math.sin(t * 17.1 + seed * 2.1);
 export const rgba = ([r, g, b]: Rgb, alpha: number) => `rgba(${r},${g},${b},${alpha})`;
 

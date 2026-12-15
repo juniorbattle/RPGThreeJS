@@ -106,8 +106,10 @@ const sky = (image: string, weather: MomentScene['weather'], motes?: MomentScene
   ({ image, depth: () => 1, light: MOUNTAIN_SCENE.light, weather, motes, sway });
 const clamp01 = (value: number) => Math.max(0, Math.min(1, value));
 
+/** The company walks the road in the distance: it stands about a third taller than the painting's depth alone gives (OD-2026-12-15-B). */
+const ENTRY_PRESENCE = 1.3;
 /** The same painting with a ground to walk on: how big a figure stands at a height, and the light it stands in. */
-const staged = (scene: MomentScene, depth: DepthScale, light: FigureLight): MomentScene => ({ ...scene, depth, light });
+const staged = (scene: MomentScene, depth: DepthScale, light: FigureLight): MomentScene => ({ ...scene, depth, light, presence: ENTRY_PRESENCE });
 /** The sun low over the clouds or the dunes: the figures against the light, rimmed with gold. */
 const SUNSET: FigureLight = {
   top: [244, 214, 190], middle: [210, 184, 176], bottom: [112, 104, 128], rim: [255, 200, 140], rimAlpha: 0.6, rimOffset: [0, -1],

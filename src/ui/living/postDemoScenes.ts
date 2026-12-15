@@ -23,6 +23,11 @@ export type Weather = (frame: PaintFrame) => void;
 export interface MomentScene {
   readonly image: string;
   readonly depth: DepthScale;
+  /**
+   * How tall the company stands against this painting, as a multiplier on `depth` for the actors only (OD-2026-12-15-B):
+   * the painting's own scale says how far a figure is, this says how present the company is in it. 1 when absent.
+   */
+  readonly presence?: number;
   readonly light: FigureLight;
   readonly lights?: readonly Light[];
   readonly fires?: readonly FireSpot[];
@@ -55,6 +60,8 @@ export function momentPainter(scene: MomentScene, sheets: SheetBook, actors: rea
   const cast = new FigureCast(scene.light);
   const litExtras = scene.extras?.lit ? new FigureCast(scene.extras.lit) : null;
   const standingExtras: readonly Walker[] = extras.map((extra) => ({ id: extra.id, at: extra.at, from: extra.from, to: extra.to, facing: 'RIGHT', speed: 60 }));
+  const presence = scene.presence ?? 1;
+  const actorDepth: DepthScale = presence === 1 ? scene.depth : (y) => scene.depth(y) * presence;
   const sparks = scene.embers ? embers(scene.embers, seed + 7) : null;
   const motes = scene.motes ? ash(scene.motes.count, seed + 5, scene.motes.color) : null;
   return (frame) => {
@@ -69,7 +76,7 @@ export function momentPainter(scene: MomentScene, sheets: SheetBook, actors: rea
       if (props) {
         if (litExtras) litExtras.draw(props, placeCast(standingExtras, sheets, seconds, reduced, scene.extras!.depth), seconds);
         else if (extras.length) crowd.draw(props, extras, seconds, dt, reduced, scene.extras?.depth ?? scene.depth);
-        cast.draw(props, placeCast(actors, sheets, seconds, reduced, scene.depth), seconds);
+        cast.draw(props, placeCast(actors, sheets, seconds, reduced, actorDepth), seconds);
         layer.present(ctx, camera);
       }
     }

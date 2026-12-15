@@ -36,6 +36,7 @@ const arenaDepth = (y: number) => 0.8 + Math.max(0, y - 700) * 0.004;
 const ARENA_SCENE: MomentScene = {
   image: ARENA,
   depth: arenaDepth,
+  presence: 1.9,
   light: OVERCAST,
   lights: STAND_FIRES,
   sway: ARENA_BANNERS,
@@ -84,6 +85,7 @@ const dawnDepth = (y: number) => 1.0 + Math.max(0, y - 760) * 0.004;
 const DAWN_SCENE: MomentScene = {
   image: DAWN,
   depth: dawnDepth,
+  presence: 1.6,
   // Ash light of dawn from above, the fires of the city warm from below.
   light: {
     top: [214, 206, 214], middle: [196, 170, 162], bottom: [140, 92, 82], rim: [255, 162, 104], rimAlpha: 0.5, rimOffset: [0, -1],

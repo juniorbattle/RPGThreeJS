@@ -18,6 +18,7 @@ const hallDepth = (y: number) => (y < 470 ? 1.15 : 1.15 + Math.max(0, y - 560) *
 const HALL_SCENE: MomentScene = {
   image: HALL,
   depth: hallDepth,
+  presence: 1.1,
   // Clear daylight through the arches on the left, pale stone around: bright, with soft shadows.
   light: {
     top: [255, 246, 230], middle: [226, 214, 206], bottom: [140, 134, 152], rim: [255, 236, 204], rimAlpha: 0.45, rimOffset: [-1, -1],
@@ -84,6 +85,7 @@ const RIDGE = DRAGON_PROVISIONAL_SCENES.dragon_shaman_aftermath!.image!;
 const RIDGE_SCENE: MomentScene = {
   image: RIDGE,
   depth: (y) => 0.72 * (y - 470) / 120,
+  presence: 1.3,
   // The sun low ahead over the clouds: the figures against the light, rimmed with gold.
   light: {
     top: [236, 206, 214], middle: [200, 180, 200], bottom: [104, 100, 134], rim: [255, 200, 150], rimAlpha: 0.6, rimOffset: [0, -1],
@@ -128,6 +130,7 @@ const esplanadeDepth = (y: number) => (y < 610 ? 1.15 : 1.15 + (y - 610) * 0.004
 const ESPLANADE_SCENE: MomentScene = {
   image: ESPLANADE,
   depth: esplanadeDepth,
+  presence: 1.15,
   light: {
     top: [255, 216, 178], middle: [216, 174, 152], bottom: [116, 100, 120], rim: [255, 200, 128], rimAlpha: 0.55, rimOffset: [1, -1],
     shadowFrom: { x: 1345, y: 185 }, shadowReach: 0.38, shadowAlpha: 0.26,

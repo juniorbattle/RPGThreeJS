@@ -1,5 +1,5 @@
 import type { PixelSheetEntry } from '../../combat/pixel/PixelSpriteSheets';
-import { clamp01, flicker, glow, GRAIN, PixelFire, PropLayer, rgba, seeded, smooth, TongueFire, type Light, type Rgb } from './openingLayer';
+import { clamp01, figureFadeIn, flicker, glow, GRAIN, PixelFire, PropLayer, rgba, seeded, smooth, TongueFire, type Light, type Rgb } from './openingLayer';
 import { OPENING_ACTOR_FADE_AT, OPENING_ACTOR_FADE_SECONDS, OPENING_ADVISERS, OPENING_CAST, OPENING_FIGURE_SCALE, OPENING_FRAME, OPENING_POLE_CRACKS_AT, type CampActor, type ImageFrame, OPENING_POLE_LANDS_AT, type OpeningShotId, type ViewCamera } from './openingShots';
 
 export interface PaintFrame {
@@ -780,7 +780,7 @@ function placeHero(hero: CampActor, index: number, art: SheetArt, t: number, red
   const duration = Math.hypot(hero.x - hero.from, hero.y - fromY) / WALK_SPEED, since = t - hero.at;
   const p = reduced || duration === 0 ? 1 : clamp01(since / duration);
   const x = hero.from + (hero.x - hero.from) * arrive(p), y = fromY + (hero.y - fromY) * arrive(p);
-  const shown = (leaves && reduced ? smooth((t - hero.at * 0.45) / 0.9) : smooth(since / (duration ? 0.5 : 0.9))) * out;
+  const shown = figureFadeIn(leaves && reduced ? t - hero.at * 0.45 : since) * out;
   // A step every 80 pixels walked: the weight passes from one frame to the other and the body rises a cell.
   const stride = (Math.hypot(x - hero.from, y - fromY) / 80) * Math.PI;
   const walking = p > 0 && p < 1;
