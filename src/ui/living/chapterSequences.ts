@@ -9,6 +9,7 @@ import type { CameraKey } from '../opening/openingShots';
 import { bearEntryLines, bearEntryVariantOf, type BearEntryVariant } from '../../campaign/plateaux/bear/bearEntrySequence';
 import type { LivingScript, LivingShot } from './LivingTableauPlayer';
 import { hallPainter, JUDGEMENT_ACTORS } from './lionJudgement';
+import { clothBanners, type Cloth } from './clothBanners';
 import { celestialGlow, driftingPuffs } from './livingAtmosphere';
 import { momentPainter, POST_DEMO_FRAME, standing, type MomentScene } from './postDemoScenes';
 import type { DepthScale, FigureLight, Walker } from './livingFigures';
@@ -149,16 +150,26 @@ const scorpionArrival = (rising: boolean) => staged(sky(SCORPION_PROVISIONAL_SCE
 }, { count: 70, color: [236, 200, 140], amount: 0.5 }), (y) => Math.max(0.45, 0.45 + (y - 300) * 0.0016), DAYLIGHT);
 const SCORPION_CALM = scorpionArrival(false), SCORPION_WIND = scorpionArrival(true);
 
-/** Each banner's cloth in the painting's pixels (x, y, width, height), left to right: the wall curves, so the middle ones hang lower. */
-const FINALE_BANNER_CLOTH = [
-  [236, 125, 60, 120], [360, 155, 58, 95], [492, 178, 60, 107], [646, 185, 60, 110], [808, 185, 62, 110], [950, 175, 62, 105], [1090, 160, 62, 115], [1240, 125, 60, 125],
-] as const;
+/**
+ * Each banner's cloth in the painting's pixels, left to right, measured on the painting itself: between its two poles, the
+ * two ends of its crossbar (which is in perspective), the depth of the hem's highest notch and of its lowest tail.
+ */
+const FINALE_CLOTH: readonly Cloth[] = [
+  { x: 237, width: 53, topLeft: 127, topRight: 134, notch: 96, tail: 117 },
+  { x: 364, width: 53, topLeft: 158, topRight: 164, notch: 94, tail: 108 },
+  { x: 496, width: 58, topLeft: 177, topRight: 181, notch: 92, tail: 108 },
+  { x: 649, width: 56, topLeft: 188, topRight: 188.5, notch: 89, tail: 106 },
+  { x: 812, width: 58, topLeft: 187.5, topRight: 188, notch: 90, tail: 106 },
+  { x: 952, width: 58, topLeft: 181.5, topRight: 177.5, notch: 92, tail: 108 },
+  { x: 1092, width: 60, topLeft: 165.5, topRight: 161, notch: 94, tail: 108 },
+  { x: 1244, width: 55, topLeft: 131, topRight: 127, notch: 104, tail: 121 },
+];
 /** The arena's banners, left to right: the clans of the Tournament (the painting's own order). */
 const FINALE_BANNER_CLANS = ['lion', 'bear', 'dragon', 'scorpion', 'raven', 'wolf', 'phoenix', 'serpent'] as const;
-const FINALE_BANNERS = FINALE_BANNER_CLOTH.map(([x, y, width, height]) => ({ x, y, width, height, amplitude: 3 }));
-const FINALE_ARRIVAL_BASE = sky(FINALE_PROVISIONAL_SCENES.finale_arrival!.image!, (seed) => [
+const FINALE_ARENA = FINALE_PROVISIONAL_SCENES.finale_arrival!.image!;
+const FINALE_ARRIVAL_BASE = sky(FINALE_ARENA, (seed) => [
   driftingPuffs({ seed: seed + 1, count: 9, region: { x0: 220, x1: 1320, y0: 20, y1: 200 }, size: [140, 280], speed: 6, color: [236, 238, 248], alpha: 0.16 }),
-], { count: 40, color: [236, 214, 170], amount: 0.4 }, FINALE_BANNERS);
+], { count: 40, color: [236, 214, 170], amount: 0.4 });
 
 /** The courtyard before the Bear's gate, the stair and the ledge of the Dragon's path, the ridge at sunset, the dunes' road, the arena's sand: where each company stands. */
 const slope = (floor: number, rate: number): DepthScale => (y) => Math.max(0.45, floor + (y - 300) * rate);
@@ -172,48 +183,30 @@ const FINALE_ARRIVAL_SCENE = staged(FINALE_ARRIVAL_BASE, (y) => Math.max(0.5, 0.
 /**
  * The banners, read as a memory of the road: a clan that stands with the company has its banner lit, one that stands
  * against it has its banner darkened, a neutral or unmet one is left as painted. Each takes its turn when `staggered`,
- * otherwise all stand as they will remain. Presentation only: the relations are the ones RunSystem recorded.
+ * otherwise all stand as they will remain. The cloth itself is redrawn by `clothBanners`, so the light and the shade move
+ * with the banner as it flutters. Presentation only: the relations are the ones RunSystem recorded.
  */
 function bannerMemory(relations: Readonly<Partial<Record<string, EntryStance>>>, staggered: boolean, base: ShotPainter): ShotPainter {
+  const shownAt = (index: number, seconds: number) => (staggered ? clamp01((seconds - (1.2 + index * 1.45)) / 1.3) : 1);
+  const cloth = clothBanners(FINALE_ARENA, FINALE_CLOTH, 9101, POST_DEMO_FRAME, (index, seconds) => {
+    const stance = relations[FINALE_BANNER_CLANS[index]!] ?? 'neutral';
+    const amount = shownAt(index, seconds);
+    return stance === 'neutral' || amount <= 0 ? null : { stance, amount };
+  });
   return (frame) => {
     base(frame);
+    cloth(frame);
     const { ctx, camera, seconds } = frame;
-    FINALE_BANNER_CLANS.forEach((clan, index) => {
-      const stance = relations[clan] ?? 'neutral';
-      if (stance === 'neutral') return;
-      const shown = staggered ? clamp01((seconds - (1.2 + index * 1.45)) / 1.3) : 1;
-      if (shown <= 0) return;
-      const [bx, by, bw, bh] = FINALE_BANNER_CLOTH[index]!;
-      const x = bx * camera.scale + camera.x, y = by * camera.scale + camera.y, w = bw * camera.scale, h = bh * camera.scale;
-      if (stance === 'ally') {
-        // A soft halo round the cloth, then the light on the cloth itself.
-        ctx.globalCompositeOperation = 'lighter';
-        glow(ctx, x + w / 2, y + h * 0.5, Math.max(w, h) * 1.25, [255, 214, 140], 0.2 * shown);
-        ctx.globalCompositeOperation = 'source-over';
-      }
-      // The cloth's own shape, a pennant with a pointed foot, so the light and the shade follow it and not a box.
-      ctx.save();
-      ctx.beginPath();
-      ctx.moveTo(x, y);
-      ctx.lineTo(x + w, y);
-      ctx.lineTo(x + w, y + h * 0.86);
-      ctx.lineTo(x + w / 2, y + h);
-      ctx.lineTo(x, y + h * 0.86);
-      ctx.closePath();
-      ctx.clip();
-      if (stance === 'ally') {
-        // Warm the cloth without washing out its device, then a soft glow on top.
-        ctx.globalCompositeOperation = 'soft-light';
-        ctx.fillStyle = `rgba(255, 206, 120, ${0.75 * shown})`;
-        ctx.fillRect(x, y, w, h);
-        ctx.globalCompositeOperation = 'lighter';
-        glow(ctx, x + w / 2, y + h * 0.45, Math.max(w, h) * 0.75, [255, 226, 160], 0.26 * shown * (0.9 + 0.1 * Math.sin(seconds * 1.6 + index)));
-      } else {
-        ctx.fillStyle = `rgba(4, 6, 16, ${0.58 * shown})`;
-        ctx.fillRect(x, y, w, h);
-      }
-      ctx.restore();
+    // A soft halo round each banner that stands with the company.
+    ctx.globalCompositeOperation = 'lighter';
+    FINALE_CLOTH.forEach((banner, index) => {
+      if ((relations[FINALE_BANNER_CLANS[index]!] ?? 'neutral') !== 'ally') return;
+      const amount = shownAt(index, seconds);
+      if (amount <= 0) return;
+      const x = camera.x + (banner.x + banner.width / 2) * camera.scale, y = camera.y + (banner.topLeft + banner.notch * 0.5 + (banner.topRight - banner.topLeft) / 2) * camera.scale;
+      glow(ctx, x, y, Math.max(banner.width, banner.notch) * 1.25 * camera.scale, [255, 214, 140], 0.2 * amount * (0.9 + 0.1 * Math.sin(seconds * 1.6 + index)));
     });
+    ctx.globalCompositeOperation = 'source-over';
   };
 }
 
@@ -302,7 +295,7 @@ function finaleEntrySequence(variant: EntryVariant): LivingScript {
       shotOf('entry_road', arena, 5.5, k(768, 900, 1.5), k(768, 640, 1.05), { x: 768, y: 620 }, { cut: 'dissolve', lines: [{ at: 0.4, text: words.road[0]! }] }),
       // The banners remember, one by one; then the camera comes down from the last of them to the company on the sand.
       // A dip, not a dissolve: the banners' light is painted over the plate, and the camera jumps from the sand to the wall.
-      shotOf('entry_banners', arena, 13, k(300, 200, 1.9), k(1236, 200, 1.9), { x: 768, y: 620 }, { lines: [{ at: 0.4, text: words.threshold[0]! }] }),
+      shotOf('entry_banners', arena, 13, k(300, 200, 1.9), k(1236, 200, 1.9), { x: 768, y: 620 }, { held: k(768, 300, 1.1), lines: [{ at: 0.4, text: words.threshold[0]! }] }),
       shotOf('entry_company', arena, 4.5, k(1236, 200, 1.9), k(768, 505, 1.04), { x: 768, y: 620 }, { cut: 'dissolve', lines: [] }),
       shotOf('entry_title', arena, 4, k(768, 505, 1.04), k(768, 490, 1), { x: 768, y: 620 }, { cut: 'dissolve', lines: [{ at: 0.5, text: words.title[0]! }] }),
     ],

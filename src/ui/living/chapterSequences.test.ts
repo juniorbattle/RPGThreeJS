@@ -347,6 +347,10 @@ describe('Dragon, Scorpion and final act entry scripts', () => {
     const [banners, company, title] = ['entry_banners', 'entry_company', 'entry_title'].map(id => finale.shots.find(shot => shot.id === id)!);
     expect(company!.from).toEqual(banners!.to);
     expect(title!.from).toEqual(company!.to);
+    // Under reduced motion the camera holds, so the banners' plan holds a framing that shows all eight cloths, not just the last ones of the pan.
+    expect(banners!.held).toBeDefined();
+    expect(banners!.held!.x - 1536 / (2 * banners!.held!.zoom)).toBeLessThan(237);
+    expect(banners!.held!.x + 1536 / (2 * banners!.held!.zoom)).toBeGreaterThan(1299);
     // The relations are read on the banners, not said: no line of the final act speaks of a clan's standing.
     const spoken = finale.shots.flatMap(shot => shot.lines ?? []).map(line => line.text).join(' ');
     expect(spoken).not.toMatch(/allié|ennemi|neutre/);

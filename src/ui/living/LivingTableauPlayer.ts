@@ -13,6 +13,8 @@ export interface LivingShot {
   seconds: number;
   from: CameraKey;
   to: CameraKey;
+  /** The camera held under reduced motion, in place of `to`, when a plan that pans must still show all of what it shows (the final act's eight banners). */
+  held?: CameraKey;
   /** Where the ground meets the horizon: the near layer grows from here as the camera moves in. */
   vanishing: { x: number; y: number };
   /** The painting's size in image pixels when it is not the Lion's 1672 × 941 (the post-demo tableaux are 1536 × 1024). */
@@ -251,7 +253,7 @@ export class LivingTableauPlayer {
     const element = this.element;
     if (!element) return;
     const progress = this.reduced ? 1 : this.seconds / shot.seconds;
-    const camera = cameraAt(shot, progress, this.width, this.height, this.bar, shot.frame);
+    const camera = cameraAt(this.reduced && shot.held ? { ...shot, to: shot.held } : shot, progress, this.width, this.height, this.bar, shot.frame);
     this.placePlate(shot, camera, progress);
     const last = this.script?.shots.at(-1) === shot;
     const following = this.script?.shots[this.index + 1];
