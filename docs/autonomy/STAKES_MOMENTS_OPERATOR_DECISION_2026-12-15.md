@@ -47,7 +47,8 @@ Ce que la relecture indépendante a fait préciser, sans bloquant : les deux rè
 1. Fait : approbation par l'opérateur du tableau, de la liste et du pilote.
 2. Amendement 1.26.0 appliqué aux contrats et validé (`npm run contracts:validate`), puis SHA consigné comme base immuable ; la décision ajoutée à `OPERATOR_DECISIONS.md` et à `AGENTS.md`.
 3. Fait : pilote `bear_mines_seizure_moment` (branchement dans la résolution du combat, mouvement normal et réduit vérifiés dans le navigateur, repli, tests).
-4. Jugement de l'opérateur en mouvement (salle QA, `/?qa=1`, bouton « Ours · le filon pris »), puis les huit autres moments.
+4. Fait : « Enchaîne les huit » (opérateur, 2026-12-15, après la livraison du pilote). L'opérateur n'avait pas encore vu le pilote en mouvement : l'ordre vaut accord pour construire les huit autres, et tout retour de manière ou de rythme s'applique aux neuf. Les huit sont livrés (section suivante).
+5. Jugement de l'opérateur en mouvement des neuf moments (salle QA, `/?qa=1`, rangée « Moments à enjeu »).
 
 ## Pilote « Le filon pris » (2026-12-15)
 
@@ -59,4 +60,22 @@ Construit après l'amendement, pour que l'opérateur le juge en mouvement avant 
 - **Fichiers** : `src/campaign/plateaux/stakesMoments.ts` (table des neuf moments, faits et laissé au dialogue), `src/ui/living/stakesMoments.ts` (le script), bouton « Ours · le filon pris » dans la salle QA (`/?qa=1`, dev seulement).
 - **Limites honnêtes** : le rythme, l'ambiance et le jugement artistique sont à l'opérateur, en mouvement. Les petites flammes des torches murales gardent leur flamme peinte, sans calque animé : un calque aussi petit recouvrait la tête de la torche. La compagnie montrée se limite aux deux locuteurs du dialogue.
 
-Les huit autres moments ne sont construits qu'après son accord sur la manière.
+## Les huit autres moments (2026-12-15, sur l'ordre « Enchaîne les huit »)
+
+Même manière que le pilote : deux plans (un plan de lieu sans figure, caméra qui bouge, puis la compagnie), 17 à 18 s, aucun mot, sur la peinture approuvée du dialogue. Chacun ne montre que les faits de la table.
+
+| Moment | Plan de lieu | Compagnie (acteurs que le dialogue place sur place) |
+| --- | --- | --- |
+| `bear_mines_defense_moment` | le treuil et la cage suspendue, les lampes qui se rallument (la pierre se réchauffe sur 5 s) | Marian et Séraphine debout au milieu des galeries ; les mineurs, qui crient les premiers, ne sont pas montrés |
+| `dragon_lair_assault_moment` | le Cristal d'Écho et sa lueur sur la glace, l'encens | Elara, Kestrel, Séraphine debout devant les marches |
+| `dragon_lair_seizure_moment` | le Cristal sur son socle entre les bougies | Maelor, Marian et Elara montent au pied des marches, à portée du Cristal |
+| `scorpion_temple_assault_moment` | la grande flamme du brasero au-dessus du pupitre, ses étincelles | Kestrel et Séraphine debout devant le pupitre |
+| `scorpion_temple_seizure_moment` | la flamme et le pupitre | Maelor, Marian et Kestrel montent la nef et s'arrêtent à portée du pupitre |
+| `finale_arena_chaos_moment` | la brèche au-dessus des tribunes en feu, les huit bannières au vent, fumée noire et braises | Marian, Kestrel, Séraphine sur le sable ; huit figurants courent vers les portes, trois s'y massent (onze au plus, jamais un locuteur) ; ni démon ni champion changé, la peinture montre ce qu'elle montre |
+| `finale_breach_confrontation_moment` | la capitale en flammes sous la brèche ouverte, Maelor minuscule en son cœur | Alistair, Marian et Séraphine remontent la rue vers lui et s'arrêtent avant lui ; derrière Maelor, rien |
+| `finale_breach_aftermath_moment` | le soleil bas dans la fumée, la brèche qui vacille (lueur froide lente, jamais un clignotement rapide) | Alistair, Kestrel et Séraphine debout dans la rue ; ni Maelor ni l'entité |
+
+- **Déclenchement** : les six fourches par `GameApp.resolveCombat` (comme le pilote). L'arène (`finale_arena_chaos`) s'ouvre en direct juste après la trahison jouée en direct (le drapeau « direct » passe de l'une à l'autre par `carryLiveToBoardOpening`, en mémoire de la session seulement) ; la confrontation (`finale_breach_confrontation`) s'ouvre en direct quand le combat de la brèche part du nœud sans reprise de sauvegarde (`startCombat(…, live)`) ; la brèche qui vacille passe par `resolveCombat` comme les fourches. Chaque moment ne joue qu'une fois par partie dans une session (`playStakesMoment`) : un rechargement ou une reprise va droit au dialogue, et un nouveau jeu rejoue ses moments.
+- **Mouvement réduit** : caméra tenue, figures qui apparaissent où elles se tiennent, feu, lumière et vent qui continuent ; les figurants qui courent sont remplacés par ceux qui se massent aux portes.
+- **Vérifié dans le navigateur** (salle QA, normal et réduit sur l'arène et sur les galeries de l'Ours, durée complète des deux plans sans erreur) ; le jugement du rythme, de l'ambiance et de l'artistique reste à l'opérateur, en mouvement.
+- **Limites honnêtes** : les petites flammes murales gardent leur flamme peinte (un calque aussi petit couvrait la torche) et la grande flamme du Scorpion aussi (un calque dessiné sur un foyer aussi grand tournait au bruit) ; ses reflets et ses étincelles bougent. Les bannières de l'arène et les lanternes bougent par un déplacement de zone dont les coutures n'ont été jugées que sur des images fixes. La compagnie des fourches d'une plateau montre le héros de ce plateau même quand le dialogue ne lui donne pas de réplique (Marian, Elara, Kestrel), ce que le test tient pour « placé sur place ». Les textes anglais des étiquettes et des faits sont mes traductions, non validées par l'opérateur.

@@ -169,7 +169,15 @@ const POST_DEMO_QA_MOMENTS: readonly (readonly [string, string])[] = [
 
 /** The QA lab's buttons for the stakes moments whose script is built (set 1.26.0), by moment. */
 const STAKES_QA_MOMENTS: readonly (readonly [string, string])[] = [
+  ['bear_mines_defense_moment', 'Ours · les galeries reprises'],
   ['bear_mines_seizure_moment', 'Ours · le filon pris'],
+  ['dragon_lair_assault_moment', 'Dragon · le Cristal repris'],
+  ['dragon_lair_seizure_moment', 'Dragon · le Cristal à portée'],
+  ['scorpion_temple_assault_moment', 'Scorpion · le codex repris'],
+  ['scorpion_temple_seizure_moment', 'Scorpion · le codex à portée'],
+  ['finale_arena_chaos_moment', 'Finale · la brèche s’ouvre'],
+  ['finale_breach_confrontation_moment', 'Finale · la brèche'],
+  ['finale_breach_aftermath_moment', 'Finale · la brèche vacille'],
 ];
 
 /** The QA lab's mock-ups of the chapter-entry sequences: a label, the plateau entered and the recorded facts that pick the variant. */
@@ -225,6 +233,8 @@ export class GameApp {
    * so a reload or a resume opens the dialogue directly.
    */
   private liveBoardDialogueId: string | null = null;
+  /** The stakes moments (set 1.26.0) already shown in this session; never saved. */
+  private stakesShown: Set<string> | undefined;
   private liveEpilogue = false;
   private activeNarrativeStage: NarrativeStage | null = null;
   // Latched after a catastrophic Journey failure so the fallback can never recurse into Journey.
@@ -895,6 +905,21 @@ export class GameApp {
     return script ? this.presentLivingScript(script, followingDialogueId) : false;
   }
 
+  /**
+   * Set 1.26.0: the silent stakes moment that precedes a dialogue, at most once in a session (a retry after a defeat does
+   * not replay it). It reads only the dialogue's id and writes nothing; a missing script goes straight to the dialogue.
+   */
+  private async playStakesMoment(dialogueId: string | undefined): Promise<boolean> {
+    const moment = stakesMomentBefore(dialogueId);
+    const shown = (this.stakesShown ??= new Set<string>());
+    // One per moment and per run, in this session only: a retry after a defeat does not replay it, a new run does.
+    const key = moment ? `${this.state.run.id}:${moment.id}` : '';
+    if (!moment || shown.has(key)) return false;
+    const lived = await this.playLivingTableau(moment.id, moment.beforeDialogueId);
+    if (lived) shown.add(key);
+    return lived;
+  }
+
   /** Plays one living tableau script with the mood of the dialogue it precedes; the QA lab's mock-ups use it directly. */
   private async presentLivingScript(script: LivingScript, followingDialogueId: string): Promise<boolean> {
     const { LivingTableauPlayer } = await import('../ui/living/LivingTableauPlayer');
@@ -1074,6 +1099,15 @@ export class GameApp {
     await this.enterCampaignPresentation();
   }
 
+  /**
+   * Set 1.26.0: when a board scene has just played live, the entry that opens right after it (the arena as the breach
+   * opens, after the betrayal) is live too, in this session only. A reload or a resume never carries it.
+   */
+  private carryLiveToBoardOpening(): void {
+    const next = nextTournamentStep(this.state);
+    this.liveBoardDialogueId = next?.action === 'opening' ? next.entry.openingDialogueId ?? null : null;
+  }
+
   /** Set 1.20.0 (post-demo Lot 4): the Tournament's board, read from RunSystem; it opens on the Tournament's scene once. */
   private async showTournamentBoard(): Promise<void> {
     this.disposeJourney();
@@ -1116,9 +1150,11 @@ export class GameApp {
     this.setMode('RESULT');
     if (step.action === 'fight') { await this.startCombat(entry.combatId, node); return; }
     const dialogueId = step.action === 'opening' ? entry.openingDialogueId! : entry.afterDialogueId!;
-    const live = step.action === 'after' && this.liveBoardDialogueId === dialogueId;
+    // Set 1.26.0: an entry's opening is live too when the scene before it was, in this session; a reload is not.
+    const live = (step.action === 'after' || step.action === 'opening') && this.liveBoardDialogueId === dialogueId;
     this.liveBoardDialogueId = null;
     await this.playDialogue(dialogueId, entry.label, live ? { live: true } : {});
+    if (live && step.action === 'after') this.carryLiveToBoardOpening();
     if (this.pendingCombatId) { await this.flushPendingCombat(node); return; }
     await this.enterCampaignPresentation();
   }
@@ -1567,7 +1603,7 @@ export class GameApp {
     if (node.type === 'boss') {
       const pendingFinaleCombat = pendingPlateauFinaleCombat(this.state);
       if (pendingFinaleCombat) {
-        await this.startCombat(pendingFinaleCombat, node);
+        await this.startCombat(pendingFinaleCombat, node, ...this.liveArgument(initial));
         return;
       }
     }
@@ -1582,7 +1618,7 @@ export class GameApp {
         }
         return;
       }
-      await this.startCombat(node.contentId, node);
+      await this.startCombat(node.contentId, node, ...this.liveArgument(initial));
       return;
     }
     if (!initial && this.state.resolvedNodeIds.includes(node.id)) {
@@ -1796,6 +1832,7 @@ export class GameApp {
       // Set 1.20.0: a post-demo arrival, the Tournament betrayal or an epilogue opens with its moment, when it has one.
       const livingId = options.live ? options.cinematicId ?? postDemoMomentBefore(sequence.id)?.id : undefined;
       if (livingId) await this.playLivingTableau(livingId, sequence.id);
+      else if (options.live) await this.playStakesMoment(sequence.id);
       const firstPresentation = stepPresentation(sequence.steps[0]!);
       await stage.presentDialogueTableau(
         tableau?.stillImage ?? resolveDialogueBackdrop(sequence),
@@ -1864,7 +1901,12 @@ export class GameApp {
     else await this.enterCampaignPresentation();
   }
 
-  private async startCombat(combatId: string, node: RunNode): Promise<void> {
+  /** The optional `live` argument of `startCombat`: given only for a node resolved live, never for a resume. */
+  private liveArgument(initial: boolean): [] | [true] {
+    return initial ? [] : [true];
+  }
+
+  private async startCombat(combatId: string, node: RunNode, live = false): Promise<void> {
     // A dialogue may have prepared a passive Journey snapshot. Combat never owns that backdrop.
     this.disposeJourney();
     this.disposeNarrativeStage();
@@ -1886,6 +1928,7 @@ export class GameApp {
       await this.playDialogue(config.preCombatDialogueId, node.label, {
         ...(narrativeCinematicId ? { cinematicId: narrativeCinematicId } : {}),
         ...(narrativeTableau ? { tableau: narrativeTableau } : {}),
+        ...(live ? { live: true } : {}),
         preserveBackdrop: false,
       });
       if (this.pendingCombatId) {
@@ -1990,8 +2033,7 @@ export class GameApp {
     if (!livedAftermath) await this.playJourneyCinematic(boisClairAftermath, result.victory ? 'Conséquence' : 'Défaite');
     // Set 1.26.0: a fork's aftermath opens with its silent stakes moment, once, when the combat has just been won live.
     // It reads nothing but the post-combat dialogue's id and writes nothing; a missing script goes straight to the dialogue.
-    const stakes = !onBoard && aftermathDialogue ? stakesMomentBefore(aftermathDialogue) : undefined;
-    if (stakes) await this.playLivingTableau(stakes.id, stakes.beforeDialogueId);
+    if (!onBoard) await this.playStakesMoment(aftermathDialogue);
     if (node.type === 'boss') {
       this.state.run.status = 'completed';
       secureRunLoot(this.state);
@@ -2024,8 +2066,10 @@ export class GameApp {
       // live here, so the betrayal after the final plays its approved moment; the board step stays for a resume.
       const live = onBoard && this.liveBoardDialogueId === combatConfig.postCombatDialogueId;
       if (live) this.liveBoardDialogueId = null;
-      if (live) await this.playDialogue(combatConfig.postCombatDialogueId, node.label, { live: true });
-      else await this.playDialogue(combatConfig.postCombatDialogueId, node.label);
+      if (live) {
+        await this.playDialogue(combatConfig.postCombatDialogueId, node.label, { live: true });
+        this.carryLiveToBoardOpening();
+      } else await this.playDialogue(combatConfig.postCombatDialogueId, node.label);
       if (this.pendingCombatId) {
         await this.flushPendingCombat(node);
         return;

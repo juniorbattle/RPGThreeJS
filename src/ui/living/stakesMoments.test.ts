@@ -25,6 +25,9 @@ function webpSize(url: string): [number, number] {
 const ADVERSARIES = ['raven_master_spy', 'raven_miner_chief', 'shadow_shaman', 'shadow_prophet', 'maelor_traitor', 'serpent_champion', 'demon_champion', 'breach_entity'];
 const scripts = () => Object.values(STAKES_LIVING_TABLEAUX) as MomentScript[];
 const momentOf = (id: string) => STAKES_MOMENTS.find((moment) => moment.id === id)!;
+/** After a combat won, the hero of the plateau stands among the company on the spot even where the dialogue gives them no line. */
+const HERO_ON_SPOT: Readonly<Record<string, string>> = { bear: 'marian', dragon: 'elara', scorpion: 'kestrel' };
+const heroOf = (momentId: string): string | undefined => HERO_ON_SPOT[momentId.split('_')[0]!];
 const speakers = (id: string) => new Set(resolvePostDemoDialogue(id, createInitialState())!.steps.map((step) => step.actorId));
 
 const WIDTH = 1366, HEIGHT = 768, BAR = Math.max(HEIGHT * 0.11, (HEIGHT - WIDTH / 2) / 2);
@@ -48,8 +51,8 @@ describe('the built stakes tableaux (set 1.26.0)', () => {
       expect(Object.keys(LIVING_TABLEAUX), id).not.toContain(id);
       expect(Object.keys(POST_DEMO_LIVING_TABLEAUX), id).not.toContain(id);
     }
-    // The pilot is built; the eight others wait for the operator's judgement of its manner.
-    expect(Object.keys(STAKES_LIVING_TABLEAUX)).toEqual(['bear_mines_seizure_moment']);
+    // The pilot and the eight built after it on the operator's order ("Enchaîne les huit", 2026-12-15): the table, whole.
+    expect(Object.keys(STAKES_LIVING_TABLEAUX).sort()).toEqual(STAKES_MOMENTS.map((moment) => moment.id).sort());
   });
 
   it('play within their length on their approved painting, at that painting’s size, with no caption', () => {
@@ -67,7 +70,7 @@ describe('the built stakes tableaux (set 1.26.0)', () => {
     }
   });
 
-  it('keep at most four narrative actors and twelve extras, drawn from existing sheets or portraits, no adversary, and only the dialogue’s speakers', () => {
+  it('keep at most four narrative actors and twelve extras, drawn from existing sheets or portraits, no adversary, and only those the dialogue places on the spot', () => {
     for (const script of scripts()) {
       expect(script.actors.length, script.id).toBeLessThanOrEqual(4);
       expect(script.extras.length, script.id).toBeLessThanOrEqual(12);
@@ -76,7 +79,12 @@ describe('the built stakes tableaux (set 1.26.0)', () => {
       const places = speakers(momentOf(script.id).beforeDialogueId);
       for (const actor of script.actors) {
         expect([...script.sheets, ...script.portraits], `${script.id} ${actor.id}`).toContain(actor.id);
-        expect(places.has(actor.id), `${script.id} ${actor.id} speaks in the dialogue`).toBe(true);
+        expect(places.has(actor.id) || actor.id === heroOf(script.id), `${script.id} ${actor.id} is on the spot in the dialogue`).toBe(true);
+      }
+      // Every extra is drawn from a sheet the script loads, and none stands in for a speaker.
+      for (const extra of script.extras) {
+        expect(script.sheets, `${script.id} ${extra.id}`).toContain(extra.id);
+        expect(places.has(extra.id), `${script.id} extra ${extra.id}`).toBe(false);
       }
       for (const id of [...script.sheets, ...script.portraits]) expect(ADVERSARIES, `${script.id} ${id}`).not.toContain(id);
     }
