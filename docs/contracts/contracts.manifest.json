@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "lockId": "PRODUCTION-CONTRACTS-LOCK-1",
   "lockedAt": "2026-10-01",
-  "contractSetVersion": "1.26.0",
+  "contractSetVersion": "1.27.0",
   "approvedAmendments": [
     {
       "taskId": "PRODUCTION-CONTRACTS-MANUAL-PLAYTEST-1",
@@ -389,6 +389,19 @@
       "constitutionChanged": false,
       "supersededRule": "No new cinematic production including pilot generalization, and no video delay or empty replacement interlude; the exhaustive lists of living-tableau moments of sets 1.13.0, 1.14.0 and 1.20.0 and of chapter-entry sequences of set 1.25.0, and the sentence that these are the only exceptions: nine silent code-animated stakes moments (bear_mines_defense_moment, bear_mines_seizure_moment, dragon_lair_assault_moment, dragon_lair_seizure_moment, scorpion_temple_assault_moment, scorpion_temple_seizure_moment, finale_arena_chaos_moment, finale_breach_confrontation_moment, finale_breach_aftermath_moment) play once, before the aftermath of each plateau's two combat forks and before three dialogues at the end of the final act, on existing approved paintings only, with no caption, no save field, no generated image or video, no new music key and no ninth video slot",
       "implementationAcceptance": "PENDING; pilot bear_mines_seizure_moment first, runtime, tests, browser check in normal and reduced motion and operator acceptance by viewing"
+    },
+    {
+      "taskId": "PRODUCTION-CONTRACTS-BOSS-REVEALS-1",
+      "operatorDecisionId": "OD-2026-12-15-C",
+      "operatorDecisionPath": "docs/autonomy/BOSS_REVEALS_OPERATOR_DECISION_2026-12-15.md",
+      "approvedAt": "2026-12-15",
+      "changedContracts": [
+        "AUTHORING_AND_QA",
+        "PRESENTATION_AND_MEDIA"
+      ],
+      "constitutionChanged": false,
+      "supersededRule": "No new cinematic production including pilot generalization, and no video delay or empty replacement interlude; the exhaustive lists of living-tableau moments of sets 1.13.0, 1.14.0 and 1.20.0, of chapter-entry sequences of set 1.25.0 and of stakes moments of set 1.26.0, and the sentence that these are the only exceptions; and, for these thirteen reveals only, the rule that no adversary figure is drawn: thirteen silent code-animated boss reveals (bear_mines_defense_reveal, bear_mines_seizure_reveal, dragon_lair_assault_reveal, dragon_lair_seizure_reveal, scorpion_temple_assault_reveal, scorpion_temple_seizure_reveal, finale_serpent_final_reveal, bear_master_spy_reveal, bear_borin_reveal, dragon_shaman_reveal, dragon_kaelen_reveal, scorpion_prophet_reveal, scorpion_inquisitor_reveal) play once, before or after the pre-combat dialogue of thirteen named post-demo boss combats, on existing approved paintings only, drawing the combat's own boss and escort with their existing approved sprites, with no caption, no save field, no generated image or video, no new music key and no ninth video slot",
+      "implementationAcceptance": "PENDING; pilot bear_borin_reveal first, runtime, tests, browser check in normal and reduced motion and operator acceptance by viewing"
     }
   ],
   "status": "LOCKED",

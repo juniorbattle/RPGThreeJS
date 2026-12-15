@@ -1,6 +1,6 @@
 # Révélations des Boss en tableaux animés — proposition à l'opérateur (2026-12-15)
 
-Statut : `PROPOSED`, en attente de l'approbation de l'opérateur. Rien n'est construit ni amendé avant elle.
+Statut : `APPROVED` par l'opérateur le 2026-12-15 : les treize révélations, la forme silencieuse, pas d'élites pour l'instant, l'amendement 1.27.0 et le pilote Borin (« Approuver et appliquer »).
 
 ## OD-2026-12-15-C — La mise en scène des Boss que le clan affronte
 
@@ -55,23 +55,17 @@ Chacune joue **une seule fois**, à la première ouverture en direct du combat, 
 - **Repli et accès** : peinture manquante ou script en échec, le dialogue ou le combat s'ouvre sans délai. Clic, Entrée, la commande de saut visible, Échap et la manette passent à la suite. La salle QA (`/?qa=1`, dev seulement) les joue une par une.
 - **Pilote** : `bear_borin_reveal` d'abord (l'épreuve de l'Ours : un Boss nommé, deux guerriers, une architecture mesurable), jugé en mouvement par l'opérateur ; les douze autres seulement sur son accord de manière.
 
-## Amendement proposé (set 1.27.0, `PRODUCTION-CONTRACTS-BOSS-REVEALS-1`)
+## Amendement appliqué (set 1.27.0, `PRODUCTION-CONTRACTS-BOSS-REVEALS-1`)
 
-Une section « Boss reveals — OD-2026-12-15-C » de PRESENTATION_AND_MEDIA, avec la preuve exigée dans AUTHORING_AND_QA, la fiche du manifeste et le README. Texte proposé :
+Le texte qui fait foi est celui de [PRESENTATION_AND_MEDIA](../contracts/PRESENTATION_AND_MEDIA.md), section « Boss reveals — OD-2026-12-15-C » (avec la preuve exigée dans [AUTHORING_AND_QA](../contracts/AUTHORING_AND_QA.md), la fiche du manifeste et le README), et non une copie ici. Il rétrécit une quatrième fois les deux règles de la retraite et, pour ces treize révélations seulement, la règle « No adversary figure is drawn » de l'ensemble 1.26.0.
 
-> Dedicated `PRODUCTION-CONTRACTS-BOSS-REVEALS-1`, set 1.27.0. For thirteen named code-animated reveals on existing approved paintings only, it narrows a fourth time, as sets 1.13.0, 1.25.0 and 1.26.0 did, two rules of the cinematic retirement section ("Stop new cinematic … production, including pilot generalization" and "No video delay or empty replacement interlude"), and it narrows the rule "No adversary figure is drawn" of set 1.26.0 for these thirteen reveals only. Every other rule of OD-2026-10-24-A stays in force: zero active video; no video playback, preload, video-derived hold or shipped MP4; no generated or new illustrated image; no illustrated montage; no video or keyframe generation; no MiniMax; the eight historical identities and every archive. "No new text" applies unchanged: no caption and no on-screen line.
->
-> - **Reveals, exhaustively.** The thirteen ids of the table above, each with the combat, the painting and the placement (before or after the pre-combat dialogue) that the table gives. These ids name the reveal only: no video slot, descriptor or `ApprovedProductionVideos` entry is opened or activated. A reveal that the table leaves out does not play: the Lion combats, `finale_arena_assault`, `finale_breach` and every elite.
-> - **When it plays.** Once, when its combat opens live for the first time in the session. A revisit, a reload and a resume go straight to the dialogue or the combat. This needs no new save field and nothing transient is serialized.
-> - **Cast.** The boss and the escort that the combat table already names (`bossVisualId`, `escortVisualIds`), with their existing approved sprites, every face covered (OD-2026-11-11-G), at most four visible figures, no extra and no figure of the company. A figure that the table does not name is never drawn. No phase, outcome, consequence or choice is shown before its owner resolves it.
-> - **Size.** A figure is read against its painting (OD-2026-12-15-B): a boss about 1.2 to 1.3 times a standing person at the same ground line, an escort one time, against a measured object of the painting.
-> - **Motion, length and agency.** At most 20 seconds. A figure, atmosphere or a visible camera move within 0.5 seconds, nothing more than 4 seconds without a new one. Every figure enters with the progressive fade-in. Click, Enter, the visible skip control, Escape and the gamepad move to the next step. Reduced motion, the in-game setting alone, holds the camera and fades the figures in where they stand. A reveal never blocks input and never delays a save, reward, choice, combat or defeat recovery. A missing image or a script failure opens the dialogue or the combat on the same first step as without the reveal. The game's black curtain frames it, with no hard cut.
-> - **Audio.** The mood and the part of the dialogue that it precedes or follows through the existing tables, no new key, track or cue; the boss music keeps starting with the combat. Voices stay DEFERRED.
-> - **Truth.** Presentation only. A reveal reads no route, choice, reputation, relation or outcome beyond the existing presentation trigger, creates none, and serializes nothing. V6 saves and durable ids are unchanged.
-> - **Order.** `bear_borin_reveal` is built first and judged in motion by the operator; the twelve others are built only on the operator's acceptance of its manner. Operator artistic acceptance is by viewing.
-> - **Unchanged.** Dialogue text, choices, staging, the four-actor cap, the living tableaux, the 1.25.0 entries, the 1.26.0 stakes moments and their painting rule, the boss music and combat presentation, zero active video and every other rule.
+Ce que la relecture indépendante (contracts-guardian) a fait préciser, un point bloquant corrigé : le renvoi de la retraite (« la section Boss reveals ci-dessous… treize révélations ») ; « treize combats de Boss nommés » et non « chaque combat de Boss » ; le moment du déclenchement (avant : à l'ouverture du dialogue ; après : à sa fin) ; un sprite qui montre un visage est signalé et sa révélation ne joue pas ; la taille du Boss (rapport fixé par cette décision) contre un repère mesuré « là où la peinture en a un » ; la puce « Medium » (aucun WebGL, aucun média enregistré ou généré), « n'ouvre aucun nouveau temps », « n'ajoute aucun décor », la cible du saut, le rideau noir à vérifier avant et après, l'ordre du README.
 
-## Ce qui est à trancher
+## Réponses de l'opérateur (2026-12-15)
+
+1. Les treize révélations. 2. Les élites : pas maintenant. 3. La forme : silencieuse. 4. L'amendement 1.27.0 et le pilote Borin : approuvés et appliqués.
+
+## Ce qui était à trancher
 
 1. Les treize révélations, ou une partie (par exemple les quatre épreuves seules : Borin, Kaelen, le Grand Inquisiteur, le champion du Serpent).
 2. Les élites : pas maintenant (proposé) ou une brève apparition dès cette fois.
