@@ -83,11 +83,11 @@ describe('Bear entry sequence script', () => {
     }
   });
 
-  it('uses only paintings that already exist, and shows no figure', () => {
+  it('uses only paintings that already exist, and plays the company on them with at most four approved actors', () => {
     const script = bearEntrySequence({ lion: 'honour', boisClair: 'none' });
     for (const shot of script.shots) expect(existsSync(`public${shot.image}`), shot.image).toBe(true);
-    expect(script.sheets).toEqual([]);
-    expect(script.portraits).toEqual([]);
+    expect(script.sheets).toEqual(['alistair', 'marian']);
+    expect(script.portraits).toEqual(['sage_seraphine', 'maelor']);
   });
 
   it('has a painter for every plan', () => {
@@ -303,7 +303,7 @@ describe('Dragon, Scorpion and final act variants read RunSystem’s recorded fa
 
 describe('Dragon, Scorpion and final act entry scripts', () => {
   const SHAPE: Readonly<Record<EntryPlateau, { shots: number; min: number; max: number }>> = {
-    dragon: { shots: 3, min: 18, max: 22 }, scorpion: { shots: 3, min: 25, max: 29 }, finale: { shots: 4, min: 31, max: 35 },
+    dragon: { shots: 3, min: 18, max: 22 }, scorpion: { shots: 3, min: 25, max: 29 }, finale: { shots: 5, min: 31, max: 35 },
   };
 
   it.each(ENTRY_VARIANTS)('has its own length and plans, never over 35 seconds, always moving ($plateau $outcome $reminder)', (variant) => {
@@ -316,11 +316,14 @@ describe('Dragon, Scorpion and final act entry scripts', () => {
     for (const shot of script.shots) {
       // A visible camera move from the first frame, and words in each plan (atmosphere always moves: weather and light).
       expect(shot.from === shot.to || (shot.from.x === shot.to.x && shot.from.y === shot.to.y && shot.from.zoom === shot.to.zoom), shot.id).toBe(false);
-      expect(shot.lines?.length, shot.id).toBeGreaterThan(0);
+      // Words in each plan, but for the one where the company stands and the camera rises to the banners.
+      expect(shot.lines?.length, shot.id).toBeGreaterThanOrEqual(shot.id === 'entry_company' ? 0 : 1);
       for (const line of shot.lines!) expect(line.at, line.text).toBeLessThan(shot.seconds - 2);
     }
-    expect(script.sheets).toEqual([]);
-    expect(script.portraits).toEqual([]);
+    // The company plays on the paintings: at most four approved actors, no extra, each with its sheet or portrait.
+    const cast = [...script.sheets, ...script.portraits];
+    expect(cast.length).toBeGreaterThanOrEqual(3);
+    expect(cast.length).toBeLessThanOrEqual(4);
     for (const shot of script.shots) expect(typeof script.painter(shot.id, new Map())).toBe('function');
   });
 
@@ -336,7 +339,7 @@ describe('Dragon, Scorpion and final act entry scripts', () => {
     expect(wind.filter(line => line.until !== undefined).map(line => line.text)).toEqual(archive.map(line => line.text));
     expect(wind.filter(line => line.until !== undefined).every(line => line.written && line.until! < wind.find(other => other.until === undefined)!.at)).toBe(true);
     const finale = postDemoEntrySequence({ plateau: 'finale', outcome: 'honour', pact: false, reminder: 'A', relations: { lion: 'ally', raven: 'enemy' } });
-    expect(finale.shots.map(shot => shot.id)).toEqual(['entry_closing', 'entry_road', 'entry_banners', 'entry_title']);
+    expect(finale.shots.map(shot => shot.id)).toEqual(['entry_closing', 'entry_road', 'entry_company', 'entry_banners', 'entry_title']);
     // The relations are read on the banners, not said: no line of the final act speaks of a clan's standing.
     const spoken = finale.shots.flatMap(shot => shot.lines ?? []).map(line => line.text).join(' ');
     expect(spoken).not.toMatch(/allié|ennemi|neutre/);

@@ -8,9 +8,10 @@ import type { ShotPainter } from '../opening/openingPainters';
 import type { CameraKey } from '../opening/openingShots';
 import { bearEntryLines, bearEntryVariantOf, type BearEntryVariant } from '../../campaign/plateaux/bear/bearEntrySequence';
 import type { LivingScript, LivingShot } from './LivingTableauPlayer';
-import { hallPainter } from './lionJudgement';
+import { hallPainter, JUDGEMENT_ACTORS } from './lionJudgement';
 import { celestialGlow, driftingPuffs } from './livingAtmosphere';
-import { momentPainter, POST_DEMO_FRAME, type MomentScene } from './postDemoScenes';
+import { momentPainter, POST_DEMO_FRAME, standing, type MomentScene } from './postDemoScenes';
+import type { DepthScale, FigureLight, Walker } from './livingFigures';
 
 /**
  * The chapter-entry sequences (proposed set 1.25.0), built as a mock-up first: the Bear's, seen from the QA lab only until
@@ -54,12 +55,16 @@ export function bearEntrySequence(variant: BearEntryVariant): LivingScript {  co
     id: `chapter_bear_entry_${variant.lion}_${variant.boisClair}`,
     label: 'Entrée dans les Montagnes de la Résilience',
     shots,
-    sheets: [],
-    portraits: [],
+    sheets: ['alistair', 'marian'],
+    portraits: ['sage_seraphine', 'maelor'],
+    // The company stands in the Lion's hall, walks out of it, climbs the mountain path and stops on it.
     painter(shotId, sheets) {
-      return shotId === 'entry_closing' || shotId === 'entry_changes'
-        ? hallPainter(sheets, [], 9101)
-        : momentPainter(MOUNTAIN_SCENE, sheets, [], [], 9111);
+      const hall = JUDGEMENT_ACTORS.filter(walker => walker.id !== 'alaric');
+      if (shotId === 'entry_closing') return hallPainter(sheets, hall.map(walker => standing(walker.id, 0.05 + hall.indexOf(walker) * 0.2, walker.to[0], walker.to[1], walker.facing)), 9101);
+      if (shotId === 'entry_changes') return hallPainter(sheets, hall.map((walker, index) => ({ ...walker, at: 0.3 + index * 0.5, from: walker.to, to: walker.from })), 9102);
+      if (shotId === 'entry_road') return momentPainter(BEAR_PATH_SCENE, sheets, company(BEAR_COMPANY, [880, 1010], [640, 560], 'LEFT', [70, 40], 80), [], 9111);
+      if (shotId === 'entry_title') return momentPainter(BEAR_PATH_SCENE, sheets, halted(BEAR_COMPANY, [640, 560], 'LEFT', [70, 40]), [], 9112);
+      return momentPainter(MOUNTAIN_SCENE, sheets, [], [], 9113);
     },
   };
 }
@@ -99,30 +104,49 @@ const sky = (image: string, weather: MomentScene['weather'], motes?: MomentScene
   ({ image, depth: () => 1, light: MOUNTAIN_SCENE.light, weather, motes, sway });
 const clamp01 = (value: number) => Math.max(0, Math.min(1, value));
 
-const BEAR_EPILOGUE_SCENE = sky(BEAR_PROVISIONAL_SCENES.bear_epilogue!.image!, (seed) => [
+/** The same painting with a ground to walk on: how big a figure stands at a height, and the light it stands in. */
+const staged = (scene: MomentScene, depth: DepthScale, light: FigureLight): MomentScene => ({ ...scene, depth, light });
+/** The sun low over the clouds or the dunes: the figures against the light, rimmed with gold. */
+const SUNSET: FigureLight = {
+  top: [244, 214, 190], middle: [210, 184, 176], bottom: [112, 104, 128], rim: [255, 200, 140], rimAlpha: 0.6, rimOffset: [0, -1],
+  shadowFrom: { x: 1130, y: 190 }, shadowReach: 0.36, shadowAlpha: 0.26,
+};
+/** Clear daylight, pale stone and sand around: bright, with soft shadows. */
+const DAYLIGHT: FigureLight = {
+  top: [255, 246, 230], middle: [226, 214, 200], bottom: [140, 130, 140], rim: [255, 236, 204], rimAlpha: 0.45, rimOffset: [-1, -1],
+  shadowFrom: { x: 900, y: 60 }, shadowReach: 0.3, shadowAlpha: 0.22,
+};
+/** The company is told apart by its walk, a step behind the one before, from where it enters to where it stops. */
+const company = (ids: readonly string[], from: readonly [number, number], to: readonly [number, number], facing: Walker['facing'], step: readonly [number, number], speed: number, start = 0.3): Walker[] =>
+  ids.map((id, index) => ({ id, at: start + index * 0.6, from: [from[0] + step[0] * index, from[1] + step[1] * index], to: [to[0] + step[0] * index, to[1] + step[1] * index], facing, speed }));
+/** The company stands in place from the first image. */
+const halted = (ids: readonly string[], at: readonly [number, number], facing: Walker['facing'], step: readonly [number, number]): Walker[] =>
+  ids.map((id, index) => standing(id, 0.05 + index * 0.2, at[0] + step[0] * index, at[1] + step[1] * index, facing));
+
+const BEAR_EPILOGUE_BASE = sky(BEAR_PROVISIONAL_SCENES.bear_epilogue!.image!, (seed) => [
   celestialGlow(1225, 210, 260, SUN, 0.3),
   driftingPuffs({ seed: seed + 1, count: 8, region: { x0: 700, x1: 1536, y0: 250, y1: 520 }, size: [140, 280], speed: 6, color: [236, 240, 252], alpha: 0.14 }),
 ], { count: 50, color: [240, 244, 255], amount: 0.5 });
-const DRAGON_ARRIVAL_SCENE = sky(DRAGON_PROVISIONAL_SCENES.dragon_arrival!.image!, (seed) => [
+const DRAGON_ARRIVAL_BASE = sky(DRAGON_PROVISIONAL_SCENES.dragon_arrival!.image!, (seed) => [
   celestialGlow(1020, 60, 240, [255, 246, 222], 0.16),
   driftingPuffs({ seed: seed + 1, count: 10, region: { x0: 760, x1: 1536, y0: 300, y1: 700 }, size: [160, 320], speed: 6, color: [248, 248, 255], alpha: 0.22 }),
 ], { count: 30, color: [255, 248, 226], amount: 0.35 });
-const DRAGON_EPILOGUE_SCENE = sky(DRAGON_PROVISIONAL_SCENES.dragon_epilogue!.image!, (seed) => [
+const DRAGON_EPILOGUE_BASE = sky(DRAGON_PROVISIONAL_SCENES.dragon_epilogue!.image!, (seed) => [
   celestialGlow(1135, 222, 280, SUN, 0.3),
   driftingPuffs({ seed: seed + 1, count: 10, region: { x0: 250, x1: 1500, y0: 380, y1: 600 }, size: [160, 320], speed: 5, color: [255, 226, 214], alpha: 0.2 }),
 ]);
-const SCORPION_EPILOGUE_SCENE = sky(SCORPION_PROVISIONAL_SCENES.scorpion_epilogue!.image!, (seed) => [
+const SCORPION_EPILOGUE_BASE = sky(SCORPION_PROVISIONAL_SCENES.scorpion_epilogue!.image!, (seed) => [
   celestialGlow(1127, 160, 260, [255, 196, 120], 0.3),
   driftingPuffs({ seed: seed + 1, count: 9, region: { x0: 0, x1: 1536, y0: 300, y1: 560 }, size: [180, 340], speed: 8, color: [244, 206, 140], alpha: 0.12 }),
 ], { count: 60, color: [236, 200, 140], amount: 0.45 });
 /** The desert's sand: a calm breeze, or a wind that rises over the shot and wipes the ledger. */
-const scorpionArrival = (rising: boolean) => sky(SCORPION_PROVISIONAL_SCENES.scorpion_arrival!.image!, (seed) => {
+const scorpionArrival = (rising: boolean) => staged(sky(SCORPION_PROVISIONAL_SCENES.scorpion_arrival!.image!, (seed) => {
   const sand = driftingPuffs({ seed: seed + 1, count: 12, region: { x0: 0, x1: 1536, y0: 280, y1: 620 }, size: [180, 340], speed: 9, color: [244, 214, 150], alpha: 0.12 });
   return [
     celestialGlow(1130, 45, 300, [255, 240, 200], 0.26),
     (frame) => sand(frame, rising ? 1 + 2.6 * clamp01(frame.seconds / 3.8) : 1),
   ];
-}, { count: 70, color: [236, 200, 140], amount: 0.5 });
+}, { count: 70, color: [236, 200, 140], amount: 0.5 }), (y) => Math.max(0.45, 0.45 + (y - 300) * 0.0016), DAYLIGHT);
 const SCORPION_CALM = scorpionArrival(false), SCORPION_WIND = scorpionArrival(true);
 
 /** Each banner's cloth in the painting's pixels (x, y, width, height), left to right: the wall curves, so the middle ones hang lower. */
@@ -132,9 +156,18 @@ const FINALE_BANNER_CLOTH = [
 /** The arena's banners, left to right: the clans of the Tournament (the painting's own order). */
 const FINALE_BANNER_CLANS = ['lion', 'bear', 'dragon', 'scorpion', 'raven', 'wolf', 'phoenix', 'serpent'] as const;
 const FINALE_BANNERS = FINALE_BANNER_CLOTH.map(([x, y, width, height]) => ({ x, y, width, height, amplitude: 3 }));
-const FINALE_ARRIVAL_SCENE = sky(FINALE_PROVISIONAL_SCENES.finale_arrival!.image!, (seed) => [
+const FINALE_ARRIVAL_BASE = sky(FINALE_PROVISIONAL_SCENES.finale_arrival!.image!, (seed) => [
   driftingPuffs({ seed: seed + 1, count: 9, region: { x0: 220, x1: 1320, y0: 20, y1: 200 }, size: [140, 280], speed: 6, color: [236, 238, 248], alpha: 0.16 }),
 ], { count: 40, color: [236, 214, 170], amount: 0.4 }, FINALE_BANNERS);
+
+/** The courtyard before the Bear's gate, the stair and the ledge of the Dragon's path, the ridge at sunset, the dunes' road, the arena's sand: where each company stands. */
+const slope = (floor: number, rate: number): DepthScale => (y) => Math.max(0.45, floor + (y - 300) * rate);
+const BEAR_PATH_SCENE = staged(MOUNTAIN_SCENE, slope(0.45, 0.0016), MOUNTAIN_SCENE.light);
+const BEAR_EPILOGUE_SCENE = staged(BEAR_EPILOGUE_BASE, slope(0.6, 0.0017), SUNSET);
+const DRAGON_ARRIVAL_SCENE = staged(DRAGON_ARRIVAL_BASE, slope(0.45, 0.0016), DAYLIGHT);
+const DRAGON_EPILOGUE_SCENE = staged(DRAGON_EPILOGUE_BASE, slope(0.5, 0.0017), SUNSET);
+const SCORPION_EPILOGUE_SCENE = staged(SCORPION_EPILOGUE_BASE, slope(0.5, 0.0017), SUNSET);
+const FINALE_ARRIVAL_SCENE = staged(FINALE_ARRIVAL_BASE, (y) => Math.max(0.5, 0.55 + (y - 680) * 0.0032), DAYLIGHT);
 
 /**
  * The banners, read as a memory of the road: a clan that stands with the company has its banner lit, one that stands
@@ -148,7 +181,7 @@ function bannerMemory(relations: Readonly<Partial<Record<string, EntryStance>>>,
     FINALE_BANNER_CLANS.forEach((clan, index) => {
       const stance = relations[clan] ?? 'neutral';
       if (stance === 'neutral') return;
-      const shown = staggered ? clamp01((seconds - (1.6 + index * 1.7)) / 1.3) : 1;
+      const shown = staggered ? clamp01((seconds - (1.2 + index * 1.45)) / 1.3) : 1;
       if (shown <= 0) return;
       const [bx, by, bw, bh] = FINALE_BANNER_CLOTH[index]!;
       const x = bx * camera.scale + camera.x, y = by * camera.scale + camera.y, w = bw * camera.scale, h = bh * camera.scale;
@@ -183,17 +216,35 @@ const idOf = (variant: EntryVariant) => `chapter_${variant.plateau}_entry_${vari
  * The Dragon's entry, about 20 seconds: one ascent from the Bear's door to the clouds, the words ringing back like an
  * echo (the Dragon keeps the Echo Crystal). Four lines: the Seal, the Bear's relation, the road and the title.
  */
+const BEAR_COMPANY = ['marian', 'sage_seraphine', 'maelor'] as const;
+const DRAGON_COMPANY = ['elara', 'sage_seraphine', 'maelor'] as const;
+const SCORPION_COMPANY = ['kestrel', 'sage_seraphine', 'maelor'] as const;
+const FINALE_COMPANY = ['alistair', 'sage_seraphine', 'kestrel', 'marian'] as const;
+/** The four come through the gate from the viewer, abreast, and stop on the sand; the later shots find them where they stopped. */
+const ARENA_ENTRY: readonly Walker[] = [
+  { id: 'alistair', at: 0.3, from: [770, 1150], to: [770, 860], facing: 'RIGHT', speed: 85 },
+  { id: 'sage_seraphine', at: 0.9, from: [900, 1160], to: [905, 880], facing: 'LEFT', speed: 85 },
+  { id: 'kestrel', at: 1.3, from: [640, 1165], to: [645, 885], facing: 'RIGHT', speed: 85 },
+  { id: 'marian', at: 1.8, from: [1040, 1170], to: [1030, 890], facing: 'LEFT', speed: 85 },
+];
+const ARENA_STANDING: readonly Walker[] = ARENA_ENTRY.map((walker) => standing(walker.id, 0.05, walker.to[0], walker.to[1], walker.facing));
+
 function dragonEntrySequence(variant: EntryVariant): LivingScript {
   const words = entryLines(variant);
   const bear = BEAR_PROVISIONAL_SCENES.bear_epilogue!.image!, dragon = DRAGON_PROVISIONAL_SCENES.dragon_arrival!.image!;
   return {
-    id: idOf(variant), label: 'Entrée dans les Pics Célestes', sheets: [], portraits: [],
+    id: idOf(variant), label: 'Entrée dans les Pics Célestes', sheets: ['elara'], portraits: ['sage_seraphine', 'maelor'],
     shots: [
-      shotOf('entry_closing', bear, 7, k(560, 760, 1.5), k(900, 280, 1.12), { x: 700, y: 700 }, { lineStyle: 'echo', lines: [{ at: 0.4, text: words.closing[0]! }, { at: 3.6, text: words.changes[0]! }] }),
-      shotOf('entry_road', dragon, 7, k(430, 920, 1.4), k(800, 340, 1.08), { x: 640, y: 480 }, { lineStyle: 'echo', cut: 'dissolve', lines: [{ at: 0.4, text: words.road[0]! }] }),
-      shotOf('entry_title', dragon, 6, k(1050, 560, 1.3), k(1000, 230, 1), { x: 640, y: 480 }, { lineStyle: 'echo', cut: 'dissolve', lines: [{ at: 0.6, text: words.title[0]! }] }),
+      shotOf('entry_closing', bear, 7, k(560, 720, 1.45), k(1000, 640, 1.2), { x: 700, y: 700 }, { lineStyle: 'echo', lines: [{ at: 0.4, text: words.closing[0]! }, { at: 3.6, text: words.changes[0]! }] }),
+      shotOf('entry_road', dragon, 7, k(650, 880, 1.35), k(560, 420, 1.1), { x: 640, y: 480 }, { lineStyle: 'echo', cut: 'dissolve', lines: [{ at: 0.4, text: words.road[0]! }] }),
+      shotOf('entry_title', dragon, 6, k(1000, 620, 1.25), k(1050, 470, 1), { x: 640, y: 480 }, { lineStyle: 'echo', cut: 'dissolve', lines: [{ at: 0.6, text: words.title[0]! }] }),
     ],
-    painter: (shotId, sheets) => momentPainter(shotId === 'entry_closing' ? BEAR_EPILOGUE_SCENE : DRAGON_ARRIVAL_SCENE, sheets, [], [], 9201),
+    // The company leaves the Bear's gate, climbs the stair of the heights and stops at the edge of the sea of clouds.
+    painter: (shotId, sheets) => shotId === 'entry_closing'
+      ? momentPainter(BEAR_EPILOGUE_SCENE, sheets, company(DRAGON_COMPANY, [430, 730], [1010, 780], 'RIGHT', [-90, 8], 85), [], 9201)
+      : shotId === 'entry_road'
+        ? momentPainter(DRAGON_ARRIVAL_SCENE, sheets, company(DRAGON_COMPANY, [900, 960], [480, 610], 'LEFT', [70, 38], 70), [], 9202)
+        : momentPainter(DRAGON_ARRIVAL_SCENE, sheets, halted(DRAGON_COMPANY, [1090, 735], 'RIGHT', [-85, 10]), [], 9203),
   };
 }
 
@@ -210,13 +261,18 @@ function scorpionEntrySequence(variant: EntryVariant): LivingScript {
   const carried = record.map((text, index) => ({ at: 0, text, written: true, until: wiped[index]! }));
   const dragon = DRAGON_PROVISIONAL_SCENES.dragon_epilogue!.image!, scorpion = SCORPION_PROVISIONAL_SCENES.scorpion_arrival!.image!;
   return {
-    id: idOf(variant), label: 'Entrée dans les Déserts Arides', sheets: [], portraits: [],
+    id: idOf(variant), label: 'Entrée dans les Déserts Arides', sheets: ['kestrel'], portraits: ['sage_seraphine', 'maelor'],
     shots: [
-      shotOf('entry_archive', dragon, 13, k(1000, 300, 1.45), k(640, 520, 1.12), { x: 760, y: 640 }, { lineStyle: 'ink', lines: archive }),
+      shotOf('entry_archive', dragon, 13, k(1000, 300, 1.45), k(700, 560, 1.15), { x: 760, y: 640 }, { lineStyle: 'ink', lines: archive }),
       shotOf('entry_wind', scorpion, 10, k(850, 700, 1.3), k(880, 520, 1.1), { x: 850, y: 470 }, { lineStyle: 'ink', cut: 'dissolve', lines: [...carried, { at: 4.8, text: words.road[0]! }, { at: 7.4, text: words.threshold[0]! }] }),
       shotOf('entry_title', scorpion, 4, k(768, 520, 1.08), k(768, 500, 1), { x: 850, y: 470 }, { cut: 'dissolve', lines: [{ at: 0.5, text: words.title[0]! }] }),
     ],
-    painter: (shotId, sheets) => momentPainter(shotId === 'entry_archive' ? DRAGON_EPILOGUE_SCENE : shotId === 'entry_wind' ? SCORPION_WIND : SCORPION_CALM, sheets, [], [], 9211),
+    // The company stands before the sunset the Dragon leaves it, then walks into the desert as the wind rises.
+    painter: (shotId, sheets) => shotId === 'entry_archive'
+      ? momentPainter(DRAGON_EPILOGUE_SCENE, sheets, halted(SCORPION_COMPANY, [820, 730], 'RIGHT', [90, 12]), [], 9211)
+      : shotId === 'entry_wind'
+        ? momentPainter(SCORPION_WIND, sheets, company(SCORPION_COMPANY, [600, 1000], [900, 560], 'RIGHT', [-70, 45], 50), [], 9212)
+        : momentPainter(SCORPION_CALM, sheets, halted(SCORPION_COMPANY, [900, 560], 'RIGHT', [-70, 45]), [], 9213),
   };
 }
 
@@ -230,16 +286,19 @@ function finaleEntrySequence(variant: EntryVariant): LivingScript {
   const relations = variant.relations ?? {};
   const scorpion = SCORPION_PROVISIONAL_SCENES.scorpion_epilogue!.image!, arena = FINALE_PROVISIONAL_SCENES.finale_arrival!.image!;
   return {
-    id: idOf(variant), label: 'Entrée dans l’acte final', sheets: [], portraits: [],
+    id: idOf(variant), label: 'Entrée dans l’acte final', sheets: ['alistair', 'kestrel', 'marian'], portraits: ['sage_seraphine'],
     shots: [
-      shotOf('entry_closing', scorpion, 6.5, k(1000, 240, 1.5), k(900, 380, 1.2), { x: 760, y: 640 }, { lines: [{ at: 0.4, text: words.closing[0]! }, { at: 3.2, text: words.closing[1]! }] }),
+      shotOf('entry_closing', scorpion, 6.5, k(760, 650, 1.4), k(960, 640, 1.2), { x: 760, y: 640 }, { lines: [{ at: 0.4, text: words.closing[0]! }, { at: 3.2, text: words.closing[1]! }] }),
       shotOf('entry_road', arena, 5.5, k(768, 900, 1.5), k(768, 640, 1.05), { x: 768, y: 620 }, { cut: 'dissolve', lines: [{ at: 0.4, text: words.road[0]! }] }),
-      shotOf('entry_banners', arena, 17, k(300, 200, 1.9), k(1236, 200, 1.9), { x: 768, y: 620 }, { cut: 'dissolve', lines: [{ at: 0.4, text: words.threshold[0]! }] }),
+      // The company stands on the sand and looks up: the camera rises to the banners.
+      shotOf('entry_company', arena, 4, k(768, 800, 1.2), k(300, 200, 1.9), { x: 768, y: 620 }, { cut: 'dissolve', lines: [] }),
+      shotOf('entry_banners', arena, 13, k(300, 200, 1.9), k(1236, 200, 1.9), { x: 768, y: 620 }, { cut: 'dissolve', lines: [{ at: 0.4, text: words.threshold[0]! }] }),
       shotOf('entry_title', arena, 4, k(768, 520, 1.08), k(768, 500, 1), { x: 768, y: 620 }, { cut: 'dissolve', lines: [{ at: 0.5, text: words.title[0]! }] }),
     ],
     painter: (shotId, sheets) => {
-      if (shotId === 'entry_closing') return momentPainter(SCORPION_EPILOGUE_SCENE, sheets, [], [], 9221);
-      return bannerMemory(relations, shotId === 'entry_banners', momentPainter(FINALE_ARRIVAL_SCENE, sheets, [], [], 9222));
+      if (shotId === 'entry_closing') return momentPainter(SCORPION_EPILOGUE_SCENE, sheets, company(FINALE_COMPANY, [300, 820], [900, 790], 'RIGHT', [-85, 12], 95), [], 9221);
+      if (shotId === 'entry_road') return momentPainter(FINALE_ARRIVAL_SCENE, sheets, ARENA_ENTRY, [], 9222);
+      return bannerMemory(relations, shotId === 'entry_banners', momentPainter(FINALE_ARRIVAL_SCENE, sheets, ARENA_STANDING, [], 9223));
     },
   };
 }
