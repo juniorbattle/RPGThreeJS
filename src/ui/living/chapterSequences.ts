@@ -49,7 +49,7 @@ export function bearEntrySequence(variant: BearEntryVariant): LivingScript {  co
     { id: 'entry_closing', image: LION_HALL, seconds: 6, from: { x: 836, y: 300, zoom: 1.36 }, to: { x: 836, y: 400, zoom: 1.16 }, vanishing: { x: 836, y: 560 }, lines: at(words.closing, [0.4, 3.2]) },
     { id: 'entry_changes', image: LION_HALL, seconds: 6.5, from: { x: 836, y: 650, zoom: 1.14 }, to: { x: 836, y: 580, zoom: 1.0 }, vanishing: { x: 836, y: 560 }, lines: at(words.changes, [0.4, 3.4]) },
     { id: 'entry_road', image: BEAR_PATH, seconds: 5, from: { x: 760, y: 880, zoom: 1.3 }, to: { x: 900, y: 540, zoom: 1.1 }, vanishing: { x: 900, y: 420 }, frame: POST_DEMO_FRAME, lines: at(words.road, [0.4]) },
-    { id: 'entry_threshold', image: BEAR_PATH, seconds: 5, from: { x: 1090, y: 430, zoom: 1.5 }, to: { x: 1180, y: 330, zoom: 1.25 }, vanishing: { x: 1000, y: 420 }, frame: POST_DEMO_FRAME, lines: at(words.threshold, [0.4]) },
+    { id: 'entry_threshold', image: BEAR_PATH, seconds: 5, from: { x: 1000, y: 500, zoom: 1.35 }, to: { x: 1120, y: 440, zoom: 1.2 }, vanishing: { x: 1000, y: 420 }, frame: POST_DEMO_FRAME, lines: at(words.threshold, [0.4]) },
     { id: 'entry_title', image: BEAR_PATH, seconds: 4, from: { x: 768, y: 520, zoom: 1.08 }, to: { x: 768, y: 500, zoom: 1 }, vanishing: { x: 768, y: 420 }, frame: POST_DEMO_FRAME, lines: at(words.title, [0.5]) },
   ];
   return {
@@ -64,8 +64,9 @@ export function bearEntrySequence(variant: BearEntryVariant): LivingScript {  co
       if (shotId === 'entry_closing') return hallPainter(sheets, hall.map(walker => standing(walker.id, 0.05 + hall.indexOf(walker) * 0.2, walker.to[0], walker.to[1], walker.facing)), 9101);
       if (shotId === 'entry_changes') return hallPainter(sheets, hall.map((walker, index) => ({ ...walker, at: 0.3 + index * 0.4, from: walker.to, to: [walker.to[0], walker.to[1] + 70] as const, speed: 28 })), 9102);
       if (shotId === 'entry_road') return momentPainter(BEAR_PATH_SCENE, sheets, company(BEAR_COMPANY, [880, 1010], [640, 560], 'LEFT', [70, 40], 80), [], 9111);
-      if (shotId === 'entry_title') return momentPainter(BEAR_PATH_SCENE, sheets, halted(BEAR_COMPANY, [640, 560], 'LEFT', [70, 40]), [], 9112);
-      return momentPainter(MOUNTAIN_SCENE, sheets, [], [], 9113);
+      // At the end of the path the company stops and turns to the ridge the Bear's clan keeps, then stays there for the title.
+      if (shotId === 'entry_threshold') return momentPainter(BEAR_PATH_SCENE, sheets, halted(BEAR_COMPANY, [640, 560], 'RIGHT', [70, 40]), [], 9113);
+      return momentPainter(BEAR_PATH_SCENE, sheets, halted(BEAR_COMPANY, [640, 560], 'RIGHT', [70, 40]), [], 9112);
     },
   };
 }
