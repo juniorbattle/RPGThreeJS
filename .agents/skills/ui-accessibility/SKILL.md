@@ -13,7 +13,7 @@ Contract: UI_AND_ACCESSIBILITY (`docs/contracts/UI_AND_ACCESSIBILITY.md`), plus 
 
 ## Invariants
 
-Digest of the contract at set 1.25.0 (baseline `a2792a4c31e9a6ff9c64ee77dce3ac2c29aa7acb`); the contract text wins on any difference.
+Digest of the contract at set 1.26.0 (baseline `73b898d5a2aca879aed595e5af3046e118efefe3`); the contract text wins on any difference.
 
 - Shared palette: deep navy, brass, warm gold, ivory. Keep the UI compact so the world, tableau or battlefield stays dominant.
 - Status text and numbers are read from runtime truth. Never display made-up combat values or resource totals, or an action that is not really enabled.
