@@ -46,6 +46,7 @@ import { FINALE_TOURNAMENT_ARRIVAL } from '../campaign/plateaux/finale/finaleTou
 import { FINALE_TOURNAMENT_BOARD_IMAGE } from '../campaign/plateaux/finale/finalePresentation';
 import { POST_DEMO_MOMENTS, postDemoMomentAfter, postDemoMomentBefore } from '../campaign/plateaux/postDemoPresentation';
 import { BOSS_REVEALS, bossRevealAfter, bossRevealBefore } from '../campaign/plateaux/bossReveals';
+import { ELITE_REVEALS, eliteRevealFor } from '../campaign/plateaux/eliteReveals';
 import { STAKES_MOMENTS, stakesMomentBefore } from '../campaign/plateaux/stakesMoments';
 import { provisionalMark } from './postDemoContent';
 import { sceneMood, type NarrativeMood } from '../audio/moods';
@@ -201,6 +202,11 @@ const BOSS_QA_REVEALS: readonly (readonly [string, string])[] = [
   ['scorpion_prophet_reveal', 'Scorpion · le Prophète des Ombres paraît'],
   ['scorpion_inquisitor_reveal', 'Scorpion · le Grand Inquisiteur paraît'],
   ['finale_serpent_final_reveal', 'Finale · le champion du Serpent entre'],
+];
+
+/** The QA lab's buttons for the elite reveals whose script is built (set 1.28.0), by reveal. */
+const ELITE_QA_REVEALS: readonly (readonly [string, string])[] = [
+  ['finale_raven_bout_reveal', 'Tournoi · le champion du Corbeau entre'],
 ];
 
 /** The QA lab's mock-ups of the chapter-entry sequences: a label, the plateau entered and the recorded facts that pick the variant. */
@@ -564,6 +570,7 @@ export class GameApp {
         <div class="qa-lab__header-actions" aria-label="Tableaux vivants"><button type="button" data-qa-living="bois_clair_arrival">Tableau vivant · Arrivée à Bois-Clair</button><button type="button" data-qa-living="bois_clair_saved">Bois-Clair sauvé</button><button type="button" data-qa-living="bois_clair_sacrificed">Bois-Clair sacrifié</button><button type="button" data-qa-living="lion_judgement">Jugement du Lion</button><button type="button" data-qa-living="alaric_audience_arrival">Audience d’Alaric</button><button type="button" data-qa-living="serpent_route_ending">Fin Serpent</button><button type="button" data-qa-living="lion_trial_route_ending">Fin de l’épreuve</button></div>
         <div class="qa-lab__header-actions" aria-label="Tableaux vivants de l’après-démo">${POST_DEMO_QA_MOMENTS.map(([id, label]) => `<button type="button" data-qa-living-postdemo="${id}">${label}</button>`).join('')}</div>
         <div class="qa-lab__header-actions" aria-label="Révélations de Boss">${BOSS_QA_REVEALS.map(([id, label]) => `<button type="button" data-qa-living-boss="${id}">${label}</button>`).join('')}</div>
+        <div class="qa-lab__header-actions" aria-label="Révélations d’élites">${ELITE_QA_REVEALS.map(([id, label]) => `<button type="button" data-qa-living-elite="${id}">${label}</button>`).join('')}</div>
         <div class="qa-lab__header-actions" aria-label="Moments à enjeu">${STAKES_QA_MOMENTS.map(([id, label]) => `<button type="button" data-qa-living-stakes="${id}">${label}</button>`).join('')}</div>
         <div class="qa-lab__header-actions" aria-label="Séquences d’entrée de plateau (maquette)">${CHAPTER_ENTRY_QA.map(([label], index) => `<button type="button" data-qa-chapter-entry="${index}">${label}</button>`).join('')}</div>
         <div class="qa-lab__header-actions" aria-label="Après-démo"><button type="button" data-qa-postdemo="honour">Ours · depuis une fin du Lion par l’honneur</button><button type="button" data-qa-postdemo="force">Ours · depuis une fin du Lion par la force</button><button type="button" data-qa-postdemo="dragon-honour">Dragon · depuis une fin de l’Ours par l’honneur</button><button type="button" data-qa-postdemo="dragon-force">Dragon · depuis une fin de l’Ours par la force</button><button type="button" data-qa-postdemo="scorpion-honour">Scorpion · depuis une fin du Dragon par l’honneur</button><button type="button" data-qa-postdemo="scorpion-force">Scorpion · depuis une fin du Dragon par la force</button><button type="button" data-qa-postdemo="finale-honour">Acte final · depuis une fin du Scorpion par l’honneur</button><button type="button" data-qa-postdemo="finale-force">Acte final · depuis une fin du Scorpion par la force</button><button type="button" data-qa-postdemo="ending-respect">Fin · le Respect</button><button type="button" data-qa-postdemo="ending-fear">Fin · la Crainte</button><button type="button" data-qa-postdemo="ending-balance">Fin · l’Équilibre</button></div>
@@ -664,6 +671,17 @@ export class GameApp {
       if (!reveal) return;
       const before = this.uiSounds.musicSnapshot().context;
       void this.playLivingTableau(reveal.id, reveal.dialogueId).then(() => {
+        this.uiSounds.setMusicContext(before);
+        this.renderQaLab();
+      });
+    }));
+    // Dev-only preview of each elite reveal (set 1.28.0), with the mood of the dialogue of its painting.
+    this.chrome.querySelectorAll<HTMLButtonElement>('[data-qa-living-elite]').forEach((button) => button.addEventListener('click', () => {
+      if (!import.meta.env.DEV) return;
+      const reveal = ELITE_REVEALS.find((candidate) => candidate.id === button.dataset.qaLivingElite);
+      if (!reveal) return;
+      const before = this.uiSounds.musicSnapshot().context;
+      void this.playLivingTableau(reveal.id, reveal.paintingId).then(() => {
         this.uiSounds.setMusicContext(before);
         this.renderQaLab();
       });
@@ -934,11 +952,11 @@ export class GameApp {
    * and writes no game state; a missing picture skips it. Returns whether it was shown.
    */
   private async playLivingTableau(id: string, followingDialogueId: string): Promise<boolean> {
-    const [{ LIVING_TABLEAUX }, { POST_DEMO_LIVING_TABLEAUX }, { STAKES_LIVING_TABLEAUX }, { BOSS_LIVING_TABLEAUX }] = await Promise.all([
-      import('../ui/living/livingTableaux'), import('../ui/living/postDemoLiving'), import('../ui/living/stakesMoments'), import('../ui/living/bossReveals'),
+    const [{ LIVING_TABLEAUX }, { POST_DEMO_LIVING_TABLEAUX }, { STAKES_LIVING_TABLEAUX }, { BOSS_LIVING_TABLEAUX }, { ELITE_LIVING_TABLEAUX }] = await Promise.all([
+      import('../ui/living/livingTableaux'), import('../ui/living/postDemoLiving'), import('../ui/living/stakesMoments'), import('../ui/living/bossReveals'), import('../ui/living/eliteReveals'),
     ]);
-    // The Lion's seven moments, then the post-demo moments whose script is registered (set 1.20.0), then the stakes moments (set 1.26.0) and the boss reveals (set 1.27.0).
-    const script = LIVING_TABLEAUX[id] ?? POST_DEMO_LIVING_TABLEAUX[id] ?? STAKES_LIVING_TABLEAUX[id] ?? BOSS_LIVING_TABLEAUX[id];
+    // The Lion's seven moments, then the post-demo moments whose script is registered (set 1.20.0), then the stakes moments (set 1.26.0), the boss reveals (set 1.27.0) and the elite reveals (set 1.28.0).
+    const script = LIVING_TABLEAUX[id] ?? POST_DEMO_LIVING_TABLEAUX[id] ?? STAKES_LIVING_TABLEAUX[id] ?? BOSS_LIVING_TABLEAUX[id] ?? ELITE_LIVING_TABLEAUX[id];
     return script ? this.presentLivingScript(script, followingDialogueId) : false;
   }
 
@@ -968,6 +986,21 @@ export class GameApp {
     const mark = reveal ? `${this.state.run.id}:${reveal.id}` : '';
     if (!reveal || shown.has(mark)) return false;
     const lived = await this.playLivingTableau(reveal.id, reveal.dialogueId);
+    if (lived) shown.add(mark);
+    return lived;
+  }
+
+  /**
+   * Set 1.28.0: the silent reveal of an elite, at the opening of its combat (no elite has a pre-combat dialogue), at most once
+   * per reveal and run in this session (a retry after a defeat does not replay it). It reads only an id and writes nothing;
+   * a missing script goes straight to the combat. The painting's own dialogue gives it its mood.
+   */
+  private async playEliteReveal(combatId: string): Promise<boolean> {
+    const reveal = eliteRevealFor(combatId);
+    const shown = (this.stakesShown ??= new Set<string>());
+    const mark = reveal ? `${this.state.run.id}:${reveal.id}` : '';
+    if (!reveal || shown.has(mark)) return false;
+    const lived = await this.playLivingTableau(reveal.id, reveal.paintingId);
     if (lived) shown.add(mark);
     return lived;
   }
@@ -1169,6 +1202,8 @@ export class GameApp {
     if (!tournamentBoard(this.state).entered) {
       this.setMode('RESULT');
       await this.playDialogue(FINALE_TOURNAMENT_ARRIVAL.dialogueId, 'L’Arène des Destins');
+      // Set 1.28.0: the first bout is live from the arrival played here, in this session; a reload never carries it.
+      this.carryLiveToBoardOpening();
     }
     this.disposeNarrativeStage();
     this.setMode('TRAVEL');
@@ -1999,6 +2034,9 @@ export class GameApp {
       }
       // Set 1.27.0: a boss whose dialogue presents the ally and the mission is shown after it, just before the fight.
       if (bossReveal) await this.playBossReveal('after', combatId);
+    } else if (bossReveal) {
+      // Set 1.28.0: an elite has no pre-combat dialogue; its reveal opens the combat, live only.
+      await this.playEliteReveal(combatId);
     }
     const variant: TransitionVariant = config.encounterRank === 'boss' ? 'boss' : 'combat';
     const combatants = this.state.clan.members.filter((unit) => unit.currentHealth > 0).map((unit) => toCombatant(unit));
@@ -2247,6 +2285,9 @@ export class GameApp {
   }
 
   private async resumeSavedCampaign(): Promise<void> {
+    // Set 1.28.0: a Continue from the title and a recovery after a defeat are resumes: nothing a live scene carried survives them.
+    this.liveBoardDialogueId = null;
+    this.liveBoardFightId = null;
     if (this.state.flags.prologueSeen === false) {
       this.setMode('PROLOGUE');
       await this.playOpening(this.prologue.open({ reducedMotion: this.state.settings.reducedGraphics }));

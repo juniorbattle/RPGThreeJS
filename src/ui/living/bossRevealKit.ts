@@ -23,8 +23,8 @@ export function statureFor(id: string, ratio: number): number {
   return Math.round((ratio * HERO_BODY / (bounds.bottom - bounds.top)) * 1000) / 1000;
 }
 
-/** A boss is imposing without being a giant; its human escort stands at the height of a man. */
-export const BOSS_RATIO = 1.25, ESCORT_RATIO = 1;
+/** A boss is imposing without being a giant; its human escort stands at the height of a man. An elite that is a person stands between (set 1.28.0). */
+export const BOSS_RATIO = 1.25, ESCORT_RATIO = 1, ELITE_RATIO = 1.15;
 
 /** A beast of the escort whose sheet reads too large beside a man: a coiled serpent a metre high would be a monster. */
 export const ANIMAL_SCALE: Readonly<Record<string, number>> = { venom_serpent: 0.7 };
@@ -34,7 +34,9 @@ export const ANIMAL_SCALE: Readonly<Record<string, number>> = { venom_serpent: 0
  * (the serpent a little reduced, `ANIMAL_SCALE`): a wolf as tall as a man would be false, so the contract's "an escort one
  * time" reads for the men.
  */
-export type Kind = 'boss' | 'escort' | 'animal';
+export type Kind = 'boss' | 'elite' | 'escort' | 'animal';
+
+const RATIO_OF = { boss: BOSS_RATIO, elite: ELITE_RATIO, escort: ESCORT_RATIO } as const;
 
 export type Point = readonly [number, number];
 export interface Entry { id: string; kind: Kind; at: number; from: Point; to: Point; speed: number; facing?: Walker['facing'] }
@@ -62,7 +64,7 @@ export interface RevealPlan {
 const middle = (a: CameraKey, b: CameraKey): CameraKey => ({ x: Math.round((a.x + b.x) / 2), y: Math.round((a.y + b.y) / 2), zoom: Math.round((a.zoom + b.zoom) * 50) / 100 });
 
 export function walkerOf(entry: Entry): Walker {
-  const stature = entry.kind === 'animal' ? ANIMAL_SCALE[entry.id] ?? 1 : statureFor(entry.id, entry.kind === 'boss' ? BOSS_RATIO : ESCORT_RATIO);
+  const stature = entry.kind === 'animal' ? ANIMAL_SCALE[entry.id] ?? 1 : statureFor(entry.id, RATIO_OF[entry.kind]);
   const facing = entry.facing ?? (entry.to[0] >= entry.from[0] ? 'RIGHT' : 'LEFT');
   return { id: entry.id, at: entry.at, from: entry.from, to: entry.to, facing, speed: entry.speed, stature };
 }
@@ -79,6 +81,34 @@ export function bossReveal(plan: RevealPlan): MomentScript {
     { id: `${plan.id}_place`, seconds: plan.place.seconds, from: plan.place.from, to: plan.place.to, held: middle(plan.place.from, plan.place.to), vanishing: plan.place.vanishing },
     { id: `${plan.id}_follow`, seconds: plan.follow.seconds, from: plan.follow.from, to: plan.follow.to, vanishing: plan.follow.vanishing, cast: true },
   ];
+  return momentScript({
+    id: plan.id, label: plan.label, scene: plan.scene, shots,
+    actors: plan.entries.map(walkerOf), sheets: [...new Set(plan.entries.map((entry) => entry.id))], portraits: [], seed: plan.seed,
+  });
+}
+
+/**
+ * The plan of an elite reveal (set 1.28.0, "Elite reveals", OD-2026-12-20-A): ONE short shot, no place shot, silent. The elite
+ * (a person at `ELITE_RATIO`, or a creature at its sheet's scale) comes in on the painting of its place with its companions,
+ * the camera follows and settles close on them. 8 to 10 s; the contract allows 12.
+ */
+export interface EliteRevealPlan {
+  readonly id: string;
+  readonly label: string;
+  readonly scene: MomentScene;
+  readonly seed: number;
+  /** The highest painting row a figure's feet may stand on: the floor of the painting, never a step, a dais or a ledge above it. */
+  readonly floorY: number;
+  readonly shot: { readonly from: CameraKey; readonly to: CameraKey; readonly seconds: number; readonly vanishing: { x: number; y: number } };
+  readonly entries: readonly Entry[];
+}
+
+export function eliteReveal(plan: EliteRevealPlan): MomentScript {
+  for (const entry of plan.entries) {
+    if (entry.from[1] < plan.floorY || entry.to[1] < plan.floorY) throw new Error(`${plan.id}: ${entry.id} would stand above the floor row ${plan.floorY} of its painting`);
+  }
+  REVEAL_FLOOR_Y[plan.id] = plan.floorY;
+  const shots: MomentShot[] = [{ id: `${plan.id}_entry`, seconds: plan.shot.seconds, from: plan.shot.from, to: plan.shot.to, vanishing: plan.shot.vanishing, cast: true }];
   return momentScript({
     id: plan.id, label: plan.label, scene: plan.scene, shots,
     actors: plan.entries.map(walkerOf), sheets: [...new Set(plan.entries.map((entry) => entry.id))], portraits: [], seed: plan.seed,

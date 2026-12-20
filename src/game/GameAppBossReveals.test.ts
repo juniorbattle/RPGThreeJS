@@ -123,7 +123,7 @@ describe('the boss reveals in the game (set 1.27.0, OD-2026-12-15-C)', () => {
     owner.carryLiveToBoardOpening();
     expect(owner.liveBoardFightId).toBe('finale_serpent_final');
     expect(owner.liveBoardDialogueId).toBeNull();
-    // Early in the Tournament, the next step is a bout: it carries its id, but no reveal belongs to it.
+    // Early in the Tournament, the next step is a bout: it carries its id (its elite reveal of set 1.28.0 reads it).
     const early = app();
     early.state.flags = { ...early.state.flags, finaleTournamentEntered: true };
     early.carryLiveToBoardOpening();
