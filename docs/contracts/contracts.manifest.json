@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "lockId": "PRODUCTION-CONTRACTS-LOCK-1",
   "lockedAt": "2026-10-01",
-  "contractSetVersion": "1.27.0",
+  "contractSetVersion": "1.28.0",
   "approvedAmendments": [
     {
       "taskId": "PRODUCTION-CONTRACTS-MANUAL-PLAYTEST-1",
@@ -402,6 +402,19 @@
       "constitutionChanged": false,
       "supersededRule": "No new cinematic production including pilot generalization, and no video delay or empty replacement interlude; the exhaustive lists of living-tableau moments of sets 1.13.0, 1.14.0 and 1.20.0, of chapter-entry sequences of set 1.25.0 and of stakes moments of set 1.26.0, and the sentence that these are the only exceptions; and, for these thirteen reveals only, the rule that no adversary figure is drawn: thirteen silent code-animated boss reveals (bear_mines_defense_reveal, bear_mines_seizure_reveal, dragon_lair_assault_reveal, dragon_lair_seizure_reveal, scorpion_temple_assault_reveal, scorpion_temple_seizure_reveal, finale_serpent_final_reveal, bear_master_spy_reveal, bear_borin_reveal, dragon_shaman_reveal, dragon_kaelen_reveal, scorpion_prophet_reveal, scorpion_inquisitor_reveal) play once, before or after the pre-combat dialogue of thirteen named post-demo boss combats, on existing approved paintings only, drawing the combat's own boss and escort with their existing approved sprites, with no caption, no save field, no generated image or video, no new music key and no ninth video slot",
       "implementationAcceptance": "PENDING; pilot bear_borin_reveal first, runtime, tests, browser check in normal and reduced motion and operator acceptance by viewing"
+    },
+    {
+      "taskId": "PRODUCTION-CONTRACTS-ELITE-REVEALS-1",
+      "operatorDecisionId": "OD-2026-12-20-A",
+      "operatorDecisionPath": "docs/autonomy/ELITE_REVEALS_OPERATOR_DECISION_2026-12-20.md",
+      "approvedAt": "2026-12-20",
+      "changedContracts": [
+        "AUTHORING_AND_QA",
+        "PRESENTATION_AND_MEDIA"
+      ],
+      "constitutionChanged": false,
+      "supersededRule": "No new cinematic production including pilot generalization, and no video delay or empty replacement interlude; the exhaustive lists of living-tableau moments of sets 1.13.0, 1.14.0 and 1.20.0, of chapter-entry sequences of set 1.25.0, of stakes moments of set 1.26.0 and of boss reveals of set 1.27.0, and the sentence that these are the only exceptions; for these ten reveals only, the rule that no adversary figure is drawn and the sentence that every elite gets no reveal; and the two placements of set 1.27.0, before or after a pre-combat dialogue, to which a third is added, at the opening of a combat that has none: ten silent code-animated elite reveals (finale_raven_bout_reveal, finale_wolf_bout_reveal, finale_phoenix_bout_reveal, bear_corrupted_beast_reveal, bear_gallery_guardians_reveal, dragon_corrupted_wyrm_reveal, dragon_shadow_touched_reveal, scorpion_flamekeeper_reveal, scorpion_lost_faithful_reveal, finale_demon_square_reveal) play once, at the opening of ten named post-demo elite combats, on existing approved paintings only, drawing the combat's own elite and companions with their existing approved sprites, with no caption, no save field, no generated image or video, no new music key and no ninth video slot; the skeleton of bear_gallery_guardians, whose sprite shows a skull, is held a creature of the bestiary and not a character for the covered-faces rule",
+      "implementationAcceptance": "PENDING; pilot finale_raven_bout_reveal first, runtime, tests, browser check in normal and reduced motion and operator acceptance by viewing"
     }
   ],
   "status": "LOCKED",

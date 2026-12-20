@@ -1,56 +1,45 @@
-# Révélations des élites en tableaux animés — proposition à l'opérateur (2026-12-20)
+# Révélations des élites en tableaux animés — décision de l'opérateur (2026-12-20)
 
-Statut : `PROPOSED`, en attente de l'approbation de l'opérateur. Rien n'est construit, aucun contrat n'est touché. Cette proposition suit [OD-2026-12-15-C](BOSS_REVEALS_OPERATOR_DECISION_2026-12-15.md), où les élites avaient été laissées de côté « pour l'instant » ; l'opérateur les demande maintenant (« Les élites »), les treize révélations de Boss étant livrées.
+Statut : `APPROVED` par l'opérateur le 2026-12-20 : les dix rencontres, un plan court de 8 à 10 s, le squelette gardé comme créature, l'amendement 1.28.0 et le pilote du champion du Corbeau (« Approuver et appliquer »). Cette décision suit [OD-2026-12-15-C](BOSS_REVEALS_OPERATOR_DECISION_2026-12-15.md), où les élites avaient été laissées de côté « pour l'instant » ; l'opérateur les a demandées (« Les élites ») une fois les treize révélations de Boss livrées.
 
 ## OD-2026-12-20-A — La mise en scène des élites que le clan affronte
 
-**Pourquoi un amendement** : le contrat 1.27.0 (« Boss reveals ») ne couvre que les treize combats de Boss, nommés, et deux moments de déclenchement (avant le dialogue d'avant-combat, après lui). Un élite n'a ni dialogue d'avant-combat ni peinture à lui. Il faut donc un nouveau jeu de contrats, **1.28.0** (`PRODUCTION-CONTRACTS-ELITE-REVEALS-1`), approuvé par l'opérateur, avec une liste exhaustive d'élites, un troisième moment de déclenchement (« à l'ouverture du combat », pour un combat sans dialogue) et le rapport de taille de l'élite. Je ne le rédige qu'après ton accord, comme pour 1.27.0 (relecture par `contracts-guardian`, commit de base immuable, puis construction).
+**Pourquoi un amendement** : le contrat 1.27.0 ne couvre que treize combats de Boss, nommés, et deux moments (avant ou après le dialogue d'avant-combat), et dit qu'un combat hors de sa liste, élites comprises, n'a pas de révélation. Un élite n'a ni dialogue d'avant-combat ni peinture à lui. Le jeu de contrats **1.28.0** (`PRODUCTION-CONTRACTS-ELITE-REVEALS-1`) liste dix élites, ajoute un troisième moment, « à l'ouverture du combat », et fixe le rapport de taille de l'élite. Même procédure que 1.27.0 : relecture indépendante par `contracts-guardian`, commit d'amendement, puis commit qui note le SHA comme base immuable, puis construction.
 
-## Les dix-sept élites que le jeu connaît (après-démo)
+## Ce que l'opérateur a décidé
 
-Les combats de rang `elite` des quatre plateaux (le contenu du Lion, démo, est gelé). L'élite est le premier ennemi de la table du combat, ses compagnons sont les suivants (quatre figures au plus, jamais la compagnie). Les peintures sont des peintures approuvées existantes, choisies pour le lieu du combat ; je les ai toutes regardées sauf `bear_sacred_mines`, que je n'utilise pas.
+- **Périmètre : les dix rencontres** (les trois champions du Tournoi et sept rencontres optionnelles ou de l'acte final). Les **sept gardiens de coffre** (`bear_guardian_foreman`, `bear_guardian_depths`, `dragon_guardian_champion`, `dragon_guardian_wyrm`, `scorpion_guardian_flamekeeper`, `scorpion_guardian_zealot`, `finale_guardian_ramparts`) restent sans révélation : leur écran de défi les annonce déjà. De même `finale_last_stand` (« Seuls contre tous »), `finale_arena_assault` et `finale_breach`.
+- **Forme : un seul plan court de 8 à 10 s, aucun mot.** L'élite entre en marchant sur la peinture du lieu, ses compagnons avec lui, la caméra les suit et se pose. Même fondu partagé (`figureFadeIn`, 1,4 s), même rideau noir avant et après, même commande de saut (clic, Entrée, Échap, manette). Le mouvement réduit tient la caméra. Le contrat autorise jusqu'à 12 s, en un ou deux plans.
+- **Squelette** de `bear_gallery_guardians` : gardé comme une créature du bestiaire, comme les bêtes (il montre un crâne, et non le visage d'un personnage).
+- **Pilote** : `finale_raven_bout_reveal`, jugé en mouvement par l'opérateur avant les neuf autres.
 
-| Famille | Combat | Élite et compagnons | Peinture proposée (lieu du combat) |
-| --- | --- | --- | --- |
-| Tournoi | `finale_raven_bout` | `raven_champion`, `raven_scout` | l'arène (la peinture de `finale_pre_serpent_final`) |
-| Tournoi | `finale_wolf_bout` | `wolf_champion`, `wolf_hunter` | l'arène |
-| Tournoi | `finale_phoenix_bout` | `phoenix_champion`, `phoenix_guardian` | l'arène |
-| Rencontre | `bear_corrupted_beast` | `corrupted_beast`, `cave_rat` | `bear_dark_vein` (galeries, la veine sombre) |
-| Rencontre | `bear_gallery_guardians` | `depth_beast`, `skeleton`, `cave_rat` | `bear_dark_vein` |
-| Rencontre | `dragon_corrupted_wyrm` | `shadow_wyrm`, `cave_rat` | `dragon_young_dragon` (le sentier au nid) |
-| Rencontre | `dragon_shadow_touched` | `corrupted_beast`, `wolf` ×2 | `dragon_shaman_traces` (le camp et ses signes) |
-| Rencontre | `scorpion_flamekeeper` | `phoenix_flamekeeper`, `phoenix_guardian` | `scorpion_sacred_ashes` (le brasier des cendres) |
-| Rencontre | `scorpion_lost_faithful` | `shadow_zealot`, `venom_serpent`, `forest_spider` | `scorpion_phoenix_faithful` (la piste de pierres dans le désert) |
-| Rencontre | `finale_demon_square` | `demon_brute`, `breach_demon` | `finale_trapped_citizens` (la place en ruines) |
-| Gardien de coffre | `bear_guardian_foreman` | `raven_foreman`, `raven_miner`, `raven_scout` | `bear_raven_traps` (le col et ses pièges) |
-| Gardien de coffre | `bear_guardian_depths` | `depth_beast`, `cave_rat` ×2 | `bear_dark_vein` |
-| Gardien de coffre | `dragon_guardian_champion` | `wolf_champion`, `wolf_raider`, `wolf` | `dragon_wolf_traps` (l'escalier de neige aux chaînes) |
-| Gardien de coffre | `dragon_guardian_wyrm` | `shadow_wyrm`, `young_wyrm` ×2 | `dragon_young_dragon` |
-| Gardien de coffre | `scorpion_guardian_flamekeeper` | `phoenix_flamekeeper`, `phoenix_guardian`, `venom_serpent` | `scorpion_sacred_ashes` |
-| Gardien de coffre | `scorpion_guardian_zealot` | `shadow_zealot`, `phoenix_guardian`, `forest_spider` | `scorpion_phoenix_faithful` |
-| Gardien de coffre | `finale_guardian_ramparts` | `demon_brute`, `breach_demon` ×2 | `finale_capital_arrival` (la capitale en feu) |
+## Les dix révélations (tableau des faits approuvé)
 
-**Visages** : tous les sprites humanoïdes d'élite ont casque, capuchon ou masque (relus sur planche). Les bêtes et le démon sont des créatures. Une exception à signaler : le **squelette** de `bear_gallery_guardians` montre un crâne ; je le tiens pour une créature (comme les bêtes), pas pour un visage de personnage, mais c'est ton jugement, et à défaut je le retire de la révélation.
+Chacune joue **une seule fois**, à l'ouverture en direct du combat, sur une **peinture approuvée existante du lieu**. Élite et compagnons sont ceux que la table de combat nomme, l'élite en premier, avec leurs sprites approuvés ; les ennemis de clan et les soutiens que RunSystem ajoute à un combat de l'acte final ne sont pas dessinés. Elle ne montre que les faits de la colonne « Faits montrés ».
 
-## Ce que je propose
+| Identifiant | Combat | Peinture | Élite et compagnons | Faits montrés | Laissé au combat |
+| --- | --- | --- | --- | --- | --- |
+| `finale_raven_bout_reveal` | `finale_raven_bout` | `finale_pre_serpent_final` | `raven_champion`, `raven_scout` | L'arène vide sous les bannières, le champion du Corbeau qui entre par la grande herse, un éclaireur derrière lui | Tout l'affrontement et le verdict |
+| `finale_wolf_bout_reveal` | `finale_wolf_bout` | `finale_pre_serpent_final` | `wolf_champion`, `wolf_hunter` | L'arène, le champion du Loup qui entre, un chasseur à ses côtés | Idem |
+| `finale_phoenix_bout_reveal` | `finale_phoenix_bout` | `finale_pre_serpent_final` | `phoenix_champion`, `phoenix_guardian` | L'arène, le champion du Phénix qui entre, un gardien à ses côtés | Idem |
+| `bear_corrupted_beast_reveal` | `bear_corrupted_beast` | `bear_dark_vein` | `corrupted_beast`, `cave_rat` | La veine sombre des galeries aux lampes, la bête corrompue qui sort de l'ombre des étais, un rat des caves | L'affrontement |
+| `bear_gallery_guardians_reveal` | `bear_gallery_guardians` | `bear_dark_vein` | `depth_beast`, `skeleton`, `cave_rat` | La même veine, la bête des profondeurs qui avance entre les chariots, un squelette et un rat des caves derrière elle | L'affrontement |
+| `dragon_corrupted_wyrm_reveal` | `dragon_corrupted_wyrm` | `dragon_young_dragon` | `shadow_wyrm`, `cave_rat` | Le sentier qui monte au nid sur la falaise, le wyrm corrompu qui descend les rochers, un rat des caves | L'affrontement |
+| `dragon_shadow_touched_reveal` | `dragon_shadow_touched` | `dragon_shaman_traces` | `corrupted_beast`, `wolf` ×2 | Le camp aux tentes et aux signes noirs, la bête sous l'emprise des Ombres qui en sort, deux loups à ses flancs | L'affrontement |
+| `scorpion_flamekeeper_reveal` | `scorpion_flamekeeper` | `scorpion_sacred_ashes` | `phoenix_flamekeeper`, `phoenix_guardian` | Le brasier des cendres sous son phénix de pierre, le gardien de flamme qui se place devant lui, un gardien du Phénix à ses côtés | L'affrontement |
+| `scorpion_lost_faithful_reveal` | `scorpion_lost_faithful` | `scorpion_phoenix_faithful` | `shadow_zealot`, `venom_serpent`, `forest_spider` | La piste de pierres entre les stèles du Phénix, le zélote des Ombres qui avance sur la piste, un serpent et une araignée près de lui | L'affrontement |
+| `finale_demon_square_reveal` | `finale_demon_square` | `finale_trapped_citizens` | `demon_brute`, `breach_demon` | La place en ruines, les gravats et le ciel de fumée, le démon brutal qui franchit les décombres, un démon de la brèche derrière lui | L'affrontement |
 
-- **Quel périmètre (ta décision).** Recommandé : **les dix rencontres** (les trois champions du Tournoi et les sept rencontres optionnelles ou de l'acte final). Ce sont les combats que le joueur choisit ou que l'histoire pose. Les **sept gardiens de coffre** sont des combats optionnels déjà annoncés par l'écran de défi (condition, coffre, gemme rouge) : je propose de les laisser pour une fois suivante. Alternatives : les dix-sept, ou les trois champions seuls.
-- **Une forme plus courte que celle des Boss : un seul plan de 8 à 10 s, aucun mot.** L'élite entre en marchant sur la peinture du lieu, ses compagnons avec lui, la caméra les suit et se pose. Pas de plan de lieu séparé : un élite est une rencontre, pas une scène. Le même fondu partagé (`figureFadeIn`, 1,4 s), le même rideau noir avant et après, la même commande de saut (clic, Entrée, Échap, manette), le mouvement réduit tient la caméra. Alternative : les deux plans des Boss (17 s).
-- **Déclenchement** : une seule fois par partie dans la session, à l'ouverture en direct du combat (le joueur a choisi le combat sur la carte, ou la scène vivante du Tournoi vient de finir). Une reprise, un rechargement ou un combat repris après une défaite vont droit au combat. Le crochet est déjà là (`startCombat` en direct) ; il ne lui manque que le troisième moment. Aucun champ de sauvegarde, rien de transitoire sérialisé, aucune vérité de jeu touchée.
-- **Taille** (OD-2026-12-15-B) : lue sur la peinture, jamais à l'œil, comme pour les Boss : le garde humain à 1 fois un héros, le champion humain d'élite à **1,15 fois** (entre le garde et le Boss à 1,25), les bêtes à l'échelle de leur planche (réduite si elle écrase la scène), la garde de ligne du sol (`floorY`) par peinture, enforcée à la construction et testée.
-- **Ordre** : un pilote d'abord (le champion du Corbeau, la première des trois épreuves, sur l'arène, une architecture mesurée), jugé en mouvement, puis les autres sur ton accord de manière.
-- **Son** : humeur et partie du dialogue par les tables existantes, sans nouvelle clé, piste ni cue ; les voix restent DEFERRED.
+## Règles de construction
+
+- **Déclenchement** : une seule fois par partie dans la session, à l'ouverture en direct du combat. Une rencontre de carte lancée par le joueur la joue ; un combat du Tournoi la joue quand la compagnie y vient en direct de la scène d'avant (l'arrivée au Tournoi pour le premier, le verdict du champion précédent pour les suivants). Un revisit, un rechargement, une reprise et un nouvel essai après une défaite vont droit au combat. Aucun champ de sauvegarde, rien de transitoire sérialisé, aucune vérité de jeu touchée.
+- **Taille** (OD-2026-12-15-B) : lue sur la peinture, jamais à l'œil. Un élite humain à 1,1 à 1,2 fois une personne debout au même sol (1,15 prévu), un compagnon humain à 1, une créature à l'échelle de sa planche, réduite si elle écrase la scène. Les pieds sur le sol peint (`floorY` par peinture, vérifié à la construction et testé).
+- **Visages** : tous les sprites humanoïdes d'élite ont casque, capuchon ou masque (relus sur planche) ; un sprite humain qui montrerait un visage serait signalé et sa révélation ne jouerait pas.
+- **Son** : humeur et partie lues par les tables existantes à partir du dialogue de la peinture, sans nouvelle clé, piste ni cue ; la musique de combat démarre avec le combat. Les voix restent DEFERRED.
 
 ## Limites honnêtes
 
 - Les sprites d'élite sont des figures de combat : leur finesse est celle du jeu, pas celle d'une peinture.
-- Les peintures sont celles du lieu, pas des peintures d'élite : une bête de la veine paraît dans les galeries déjà vues (la même peinture sert deux combats de l'Ours). Une peinture dédiée serait une commande de l'opérateur, hors de ce chantier (aucune image n'est générée).
-- Quelques peintures n'ont pas de repère mesurable (le désert, le nid) : leurs tailles sont posées contre leur architecture et à valider en mouvement.
+- Les peintures sont celles du lieu, non des peintures d'élite : la même peinture sert les deux rencontres des galeries de l'Ours et les trois champions du Tournoi. Une peinture dédiée serait une commande de l'opérateur, hors de ce chantier (aucune image n'est générée).
+- Plusieurs peintures n'ont pas de repère mesurable (le sentier au nid, la piste du désert, la place) : leurs tailles sont posées contre leur architecture et à valider en mouvement.
 - Le rythme, l'ambiance et le jugement artistique restent à l'opérateur ; seuls des plans fixes peuvent être jugés par moi.
-
-## À trancher
-
-1. Le périmètre : les dix rencontres (recommandé), les dix-sept, ou les trois champions du Tournoi.
-2. La forme : un plan court de 8 à 10 s (recommandé) ou les deux plans des Boss.
-3. Le squelette de `bear_gallery_guardians` : gardé comme créature (recommandé) ou retiré.
-4. L'approbation de l'amendement 1.28.0 et du pilote (le champion du Corbeau).
