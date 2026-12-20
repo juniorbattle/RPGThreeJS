@@ -86,15 +86,15 @@ const DEFENSE_SCENE: MomentScene = {
 export const BEAR_MINES_DEFENSE_REVEAL = bossReveal({
   id: 'bear_mines_defense_reveal', label: 'Le chef du Corbeau aux galeries', scene: DEFENSE_SCENE, seed: 9311,
   // The highest row a figure's feet may stand on in this painting: the floor, never a step, a dais or a ledge above it.
-  floorY: 530,
+  floorY: 580,
   // The winch and its hanging cage, the lamps over the rails; the camera comes down into the galleries.
   place: { from: { x: 1000, y: 300, zoom: 1.8 }, to: { x: 820, y: 420, zoom: 1.45 }, seconds: 5, vanishing: { x: 800, y: 540 } },
   // The chief comes out of the dark between the winches, his miner and his scout behind him; the camera settles on them.
   follow: { from: { x: 800, y: 520, zoom: 1.5 }, to: { x: 790, y: 640, zoom: 1.18 }, seconds: 12, vanishing: { x: 800, y: 540 } },
   entries: [
-    { id: 'raven_miner', kind: 'escort', at: 0.7, from: [770, 545], to: [655, 715], speed: 46 },
-    { id: 'raven_scout', kind: 'escort', at: 0.9, from: [940, 550], to: [960, 720], speed: 48 },
-    { id: 'raven_miner_chief', kind: 'boss', at: 0.2, from: [850, 532], to: [800, 740], speed: 44 },
+    { id: 'raven_miner', kind: 'escort', at: 0.7, from: [900, 586], to: [655, 715], speed: 46 },
+    { id: 'raven_scout', kind: 'escort', at: 0.9, from: [1110, 594], to: [960, 720], speed: 48 },
+    { id: 'raven_miner_chief', kind: 'boss', at: 0.2, from: [1010, 590], to: [800, 740], speed: 44 },
   ],
 });
 
@@ -115,15 +115,15 @@ const SEIZURE_SCENE: MomentScene = {
 export const BEAR_MINES_SEIZURE_REVEAL = bossReveal({
   id: 'bear_mines_seizure_reveal', label: 'Le chef du Corbeau au filon', scene: SEIZURE_SCENE, seed: 9321,
   // The highest row a figure's feet may stand on in this painting: the floor, never a step, a dais or a ledge above it.
-  floorY: 500,
+  floorY: 550,
   // The gallery of the vein, its rails and its carts, the camera coming down toward the rails.
   place: { from: { x: 980, y: 320, zoom: 1.8 }, to: { x: 880, y: 440, zoom: 1.45 }, seconds: 5, vanishing: { x: 880, y: 560 } },
   // The chief comes forward along the rails, his escort behind him; the camera settles on them.
   follow: { from: { x: 880, y: 540, zoom: 1.5 }, to: { x: 800, y: 660, zoom: 1.18 }, seconds: 12, vanishing: { x: 880, y: 560 } },
   entries: [
-    { id: 'raven_miner', kind: 'escort', at: 0.7, from: [930, 515], to: [640, 730], speed: 48 },
-    { id: 'raven_scout', kind: 'escort', at: 0.9, from: [1060, 520], to: [960, 735], speed: 48 },
-    { id: 'raven_miner_chief', kind: 'boss', at: 0.2, from: [1000, 505], to: [780, 770], speed: 46 },
+    { id: 'raven_miner', kind: 'escort', at: 0.7, from: [980, 556], to: [640, 730], speed: 46 },
+    { id: 'raven_scout', kind: 'escort', at: 0.9, from: [1190, 566], to: [960, 735], speed: 46 },
+    { id: 'raven_miner_chief', kind: 'boss', at: 0.2, from: [1090, 560], to: [780, 770], speed: 46 },
   ],
 });
 

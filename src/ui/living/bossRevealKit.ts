@@ -26,9 +26,13 @@ export function statureFor(id: string, ratio: number): number {
 /** A boss is imposing without being a giant; its human escort stands at the height of a man. */
 export const BOSS_RATIO = 1.25, ESCORT_RATIO = 1;
 
+/** A beast of the escort whose sheet reads too large beside a man: a coiled serpent a metre high would be a monster. */
+export const ANIMAL_SCALE: Readonly<Record<string, number>> = { venom_serpent: 0.7 };
+
 /**
- * The three kinds of figure a reveal draws. An animal of the escort (a wolf, a serpent) keeps the scale of its own sheet:
- * a wolf as tall as a man would be false, so the contract's "an escort one time" reads for the men.
+ * The three kinds of figure a reveal draws. An animal of the escort (a wolf, a serpent) keeps the scale of its own sheet
+ * (the serpent a little reduced, `ANIMAL_SCALE`): a wolf as tall as a man would be false, so the contract's "an escort one
+ * time" reads for the men.
  */
 export type Kind = 'boss' | 'escort' | 'animal';
 
@@ -58,7 +62,7 @@ export interface RevealPlan {
 const middle = (a: CameraKey, b: CameraKey): CameraKey => ({ x: Math.round((a.x + b.x) / 2), y: Math.round((a.y + b.y) / 2), zoom: Math.round((a.zoom + b.zoom) * 50) / 100 });
 
 export function walkerOf(entry: Entry): Walker {
-  const stature = entry.kind === 'animal' ? 1 : statureFor(entry.id, entry.kind === 'boss' ? BOSS_RATIO : ESCORT_RATIO);
+  const stature = entry.kind === 'animal' ? ANIMAL_SCALE[entry.id] ?? 1 : statureFor(entry.id, entry.kind === 'boss' ? BOSS_RATIO : ESCORT_RATIO);
   const facing = entry.facing ?? (entry.to[0] >= entry.from[0] ? 'RIGHT' : 'LEFT');
   return { id: entry.id, at: entry.at, from: entry.from, to: entry.to, facing, speed: entry.speed, stature };
 }

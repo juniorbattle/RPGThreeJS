@@ -6,7 +6,7 @@ import { resolvePixelSheet } from '../../combat/pixel/PixelSpriteSheets';
 import { BOSS_REVEALS } from '../../campaign/plateaux/bossReveals';
 import { POST_DEMO_PROVISIONAL_SCENES } from '../../campaign/plateaux/postDemoPresentation';
 import { cameraAt, type ViewCamera } from '../opening/openingShots';
-import { BOSS_LIVING_TABLEAUX, BOSS_RATIO, ESCORT_RATIO, REVEAL_FLOOR_Y, borinDepth, statureFor } from './bossReveals';
+import { ANIMAL_SCALE, BOSS_LIVING_TABLEAUX, BOSS_RATIO, ESCORT_RATIO, REVEAL_FLOOR_Y, borinDepth, statureFor } from './bossReveals';
 import { LIVING_STATURE } from './livingFigures';
 import { castOf, POST_DEMO_FRAME, type MomentScript, type MomentShot } from './postDemoScenes';
 
@@ -104,13 +104,13 @@ describe('the built boss reveals (set 1.27.0)', () => {
 
 describe('the size of every reveal’s figures (OD-2026-12-15-B, set 1.27.0)', () => {
   const ANIMALS = ['wolf', 'venom_serpent'];
-  it('sizes a boss at 1.25 times a hero and a human escort at 1, whatever their sprite; an animal keeps its sheet’s scale', () => {
+  it('sizes a boss at 1.25 times a hero and a human escort at 1, whatever their sprite; an animal keeps its sheet’s scale, the serpent a little reduced', () => {
     for (const [id, script] of scripts()) {
       const reveal = revealOf(id);
       for (const actor of script.actors) {
         const ratio = (body(actor.id) * (actor.stature ?? 1)) / body('alistair');
         if (actor.id === reveal.bossVisualId) expect(ratio, `${id} ${actor.id}`).toBeCloseTo(BOSS_RATIO, 1);
-        else if (ANIMALS.includes(actor.id)) expect(actor.stature, `${id} ${actor.id}`).toBe(1);
+        else if (ANIMALS.includes(actor.id)) expect(actor.stature, `${id} ${actor.id}`).toBe(ANIMAL_SCALE[actor.id] ?? 1);
         else expect(ratio, `${id} ${actor.id}`).toBeCloseTo(ESCORT_RATIO, 1);
       }
     }

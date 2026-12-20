@@ -11,7 +11,7 @@ import { SCORPION_INQUISITOR_REVEAL, SCORPION_PROPHET_REVEAL, SCORPION_TEMPLE_AS
  * Borin was the pilot; the twelve others were built on the operator's acceptance of its manner (2026-12-15).
  */
 export { borinDepth } from './bossRevealsBear';
-export { BOSS_RATIO, ESCORT_RATIO, REVEAL_FLOOR_Y, statureFor } from './bossRevealKit';
+export { ANIMAL_SCALE, BOSS_RATIO, ESCORT_RATIO, REVEAL_FLOOR_Y, statureFor } from './bossRevealKit';
 
 /** The thirteen reveals' scripts, by id. */
 export const BOSS_LIVING_TABLEAUX: Readonly<Record<string, LivingScript>> = Object.freeze({
