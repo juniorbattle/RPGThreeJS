@@ -207,6 +207,15 @@ const BOSS_QA_REVEALS: readonly (readonly [string, string])[] = [
 /** The QA lab's buttons for the elite reveals whose script is built (set 1.28.0), by reveal. */
 const ELITE_QA_REVEALS: readonly (readonly [string, string])[] = [
   ['finale_raven_bout_reveal', 'Tournoi · le champion du Corbeau entre'],
+  ['finale_wolf_bout_reveal', 'Tournoi · le champion du Loup entre'],
+  ['finale_phoenix_bout_reveal', 'Tournoi · le champion du Phénix entre'],
+  ['bear_corrupted_beast_reveal', 'Ours · la bête corrompue des galeries'],
+  ['bear_gallery_guardians_reveal', 'Ours · les gardiens des galeries'],
+  ['dragon_corrupted_wyrm_reveal', 'Dragon · le wyrm corrompu descend'],
+  ['dragon_shadow_touched_reveal', 'Dragon · les bêtes sous l’emprise des Ombres'],
+  ['scorpion_flamekeeper_reveal', 'Scorpion · le gardien de flamme'],
+  ['scorpion_lost_faithful_reveal', 'Scorpion · les fidèles égarés'],
+  ['finale_demon_square_reveal', 'Finale · le démon de la place'],
 ];
 
 /** The QA lab's mock-ups of the chapter-entry sequences: a label, the plateau entered and the recorded facts that pick the variant. */

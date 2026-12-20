@@ -1,6 +1,6 @@
 # Révélations des élites en tableaux animés — décision de l'opérateur (2026-12-20)
 
-Statut : `APPROVED` par l'opérateur le 2026-12-20 : les dix rencontres, un plan court de 8 à 10 s, le squelette gardé comme créature, l'amendement 1.28.0 et le pilote du champion du Corbeau (« Approuver et appliquer »). Cette décision suit [OD-2026-12-15-C](BOSS_REVEALS_OPERATOR_DECISION_2026-12-15.md), où les élites avaient été laissées de côté « pour l'instant » ; l'opérateur les a demandées (« Les élites ») une fois les treize révélations de Boss livrées.
+Statut : `APPROVED` par l'opérateur le 2026-12-20 : les dix rencontres, un plan court de 8 à 10 s, le squelette gardé comme créature, l'amendement 1.28.0 et le pilote du champion du Corbeau (« Approuver et appliquer »). Cette décision suit [OD-2026-12-15-C](BOSS_REVEALS_OPERATOR_DECISION_2026-12-15.md), où les élites avaient été laissées de côté « pour l'instant » ; l'opérateur les a demandées (« Les élites ») une fois les treize révélations de Boss livrées. Le pilote est construit ; sur l'acceptation de sa manière (« Construis les neuf », 2026-12-20) les neuf autres le sont aussi, dans le jeu et la salle QA.
 
 ## OD-2026-12-20-A — La mise en scène des élites que le clan affronte
 
@@ -43,3 +43,5 @@ Chacune joue **une seule fois**, à l'ouverture en direct du combat, sur une **p
 - Les peintures sont celles du lieu, non des peintures d'élite : la même peinture sert les deux rencontres des galeries de l'Ours et les trois champions du Tournoi. Une peinture dédiée serait une commande de l'opérateur, hors de ce chantier (aucune image n'est générée).
 - Plusieurs peintures n'ont pas de repère mesurable (le sentier au nid, la piste du désert, la place) : leurs tailles sont posées contre leur architecture et à valider en mouvement.
 - Le rythme, l'ambiance et le jugement artistique restent à l'opérateur ; seuls des plans fixes peuvent être jugés par moi.
+- Les petites créatures sont réduites pour ne pas disparaître ni écraser le plan (le rat à 0,6, l'araignée à 0,8, le serpent à 0,7) et la brute démoniaque à 0,85 : le reste est à l'échelle de sa planche. Ces rapports sont à valider en mouvement.
+- La place en ruines est sombre et les démons le sont aussi : leur lisibilité tient à l'éclairage du lieu, que je n'ai pas poussé au-delà de la peinture.

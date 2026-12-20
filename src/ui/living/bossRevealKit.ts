@@ -27,7 +27,7 @@ export function statureFor(id: string, ratio: number): number {
 export const BOSS_RATIO = 1.25, ESCORT_RATIO = 1, ELITE_RATIO = 1.15;
 
 /** A beast of the escort whose sheet reads too large beside a man: a coiled serpent a metre high would be a monster. */
-export const ANIMAL_SCALE: Readonly<Record<string, number>> = { venom_serpent: 0.7 };
+export const ANIMAL_SCALE: Readonly<Record<string, number>> = { venom_serpent: 0.7, cave_rat: 0.6, forest_spider: 0.8, demon_brute: 0.85 };
 
 /**
  * The three kinds of figure a reveal draws. An animal of the escort (a wolf, a serpent) keeps the scale of its own sheet

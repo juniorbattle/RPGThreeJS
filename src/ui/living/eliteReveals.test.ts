@@ -8,7 +8,7 @@ import { POST_DEMO_PROVISIONAL_SCENES } from '../../campaign/plateaux/postDemoPr
 import { cameraAt, type ViewCamera } from '../opening/openingShots';
 import { REVEAL_FLOOR_Y } from './bossRevealKit';
 import { ELITE_LIVING_TABLEAUX, ELITE_RATIO } from './eliteReveals';
-import { ESCORT_RATIO } from './bossReveals';
+import { ANIMAL_SCALE, ESCORT_RATIO } from './bossReveals';
 import { LIVING_STATURE } from './livingFigures';
 import { castOf, POST_DEMO_FRAME, type MomentScript, type MomentShot } from './postDemoScenes';
 
@@ -41,10 +41,8 @@ function cameraSpeed(shot: MomentScript['shots'][number], t: number): number {
 }
 
 describe('the built elite reveals (set 1.28.0)', () => {
-  it('build the pilot, and only reveals of the table', () => {
-    const ids = Object.keys(ELITE_LIVING_TABLEAUX);
-    expect(ids).toContain('finale_raven_bout_reveal');
-    for (const id of ids) expect(ELITE_REVEALS.map((reveal) => reveal.id), id).toContain(id);
+  it('register the ten reveals of the table, whole, and none other: the pilot, then the nine built on its acceptance', () => {
+    expect(Object.keys(ELITE_LIVING_TABLEAUX).sort()).toEqual(ELITE_REVEALS.map((reveal) => reveal.id).sort());
   });
 
   it('give each script the id and the label of its reveal, in ONE shot that carries the cast', () => {
@@ -117,6 +115,21 @@ describe('the size of every elite reveal’s figures (OD-2026-12-15-B, set 1.28.
         const ratio = (body(actor.id) * (actor.stature ?? 1)) / body('alistair');
         if (!PERSONS.includes(actor.id)) continue;
         expect(ratio, `${id} ${actor.id}`).toBeCloseTo(actor.id === reveal.eliteVisualId ? ELITE_RATIO : ESCORT_RATIO, 1);
+      }
+    }
+  });
+
+  it('keeps a creature at its sheet’s scale, reduced only for the small ones that a person would dwarf (the rat, the spider, the serpent)', () => {
+    for (const [id, script] of scripts()) {
+      for (const actor of script.actors) {
+        if (PERSONS.includes(actor.id)) continue;
+        expect(actor.stature, `${id} ${actor.id}`).toBe(ANIMAL_SCALE[actor.id] ?? 1);
+        expect(ANIMAL_SCALE[actor.id] ?? 1, actor.id).toBeLessThanOrEqual(1);
+        // No creature stands taller than 1.7 times a hero at the same place, nor reads smaller than a fifth of one.
+        const hero = body('alistair') * script.scene.depth(actor.to[1]) * LIVING_STATURE;
+        const height = body(actor.id) * (actor.stature ?? 1) * script.scene.depth(actor.to[1]) * LIVING_STATURE;
+        expect(height / hero, `${id} ${actor.id}`).toBeLessThan(1.7);
+        expect(height / hero, `${id} ${actor.id}`).toBeGreaterThan(0.2);
       }
     }
   });
