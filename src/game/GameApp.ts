@@ -188,7 +188,19 @@ const STAKES_QA_MOMENTS: readonly (readonly [string, string])[] = [
 
 /** The QA lab's buttons for the boss reveals whose script is built (set 1.27.0), by reveal. */
 const BOSS_QA_REVEALS: readonly (readonly [string, string])[] = [
+  ['bear_mines_defense_reveal', 'Ours · le chef du Corbeau aux galeries'],
+  ['bear_mines_seizure_reveal', 'Ours · le chef du Corbeau au filon'],
+  ['bear_master_spy_reveal', 'Ours · le Maître Espion paraît'],
   ['bear_borin_reveal', 'Ours · Borin paraît'],
+  ['dragon_lair_assault_reveal', 'Dragon · le chef du Loup au repaire'],
+  ['dragon_lair_seizure_reveal', 'Dragon · le chef du Loup devant le Cristal'],
+  ['dragon_shaman_reveal', 'Dragon · le Chaman des Ombres paraît'],
+  ['dragon_kaelen_reveal', 'Dragon · Kaelen paraît'],
+  ['scorpion_temple_assault_reveal', 'Scorpion · le chef des gardiens du temple'],
+  ['scorpion_temple_seizure_reveal', 'Scorpion · le chef des gardiens devant le codex'],
+  ['scorpion_prophet_reveal', 'Scorpion · le Prophète des Ombres paraît'],
+  ['scorpion_inquisitor_reveal', 'Scorpion · le Grand Inquisiteur paraît'],
+  ['finale_serpent_final_reveal', 'Finale · le champion du Serpent entre'],
 ];
 
 /** The QA lab's mock-ups of the chapter-entry sequences: a label, the plateau entered and the recorded facts that pick the variant. */
@@ -244,6 +256,8 @@ export class GameApp {
    * so a reload or a resume opens the dialogue directly.
    */
   private liveBoardDialogueId: string | null = null;
+  /** The Tournament fight the company reaches live from the scene before it (set 1.27.0): only then does its boss reveal play. */
+  private liveBoardFightId: string | null = null;
   /** The stakes moments (set 1.26.0) already shown in this session; never saved. */
   private stakesShown: Set<string> | undefined;
   private liveEpilogue = false;
@@ -1144,6 +1158,7 @@ export class GameApp {
   private carryLiveToBoardOpening(): void {
     const next = nextTournamentStep(this.state);
     this.liveBoardDialogueId = next?.action === 'opening' ? next.entry.openingDialogueId ?? null : null;
+    this.liveBoardFightId = next?.action === 'fight' ? next.entry.combatId : null;
   }
 
   /** Set 1.20.0 (post-demo Lot 4): the Tournament's board, read from RunSystem; it opens on the Tournament's scene once. */
@@ -1186,7 +1201,13 @@ export class GameApp {
     const { entry } = step;
     const node: RunNode = { id: entry.nodeId, type: 'combat', depth: 0, links: [], contentId: entry.combatId, label: entry.label, icon: '⚔', x: 0, z: 0 };
     this.setMode('RESULT');
-    if (step.action === 'fight') { await this.startCombat(entry.combatId, node); return; }
+    if (step.action === 'fight') {
+      // Set 1.27.0: the Tournament's final shows its boss reveal when the company comes to it live from the scene before; a reload does not.
+      const live = this.liveBoardFightId === entry.combatId;
+      this.liveBoardFightId = null;
+      await this.startCombat(entry.combatId, node, false, live);
+      return;
+    }
     const dialogueId = step.action === 'opening' ? entry.openingDialogueId! : entry.afterDialogueId!;
     // Set 1.26.0: an entry's opening is live too when the scene before it was, in this session; a reload is not.
     const live = (step.action === 'after' || step.action === 'opening') && this.liveBoardDialogueId === dialogueId;

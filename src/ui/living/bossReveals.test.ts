@@ -4,9 +4,9 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { resolvePixelSheet } from '../../combat/pixel/PixelSpriteSheets';
 import { BOSS_REVEALS } from '../../campaign/plateaux/bossReveals';
-import { BEAR_PROVISIONAL_SCENES } from '../../campaign/plateaux/bear/bearPresentation';
+import { POST_DEMO_PROVISIONAL_SCENES } from '../../campaign/plateaux/postDemoPresentation';
 import { cameraAt, type ViewCamera } from '../opening/openingShots';
-import { BOSS_LIVING_TABLEAUX, BOSS_RATIO, ESCORT_RATIO, borinDepth, statureFor } from './bossReveals';
+import { BOSS_LIVING_TABLEAUX, BOSS_RATIO, ESCORT_RATIO, REVEAL_FLOOR_Y, borinDepth, statureFor } from './bossReveals';
 import { LIVING_STATURE } from './livingFigures';
 import { castOf, POST_DEMO_FRAME, type MomentScript, type MomentShot } from './postDemoScenes';
 
@@ -37,17 +37,26 @@ function cameraSpeed(shot: MomentScript['shots'][number], t: number): number {
 }
 
 describe('the built boss reveals (set 1.27.0)', () => {
-  it('register only reveals of the table, the Bear’s Borin first', () => {
-    expect(scripts().length).toBeGreaterThan(0);
-    for (const [id] of scripts()) expect(BOSS_REVEALS.map((reveal) => reveal.id), id).toContain(id);
-    expect(Object.keys(BOSS_LIVING_TABLEAUX)).toContain('bear_borin_reveal');
+  it('register the thirteen reveals of the table, whole, and none other', () => {
+    // The pilot, then the twelve built on the operator's acceptance of its manner (2026-12-15): the table, whole.
+    expect(Object.keys(BOSS_LIVING_TABLEAUX).sort()).toEqual(BOSS_REVEALS.map((reveal) => reveal.id).sort());
+  });
+
+  it('give each script the id and the label of its reveal, and a second shot that carries the cast', () => {
+    for (const [id, script] of scripts()) {
+      expect(script.id, id).toBe(id);
+      expect(script.label.length, id).toBeGreaterThan(0);
+      expect(script.shots, id).toHaveLength(2);
+      expect((script.shots[1] as unknown as { cast?: unknown }).cast, id).toBe(true);
+      expect((script.shots[0] as unknown as { cast?: unknown }).cast, id).toBeUndefined();
+    }
   });
 
   it('play within 20 s on the approved painting of their dialogue, at its size, with no caption', () => {
     for (const [id, script] of scripts()) {
       const reveal = revealOf(id);
       expect(script.shots.reduce((sum, shot) => sum + shot.seconds, 0), id).toBeLessThanOrEqual(reveal.maxSeconds);
-      const image = BEAR_PROVISIONAL_SCENES[reveal.dialogueId]!.image!;
+      const image = POST_DEMO_PROVISIONAL_SCENES[reveal.dialogueId]!.image!;
       for (const shot of script.shots) {
         expect(shot.image, id).toBe(image);
         expect(shot.frame, id).toEqual(POST_DEMO_FRAME);
@@ -89,6 +98,54 @@ describe('the built boss reveals (set 1.27.0)', () => {
     for (const [id, script] of scripts()) for (const shot of script.shots) {
       expect(shot.from, `${id}/${shot.id}`).toBeDefined();
       expect(shot.to, `${id}/${shot.id}`).toBeDefined();
+    }
+  });
+});
+
+describe('the size of every reveal’s figures (OD-2026-12-15-B, set 1.27.0)', () => {
+  const ANIMALS = ['wolf', 'venom_serpent'];
+  it('sizes a boss at 1.25 times a hero and a human escort at 1, whatever their sprite; an animal keeps its sheet’s scale', () => {
+    for (const [id, script] of scripts()) {
+      const reveal = revealOf(id);
+      for (const actor of script.actors) {
+        const ratio = (body(actor.id) * (actor.stature ?? 1)) / body('alistair');
+        if (actor.id === reveal.bossVisualId) expect(ratio, `${id} ${actor.id}`).toBeCloseTo(BOSS_RATIO, 1);
+        else if (ANIMALS.includes(actor.id)) expect(actor.stature, `${id} ${actor.id}`).toBe(1);
+        else expect(ratio, `${id} ${actor.id}`).toBeCloseTo(ESCORT_RATIO, 1);
+      }
+    }
+  });
+
+  it('keeps each boss neither lost in its painting nor larger than a third of it where it ends', () => {
+    // A hero is read between 5% and 28% of the painting's height at the group's last place; the boss 1.25 times that.
+    for (const [id, script] of scripts()) {
+      const boss = script.actors.find((actor) => actor.id === revealOf(id).bossVisualId)!;
+      const hero = body('alistair') * script.scene.depth(boss.to[1]) * LIVING_STATURE;
+      expect(hero / POST_DEMO_FRAME.height, `${id} hero`).toBeGreaterThan(0.05);
+      expect(hero / POST_DEMO_FRAME.height, `${id} hero`).toBeLessThan(0.28);
+      expect((body(boss.id) * boss.stature! * script.scene.depth(boss.to[1]) * LIVING_STATURE) / POST_DEMO_FRAME.height, `${id} boss`).toBeLessThan(0.34);
+    }
+  });
+
+  it('keeps every walker’s feet on the painted floor, never on a step, a dais or a ledge above it (a figure there floats)', () => {
+    for (const [id, script] of scripts()) {
+      const floor = REVEAL_FLOOR_Y[id];
+      expect(floor, `${id} has a floor row`).toBeGreaterThan(300);
+      for (const actor of script.actors) {
+        expect(actor.from[1], `${id} ${actor.id} starts on the floor`).toBeGreaterThanOrEqual(floor!);
+        expect(actor.to[1], `${id} ${actor.id} ends on the floor`).toBeGreaterThanOrEqual(floor!);
+      }
+    }
+  });
+
+  it('ends every walk inside the view the second shot holds, so the boss is on screen when the shot settles', () => {
+    for (const [id, script] of scripts()) {
+      const shot = script.shots[1]!;
+      const end = shot.to, halfWidth = POST_DEMO_FRAME.width / end.zoom / 2, halfHeight = (POST_DEMO_FRAME.width / 2.29) / end.zoom / 2;
+      for (const actor of script.actors) {
+        expect(Math.abs(actor.to[0] - end.x), `${id} ${actor.id} x`).toBeLessThan(halfWidth);
+        expect(Math.abs(actor.to[1] - end.y), `${id} ${actor.id} y`).toBeLessThan(halfHeight);
+      }
     }
   });
 });

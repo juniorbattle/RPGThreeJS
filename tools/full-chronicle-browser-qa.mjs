@@ -318,7 +318,9 @@ for (let turn = 0; turn < 40000; turn += 1) {
     branch = 'living';
     await page.waitForTimeout(1000);
     const chapter = await page.evaluate(() => window.__fullQaPolicy.chapter());
-    report.livingSkipped.push({ chapter, node: state.node, at: Math.round((Date.now() - started) / 1000) });
+    // The shot id names the tableau (a boss reveal reads `<id>_reveal_place` or `_follow`), so a run can prove which one played.
+    const shot = await page.evaluate(() => document.querySelector('.living-tableau')?.dataset.shot ?? null).catch(() => null);
+    report.livingSkipped.push({ chapter, node: state.node, at: Math.round((Date.now() - started) / 1000), shot });
     await page.locator('.living-tableau__skip').click({ timeout: 3000 }).catch(() => undefined);
     await page.waitForTimeout(500);
     continue;

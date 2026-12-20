@@ -37,7 +37,7 @@ const STAND_FIRES = [240, 420, 710, 885, 1100, 1290, 1480].map((x, index) => ({ 
  */
 const arenaDepth = (y: number) => 0.66 + (y - 718) * 0.0022;
 
-const ARENA_SCENE: MomentScene = {
+export const ARENA_SCENE: MomentScene = {
   image: ARENA,
   depth: arenaDepth,
   light: OVERCAST,

@@ -15,6 +15,9 @@ interface Owner {
   startCombat: Stub & ((combatId: string, node: RunNode, live?: boolean, bossReveal?: boolean) => Promise<void>);
   flushPendingCombat(node: RunNode, live?: boolean): Promise<void>;
   pendingCombatId: string | null;
+  liveBoardFightId: string | null;
+  liveBoardDialogueId: string | null;
+  carryLiveToBoardOpening(): void;
 }
 
 function app(state = createInitialState()) {
@@ -111,6 +114,20 @@ describe('the boss reveals in the game (set 1.27.0, OD-2026-12-15-C)', () => {
       expect(Boolean(options.live), `live ${live}`).toBe(live);
       expect(owner.playBossReveal.mock.calls.length > 0, `live ${live} reveal ${bossReveal}`).toBe(plays);
     }
+  });
+
+  it('carries the live scene before the Tournament final to its fight, and to nothing else', () => {
+    const owner = app();
+    // The three bouts are won and judged: the final is the next step, a fight with no opening scene.
+    owner.state.flags = { ...owner.state.flags, finaleTournamentEntered: true, finaleRavenBoutWon: true, finaleRavenSpared: true, finaleWolfBoutWon: true, finaleWolfSpared: true, finalePhoenixBoutWon: true, finalePhoenixSpared: true };
+    owner.carryLiveToBoardOpening();
+    expect(owner.liveBoardFightId).toBe('finale_serpent_final');
+    expect(owner.liveBoardDialogueId).toBeNull();
+    // Early in the Tournament, the next step is a bout: it carries its id, but no reveal belongs to it.
+    const early = app();
+    early.state.flags = { ...early.state.flags, finaleTournamentEntered: true };
+    early.carryLiveToBoardOpening();
+    expect(early.liveBoardFightId).toBe('finale_raven_bout');
   });
 
   it('keeps the table’s thirteen reveals reachable by one of the two keys', () => {
