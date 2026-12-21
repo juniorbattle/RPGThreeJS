@@ -91,6 +91,25 @@ function createMistMaterial(color: string, opacity: number, seed: number, pixels
     fog: false,
   });
 }
+/**
+ * The arena is built in slices: after about 12 ms of work the build hands the main thread back, so the curtain over it keeps
+ * painting and answering instead of freezing for the whole build (the combat document shares the page's thread). A fast build
+ * never yields, so the result is the same objects in the same order. Presentation only.
+ */
+const SLICE_MS = 12;
+function handBackMainThread(): Promise<void> {
+  const scheduler = (globalThis as { scheduler?: { yield?: () => Promise<void> } }).scheduler;
+  if (scheduler?.yield) return scheduler.yield();
+  if (typeof MessageChannel === 'function') {
+    return new Promise((resolve) => {
+      const channel = new MessageChannel();
+      channel.port1.onmessage = () => { channel.port1.close(); resolve(); };
+      channel.port2.postMessage(0);
+    });
+  }
+  return new Promise((resolve) => setTimeout(resolve, 0));
+}
+
 const _camWorld = new THREE.Vector3();
 const _objWorld = new THREE.Vector3();
 const _parentQuat = new THREE.Quaternion();
@@ -144,11 +163,25 @@ export class CombatArena {
     return { width: this.options.columns * this.options.tile, depth: this.options.rows * this.options.tile };
   }
 
+  private sliceStart = 0;
+
+  /** Hands the main thread back when the current slice has run past its budget. */
+  private async nextSlice(): Promise<void> {
+    if (performance.now() - this.sliceStart < SLICE_MS) return;
+    await handBackMainThread();
+    this.sliceStart = performance.now();
+  }
+
   async build(): Promise<void> {
+    this.sliceStart = performance.now();
     this.buildPlatform();
+    await this.nextSlice();
     this.buildGround();
+    await this.nextSlice();
     this.buildTrampledApron();
+    await this.nextSlice();
     this.buildEdgeVegetation();
+    await this.nextSlice();
     const bandRng = seeded(5150 + this.theme.id.length * 13);
     const midPlate = GENERATED_PLATES[this.theme.id]?.mid;
     // A generated mid-ground frieze replaces the procedural band.
@@ -158,14 +191,20 @@ export class CombatArena {
       if (this.ctx.reduced && (prop.kind === 'grass' || prop.kind === 'fern' || prop.kind === 'smoke' || prop.kind === 'dry_tuft')) continue;
       const object = buildProp(this.ctx, prop);
       if (object) this.root.add(object);
+      await this.nextSlice();
     }
     this.root.updateMatrixWorld(true);
     this.buildLights();
     this.mergeStaticDecor();
+    await this.nextSlice();
     this.buildContactShadows();
+    await this.nextSlice();
     this.buildWeeds();
+    await this.nextSlice();
     this.buildTreeLines();
+    await this.nextSlice();
     this.buildAtmosphere();
+    await this.nextSlice();
     await this.buildFarPlate();
     if (midPlate) await this.buildMidPlate(midPlate);
     this.root.traverse((object) => {
