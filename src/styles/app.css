@@ -2448,7 +2448,11 @@ button:disabled { cursor: not-allowed; opacity: .35; }
   z-index: 0;
   pointer-events: none;
 }
+/* The grain moves by transform on a layer a little larger than the screen: the compositor keeps it going while the
+   main thread builds the next scene, where a background-position animation repainted the whole veil and froze. */
 .scene-transition::before {
+  inset: -24px;
+  will-change: transform;
   opacity: .52;
   background:
     repeating-radial-gradient(ellipse at 18% 22%, rgba(255,255,255,.045) 0 1px, transparent 1px 5px),
@@ -2600,6 +2604,7 @@ button:disabled { cursor: not-allowed; opacity: .35; }
   background: radial-gradient(circle, rgba(var(--transition-accent-rgb), .07), transparent 61%);
   box-shadow: 0 0 0 8px rgba(var(--transition-accent-rgb), .025), 0 0 40px rgba(var(--transition-accent-rgb), .18), inset 0 0 30px rgba(var(--transition-glow-rgb), .13);
   transform: translate(-50%, -50%) scale(.78) rotate(-18deg);
+  will-change: transform, opacity;
 }
 .scene-transition--wipe .scene-transition__motif::before {
   width: 74%;
@@ -2664,13 +2669,13 @@ button:disabled { cursor: not-allowed; opacity: .35; }
 }
 
 @keyframes scene-transition-grain {
-  0% { background-position: 0 0, 0 0; }
-  50% { background-position: 17px -11px, 5% 0; }
-  100% { background-position: -13px 9px, -4% 0; }
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(17px, -11px); }
+  100% { transform: translate(-13px, 9px); }
 }
 @keyframes scene-transition-seal-pulse {
-  from { box-shadow: 0 0 0 8px rgba(var(--transition-accent-rgb), .025), 0 0 32px rgba(var(--transition-accent-rgb), .16), inset 0 0 26px rgba(var(--transition-glow-rgb), .12); }
-  to { box-shadow: 0 0 0 12px rgba(var(--transition-accent-rgb), .04), 0 0 52px rgba(var(--transition-accent-rgb), .28), inset 0 0 38px rgba(var(--transition-glow-rgb), .2); }
+  from { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
+  to { transform: translate(-50%, -50%) scale(1.045) rotate(0deg); opacity: .8; }
 }
 
 .scene-transition--locked { user-select: none; cursor: wait; }
