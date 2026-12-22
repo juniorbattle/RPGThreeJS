@@ -1,5 +1,7 @@
 # Engineering rules
 
+**Noted 2026-12-22.** The rules about Traversal, Route and temporary loot are historical: the physical engine is retired, and rewards are usable at once with a reload of the last save after a defeat (OD-2026-10-18-C). [AGENTS.md](../../AGENTS.md) and the [contracts](../contracts/README.md) hold the current rules; the others below still apply.
+
 1. Derive current behavior from production source, then update [canonical docs](../README.md). Cite a baseline for any report or QA result.
 2. Keep `GameApp` as presentation/lifecycle coordinator; `RunSystem` and campaign relations own topology, node eligibility, effects, temporary loot, and durable state. Traversal owns physical presentation and ephemeral Route state.
 3. Preserve save compatibility and canonical node handoffs. A visual scene must not invent campaign results or direct secured gold changes.

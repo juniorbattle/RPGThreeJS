@@ -131,4 +131,4 @@ Closeout: update the state files including the live block, run the quick checks,
 
 ## Current retirement — OD-2026-10-24-A
 
-Set1.10.0 supersedes earlier cinematic production directions: zero active video/hold/preload/shipped MP4, eight historical IDs and archived media/proof preserved. No illustrated/video generation or pilot generalization. Code-animated living tableaux follow sets 1.13.0 and 1.14.0 (OD-2026-11-04-A and OD-2026-11-04-B) only. Follow the current static narrative plan and state; preserve scheduler settings. Immutable baseline 133814bac45cc31c8eda7aa0fa1acb16a9ca7e35.
+Set1.10.0 supersedes earlier cinematic production directions: zero active video/hold/preload/shipped MP4, eight historical IDs and archived media/proof preserved. No illustrated/video generation or pilot generalization. Code-animated living tableaux, made only from existing approved images, follow sets 1.13.0, 1.14.0, 1.20.0 and 1.25.0 to 1.28.0 (chapter entries, stakes moments, boss and elite reveals) only. Follow the current state; preserve scheduler settings. Immutable baseline 8abcf7e7e5b4c70271bcb8eed5fe51c11c3d2be7.

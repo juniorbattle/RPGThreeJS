@@ -1,5 +1,7 @@
 # Post-demo and undecided work
 
+**Historical record (noted 2026-12-22).** This page describes the project before the POI map and the post-demo parts. It is not a queue. Current: [project status](CURRENT_STATUS.md) and [live state](../autonomy/AUTONOMOUS_WORK_STATE.md).
+
 Baseline: `main @ 6ff5f4c78b9bacb945b9c20d5ce39d6222b68aa0`.
 
 The [2026-10-01 production contracts](../contracts/README.md) supersede this older undecided classification for T1/T3 and T2/T4. This table is retained as a baseline record, not the current autonomous queue.

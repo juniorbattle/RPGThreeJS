@@ -5,7 +5,7 @@ description: "Use before implementing and before declaring any RPGThreeJS task c
 
 # Contracts compliance
 
-Read first: `docs/game/GAME_CONSTITUTION.md`, `docs/contracts/README.md`, `docs/contracts/contracts.manifest.json`, `docs/contracts/AUTONOMOUS_WORK_PROTOCOL.md`, then every contract the task touches. Lock `PRODUCTION-CONTRACTS-LOCK-1`, commit `133814bac45cc31c8eda7aa0fa1acb16a9ca7e35`. These documents are authoritative: cite them, never paraphrase them into new doctrine.
+Read first: `docs/game/GAME_CONSTITUTION.md`, `docs/contracts/README.md`, `docs/contracts/contracts.manifest.json`, `docs/contracts/AUTONOMOUS_WORK_PROTOCOL.md`, then every contract the task touches. Lock `PRODUCTION-CONTRACTS-LOCK-1`, current baseline `8abcf7e7e5b4c70271bcb8eed5fe51c11c3d2be7`. These documents are authoritative: cite them, never paraphrase them into new doctrine.
 
 ## Orchestration (OD-2026-10-02-C)
 
@@ -28,7 +28,7 @@ The validator checks the manifest identity and LOCKED status, each contract path
 | art direction, V2 characters, environment families, asset promotion or deletion | WORLD_AND_CHARACTERS |
 | campaign, dialogue, nodes, choices, saves, progression, refuges, loot | CAMPAIGN_AND_STATE |
 | tableau, NarrativeStage, retired cinematic identities, Journey, fallback, audio | PRESENTATION_AND_MEDIA |
-| POI map navigation, expedition state, mobile elites, Combat or retreat, refuge reuse | TRAVERSAL (historical contract ID; POI map doctrine). `docs/traversal/` and physical road criteria are historical; persisted expedition state also CAMPAIGN_AND_STATE (Lot E), elite combat COMBAT_AND_VFX (Lot E) |
+| POI map navigation, expedition state, chest guardians, Combat or retreat, refuge reuse | TRAVERSAL (historical contract ID; POI map doctrine). `docs/traversal/` and physical road criteria are historical; persisted expedition state also CAMPAIGN_AND_STATE (Lot E), elite combat COMBAT_AND_VFX (Lot E) |
 | tactical combat, arena presentation (Combat Stage retired), VFX | COMBAT_AND_VFX |
 | UI, layout, focus, keyboard, reduced motion | UI_AND_ACCESSIBILITY |
 | tests, QA evidence, content authoring, branches, `main` | AUTHORING_AND_QA and AUTONOMOUS_WORK_PROTOCOL |
@@ -69,7 +69,7 @@ Current set 1.12.0 derives from PRODUCTION-CONTRACTS-AUDIO-DIRECTION-1 / OD-2026
 
 ## Current retirement — OD-2026-10-24-A
 
-Set 1.10.0 supersedes earlier cinematic production directions, including the offline illustrated permissions of sets 1.8.0 (OD-2026-10-21-A) and 1.9.0 (OD-2026-10-23-B), whose candidates and evidence stay as history: zero active video, hold, preload or shipped MP4; eight historical IDs and archived media and proof preserved; no illustrated or video generation or pilot generalization. Code-animated living tableaux follow sets 1.13.0 and 1.14.0 (OD-2026-11-04-A and OD-2026-11-04-B) only. Follow the current static narrative plan and state; preserve scheduler settings. Immutable baseline 133814bac45cc31c8eda7aa0fa1acb16a9ca7e35.
+Set 1.10.0 supersedes earlier cinematic production directions, including the offline illustrated permissions of sets 1.8.0 (OD-2026-10-21-A) and 1.9.0 (OD-2026-10-23-B), whose candidates and evidence stay as history: zero active video, hold, preload or shipped MP4; eight historical IDs and archived media and proof preserved; no illustrated or video generation or pilot generalization. Code-animated living tableaux, made only from existing approved images, follow sets 1.13.0, 1.14.0, 1.20.0 and 1.25.0 to 1.28.0 (chapter entries, stakes moments, boss and elite reveals) only. Follow the current state; preserve scheduler settings. Immutable baseline 8abcf7e7e5b4c70271bcb8eed5fe51c11c3d2be7.
 
 ## Current direction — OD-2026-10-24-B
 

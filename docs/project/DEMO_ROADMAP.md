@@ -1,5 +1,7 @@
 # Demo roadmap
 
+**Historical record (noted 2026-12-22).** This page describes the project before the POI map and the post-demo parts. It is not a queue. Current: [project status](CURRENT_STATUS.md) and [live state](../autonomy/AUTONOMOUS_WORK_STATE.md).
+
 Baseline: `main @ 6ff5f4c78b9bacb945b9c20d5ce39d6222b68aa0`. Scope labels are planning controls, not implementation approval.
 
 The [2026-10-01 production contracts](../contracts/README.md) approve T1/T3 production and retire playable T2/T4 plans. This roadmap's older undecided paragraph below is superseded for those legs; it remains historical context for the cited baseline.

@@ -1,5 +1,7 @@
 # POI V2 art and content authoring
 
+**Noted 2026-12-22.** Later decisions change this page: the two elites are stationary guardians of optional chests, fought in two waves, and the map has no Wait (sets 1.18.0 and 1.19.0, [decision](../autonomy/POI_CHALLENGES_OPERATOR_DECISION_2026-11-07.md)). It covers the Lion; the later parts have their own maps in `src/campaign/plateaux/`.
+
 Authority: [OD-2026-10-15-B](../autonomy/LOT_E_OPERATOR_DECISION_2026-10-15.md), set1.4.0. **CURRENT FACT:** 21 preserved canonical nodes plus the12 approved Lot E nodes, six active chests and two separate mobile elites. The exact [Lot E contract](RPGThreeJS_LOT_E_CONTRAT_AUTHORING_FINAL_2026-10-15.md) and [annex](RPGThreeJS_LOT_E_MANIFEST_AUTHORING_FINAL_2026-10-15.json) supersede the inactive V2 proposals below. **UNDECIDED:** operator artistic acceptance and final felt balance.
 
 The three Lot E map revisions are versioned in `public/assets/generated/lion-phase/poi-lot-e/`; original V2 art remains intact. Built-in image-generation edits use the inspected V2 maps as references and add the approved destination clearings, loop paths and crossing approaches. [Exact prompts, outputs and hashes](LOT_E_ATLAS_PROVENANCE_2026-10-15.json) record the reproducible art handoff. Native overlays remain the authority for paths, accessibility, temporary occupation and intentions. Technical geometry and capture review must precede the separate operator art decision.

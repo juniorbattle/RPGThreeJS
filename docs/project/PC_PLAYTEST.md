@@ -1,5 +1,7 @@
 # Préparation du playtest PC
 
+**Note du 2026-12-22.** Ce guide date de la démo du Lion (octobre). Depuis, les deux élites sont des gardiens fixes, l’attente sur la carte est retirée et le jeu compte cinq parties. Les points à juger aujourd’hui sont dans l’[état du projet](../autonomy/AUTONOMOUS_WORK_STATE.md).
+
 État au 18 octobre 2026 : candidat de travail sur `dev`, acceptation finale opérateur ouverte. La navigation POI V2/Lot E est livrée dans les portées du [rapport Lot E](../reports/lot-e-final-2026-10-15.md). La [file de finition](../autonomy/DEMO_COMPLETION_PLAN.md) distingue les corrections vérifiées des critères encore ouverts.
 
 ## Sons de combat — lot du19octobre2026

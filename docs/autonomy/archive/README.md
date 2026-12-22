@@ -9,6 +9,15 @@ Historique clos de l'état d'autonomie, sorti de l'état courant par [OD-2026-10
 | `QA_JOB_ORPHANS_2026-10-25.json` | annotation des 15 jobs restés RUNNING | — | — |
 | `WIP_BRANCHES_2026-10-25.md` | inventaire des 13 tags `archive/wip/*` qui remplacent les branches WIP (N3) | — | — |
 
+## Archive du 2026-12-22
+
+Copies identiques à l'état publié sur `dev@d3505ff2557e9318a30c93f8a3d62ba3782dac3e`, avant la condensation du 2026-12-22 (audit d'alignement).
+
+| Fichier | Contenu | Blob Git | SHA-256 |
+| --- | --- | --- | --- |
+| `AUTONOMOUS_WORK_STATE_2026-12-22.json` | état d'octobre à décembre, 56 clés, 3 jobs QA clos | `5b897a5b4abc5fec48c13e1f8dbfc913a95bb8c5` | `c78c5eb6880a0621133b7b91395c5b2ba301181fc7d834ab16e205f9c73f1275` |
+| `AUTONOMOUS_WORK_STATE_2026-12-22.md` | récit complet des lots de la même période | `e007fa50ae4c9c06776ec0df5f6ea7b60349c831` | `a0c621a6e31e0b6eedca54d4334267d292fcbb3728b5d91cca9f38f2aecbe875` |
+
 ## Ce qui reste dans l'état courant
 
 `docs/autonomy/AUTONOMOUS_WORK_STATE.json` garde les champs exigés par `MULTI_AGENT_PROTOCOL.md` §4, l'identité du run, les autorités en vigueur, les éléments ouverts ou différés (`deferredDemoTask`, `reopenedAcceptance`), les portées courantes et les jobs QA enregistrés après l'amendement 1.10.0 (`da69ec63`, 2026-10-24T23:02:52Z). Sa clé `stateArchive` décrit cette règle.
