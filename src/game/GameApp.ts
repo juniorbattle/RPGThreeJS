@@ -2297,6 +2297,7 @@ export class GameApp {
     // Set 1.28.0: a Continue from the title and a recovery after a defeat are resumes: nothing a live scene carried survives them.
     this.liveBoardDialogueId = null;
     this.liveBoardFightId = null;
+    this.liveEpilogue = false;
     if (this.state.flags.prologueSeen === false) {
       this.setMode('PROLOGUE');
       await this.playOpening(this.prologue.open({ reducedMotion: this.state.settings.reducedGraphics }));

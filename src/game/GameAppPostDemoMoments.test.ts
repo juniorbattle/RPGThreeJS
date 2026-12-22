@@ -154,4 +154,14 @@ describe('post-demo backdrops', () => {
     expect(lion.camera().scale).toBeCloseTo(Math.max(1600 / 1672, 900 / 941));
     lion.dispose();
   });
+
+  it('forgets the live epilogue on a Continue from the title and on a recovery after a defeat, so a resume replays no moment', async () => {
+    const owner = Object.assign(Object.create(GameApp.prototype), {
+      state: createInitialState(), disposed: false, liveEpilogue: true,
+      setMode: vi.fn(), prologue: { open: vi.fn() }, playOpening: vi.fn(async () => undefined),
+    }) as unknown as { state: ReturnType<typeof createInitialState>; liveEpilogue: boolean; resumeSavedCampaign(): Promise<void> };
+    owner.state.flags = { ...owner.state.flags, prologueSeen: false };
+    await owner.resumeSavedCampaign();
+    expect(owner.liveEpilogue).toBe(false);
+  });
 });
