@@ -45,7 +45,7 @@ Tests should target the authority boundary being changed. For visual work, run a
 
 Ordinary QA reruns write under ignored output paths, such as `docs/reports/evidence/` or `tools/qa-shots/`. Promote tracked evidence only by an explicit selection and never overwrite a previously validated historical proof. Historical reports are dated records; update current canonical docs and link them rather than rewriting history. Before deleting an asset or file, inventory source, tests, tools, manifests, CSS, docs, and evidence dependencies. A name such as `legacy` is not deletion authority.
 
-Only `dev` and temporary branches from `dev` are autonomous write targets. `main` is protected from autonomous push, force push, and merge from `dev`. Every completed task records a compliance check against relevant locked contracts and its test/evidence limits.
+Only `dev` and temporary branches from `dev` are autonomous write targets. `main` is protected from autonomous push, force push, and merge from `dev`; it moves only by the operator-ordered fast-forward of AUTONOMOUS_WORK_PROTOCOL. Every completed task records a compliance check against relevant locked contracts and its test/evidence limits.
 
 ## POI V2 delivery gates — OD-2026-10-15-A
 

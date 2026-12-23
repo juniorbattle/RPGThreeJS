@@ -15,14 +15,14 @@ Statut : `APPLIED` le 2026-12-22 sur l'ordre de l'opérateur (« Avancer main su
 - **Chaque avancement est un ordre de l'opérateur dans la conversation.** La règle ne donne pas d'autorisation permanente : un agent ne fait pas avancer `main` de sa propre initiative, même à la fin d'un jalon. Il peut proposer l'avancement quand `dev` a passé sa validation (types, suite complète, build, contrats, barrière) et que l'arbre est propre.
 - **Avant l'avancement :** `dev` égale `origin/dev`, l'arbre de travail est propre, la barrière des contrats est vide, `main` est un ancêtre de `origin/dev`. Après : `origin/main` égale `origin/dev`.
 
-## Correction du 2026-12-22 — deux contrats disent encore l'inverse
+## Correction du 2026-12-22 — deux contrats disaient encore l'inverse
 
 L'audit d'alignement a relevé une omission de l'agent. Avant l'avancement, il avait cité trois textes contraires et manqué deux **contrats verrouillés** :
 
 - `AUTONOMOUS_WORK_PROTOCOL.md`, « Work and checkpoints » : « Never push to `main`, merge `dev` into `main`, or force push `main`. »
 - `AUTHORING_AND_QA.md` : « `main` is protected from autonomous push, force push, and merge from `dev`. »
 
-La décision explicite de l'opérateur est au premier rang de l'ordre d'autorité, et l'avancement reste valable. Les contrats ne sont pas modifiés par cette note : l'[amendement 1.29.0](MAIN_PUBLICATION_AMENDMENT_PROPOSAL_2026-12-22.md) est proposé pour lever la contradiction. `MULTI_AGENT_PROTOCOL.md`, qui n'est pas verrouillé, est corrigé.
+La décision explicite de l'opérateur est au premier rang de l'ordre d'autorité, et l'avancement reste valable. L'[amendement 1.29.0](MAIN_PUBLICATION_OPERATOR_DECISION_2026-12-22.md) (OD-2026-12-22-B), approuvé le même jour, lève la contradiction. `MULTI_AGENT_PROTOCOL.md`, qui n'est pas verrouillé, est corrigé.
 
 « Arbre propre » s'entend hors de `.claude/launch.json`, réglage local de la machine, jamais commité.
 

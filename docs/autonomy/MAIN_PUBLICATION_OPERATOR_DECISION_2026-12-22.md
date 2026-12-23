@@ -1,10 +1,12 @@
-# Règle de `main` dans les contrats — proposition d'amendement 1.29.0 (2026-12-22)
+# Règle de `main` dans les contrats — amendement 1.29.0, décision de l'opérateur (2026-12-22)
 
-Statut : `PROPOSED`. **Non approuvé, non appliqué.** Aucun contrat n'est modifié par ce document.
+Statut : `APPROVED` par l'opérateur le 2026-12-22 (« Approuver et appliquer »), sur le texte ci-dessous, appliqué mot pour mot.
+
+## OD-2026-12-22-B — Les contrats suivent la règle de `main`
 
 ## Pourquoi
 
-Le 2026-12-22, l'opérateur a choisi d'avancer `main` sur `dev` ([OD-2026-12-22-A](MAIN_BRANCH_FAST_FORWARD_OPERATOR_DECISION_2026-12-22.md)). Deux contrats verrouillés l'interdisent encore dans leur texte. Un agent qui lit les contrats sans la décision croirait que `main` ne bouge jamais ; un autre pourrait croire l'inverse.
+Le 2026-12-22, l'opérateur a choisi d'avancer `main` sur `dev` ([OD-2026-12-22-A](MAIN_BRANCH_FAST_FORWARD_OPERATOR_DECISION_2026-12-22.md)). Deux contrats verrouillés l'interdisaient encore dans leur texte. Un agent qui lit les contrats sans la décision croirait que `main` ne bouge jamais ; un autre pourrait croire l'inverse.
 
 ## Ce qui change
 
@@ -34,7 +36,7 @@ par :
 - Les phrases historiques sur `main` restent telles quelles (mission POI V2, première file, session de l'après-démo) : elles décrivent des missions closes.
 - Aucun code, aucune sauvegarde, aucun contenu du jeu.
 
-## Procédure si l'opérateur approuve
+## Procédure
 
 1. Relecture indépendante par `contracts-guardian`.
 2. Commit de l'amendement seul.

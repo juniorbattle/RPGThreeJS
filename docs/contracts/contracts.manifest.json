@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "lockId": "PRODUCTION-CONTRACTS-LOCK-1",
   "lockedAt": "2026-10-01",
-  "contractSetVersion": "1.28.0",
+  "contractSetVersion": "1.29.0",
   "approvedAmendments": [
     {
       "taskId": "PRODUCTION-CONTRACTS-MANUAL-PLAYTEST-1",
@@ -415,6 +415,19 @@
       "constitutionChanged": false,
       "supersededRule": "No new cinematic production including pilot generalization, and no video delay or empty replacement interlude; the exhaustive lists of living-tableau moments of sets 1.13.0, 1.14.0 and 1.20.0, of chapter-entry sequences of set 1.25.0, of stakes moments of set 1.26.0 and of boss reveals of set 1.27.0, and the sentence that these are the only exceptions; for these ten reveals only, the rule that no adversary figure is drawn and the sentence that every elite gets no reveal; and the two placements of set 1.27.0, before or after a pre-combat dialogue, to which a third is added, at the opening of a combat that has none: ten silent code-animated elite reveals (finale_raven_bout_reveal, finale_wolf_bout_reveal, finale_phoenix_bout_reveal, bear_corrupted_beast_reveal, bear_gallery_guardians_reveal, dragon_corrupted_wyrm_reveal, dragon_shadow_touched_reveal, scorpion_flamekeeper_reveal, scorpion_lost_faithful_reveal, finale_demon_square_reveal) play once, at the opening of ten named post-demo elite combats, on existing approved paintings only, drawing the combat's own elite and companions with their existing approved sprites, with no caption, no save field, no generated image or video, no new music key and no ninth video slot; the skeleton of bear_gallery_guardians, whose sprite shows a skull, is held a creature of the bestiary and not a character for the covered-faces rule",
       "implementationAcceptance": "PENDING; pilot finale_raven_bout_reveal first, runtime, tests, browser check in normal and reduced motion and operator acceptance by viewing"
+    },
+    {
+      "taskId": "PRODUCTION-CONTRACTS-MAIN-PUBLICATION-1",
+      "operatorDecisionId": "OD-2026-12-22-B",
+      "operatorDecisionPath": "docs/autonomy/MAIN_PUBLICATION_OPERATOR_DECISION_2026-12-22.md",
+      "approvedAt": "2026-12-22",
+      "changedContracts": [
+        "AUTHORING_AND_QA",
+        "AUTONOMOUS_WORK_PROTOCOL"
+      ],
+      "constitutionChanged": false,
+      "supersededRule": "Never push to main or merge dev into main, for one case only: main moves by a fast-forward of origin/dev on the operator's explicit order in chat for that fast-forward (OD-2026-12-22-A); committing on main, merging into it, force-pushing it, an automatic PR to it and any move by a recurring or unattended run stay forbidden",
+      "implementationAcceptance": "NOT APPLICABLE; governance text only, no runtime change"
     }
   ],
   "status": "LOCKED",
