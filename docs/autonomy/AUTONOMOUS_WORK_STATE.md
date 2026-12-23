@@ -9,7 +9,7 @@ Mis à jour le 2026-12-22. Contrats **1.29.0** ([OD-2026-12-22-B](MAIN_PUBLICATI
 
 ## UNE prochaine action
 
-Aucun chantier de code n'est en cours : le jeu complet (Lion, Ours, Dragon, Scorpion, acte final, trois fins) est sur dev, et main le publie. L'opérateur 1) juge en jeu les points de la file ci-dessous ; 2) fait le test final sur PC, équilibre compris. main attend un nouvel avancement, sur son ordre, pour publier les commits postérieurs à d3505ff2. Un défaut trouvé en jouant se corrige tout de suite sur dev. La passe mobile (MB1) et la dette technique (D1) viennent ensuite, sur son ordre.
+Aucun chantier de code n'est en cours : le jeu complet (Lion, Ours, Dragon, Scorpion, acte final, trois fins) est sur dev, et main le publie. L'opérateur 1) juge en jeu les points de la file ci-dessous ; 2) fait le test final sur PC, équilibre compris. Un défaut trouvé en jouant se corrige tout de suite sur dev. La passe mobile (MB1) et la dette technique (D1) viennent ensuite, sur son ordre.
 
 ## Points ouverts
 

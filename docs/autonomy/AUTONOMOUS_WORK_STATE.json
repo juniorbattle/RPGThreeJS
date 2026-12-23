@@ -34,7 +34,7 @@
   ],
   "blockers": [],
   "remainingWork": "Voir taskQueue.",
-  "nextAction": "Aucun chantier de code n'est en cours : le jeu complet (Lion, Ours, Dragon, Scorpion, acte final, trois fins) est sur dev, et main le publie. L'opérateur 1) juge en jeu les points de la file ci-dessous ; 2) fait le test final sur PC, équilibre compris. main attend un nouvel avancement, sur son ordre, pour publier les commits postérieurs à d3505ff2. Un défaut trouvé en jouant se corrige tout de suite sur dev. La passe mobile (MB1) et la dette technique (D1) viennent ensuite, sur son ordre.",
+  "nextAction": "Aucun chantier de code n'est en cours : le jeu complet (Lion, Ours, Dragon, Scorpion, acte final, trois fins) est sur dev, et main le publie. L'opérateur 1) juge en jeu les points de la file ci-dessous ; 2) fait le test final sur PC, équilibre compris. Un défaut trouvé en jouant se corrige tout de suite sur dev. La passe mobile (MB1) et la dette technique (D1) viennent ensuite, sur son ordre.",
   "taskQueue": [
     "Opérateur, en mouvement : rythme et tailles des quatre entrées de chapitre, neuf moments à enjeu, treize révélations de Boss et dix révélations d'élites (sets 1.25.0 à 1.28.0) ; le sentier du Dragon, la piste du désert et la place en ruines n'ont pas de repère mesurable. Cinq des dix révélations d'élites n'ont été vues que dans la salle QA et les tests.",
     "Opérateur : tableau des variantes des bannières de l'acte final (huit clans, trois états ; docs/autonomy/CHAPTER_SEQUENCES_OPERATOR_DECISION_2026-12-14.md).",
@@ -115,7 +115,7 @@
     "decision": "OD-2026-12-22-A",
     "path": "docs/autonomy/MAIN_BRANCH_FAST_FORWARD_OPERATOR_DECISION_2026-12-22.md",
     "rule": "état publié de dev ; fast-forward seulement, sur ordre explicite à chaque fois",
-    "lastFastForward": "d3505ff2557e9318a30c93f8a3d62ba3782dac3e"
+    "lastFastForward": "2026-12-22, second ordre du jour (« Oui, avance main ») : amendement 1.29.0 compris ; le SHA est celui d'origin/main"
   },
   "deferredDemoTask": {
     "status": "DEFERRED_BY_OD-2026-10-03-A_NOT_DELETED",
@@ -249,7 +249,7 @@
     "activeTask": "Amendement 1.29.0 : règle de main dans les contrats",
     "activeSubtask": "Voir completedThisRun",
     "wip": null,
-    "nextAction": "Aucun chantier de code n'est en cours : le jeu complet (Lion, Ours, Dragon, Scorpion, acte final, trois fins) est sur dev, et main le publie. L'opérateur 1) juge en jeu les points de la file ci-dessous ; 2) fait le test final sur PC, équilibre compris. main attend un nouvel avancement, sur son ordre, pour publier les commits postérieurs à d3505ff2. Un défaut trouvé en jouant se corrige tout de suite sur dev. La passe mobile (MB1) et la dette technique (D1) viennent ensuite, sur son ordre.",
+    "nextAction": "Aucun chantier de code n'est en cours : le jeu complet (Lion, Ours, Dragon, Scorpion, acte final, trois fins) est sur dev, et main le publie. L'opérateur 1) juge en jeu les points de la file ci-dessous ; 2) fait le test final sur PC, équilibre compris. Un défaut trouvé en jouant se corrige tout de suite sur dev. La passe mobile (MB1) et la dette technique (D1) viennent ensuite, sur son ordre.",
     "qaJobArchives": [
       "docs/autonomy/archive/AUTONOMOUS_WORK_STATE_2026-10-25.json",
       "docs/autonomy/archive/AUTONOMOUS_WORK_STATE_2026-12-22.json"
