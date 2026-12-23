@@ -1,38 +1,31 @@
 {
   "status": "GAME_COMPLETE_OPERATOR_ACCEPTANCE",
-  "runStartedAt": "2026-12-22T22:13:15Z",
-  "runEndedAt": "2026-12-22T22:15:36Z",
-  "activeTask": "Alignement du projet : état, documents et règle de main",
+  "runStartedAt": "2026-12-22T23:38:21Z",
+  "runEndedAt": "2026-12-23T00:03:15Z",
+  "activeTask": "Amendement 1.29.0 : règle de main dans les contrats",
   "activePhase": "OPERATOR_ACCEPTANCE",
   "activeSubtask": "Attente des réponses de l'opérateur ; aucun chantier de code en cours",
   "workingBranch": "dev",
-  "lastKnownGoodCommit": "d3505ff2557e9318a30c93f8a3d62ba3782dac3e",
-  "lastPushedCommit": "d3505ff2557e9318a30c93f8a3d62ba3782dac3e",
-  "commitReferenceScope": "d3505ff2 est le dernier commit validé en entier avant ce passage ; le SHA du commit d'alignement fait foi dans Git.",
+  "lastKnownGoodCommit": "8888338155cc33e7d285e307561450ae489b4ea0",
+  "lastPushedCommit": "8888338155cc33e7d285e307561450ae489b4ea0",
+  "commitReferenceScope": "Dernier commit poussé avant l'amendement 1.29.0 ; le SHA des commits suivants fait foi dans Git.",
   "completedThisRun": [
-    "Audit d'alignement du 2026-12-22 (Git, contrats, documents, code, validations)",
-    "Une reprise (Continuer, retour après défaite) oublie le drapeau de l'épilogue en direct",
-    "État condensé ; l'état précédent est archivé à l'octet",
-    "README, AGENTS, protocole, compétences des agents et prompt récurrent remis à jour",
-    "Amendement 1.29.0 rédigé, non appliqué"
+    "Amendement 1.29.0 (OD-2026-12-22-B) appliqué mot pour mot, relu par contracts-guardian",
+    "Nouvelle base immuable inscrite dans les documents de gouvernance"
   ],
   "filesChanged": [
-    "src/game/GameApp.ts",
-    "src/game/GameAppPostDemoMoments.test.ts",
-    "README.md",
+    "docs/contracts/",
     "AGENTS.md",
     "docs/",
     ".agents/skills/"
   ],
   "testsRun": [
-    "npx tsc --noEmit",
-    "npm test",
-    "npm run build",
     "npm run contracts:validate",
-    "npm run cinematics:validate-narrative-staging"
+    "npm test",
+    "npx tsc --noEmit"
   ],
   "testsPassed": [
-    "3977 vitest (288 fichiers) et 26 node:test, types, build, 8 contrats, mise en scène narrative : PASS le 2026-12-22. Un test de tools/qa/qa-job.test.mjs (worker détaché) a dépassé son délai une fois pendant l’audit, puis est passé seul et dans la suite complète."
+    "3977 vitest (288 fichiers), 26 node:test, types et 8 contrats : PASS le 2026-12-22 sur le texte amendé."
   ],
   "testsRemaining": [
     "Montage d'une arène mesuré sur le build de production et sur la machine de l'opérateur",
@@ -41,9 +34,8 @@
   ],
   "blockers": [],
   "remainingWork": "Voir taskQueue.",
-  "nextAction": "Aucun chantier de code n'est en cours : le jeu complet (Lion, Ours, Dragon, Scorpion, acte final, trois fins) est sur dev, et main le publie. L'opérateur 1) répond à la proposition d'amendement 1.29.0 (docs/autonomy/MAIN_PUBLICATION_AMENDMENT_PROPOSAL_2026-12-22.md), qui accorde deux contrats verrouillés avec OD-2026-12-22-A ; 2) juge en jeu les points de la file ci-dessous ; 3) fait le test final sur PC, équilibre compris. Un défaut trouvé en jouant se corrige tout de suite sur dev. La passe mobile (MB1) et la dette technique (D1) viennent ensuite, sur son ordre.",
+  "nextAction": "Aucun chantier de code n'est en cours : le jeu complet (Lion, Ours, Dragon, Scorpion, acte final, trois fins) est sur dev, et main le publie. L'opérateur 1) juge en jeu les points de la file ci-dessous ; 2) fait le test final sur PC, équilibre compris. main attend un nouvel avancement, sur son ordre, pour publier les commits postérieurs à d3505ff2. Un défaut trouvé en jouant se corrige tout de suite sur dev. La passe mobile (MB1) et la dette technique (D1) viennent ensuite, sur son ordre.",
   "taskQueue": [
-    "Opérateur : amendement 1.29.0 (règle de main dans AUTONOMOUS_WORK_PROTOCOL et AUTHORING_AND_QA), proposé, non approuvé ; aucun contrat n'est modifié avant son accord.",
     "Opérateur, en mouvement : rythme et tailles des quatre entrées de chapitre, neuf moments à enjeu, treize révélations de Boss et dix révélations d'élites (sets 1.25.0 à 1.28.0) ; le sentier du Dragon, la piste du désert et la place en ruines n'ont pas de repère mesurable. Cinq des dix révélations d'élites n'ont été vues que dans la salle QA et les tests.",
     "Opérateur : tableau des variantes des bannières de l'acte final (huit clans, trois états ; docs/autonomy/CHAPTER_SEQUENCES_OPERATOR_DECISION_2026-12-14.md).",
     "Opérateur : textes anglais ajoutés depuis décembre (entrées, étiquettes des moments), relecture de l'anglais route par route, et contrôle de la carte, du refuge et du combat en anglais.",
@@ -55,13 +47,13 @@
     "Ménage Git, sur une liste validée par l'opérateur : branches locales claude/* déjà intégrées, dossiers .claude/worktrees, anciennes branches distantes ; origin/claude/english-translation-4912ff porte un commit non intégré (f8d614e5) à comparer d'abord."
   ],
   "creditStatus": "AVAILABLE",
-  "contractSetVersion": "1.28.0",
-  "contractBaseline": "8abcf7e7e5b4c70271bcb8eed5fe51c11c3d2be7",
-  "contractComplianceStatus": "Set 1.28.0 (OD-2026-12-20-A), baseline 8abcf7e7e5b4c70271bcb8eed5fe51c11c3d2be7 : barrière vide, validateur 8 sur 8. Divergence connue : AUTONOMOUS_WORK_PROTOCOL et AUTHORING_AND_QA interdisent encore d'avancer main ; la décision explicite OD-2026-12-22-A prime, et l'amendement 1.29.0 est proposé. L'historique des sets est dans docs/contracts/README.md.",
-  "runId": "claude-alignment-20261222T2213Z",
+  "contractSetVersion": "1.29.0",
+  "contractBaseline": "0508478ee265991998ecac7f5e8daa8510b2e966",
+  "contractComplianceStatus": "Set 1.29.0 (OD-2026-12-22-B), baseline 0508478ee265991998ecac7f5e8daa8510b2e966 : barrière vide, validateur 8 sur 8. Les deux contrats qui interdisaient d'avancer main suivent OD-2026-12-22-A. L'historique des sets est dans docs/contracts/README.md.",
+  "runId": "claude-main-publication-20261222T2338Z",
   "agent": "claude",
-  "lastHeartbeat": "2026-12-22T22:15:36Z",
-  "heartbeat": "2026-12-22T22:15:36Z",
+  "lastHeartbeat": "2026-12-23T00:03:15Z",
+  "heartbeat": "2026-12-23T00:03:15Z",
   "wip": null,
   "uncommittedWork": [],
   "providerTasksPending": [],
@@ -69,8 +61,8 @@
   "currentHandoff": "docs/autonomy/handoffs/2026-11-09T0323Z-claude-post-demo-integration.md",
   "latestHandoff": "docs/autonomy/handoffs/2026-11-09T0323Z-claude-post-demo-integration.md",
   "previousRun": {
-    "runId": "claude-bilan-presentation-20261113T1644Z",
-    "runEndedAt": "2026-11-13T17:16:30Z",
+    "runId": "claude-alignment-20261222T2213Z",
+    "runEndedAt": "2026-12-22T22:15:36Z",
     "agent": "claude"
   },
   "autonomyScope": "Travail sur demande de l'opérateur, sur dev. Défauts trouvés en jeu : corrigés aussitôt. Aucun rééquilibrage, remaster, canon ou amendement sans son accord.",
@@ -248,16 +240,16 @@
     }
   },
   "live": {
-    "runId": "claude-alignment-20261222T2213Z",
+    "runId": "claude-main-publication-20261222T2338Z",
     "agent": "claude",
     "status": "OPERATOR_ACCEPTANCE",
-    "lastHeartbeat": "2026-12-22T22:15:36Z",
-    "runEndedAt": "2026-12-22T22:15:36Z",
+    "lastHeartbeat": "2026-12-23T00:03:15Z",
+    "runEndedAt": "2026-12-23T00:03:15Z",
     "writerStopped": true,
-    "activeTask": "Alignement du projet : état, documents et règle de main",
+    "activeTask": "Amendement 1.29.0 : règle de main dans les contrats",
     "activeSubtask": "Voir completedThisRun",
     "wip": null,
-    "nextAction": "Aucun chantier de code n'est en cours : le jeu complet (Lion, Ours, Dragon, Scorpion, acte final, trois fins) est sur dev, et main le publie. L'opérateur 1) répond à la proposition d'amendement 1.29.0 (docs/autonomy/MAIN_PUBLICATION_AMENDMENT_PROPOSAL_2026-12-22.md), qui accorde deux contrats verrouillés avec OD-2026-12-22-A ; 2) juge en jeu les points de la file ci-dessous ; 3) fait le test final sur PC, équilibre compris. Un défaut trouvé en jouant se corrige tout de suite sur dev. La passe mobile (MB1) et la dette technique (D1) viennent ensuite, sur son ordre.",
+    "nextAction": "Aucun chantier de code n'est en cours : le jeu complet (Lion, Ours, Dragon, Scorpion, acte final, trois fins) est sur dev, et main le publie. L'opérateur 1) juge en jeu les points de la file ci-dessous ; 2) fait le test final sur PC, équilibre compris. main attend un nouvel avancement, sur son ordre, pour publier les commits postérieurs à d3505ff2. Un défaut trouvé en jouant se corrige tout de suite sur dev. La passe mobile (MB1) et la dette technique (D1) viennent ensuite, sur son ordre.",
     "qaJobArchives": [
       "docs/autonomy/archive/AUTONOMOUS_WORK_STATE_2026-10-25.json",
       "docs/autonomy/archive/AUTONOMOUS_WORK_STATE_2026-12-22.json"

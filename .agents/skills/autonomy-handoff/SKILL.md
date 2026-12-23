@@ -24,7 +24,7 @@ git --no-optional-locks stash list
 git --no-optional-locks diff --stat
 git --no-optional-locks rev-parse HEAD origin/dev origin/main
 git ls-remote --heads origin dev main "wip/*"
-git --no-optional-locks diff --exit-code 8abcf7e7e5b4c70271bcb8eed5fe51c11c3d2be7 HEAD -- docs/contracts docs/game/GAME_CONSTITUTION.md
+git --no-optional-locks diff --exit-code 0508478ee265991998ecac7f5e8daa8510b2e966 HEAD -- docs/contracts docs/game/GAME_CONSTITUTION.md
 ```
 
 Also read `docs/autonomy/AUTONOMOUS_WORK_STATE.md` and `.json`, the newest file in `docs/autonomy/handoffs/`, and the Codex automation memory (`~/.codex/automations/rpgthreejs-auto-dev-90m/memory.md`). Compare the state with `git status`: live state is refreshed at snapshots, but a cutoff can leave it stale. Examine unlisted work and live.qaJobs receipts/provenance before rerunning QA.
@@ -50,7 +50,7 @@ Git: branch <b> | HEAD <sha> | origin/dev <sha> | stash <n>
 Working tree: <n modified, n untracked> <paths>
 WIP snapshot: <branch@sha | none>
 State files: status=<> task=<> vs lock -> <consistent | stale: ...>
-LOCKED docs: <unchanged since 8abcf7e7e5b4c70271bcb8eed5fe51c11c3d2be7 | CHANGED: ...>
+LOCKED docs: <unchanged since 0508478ee265991998ecac7f5e8daa8510b2e966 | CHANGED: ...>
 Coherence of the work found: <what it does; what was verified; what was not>
 Decision: <READ-ONLY | SNAPSHOT | TAKEOVER (operator order needed if under 105 min)>
 Next action: <precise>
@@ -131,4 +131,4 @@ Closeout: update the state files including the live block, run the quick checks,
 
 ## Current retirement — OD-2026-10-24-A
 
-Set1.10.0 supersedes earlier cinematic production directions: zero active video/hold/preload/shipped MP4, eight historical IDs and archived media/proof preserved. No illustrated/video generation or pilot generalization. Code-animated living tableaux, made only from existing approved images, follow sets 1.13.0, 1.14.0, 1.20.0 and 1.25.0 to 1.28.0 (chapter entries, stakes moments, boss and elite reveals) only. Follow the current state; preserve scheduler settings. Immutable baseline 8abcf7e7e5b4c70271bcb8eed5fe51c11c3d2be7.
+Set1.10.0 supersedes earlier cinematic production directions: zero active video/hold/preload/shipped MP4, eight historical IDs and archived media/proof preserved. No illustrated/video generation or pilot generalization. Code-animated living tableaux, made only from existing approved images, follow sets 1.13.0, 1.14.0, 1.20.0 and 1.25.0 to 1.28.0 (chapter entries, stakes moments, boss and elite reveals) only. Follow the current state; preserve scheduler settings. Immutable baseline 0508478ee265991998ecac7f5e8daa8510b2e966.

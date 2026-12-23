@@ -1,6 +1,6 @@
 # Règle de `main` dans les contrats — amendement 1.29.0, décision de l'opérateur (2026-12-22)
 
-Statut : `APPROVED` par l'opérateur le 2026-12-22 (« Approuver et appliquer »), sur le texte ci-dessous, appliqué mot pour mot.
+Statut : `APPROVED` par l'opérateur le 2026-12-22 (« Approuver et appliquer »), sur le texte ci-dessous, appliqué mot pour mot. Relu par `contracts-guardian` ; commit d'amendement et base immuable : `0508478ee265991998ecac7f5e8daa8510b2e966`.
 
 ## OD-2026-12-22-B — Les contrats suivent la règle de `main`
 
