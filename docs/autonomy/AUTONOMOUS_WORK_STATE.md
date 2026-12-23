@@ -21,7 +21,6 @@ Aucun chantier de code n'est en cours : le jeu complet (Lion, Ours, Dragon, Scor
 6. Opérateur : texte des crédits ; cadrage de la vidéo de présentation capturée dans le jeu (hors du jeu, aucune génération : OD-2026-10-24-A).
 7. Opérateur : test final sur PC, équilibre tactique compris ; vraie manette jamais testée.
 8. Ensuite, sur ordre : passe mobile (MB1), dette technique (D1), poids de l'acte final sur la fin (chantier futur reconnu).
-9. Ménage Git, sur une liste validée par l'opérateur : branches locales claude/* déjà intégrées, dossiers .claude/worktrees, anciennes branches distantes ; origin/claude/english-translation-4912ff porte un commit non intégré (f8d614e5) à comparer d'abord.
 
 ## Historique
 

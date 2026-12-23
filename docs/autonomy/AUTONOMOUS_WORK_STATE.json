@@ -43,8 +43,7 @@
     "Opérateur : fluidité du lancement des combats sur sa machine. Le montage de l'arène est découpé (9f11a1ca) ; environ 0,8 s de blocage restait sur une mesure en serveur de développement, non isolée et non mesurée en production.",
     "Opérateur : texte des crédits ; cadrage de la vidéo de présentation capturée dans le jeu (hors du jeu, aucune génération : OD-2026-10-24-A).",
     "Opérateur : test final sur PC, équilibre tactique compris ; vraie manette jamais testée.",
-    "Ensuite, sur ordre : passe mobile (MB1), dette technique (D1), poids de l'acte final sur la fin (chantier futur reconnu).",
-    "Ménage Git, sur une liste validée par l'opérateur : branches locales claude/* déjà intégrées, dossiers .claude/worktrees, anciennes branches distantes ; origin/claude/english-translation-4912ff porte un commit non intégré (f8d614e5) à comparer d'abord."
+    "Ensuite, sur ordre : passe mobile (MB1), dette technique (D1), poids de l'acte final sur la fin (chantier futur reconnu)."
   ],
   "creditStatus": "AVAILABLE",
   "contractSetVersion": "1.29.0",
@@ -255,5 +254,10 @@
       "docs/autonomy/archive/AUTONOMOUS_WORK_STATE_2026-12-22.json"
     ],
     "qaJobs": []
+  },
+  "gitCleanup": {
+    "date": "2026-12-22",
+    "order": "« Oui, supprime tout »",
+    "note": "30 branches locales claude/*, 6 branches distantes (post-demo, playtest-combat, playtest-shop, playtest-skills, claude/combat-scenes-pixel-art-1v60j4, claude/english-translation-4912ff) et 5 dossiers .claude/worktrees supprimés ; tout leur code est sur dev (f8d614e5 y est à l'identique sous fe7eeab6). Il ne reste que dev et main. Les six originaux des poses de repos sont copiés dans tmp/tableau-rest (ignoré par Git)."
   }
 }
