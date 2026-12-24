@@ -57,6 +57,8 @@
 #panel:not(.deploy-preview) .du-portrait{width:54px;height:62px;border-radius:2px;border-color:var(--campaign-brass);background:#102432}
 #panel:not(.deploy-preview) .du-portrait img{object-fit:cover;object-position:center 23%;padding:0}
 #panel:not(.deploy-preview) .du-id{padding-top:3px}
+/* A unit name is never cut on its card: it takes as many lines as it needs. */
+#panel:not(.deploy-preview) .du-id .nm{white-space:normal;overflow:visible;text-overflow:clip;text-wrap:balance;overflow-wrap:break-word}
 #panel:not(.deploy-preview) .nm{font:700 16px/1.1 var(--campaign-title-font);letter-spacing:.02em;color:var(--campaign-ivory)}
 .du-role{display:flex;gap:6px;align-items:baseline;margin-top:4px;color:var(--campaign-gold-light);font:600 10px/1.15 var(--campaign-data-font)}
 .du-level{color:var(--campaign-muted);white-space:nowrap}
@@ -293,9 +295,9 @@
   .turn-center{width:58px;height:54px;grid-template-rows:11px 25px 13px}
   .turn-center b{font-size:24px;line-height:25px}
   .turn-center span,.turn-center em{font-size:9px}
-  .chip{flex-basis:46px;width:46px;height:52px;grid-template-rows:40px 12px;opacity:.75}
-  .chip__portrait{width:40px;height:40px}
-  .chip__name{width:46px;font-size:9px;line-height:11px}
+  .chip{flex-basis:46px;width:46px;height:56px;grid-template-rows:36px 20px;opacity:.75}
+  .chip__portrait{width:36px;height:36px}
+  .chip__name{width:46px;font-size:9px;line-height:10px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;overflow-wrap:break-word}
   .chip.active .chip__name{font-size:9px}
   #hint{top:84px;font-size:11px}
   .hint__lead{font-size:12px}
@@ -303,13 +305,18 @@
   #menu:not(.deploy-roster) .ico{flex-basis:78px;width:78px;min-height:69px;grid-template-rows:30px 1fr;padding:6px 4px}
   #menu:not(.deploy-roster) .ico .c{width:30px;height:30px;font-size:24px}
   #menu:not(.deploy-roster) .ico .tx b{font-size:11px}
-  #menu:not(.deploy-roster) .ico .tx small{max-width:70px;font-size:9px}
+  #menu:not(.deploy-roster) .ico .tx small{max-width:none;font-size:9px;letter-spacing:0}
   #menu:not(.deploy-roster) .lbl{bottom:86px}
   #skillmenu{bottom:95px}
   #action-preview{top:118px}
+  #panel:not(.deploy-preview) .du-id .nm{font-size:15px;line-height:18px;letter-spacing:.01em}
+}
+/* A button grows only when its own label needs it (« Forbidden · challenge », « Momentum · 3 AP »). */
+@media(min-width:701px){
+  #menu:not(.deploy-roster) .ico{flex-basis:auto;width:auto;min-width:78px}
 }
 @media(min-width:701px) and (max-width:900px){
-  #menu:not(.deploy-roster) .ico{flex:1 1 0}
+  #menu:not(.deploy-roster) .ico{flex:1 1 auto;min-width:0}
 }
 @media(min-width:561px) and (max-width:700px){
   #turnbar{height:56px}

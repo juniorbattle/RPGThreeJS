@@ -1,3 +1,4 @@
+// @vitest-environment happy-dom
 import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -193,5 +194,22 @@ describe('combat HUD presentation', () => {
     expect(combatHudCameraFov(1440, 33)).toBe(33);
     expect(combatHudCameraFov(620, 33)).toBeGreaterThan(33);
     expect(combatHudCameraFov(390, 33)).toBeGreaterThan(59);
+  });
+
+  it('never cuts a unit name on its card, however long', () => {
+    const rules = (file: string) => (readFileSync(resolve(file), 'utf8').match(/^[^\n@]*\.nm\{[^}]*\}/gm) ?? []).join('\n');
+    const style = document.createElement('style');
+    const panel = document.createElement('div');
+    panel.id = 'panel';
+    panel.innerHTML = renderCombatUnitCard({ ...unit, name: 'Chef des gardiens du Phénix' }, '');
+    document.head.append(style);
+    document.body.append(panel);
+    const wrapping = () => getComputedStyle(panel.querySelector('.du-id .nm')!).whiteSpace;
+    style.textContent = rules('src/styles/combat.css');
+    expect(wrapping()).toBe('nowrap');
+    style.textContent += '\n' + rules('src/styles/combat-hud.css');
+    expect(wrapping()).toBe('normal');
+    style.remove();
+    panel.remove();
   });
 });
