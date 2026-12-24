@@ -189,10 +189,10 @@ async function newSession({ profile = DESKTOP, saveText = null, gameMotion = nul
   // Read-only observation hook: the built bootstrap's GameApp instance, exposed as the continuous QA driver does.
   await page.route('**/assets/game-*.js', async (route) => {
     const response = await route.fetch(); const source = await response.text();
-    // `const app=new GameApp(root,canvas),gamepad=installGamepadNavigator(…);window.addEventListener("pagehide",…)`
-    const pattern = /const ([A-Za-z_$][\w$]*)=new [A-Za-z_$][\w$]*\([A-Za-z_$][\w$]*,[A-Za-z_$][\w$]*\)(?:,[^;]*)?;window\.addEventListener\("pagehide"/;
+    // `const app=new GameApp(root,canvas),gamepad=installGamepadNavigator(…);…,window.addEventListener("pagehide",…)`
+    const pattern = /const ([A-Za-z_$][\w$]*)=new [A-Za-z_$][\w$]*\([A-Za-z_$][\w$]*,[A-Za-z_$][\w$]*\)[\s\S]{0,160}?(?=window\.addEventListener\("pagehide")/;
     if (!pattern.test(source)) { report.errors.push('bootstrap observation hook missing'); await route.fulfill({ response, body: source }); return; }
-    await route.fulfill({ response, body: source.replace(pattern, (match, name) => match.replace(';window.addEventListener("pagehide"', `;window.__perfApp=${name};window.addEventListener("pagehide"`)) });
+    await route.fulfill({ response, body: source.replace(pattern, (match, name) => match + 'window.__perfApp=' + name + ',') });
   });
   return { context, page, cdp, net };
 }
