@@ -53,6 +53,11 @@ describe('final audit comfort (OD-2026-11-11-E, B9)', () => {
     let done = view.play(sequence, { reducedMotion: true });
     await vi.waitFor(() => expect(root.querySelector('.dialogue__box')).not.toBeNull());
     expect(root.querySelector<HTMLButtonElement>('.dialogue__skip')!.hidden).toBe(true);
+    // The attribute alone is not enough: the control's own `display` would show it again, on every unread line.
+    const sheet = document.createElement('style');
+    sheet.textContent = readFileSync(join(process.cwd(), 'src/styles/app.css'), 'utf8').split(/\r?\n/).filter((rule) => rule.startsWith('.dialogue__skip')).join('\n');
+    root.append(sheet);
+    expect(getComputedStyle(root.querySelector('.dialogue__skip')!).display).toBe('none');
     root.querySelector<HTMLButtonElement>('.dialogue__box')!.click();
     await vi.waitFor(() => expect(root.querySelector('.dialogue')?.getAttribute('data-dialogue-step')).toBe('2'));
     root.querySelector<HTMLButtonElement>('.dialogue__box')!.click();
@@ -66,6 +71,7 @@ describe('final audit comfort (OD-2026-11-11-E, B9)', () => {
     await vi.waitFor(() => expect(root.querySelector('.dialogue__box')).not.toBeNull());
     const skip = root.querySelector<HTMLButtonElement>('.dialogue__skip')!;
     expect(skip.hidden).toBe(false);
+    expect(getComputedStyle(skip).display).toBe('inline-flex');
     skip.click();
     await vi.waitFor(() => expect(root.querySelector('.dialogue')?.getAttribute('data-dialogue-step')).toBe('3'));
     expect(applied).toContainEqual([effect]);

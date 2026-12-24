@@ -31,11 +31,12 @@ export function poiMarkerState(node:PoiNode,currentId:string):'todo'|'far'|'done
 
 /**
  * The story's next step: the nearest required points still to do, reached over open roads. Every branch of an exclusive
- * choice at that distance is marked, so the banner never leans toward one of them. Presentation only.
+ * choice at that distance is marked, so the banner never leans toward one of them. A place with
+ * nothing to open, such as the starting camp, never carries the flag. Presentation only.
  */
 export function nextStorySteps(model:PoiMapModel):string[]{
   const byId=new Map(model.nodes.map(n=>[n.id,n]));
-  const todo=(id:string)=>{const n=byId.get(id);return n?.status==='available'&&n.participation!=='optional';};
+  const todo=(id:string)=>{const n=byId.get(id);return n?.status==='available'&&n.canActivate&&n.participation!=='optional';};
   if(todo(model.currentNodeId))return [model.currentNodeId];
   let frontier=[model.currentNodeId];const seen=new Set(frontier);
   while(frontier.length){

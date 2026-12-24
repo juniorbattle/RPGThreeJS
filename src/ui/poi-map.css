@@ -92,6 +92,8 @@ body.motion-reduced .poi-map * {scroll-behavior:auto!important;animation:none!im
 .poi-map .poi-marker:is(:hover,:focus,[aria-pressed=true]){z-index:5;opacity:1}
 .poi-marker__next{order:-1;font-size:10px;font-weight:700;line-height:1;letter-spacing:.06em;text-transform:uppercase;background:#f3cf79;color:#1b1406;text-shadow:none;padding:3px 6px;border-radius:2px;box-shadow:0 2px 6px #0008;white-space:nowrap}
 .poi-marker__next:before{content:"⚑ "}
+/* The company figure stands up from its point: there, the flag goes under the name so the figure never covers it. */
+.poi-marker--current .poi-marker__next{order:2}
 .poi-map .poi-marker--next .poi-marker__icon{border-color:#ffe39c;box-shadow:0 0 0 4px #f3cf79b3,0 0 18px #f3cf7966,0 3px 0 #07131b99}
 .poi-map:not([data-reduced-motion=true]) .poi-marker--next .poi-marker__icon{animation:poi-next-presence 2.8s ease-in-out infinite}
 @keyframes poi-next-presence{50%{box-shadow:0 0 0 6px #f3cf7966,0 0 26px #f3cf7988,0 3px 0 #07131b99}}

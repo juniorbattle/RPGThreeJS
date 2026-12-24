@@ -284,6 +284,18 @@ describe('a readable map (OD-2026-11-07-A)',()=>{
 });
 
 describe('the next step at a fork (OD-2026-11-07-A)',()=>{
+  it('never flags a place with nothing left to open: the camp at the start gives the flag to the audience',()=>{
+    const state=createInitialState();
+    expect(nextStorySteps(selectPoiMap(state))).toEqual(['lion-audience']);
+    // After the audience the emptied camp stays reachable, and only the road ahead carries the flag.
+    state.resolvedNodeIds=['lion-audience'];state.flags.lionMissionAccepted=true;
+    state.run.currentNodeId=state.currentNodeId='lion-audience';
+    expect(nextStorySteps(selectPoiMap(state))).toEqual(['lion-opening-ambush']);
+  });
+  it('flags the position itself while it still has something to open',()=>{
+    const state=createInitialState();state.run.currentNodeId=state.currentNodeId='lion-audience';
+    expect(nextStorySteps(selectPoiMap(state))).toEqual(['lion-audience']);
+  });
   it('marks both branches of an exclusive choice, so the banner never leans toward one',()=>{
     const state=createInitialState();
     state.resolvedNodeIds=['lion-audience','lion-opening-ambush','lion-nomad-crossroads'];

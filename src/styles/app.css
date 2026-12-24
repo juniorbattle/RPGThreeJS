@@ -268,6 +268,7 @@ button:disabled { cursor: not-allowed; opacity: .35; }
 .exploration-stop__draft { top: 18px; right: 18px; }
 /* OD-2026-11-11-E (final audit B9): fast-forward over lines already read, below the provisional-art mark. */
 .dialogue__skip { position: absolute; top: 44px; right: 16px; z-index: 30; min-height: 44px; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid rgba(244, 217, 139, .55); border-radius: 4px; background: rgba(10, 14, 24, .82); color: var(--cream, #f4ead1); font: 700 12px var(--ui-font-title, Inter, sans-serif); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; pointer-events: auto; }
+.dialogue__skip[hidden] { display: none; }
 .dialogue__skip:hover, .dialogue__skip:focus-visible { border-color: var(--gold-bright, #f4d98b); }
 .dialogue__skip-hint { font: 500 11px Inter, sans-serif; letter-spacing: 0; text-transform: none; color: #c8d2e4; }
 @media (max-width: 600px) { .dialogue__skip-hint { display: none; } }
