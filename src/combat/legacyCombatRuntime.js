@@ -39,7 +39,7 @@ import { FxEngine } from './fx/FxEngine';
 import { FxDirector } from './fx/FxDirector';
 import { resolveFxRecipe, withoutGroundMarks } from './fx/fxRecipes';
 import { crosierMendFxRecipe, enemyAttackFxRecipe, enemyWeaponFxRecipe, enemyWeaponLaunchSound, hasSkillMoveFx, itemFxRecipe, skillFxRecipe, skillMoveFxRecipe } from './fx/fxSkills';
-import { warmDrawnFx } from './fx/drawn';
+import { warmSkillFx } from './fx/drawn';
 import { resolveStrategicUnitVisual } from './stage/CombatPoseRegistry';
 import { isExhausted } from './combatExhaustion';
 import { BOSS_ELITE_AP_REGEN, BOSS_HEAVY_COOLDOWN, BOSS_ULTIMATE_COOLDOWN, bossApReserve, bossGuardAp, bossTempoProfile, chargeBreakPercent, chargeBreakThreshold, furyStrikeAllowed, isInFury, settleActionAp } from './combatTempo';
@@ -247,7 +247,6 @@ const fxEngine=new FxEngine(scene,camera,{
 },3);
 const fxDirector=new FxDirector(fxEngine);
 fxEngine.reduced=REDUCED_GRAPHICS;
-warmDrawnFx(fxEngine);
 let cameraBaseFov=COMBAT_PRESENTATION.camera.fov;
 function syncCombatHudCamera(){ const combatFov=combatHudCameraFov(innerWidth,COMBAT_PRESENTATION.camera.fov); cameraBaseFov=G.mode==='deploy'&&innerWidth<=560?Math.max(combatFov,68):combatFov; camera.fov=cameraBaseFov; camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); }
 syncCombatHudCamera();
@@ -277,6 +276,17 @@ const fill=new THREE.DirectionalLight(0xd5b184,0.48); fill.position.set(10,6,8);
 const composer=new EffectComposer(renderer);
 const renderPass=new RenderPass(scene,camera);
 composer.addPass(renderPass);
+// Shaders compile together and off the main thread, under the composer's own target (the program depends on it). Left to
+// the first frame they would compile one after the other, and a first fight would freeze the page. The fight opens once
+// its scene is ready; the drawn effects of the skills present finish in the background.
+const SCENE_COMPILE_LIMIT_MS=20000; let combatGraphicsStarted=false;
+function compileForCombat(object){ const target=renderer.getRenderTarget(); renderer.setRenderTarget(composer.readBuffer); try{ return renderer.compileAsync(object,camera,scene); }finally{ renderer.setRenderTarget(target); } }
+function warmSkills(ids){ if(combatGraphicsStarted)warmSkillFx(fxEngine,ids,compileForCombat).catch(error=>console.warn('Combat effects not prepared',error)); }
+async function prepareCombatGraphics(){
+  const sceneReady=compileForCombat(scene); combatGraphicsStarted=true;
+  warmSkills([...G.units.flatMap(u=>u.skills),...G.rosterDefs.flatMap(def=>def.skills||[]),...COMBAT_SUPPORTS.map(support=>support.skillId)]);
+  await Promise.race([sceneReady,new Promise(resolve=>setTimeout(resolve,SCENE_COMPILE_LIMIT_MS))]);
+}
 const bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),COMBAT_PRESENTATION.ambientMist.bloomStrength,COMBAT_PRESENTATION.ambientMist.bloomRadius,COMBAT_PRESENTATION.ambientMist.bloomThreshold);
 composer.addPass(bloom);
 
@@ -1209,6 +1219,7 @@ function createUnit(def){
   resetUnitSpriteScale(u);
   placeUnit(u,def.gx,def.gz,true);
   G.units.push(u);
+  warmSkills(u.skills);
   return u;
 }
 
@@ -3262,7 +3273,7 @@ function buildLabPlaybackContext(){
     },
   };
 }
-async function main(){ applyGraphics(); disposeMotionPreference=onReducedMotionChange(applyGraphics); buildSprites(); await preloadExternalSprites(); await initGame(); bindInput(); disposeVfxComposerPanel=installVfxComposerPanel({enabled:VFX_LAB_ENABLED,playback:VFX_LAB_ENABLED?buildLabPlaybackContext():undefined}); installUnitMotionWorkbench({enabled:MOTION_QA_ENABLED,play:playQaMotionScenario,reset:resetQaMotion}); bloom.enabled=!REDUCED_GRAPHICS; tiltPass.enabled=!REDUCED_GRAPHICS; animate(); dom.loading.style.display='none';
+async function main(){ applyGraphics(); disposeMotionPreference=onReducedMotionChange(applyGraphics); buildSprites(); await preloadExternalSprites(); await initGame(); bindInput(); disposeVfxComposerPanel=installVfxComposerPanel({enabled:VFX_LAB_ENABLED,playback:VFX_LAB_ENABLED?buildLabPlaybackContext():undefined}); installUnitMotionWorkbench({enabled:MOTION_QA_ENABLED,play:playQaMotionScenario,reset:resetQaMotion}); bloom.enabled=!REDUCED_GRAPHICS; tiltPass.enabled=!REDUCED_GRAPHICS; await prepareCombatGraphics(); animate(); dom.loading.style.display='none';
   // DEV QA: expose published VFX resolver functions for Playwright testing
   // Read-only helpers are always available; mutation helpers are DEV-gated.
   const _DEV_QA=VFX_LAB_ENABLED||QA_ENABLED||STAGE_QA_ENABLED;

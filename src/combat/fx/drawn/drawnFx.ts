@@ -94,16 +94,37 @@ function material(shape: DrawnShape): THREE.ShaderMaterial {
 
 /** One material per engine and shape stays alive, so its compiled program is kept between two uses. */
 const kept = new WeakMap<FxEngine, Map<string, THREE.ShaderMaterial>>();
+/** Shapes whose program is still compiling: drawing one now would freeze the page until it is done. */
+const compiling = new WeakMap<FxEngine, Set<string>>();
 
-/** Draws every shape once, empty, in the first frames of a combat: shaders compile then, not on the first use. */
-export function warmDrawnShapes(engine: FxEngine, shapes: readonly DrawnShape[]): void {
-  const materials = new Map<string, THREE.ShaderMaterial>();
+/** Compiles the programs of an object without blocking the page, and resolves once they are ready. */
+export type DrawnCompile = (object: THREE.Object3D) => Promise<unknown>;
+
+/**
+ * Compiles these shapes together, then draws each once, empty, so that no skill waits for its shader on its first use.
+ * Some take several seconds on a browser that has never seen them: the fight does not wait for them, and a skill used
+ * before its shape is ready plays without it rather than freezing the page. A shape already prepared is skipped.
+ */
+export async function warmDrawnShapes(engine: FxEngine, shapes: readonly DrawnShape[], compile: DrawnCompile): Promise<void> {
+  const materials = kept.get(engine) ?? new Map<string, THREE.ShaderMaterial>();
   kept.set(engine, materials);
+  const waiting = compiling.get(engine) ?? new Set<string>();
+  compiling.set(engine, waiting);
+  const added: { id: string; mesh: THREE.Mesh }[] = [];
+  const group = new THREE.Group();
   for (const shape of shapes) {
+    if (materials.has(shape.id)) continue;
     const warm = material(shape);
     materials.set(shape.id, warm);
     const mesh = new THREE.Mesh(new THREE.PlaneGeometry(0.01, 0.01), warm);
     mesh.frustumCulled = false;
+    added.push({ id: shape.id, mesh });
+    waiting.add(shape.id);
+    group.add(mesh);
+  }
+  if (!added.length) return;
+  try { await compile(group); } finally { for (const { id } of added) waiting.delete(id); }
+  for (const { mesh } of added) {
     let frames = 0;
     engine.custom(mesh, () => ++frames < 3, () => mesh.geometry.dispose());
   }
@@ -112,6 +133,7 @@ export function warmDrawnShapes(engine: FxEngine, shapes: readonly DrawnShape[])
 let plays = 0;
 
 export function playDrawnShape(engine: FxEngine, shape: DrawnShape, place: DrawnPlace): void {
+  if (compiling.get(engine)?.has(shape.id)) return;
   const drawn = kept.get(engine)?.get(shape.id)?.clone() ?? material(shape);
   const span = shape.mode === 'span' && place.toward ? place.toward.clone() : null;
   const length = span ? span.distanceTo(place.at) : 0;

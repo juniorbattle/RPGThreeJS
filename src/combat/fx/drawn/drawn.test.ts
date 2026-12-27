@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import type { FxEngine } from '../FxEngine';
 import { skillFxRecipe } from '../fxSkills';
-import { ALL_DRAWN_SHAPES, DRAWN_SHAPES, playDrawnFx, warmDrawnFx } from './index';
+import { ALL_DRAWN_SHAPES, DRAWN_SHAPES, drawnShapesOfSkills, playDrawnFx, warmSkillFx } from './index';
 
 function fakeEngine(reduced = false) {
   const live: { object: THREE.Object3D; update: (dt: number, camera: THREE.Camera) => boolean; dispose: () => void }[] = [];
@@ -50,12 +50,40 @@ describe('drawn skill effects', () => {
     expect(DRAWN_SHAPES.size).toBe(ALL_DRAWN_SHAPES.length);
   });
 
-  it('draw every shape once off screen at the start of a combat, then leave', () => {
+  it('prepare only the shapes of the skills present, their departure and arrival included', () => {
+    expect(drawnShapesOfSkills(['p_oathwall']).map((shape) => shape.id)).toEqual(['rampart', 'taunt']);
+    expect(drawnShapesOfSkills(['boss_slam', 'boss_titan_slam']).map((shape) => shape.id)).toEqual(['slam']);
+    expect(drawnShapesOfSkills(['ni_silent_assassin']).map((shape) => shape.id)).toContain('silArrive');
+    expect(drawnShapesOfSkills(['unknown_skill'])).toEqual([]);
+  });
+
+  it('compile together before anything is drawn, then draw once, empty, and leave', async () => {
     const { engine, live } = fakeEngine();
-    warmDrawnFx(engine);
-    expect(live).toHaveLength(DRAWN_SHAPES.size);
+    const ready: (() => void)[] = [];
+    const compile = () => new Promise<void>((resolve) => { ready.push(resolve); });
+    const warmed = warmSkillFx(engine, ['n_flame_wave', 'a_precise_shot'], compile);
+    expect(ready).toHaveLength(5);
+    expect(live).toHaveLength(0);
+    ready.forEach((resolve) => resolve());
+    await warmed;
+    expect(live).toHaveLength(5);
     const camera = new THREE.PerspectiveCamera();
     expect([1, 2, 3].map(() => live[0]!.update(0.016, camera))).toEqual([true, true, false]);
+    await warmSkillFx(engine, ['a_precise_shot'], compile);
+    expect(ready).toHaveLength(5);
+  });
+
+  it('leave a skill without its shape while that shape still compiles, and draw it as soon as it is ready', async () => {
+    const { engine, live } = fakeEngine();
+    const place = { at: new THREE.Vector3(2, 1.2, 0), ground: 0, source: new THREE.Vector3(-2, 0, 0) };
+    let ready = () => {};
+    const warmed = warmSkillFx(engine, ['w_break_guard'], () => new Promise<void>((resolve) => { ready = resolve; }));
+    playDrawnFx(engine, 'breakGuard', place);
+    expect(live).toHaveLength(0);
+    ready();
+    await warmed;
+    playDrawnFx(engine, 'breakGuard', place);
+    expect(live).toHaveLength(2);
   });
 
   it('run their time on their place, and know the reduced motion setting', () => {
