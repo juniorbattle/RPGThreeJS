@@ -1,13 +1,13 @@
 /**
  * The player's language from the settings menu (OD-2026-11-15-C, A6). Kept on this device, outside the saves, like the
- * reduced-motion choice: loading a chronicle never changes it. French is the source and the default; the browser's own
- * language is never read.
+ * reduced-motion choice: loading a chronicle never changes it. French is the source of every text; the game opens in English
+ * until the player chooses (OD-2026-12-28-A), and the browser's own language is never read.
  */
 export type Language = 'fr' | 'en';
 
 export const LANGUAGE_PREFERENCE_KEY = 'rpg-threejs:language-preference:v1';
 
-/** The stored choice, or null when the player never chose (the game then plays in French). */
+/** The stored choice, or null when the player never chose (the game then plays in English). */
 export function readLanguagePreference(): Language | null {
   try {
     const raw = localStorage.getItem(LANGUAGE_PREFERENCE_KEY);

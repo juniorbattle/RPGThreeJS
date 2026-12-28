@@ -421,9 +421,9 @@ function activateEnglish(entries: Map<string, string>): void {
   }
 }
 
-/** Reads the stored choice before the first screen; English waits for its catalog, French returns at once. */
+/** Reads the stored choice before the first screen: English unless the player chose French, which returns at once. */
 export function initLanguage(): Promise<Language> {
-  if (readLanguagePreference() !== 'en') {
+  if (readLanguagePreference() === 'fr') {
     applyDocument();
     return Promise.resolve(language);
   }

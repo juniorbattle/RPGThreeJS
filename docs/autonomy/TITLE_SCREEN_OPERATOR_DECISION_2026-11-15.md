@@ -1,5 +1,7 @@
 # Écran titre de la Voie des Sceaux — OD-2026-11-15-D
 
+> Depuis [OD-2026-12-28-A](TITLE_AND_ALARIC_OPERATOR_DECISION_2026-12-28.md), le titre est « The Way of the Seals » dans les deux langues, sans phrase dessous.
+
 ## La demande
 
 Le 2026-11-15, la session principale confie à une session latérale une passe sur l'écran titre, son menu et son design, avant le test final de l'opérateur sur PC et la vidéo de présentation : un audit (1920×1080, 1366×768, 620 et 390×844, souris, clavier, manette), la correction des défauts évidents, puis une fiche d'arbitrages pour les vrais choix de design. La séquence d'ouverture de 55 s (OD-2026-11-02-A) ne change pas.

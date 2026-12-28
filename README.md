@@ -1,10 +1,10 @@
-# RPGThreeJS — La Voie des Sceaux
+# RPGThreeJS — The Way of the Seals
 
 RPG narratif et tactique HD-2D sous Three.js. L'héritier d'un clan déchu mène sa compagnie de Sceau en Sceau : ses choix changent les alliances, les combats et la fin.
 
 - **Cinq parties** : le Lion, l'Ours, le Dragon, le Scorpion et l'acte final, avec trois fins.
 - **Une carte par partie**, où l'on se déplace de lieu en lieu entre dialogues, refuges, coffres gardés et combats tactiques au tour par tour.
-- **Français et anglais**, au choix dans Réglages › Affichage.
+- **Anglais au départ, français complet** : la langue se choisit dans Réglages › Affichage.
 
 Le jeu est complet ; son auteur mène les derniers essais sur PC, et la version mobile viendra ensuite. `main` est la version publiée, `dev` la branche de travail. Les sauvegardes sont en V6.
 

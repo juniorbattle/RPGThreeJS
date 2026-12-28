@@ -11,6 +11,8 @@ const FIGHTS = [
 ];
 const browser = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || undefined });
 const page = await browser.newPage({ viewport: { width: 1600, height: 900 } });
+// The game opens in English (OD-2026-12-28-A); this driver reads the French screens.
+await page.addInitScript(() => localStorage.setItem('rpg-threejs:language-preference:v1', JSON.stringify({ language: 'fr' })));
 const errors = [], missingMedia = [];
 page.on('pageerror', (e) => errors.push(e.message));
 page.on('console', (m) => { if (m.type() === 'error') (/Failed to load resource/.test(m.text()) ? missingMedia : errors).push(m.text()); });

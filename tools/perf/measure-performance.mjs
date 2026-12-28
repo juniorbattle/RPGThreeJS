@@ -163,6 +163,8 @@ function frameStats(seg) {
 async function newSession({ profile = DESKTOP, saveText = null, gameMotion = null, network = null, cpu = 1 } = {}) {
   const context = await browser.newContext({ ...profile, reducedMotion: process.env.PERF_OS_MOTION === 'reduce' ? 'reduce' : 'no-preference' });
   await context.addInitScript(INSTRUMENT);
+  // The game opens in English (OD-2026-12-28-A); this driver reads the French screens.
+  await context.addInitScript(() => localStorage.setItem('rpg-threejs:language-preference:v1', JSON.stringify({ language: 'fr' })));
   // Experiment only (PERF_EXPERIMENT_SILENT=1): music and sound effects off in the game's own settings.
   if (process.env.PERF_EXPERIMENT_SILENT === '1') await context.addInitScript(() => { localStorage.setItem('rpg-threejs:ui-audio:v2', JSON.stringify({ enabled: false, volume: 0.8 })); localStorage.setItem('rpg-threejs:music:v1', JSON.stringify({ enabled: false, volume: 0.6 })); });
   // Experiment only (PERF_EXPERIMENT_LOSE_CONTEXT=1): the combat page gives its WebGL context back when it is removed.

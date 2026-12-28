@@ -24,7 +24,8 @@ Status: canonical, from the operator's sheet [OD-2026-11-15-C](../autonomy/ENGLI
 ### Title and world
 | French | English |
 | --- | --- |
-| La Voie des Sceaux | The Way of the Seals |
+| La Voie des Sceaux (la route, dans une phrase) | The Way of the Seals |
+| The Way of the Seals (le titre du jeu, dans les deux langues, OD-2026-12-28-A) | The Way of the Seals |
 | Chroniques d’Élyndra | Chronicles of Élyndra |
 | Un RPG tactique où chaque serment laisse une trace. | A tactical RPG where every oath leaves its mark. |
 | chronique (a playthrough) · Nouvelle chronique | chronicle · New Chronicle |

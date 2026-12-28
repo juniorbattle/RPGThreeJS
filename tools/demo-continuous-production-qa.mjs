@@ -105,6 +105,8 @@ const browser = await chromium.launch({headless:true});
 const context = await browser.newContext({viewport:{width:viewport[0],height:viewport[1]},
   hasTouch:touchInput,isMobile:touchInput,
   reducedMotion:process.env.DEMO_QA_OS_MOTION==='1'?'reduce':'no-preference'});
+// The game opens in English (OD-2026-12-28-A); this driver reads the French screens.
+await context.addInitScript(() => localStorage.setItem('rpg-threejs:language-preference:v1', JSON.stringify({ language: 'fr' })));
 const page = await context.newPage();
 const report = {schemaVersion:1, recordedAt:new Date().toISOString(), method:'FRESH_PRODUCTION_CHRONICLE_NORMAL_PLAYER_INPUTS_REAL_COMBAT',
   fixtureStateWritten:false, combatOutcomeInjected:false, runtimeMutated:false, inputs:[], nodes:[], battles:[], captures:[], errors:[], pass:false};
@@ -2148,6 +2150,7 @@ async function runUiFx(options) {
         window.__uiFxStarts.push({id,at:performance.now()});return original.apply(this,args);
       };
     });
+    await context.addInitScript(() => localStorage.setItem('rpg-threejs:language-preference:v1', JSON.stringify({ language: 'fr' })));
     page=await context.newPage();
     page.on('pageerror',error=>result.errors.push(error.message));
     page.on('console',message=>{

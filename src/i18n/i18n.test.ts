@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { afterEach, describe, expect, it } from 'vitest';
 import { DomTranslator } from './domTranslator';
-import { currentLanguage, joinList, tf, tr, trSegments, useCatalogForTests } from './i18n';
+import { currentLanguage, initLanguage, joinList, setLanguage, tf, tr, trSegments, useCatalogForTests } from './i18n';
 import { LANGUAGE_PREFERENCE_KEY, readLanguagePreference, writeLanguagePreference } from './language';
 
 const ENTRIES = {
@@ -103,6 +103,19 @@ describe('i18n lookup (OD-2026-11-15-C)', () => {
     const paginate = (text: string) => text.split('. ').map((part, index, all) => (index < all.length - 1 ? part + '.' : part));
     expect(trSegments(cutInFrench, paginate)).toEqual(['Our clan lost its lands.', 'We are still here.', 'But nothing is lost.']);
     expect(trSegments(['Une phrase sans traduction.'], paginate)).toEqual(['Une phrase sans traduction.']);
+  });
+
+  it('opens in English until the player chooses French (OD-2026-12-28-A)', async () => {
+    localStorage.clear();
+    writeLanguagePreference('fr');
+    expect(await initLanguage()).toBe('fr');
+    localStorage.clear();
+    expect(await initLanguage()).toBe('en');
+    expect(document.documentElement.lang).toBe('en');
+    expect(tr('Continuer')).toBe('Continue');
+    expect(await setLanguage('fr')).toBe('fr');
+    expect(readLanguagePreference()).toBe('fr');
+    localStorage.clear();
   });
 
   it('keeps the language choice outside the saves, on its own key', () => {

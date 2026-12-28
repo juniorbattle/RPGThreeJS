@@ -31,6 +31,8 @@ function inside(inner, outer) {
 
 async function capture(browser, { name, width, height, scenario, activateChoices = false }) {
   const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
+  // The game opens in English (OD-2026-12-28-A); this driver reads the French screens.
+  await page.addInitScript(() => localStorage.setItem('rpg-threejs:language-preference:v1', JSON.stringify({ language: 'fr' })));
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });

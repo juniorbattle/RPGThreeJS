@@ -418,13 +418,13 @@ export class GameApp {
     this.combat.close();
     this.canvas.hidden = true;
     // OD-2026-11-15-D: a centred column under the brass title lockup; « Continuer » leads when a chronicle exists and
-    // is absent without one, so no dead entry is shown. The tagline is the operator's, word for word.
+    // is absent without one, so no dead entry is shown.
+    // OD-2026-12-28-A: the game's title is English in both languages, and no tagline follows it.
     const hasSave = this.saves.hasSave();
     this.chrome.innerHTML = `
       <section class="title-screen">
-        <p class="eyebrow">Chroniques d'Élyndra</p>
-        <h1>La Voie<br><span>des Sceaux</span></h1>
-        <p class="title-screen__lead">Honneur ou force : chaque Sceau se gagne à votre façon.</p>
+        <p class="eyebrow" lang="en">Chronicles of Élyndra</p>
+        <h1 lang="en">The Way<br><span>of the Seals</span></h1>
         <div class="title-screen__actions">
           ${hasSave ? '<button type="button" data-action="continue" class="is-primary">Continuer</button>' : ''}
           <button type="button" data-action="new" class="${hasSave ? '' : 'is-primary'}">Nouvelle chronique</button>

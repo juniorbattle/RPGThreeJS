@@ -41,6 +41,8 @@ Vus de près, les plans anglais ont montré d'autres défauts du jeu, corrigés 
 
 Une recherche automatique de français sur les écrans anglais (titre, étape, compagnie, boutique, compétences, repos, déploiement, tour de combat) ne trouve plus rien. Elle ne couvre ni tous les dialogues ni tous les plateaux.
 
+Le même jour, l'opérateur demande que le titre du jeu soit en anglais dans les deux langues ([OD-2026-12-28-A](TITLE_AND_ALARIC_OPERATOR_DECISION_2026-12-28.md)). La vidéo française est remontée avec « The Way of the Seals » au carton, et l'écran titre sans phrase est refilmé pour les deux vidéos. Tout le reste du montage accepté est identique.
+
 ## Ce qui reste à l'opérateur
 
 Juger la version anglaise et décider où les deux vidéos seront publiées. Aucune publication n'est faite sans son ordre.

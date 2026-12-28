@@ -50,7 +50,7 @@ const log = (line) => console.log(`[${((Date.now() - started) / 1000).toFixed(0)
 
 const browser = await chromium.launch({ headless: true });
 const context = await browser.newContext({ viewport: { width, height }, reducedMotion: osMotion });
-if (language === 'en') await context.addInitScript(() => localStorage.setItem('rpg-threejs:language-preference:v1', JSON.stringify({ language: 'en' })));
+await context.addInitScript((chosen) => localStorage.setItem('rpg-threejs:language-preference:v1', JSON.stringify({ language: chosen })), language);
 const page = await context.newPage();
 page.on('console', (message) => {
   if (message.type() === 'error') report.consoleErrors.push(message.text().slice(0, 400));

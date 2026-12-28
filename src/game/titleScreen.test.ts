@@ -33,9 +33,13 @@ describe('title screen (OD-2026-11-15-D)', () => {
     app.dispose();
   });
 
-  it('carries the operator’s tagline and the brass lockup instead of the star glyph', () => {
+  it('carries the English title and the brass lockup, without tagline or star glyph', () => {
     const { app, root } = mountTitle();
-    expect(root.querySelector('.title-screen__lead')!.textContent).toBe('Honneur ou force : chaque Sceau se gagne à votre façon.');
+    expect(root.querySelector('.title-screen__lead')).toBeNull();
+    expect(root.querySelector('.title-screen .eyebrow')!.textContent).toBe('Chronicles of Élyndra');
+    // The game's title is English in both languages (OD-2026-12-28-A).
+    expect(root.querySelector('.title-screen h1')!.textContent).toBe('The Wayof the Seals');
+    expect(root.querySelector('.title-screen h1')!.getAttribute('lang')).toBe('en');
     expect(root.querySelector('.title-screen__sigil')).toBeNull();
     expect(root.querySelector('.title-screen')!.textContent).not.toContain('✦');
     app.dispose();

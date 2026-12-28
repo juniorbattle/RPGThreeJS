@@ -106,11 +106,15 @@ function decodeEntities(text) {
   });
 }
 
+/** The game's title is English in both languages (OD-2026-12-28-A). */
+const ENGLISH_TITLE = /^(The Way of the Seals — )?Chronicles of Élyndra$/;
+
 /** Whether a normalized text (holes allowed) reads as French player text. */
 export function isFrenchText(text) {
   const bare = text.replace(/\{\d+\}/g, ' ').replace(/\s+/g, ' ').trim();
   if (!bare || !/[A-Za-zÀ-ÿ]/.test(bare)) return false;
   if (/^(https?:|\/|\.\/|\.\.\/|#|data:|rgba?\(|var\(--|hsl|url\()/.test(bare)) return false;
+  if (ENGLISH_TITLE.test(bare)) return false;
   if (/\.(png|webp|jpe?g|svg|mp3|ogg|wav|json|css|m?js|ts|html)(\?|$)/i.test(bare)) return false;
   if (/^[\w$-]+(\.[\w$-]+)+$/.test(bare)) return false;
   if (/^(translate|scale|rotate|matrix|cubic-bezier|linear-gradient|radial-gradient|blur|drop-shadow|inset|calc|steps)\(/.test(bare)) return false;
@@ -170,7 +174,7 @@ function addKey(out, raw, file, line, kind) {
     const bare = key.replace(/\{\d+\}/g, '').replace(/[^A-Za-zÀ-ÿ]/g, '');
     if (bare.length < 2) continue;
     // Static HTML is player text by definition: every piece with letters counts, even « zone bleue » or « 5 PA ».
-    if (!isFrenchText(key) && kind !== 'html') continue;
+    if (!isFrenchText(key) && (kind !== 'html' || ENGLISH_TITLE.test(key))) continue;
     out.push({ key, file, line, kind });
   }
 }

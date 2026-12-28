@@ -1,5 +1,7 @@
 # Traduction anglaise de la Voie des Sceaux — OD-2026-11-15-C
 
+> Depuis [OD-2026-12-28-A](TITLE_AND_ALARIC_OPERATOR_DECISION_2026-12-28.md), le jeu s'ouvre en anglais tant que le joueur n'a pas choisi. Le français reste la source des textes.
+
 ## La demande
 
 Le 2026-11-15, la session principale confie à une session latérale la tâche suivante : permettre de jouer en français ou en anglais, au choix dans le menu, avec des dialogues fidèles et cohérents. Le français reste la source et la langue par défaut ; l'anglais rend fidèlement le texte existant, sans aucun canon nouveau ; les identifiants durables ne changent pas. La préférence de langue se garde hors de la sauvegarde V6.

@@ -127,7 +127,7 @@ button { font: inherit; }
 body.motion-reduced .title-screen::before,
 body.motion-reduced .title-screen::after { animation: none; }
 /* OD-2026-11-15-D: the brass lockup, drawn in code, replaces the star glyph; no emblem. */
-.title-screen:not(.title-screen--recovery) .eyebrow { display: flex; align-items: center; gap: 14px; font-size: 12px; }
+.title-screen:not(.title-screen--recovery) .eyebrow { display: flex; align-items: center; gap: 14px; font-size: 12px; white-space: nowrap; }
 .title-screen:not(.title-screen--recovery) .eyebrow::before,
 .title-screen:not(.title-screen--recovery) .eyebrow::after { content: ""; width: 56px; height: 1px; background: linear-gradient(90deg, transparent, rgba(246,219,145,.75)); }
 .title-screen:not(.title-screen--recovery) .eyebrow::after { transform: scaleX(-1); }
@@ -146,6 +146,8 @@ body.motion-reduced .title-screen::after { animation: none; }
   text-transform: uppercase;
   text-shadow: 0 8px 35px #000;
 }
+/* OD-2026-12-28-A: no tagline under the title; the lockup keeps its distance from the menu. */
+.title-screen:not(.title-screen--recovery):not(.title-screen--credits) h1 { margin-bottom: 40px; }
 .title-screen h1 span { color: var(--gold-bright); font-size: .62em; letter-spacing: .13em; }
 .title-screen__lead { max-width: 560px; margin: 0 0 30px; color: #c8d2e4; font: 400 17px/1.72 Inter, sans-serif; text-wrap: balance; }
 .title-screen__actions { display: flex; gap: 12px; }

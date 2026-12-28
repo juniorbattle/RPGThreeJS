@@ -88,7 +88,7 @@ const titleMetrics = (page) => page.evaluate(() => {
       under44: r.height < 44 || r.width < 44, outside: r.left < 0 || r.top < 0 || r.right > vw || r.bottom > vh,
       color: s.color, background: s.backgroundImage !== 'none' ? s.backgroundImage.slice(0, 90) : s.backgroundColor, fontSize: s.fontSize, opacity: s.opacity };
   });
-  const texts = [...document.querySelectorAll('.title-screen h1, .title-screen .eyebrow, .title-screen__lead, .title-screen__sigil, .title-screen__confirm p, .title-screen__version')].map((el) => {
+  const texts = [...document.querySelectorAll('.title-screen h1, .title-screen .eyebrow, .title-screen__sigil, .title-screen__confirm p, .title-screen__version')].map((el) => {
     const r = el.getBoundingClientRect(); const s = getComputedStyle(el);
     return { cls: el.className || el.tagName, text: el.textContent.trim().slice(0, 60), x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height),
       outside: r.left < 0 || r.top < 0 || r.right > vw || r.bottom > vh, display: s.display, color: s.color, fontSize: s.fontSize, fontFamily: s.fontFamily.slice(0, 40) };
@@ -151,6 +151,8 @@ for (const [width, height] of viewports) {
       const browser = await chromium.launch({ headless: true });
       const context = await browser.newContext({ viewport: { width, height }, reducedMotion: osMotion, deviceScaleFactor: 1 });
       await context.addInitScript(INIT);
+      // The game opens in English (OD-2026-12-28-A); this driver reads the French screens.
+      await context.addInitScript(() => localStorage.setItem('rpg-threejs:language-preference:v1', JSON.stringify({ language: 'fr' })));
       if (gameReduced) await context.addInitScript(() => { try { localStorage.setItem('rpg-threejs:motion-preference:v1', JSON.stringify({ reduced: true })); } catch {} });
       const page = await context.newPage();
       page.on('console', (m) => { if (m.type() === 'error') run.consoleErrors.push(m.text().slice(0, 300)); });
