@@ -41,7 +41,7 @@ Vus de près, les plans anglais ont montré d'autres défauts du jeu, corrigés 
 
 Une recherche automatique de français sur les écrans anglais (titre, étape, compagnie, boutique, compétences, repos, déploiement, tour de combat) ne trouve plus rien. Elle ne couvre ni tous les dialogues ni tous les plateaux.
 
-Le même jour, l'opérateur demande que le titre du jeu soit en anglais dans les deux langues ([OD-2026-12-28-A](TITLE_AND_ALARIC_OPERATOR_DECISION_2026-12-28.md)). La vidéo française est remontée avec « The Way of the Seals » au carton, et l'écran titre sans phrase est refilmé pour les deux vidéos. Tout le reste du montage accepté est identique.
+Le même jour, l'opérateur demande que le titre du jeu soit en anglais dans les deux langues ([OD-2026-12-28-A](TITLE_AND_ALARIC_OPERATOR_DECISION_2026-12-28.md)). La vidéo française est remontée avec « The Way of the Seals » au carton, et l'écran titre sans phrase est refilmé pour les deux vidéos. Alaric et le Champion du Lion ne font plus qu'un (même décision) : le seul plan où se lisait « Champion du Lion », l'Exécution à 1 min 08, est refilmé dans les deux langues avec « Alaric », calé sur le même instant. Tout le reste du montage accepté est identique.
 
 ## Ce qui reste à l'opérateur
 
