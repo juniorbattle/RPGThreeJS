@@ -1,6 +1,6 @@
 # Vidéo de présentation du jeu — décision de l'opérateur (2026-12-27)
 
-Statut : `ACTIVE`. Premier montage livré à l'opérateur, son jugement est attendu.
+Statut : `ACTIVE`. Montage accepté par l'opérateur le 2026-12-28, publication à sa décision.
 
 ## OD-2026-12-27-A — une vidéo filmée dans le jeu, montée autour des combats et des décisions
 
@@ -21,6 +21,12 @@ C'est le quatrième chantier annoncé le 2026-11-15 dans `AGENTS.md`, qui devait
 - **Aucune fin n'est montrée**, ni la confrontation finale, ni les épilogues.
 - **Textes à l'écran** : le titre du jeu et quatre mots d'action (« Choisissez », « Explorez », « Combattez », « Préparez votre compagnie »), proposés à l'opérateur dans le déroulé. Toutes les autres paroles viennent des dialogues du jeu, sans changement.
 
+## Le montage accepté
+
+Le premier montage s'ouvrait sur trois grands coups de boss, avant Bois-Clair. L'opérateur l'a refusé : « je ne comprends pas les 4 premiers secondes.. on a des actions de combat puis transition brutale vers la scene de bois clair... qui a partir de la commence bien et s'enchaine comme on veut ». Ces trois plans sont retirés et la vidéo s'ouvre en fondu sur Bois-Clair. Elle dure 1 min 31 et l'opérateur l'a acceptée : « Oui, elle est bonne ».
+
+Une prochaine vidéo du jeu s'ouvre donc sur une situation que le spectateur comprend, jamais sur des combats sans contexte.
+
 ## Ce qui reste à l'opérateur
 
-Juger le montage en mouvement et au son, garder ou changer les quatre mots d'action, et décider où la vidéo sera publiée. Aucune publication n'est faite sans son ordre.
+Décider où la vidéo sera publiée. Aucune publication n'est faite sans son ordre.
