@@ -123,7 +123,10 @@ describe('the Lion segments restaged on the operator’s « Oui, corrige-les »'
     expect(withoutMaelor).toHaveLength(7);
     for (const segment of rebukes) {
       const rebuke = segment.stepDirections.find((direction) => direction.stepId === 'brazen-lie-rebuked')!;
-      expect(segment.visibleCast).toContain(rebuke.addressedTo);
+      // When no companion speaks, Alaric stands alone and rebukes the player, whom no figure shows (OD-2026-12-28-A).
+      if (segment.visibleCast.length === 1) expect([rebuke.addressedTo, rebuke.facing]).toEqual([null, 'FORWARD']);
+      else expect(segment.visibleCast).toContain(rebuke.addressedTo);
+      expect(segment.visibleCast).not.toContain('lion_champion');
     }
     // Maelor absent: Alaric speaks to whoever he spoke to when he offered the choice (`record`), and faces them.
     for (const segment of withoutMaelor) {
@@ -133,7 +136,7 @@ describe('the Lion segments restaged on the operator’s « Oui, corrige-les »'
     }
     expect(withoutMaelor.map((segment) => segment.stepDirections.find((direction) => direction.stepId === 'brazen-lie-rebuked')!)
       .map((direction) => `${direction.addressedTo}/${direction.facing}`).sort())
-      .toEqual(['lion_champion/RIGHT', 'lion_champion/RIGHT', 'sage_seraphine/LEFT', 'sage_seraphine/LEFT', 'sage_seraphine/LEFT', 'sage_seraphine/LEFT', 'sage_seraphine/LEFT']);
+      .toEqual(['null/FORWARD', 'null/FORWARD', 'sage_seraphine/LEFT', 'sage_seraphine/LEFT', 'sage_seraphine/LEFT', 'sage_seraphine/LEFT', 'sage_seraphine/LEFT']);
   });
 
   it('marks only these segments as corrected in the lock', () => {

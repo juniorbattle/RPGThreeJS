@@ -44,7 +44,8 @@ Status: canonical, from the operator's sheet [OD-2026-11-15-C](../autonomy/ENGLI
 | Ancien Dragon Kaelen · Ancien Kaelen | Elder Dragon Kaelen · Elder Kaelen |
 | Grand Inquisiteur | Grand Inquisitor |
 | Général Serpent | Serpent General |
-| Champion du Lion · du Loup · du Corbeau… | Champion of the Lion · of the Wolf · of the Raven… |
+| Champion du Loup · du Corbeau… (le Lion n’en a plus : Alaric se bat lui-même, OD-2026-12-28-A) | Champion of the Wolf · of the Raven… |
+| Garde du Lion · Vieux Lion (classe d’Alaric en combat) | Lion Guard · Old Lion |
 | Maître Espion du Corbeau · Espion du Corbeau | Raven Spymaster · Raven Spy |
 | Chef des mineurs du Corbeau | Raven Mine Chief |
 | Prophète des Ombres · Chaman des Ombres | Shadow Prophet · Shadow Shaman |

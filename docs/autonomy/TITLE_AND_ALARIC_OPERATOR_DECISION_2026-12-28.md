@@ -16,9 +16,9 @@ Devant l'écran titre corrigé, l'opérateur ajoute : « il reste du texte franc
 - **Dans le jeu en français,** « Chroniques d'Élyndra » en tête des dialogues et la phrase de fin « la Voie des Sceaux s'achève ici » restent en français : ce sont des textes de l'histoire, pas le titre.
 - **Outils.** Les pilotes de contrôle qui lisent les écrans français demandent maintenant le français eux-mêmes.
 
-## Alaric et le Champion du Lion : proposition, en attente de l'accord de l'opérateur
+## Alaric et le Champion du Lion : décidé et appliqué
 
-Rien n'est changé dans le jeu. Les répliques ci-dessous demandent un accord mot à mot.
+Devant la proposition ci-dessous, lue avec ses répliques, l'opérateur répond : « Oui, fusionne ». Alaric se bat lui-même pour son Sceau. Les répliques sont appliquées mot pour mot.
 
 **Constats.**
 
@@ -27,9 +27,9 @@ Rien n'est changé dans le jeu. Les répliques ci-dessous demandent un accord mo
 - Le Champion porte une couronne, un heaume de lion et un manteau d'hermine : il a l'allure du chef. Il n'a pas de nom et ne reparaît jamais après l'épreuve.
 - Aucun contrat verrouillé n'exige deux personnages. La scène animée du jugement montre déjà Alaric seul.
 
-**Recommandation.** Fusionner. Alaric en robe pour les audiences et le jugement, Alaric en armure (l'image actuelle du Champion) du défi à la fin de l'épreuve. Aucune image à générer, aucune sauvegarde touchée : l'identifiant technique `lion_champion` reste.
+**Principe.** Alaric en robe pour les audiences et le jugement, Alaric en armure (l'image actuelle du Champion) du défi à la fin de l'épreuve. Aucune image à générer, aucune sauvegarde touchée : l'identifiant technique `lion_champion` reste.
 
-| Où | Aujourd'hui | Proposé |
+| Où | Avant | Maintenant |
 | --- | --- | --- |
 | Camp du Lion, deux scènes courtes, 3 répliques | dites par le Champion du Lion | texte inchangé, dites par un « Garde du Lion » |
 | Jugement, réponse au mensonge et rappel des fautes | dites par le Champion du Lion | texte inchangé, dites par Alaric |
@@ -41,4 +41,13 @@ Rien n'est changé dans le jeu. Les répliques ci-dessous demandent un accord mo
 | Nom et classe en combat | « Champion du Lion » | « Alaric », « Vieux Lion » |
 | Rappel dans l'acte final | « le Sceau du Lion, gagné contre son Champion » | « le Sceau du Lion, gagné contre Alaric » |
 
-**Travail si l'opérateur accepte.** Quatre dialogues à remettre en scène, les lignes anglaises correspondantes, les répliques de secours de `pre_lion_chief` et `lion_trial_aftermath`, les tests, puis une partie jouée sur les deux routes du Lion.
+**Ce qui en découle.**
+
+- **Mise en scène.** Avant l'épreuve, Alaric est seul au centre, en armure. Après l'épreuve, Séraphine est face à lui. Au jugement, il est en robe et il est le seul du Lion à parler. Quand aucun compagnon ne parle, il se tient seul et s'adresse au joueur. `pre_lion_chief` passe de quatre à trois répliques.
+- **Fin animée de l'épreuve** (`lion_trial_route_ending`). Alaric reste en armure sur les marches, à la taille d'un homme, sans geste de soumission. Cela remplace « sans le champion » du tableau d'OD-2026-11-04-B. La scène animée du jugement ne change pas.
+- **Garde du Lion.** Aucune image n'est générée. Le lancier existant, déjà de garde dans la salle d'audience, prend par le code le bleu et l'or du Lion (`tools/pixel-sprites/recolor-lion-guard.cjs`, `masters/lion_guard.png`). Le milicien de Bois-Clair garde ses couleurs. L'opérateur juge cette image en jeu.
+- **Combat.** Mêmes statistiques, mêmes compétences, même image. Le boss est choisi par son image et non plus par son nom.
+- **Anglais.** « Lion Guard », « Old Lion », « defeat me », « You have defeated me », « Defeat Alaric and claim the Seal », « the Seal of the Lion, won against Alaric ».
+- **Sauvegardes.** Rien ne change : `lion_champion` et `lion_chief` gardent leur identifiant.
+
+**Contrôles.** Suite complète, contrats, version de production. Les scènes du camp, les deux réponses au mensonge, l'épreuve demandée et refusée, l'après et la fin animée sont vues en jeu, ainsi que l'ouverture du combat dans les deux langues.

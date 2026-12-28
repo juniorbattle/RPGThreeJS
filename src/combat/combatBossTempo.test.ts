@@ -27,7 +27,7 @@ type AuthoredUnit = { id: string; name: string; boss?: boolean; elite?: boolean;
 /** Every boss and elite the runtime authors: the BOSS_DEFS and the visual templates flagged boss or elite. */
 function authoredBossesAndElites(): AuthoredUnit[] {
   const literal = (start: string, end: string, name: string) =>
-    new Function(`${runtime.slice(runtime.indexOf(start), runtime.indexOf(end))};return ${name};`)();
+    new Function(`${runtime.slice(runtime.indexOf(start), runtime.indexOf(end))}\n;return ${name};`)();
   const bossDefs = literal('const BOSS_DEFS=[', '\nfor(const bossDef of BOSS_DEFS)', 'BOSS_DEFS') as Omit<AuthoredUnit, 'id'>[];
   const templates = literal('const VISUAL_UNIT_TEMPLATES={', '\nconst ENEMY_VISUAL_POSITIONS=', 'VISUAL_UNIT_TEMPLATES') as Record<string, Omit<AuthoredUnit, 'id'>>;
   return [
@@ -122,7 +122,7 @@ describe('boss and elite tempo (operator playtest 2026-11-11)', () => {
   it('gives every authored boss and elite the heavy step of its four-turn cycle (OD-2026-11-13-F, C1)', () => {
     const tempo = runtimeTempo();
     const units = authoredBossesAndElites();
-    // The fifteen bosses of BOSS_DEFS plus the Lion champion's visual, and the sixteen elite visuals.
+    // The fifteen bosses of BOSS_DEFS plus the visual of Alaric in armour (`lion_champion`), and the sixteen elite visuals.
     expect(units.filter(u => u.boss).length).toBe(16);
     expect(units.filter(u => u.elite).length).toBe(16);
     for (const unit of units) {

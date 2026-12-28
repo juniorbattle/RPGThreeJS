@@ -22,12 +22,12 @@ describe('OPTION-C-P0 runtime presentation coverage lock', () => {
     expect(census.summary).toMatchObject({
       stateScenarios: 330,
       runtimePresentationVariants: 134,
-      canonicalDialogueSteps: 256, // final_refuge:3 retired by OD-2026-11-04-C
+      canonicalDialogueSteps: 255, // final_refuge:3 retired by OD-2026-11-04-C, pre_lion_chief:4 by OD-2026-12-28-A
       runtimeReachablePresentationSteps: 281,
       plannedRuntimePresentationSteps: 281,
       explicitLegitimateRuntimeOnlySteps: 0,
       missingFromPlan: 0,
-      deadOrUnreachable: 2,
+      deadOrUnreachable: 1,
       unknown: 0,
       missingVariantPlans: 0,
       invalidVariantPlans: 0,
@@ -43,7 +43,6 @@ describe('OPTION-C-P0 runtime presentation coverage lock', () => {
     });
     expect(census.entries.filter((entry) => entry.classification === 'DEAD_OR_UNREACHABLE')).toEqual([
       expect.objectContaining({ key: 'lion_finale_judgement:1', reason: expect.any(String) }),
-      expect.objectContaining({ key: 'pre_lion_chief:4', reason: expect.any(String) }),
     ]);
   });
 

@@ -156,7 +156,7 @@ const ENEMY_VISUAL_SKILLS: Readonly<Record<string, readonly string[]>> = Object.
 
 /**
  * Mirror of `BOSS_DEFS` selection in `legacyCombatRuntime.js`:
- * `lion_chief` spawns the Lion Champion, every other boss combat spawns
+ * `lion_chief` spawns Alaric in armour, every other boss combat spawns
  * `BOSS_DEFS[0]` (Général Serpent).
  */
 const BOSS_COMBAT_SKILLS: Readonly<Record<string, readonly string[]>> = Object.freeze({

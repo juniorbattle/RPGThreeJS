@@ -513,8 +513,7 @@ export const FINAL_PRESENTATION_BEATS = Object.freeze([
     "tableauBackgroundId": "lion_trial_route_ending_static_tableau",
     "castOwnership": "STAGE_OWNS_CAST",
     "staticCast": [
-      "lion_champion",
-      "alaric"
+      "lion_champion"
     ],
     "mediaSubjects": [],
     "hasDialogue": false,
@@ -855,10 +854,8 @@ export const FINAL_PRESENTATION_BEATS = Object.freeze([
     "tableauBackgroundId": "forest_road_tableau_background",
     "castOwnership": "STAGE_OWNS_CAST",
     "staticCast": [
-      "lion_champion",
-      "alaric",
-      "alistair",
-      "sage_seraphine"
+      "lion_guard",
+      "alaric"
     ],
     "mediaSubjects": [],
     "hasDialogue": true,
@@ -957,10 +954,8 @@ export const FINAL_PRESENTATION_BEATS = Object.freeze([
     "tableauBackgroundId": "witness_road_tableau_background",
     "castOwnership": "STAGE_OWNS_CAST",
     "staticCast": [
-      "lion_champion",
-      "alaric",
-      "alistair",
-      "sage_seraphine"
+      "lion_guard",
+      "alaric"
     ],
     "mediaSubjects": [],
     "hasDialogue": true,
@@ -1351,8 +1346,7 @@ export const FINAL_PRESENTATION_BEATS = Object.freeze([
     "tableauBackgroundId": "lion_trial_tableau_background",
     "castOwnership": "STAGE_OWNS_CAST",
     "staticCast": [
-      "alaric",
-      "alistair",
+      "lion_champion",
       "sage_seraphine"
     ],
     "mediaSubjects": [],
@@ -2033,7 +2027,6 @@ export const FINAL_PRESENTATION_BEATS = Object.freeze([
     "tableauBackgroundId": "pre_lion_chief_static_tableau",
     "castOwnership": "STAGE_OWNS_CAST",
     "staticCast": [
-      "alaric",
       "lion_champion"
     ],
     "mediaSubjects": [],

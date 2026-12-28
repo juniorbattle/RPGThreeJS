@@ -36,8 +36,8 @@ describe('CIN-6D final narrative continuity lock', () => {
     const reviewedDialogues = [...dialogues.values()].filter(sequence => !CAMPAIGN_GRAMMAR_PRESENTATIONS[sequence.id]);
     expect(dialogues.size - reviewedDialogues.length).toBe(2);
     const liveSteps = reviewedDialogues.reduce((total, dialogue) => total + dialogue.steps.length, 0);
-    // The historical audit stays unchanged; OD-2026-11-04-C later retired one audited line.
-    const retiredAfterAudit = ['final_refuge:3'];
+    // The historical audit stays unchanged; OD-2026-11-04-C and OD-2026-12-28-A later retired one audited line each.
+    const retiredAfterAudit = ['final_refuge:3', 'pre_lion_chief:4'];
     expect(retiredAfterAudit.every((key) => {
       const [dialogueId, stepId] = key.split(':');
       const audited = audit.entries.some((entry: any) => entry.dialogueId === dialogueId && entry.classifications.some((item: any) => item.stepId === stepId));

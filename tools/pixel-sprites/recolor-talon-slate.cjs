@@ -53,7 +53,9 @@ const hsl2rgb = (h, s, l) => { h = (((h % 360) + 360) % 360) / 360; if (s === 0)
   const q = l < 0.5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q; const f = (t) => { t = (t + 1) % 1; return t < 1 / 6 ? p + (q - p) * 6 * t : t < 1 / 2 ? q : t < 2 / 3 ? p + (q - p) * (2 / 3 - t) * 6 : p; };
   return [f(h + 1 / 3), f(h), f(h - 1 / 3)].map((v) => Math.round(v * 255)); };
 
-for (const file of process.argv.slice(2)) {
+module.exports = { decode, encode, rgb2hsl, hsl2rgb };
+
+if (require.main === module) for (const file of process.argv.slice(2)) {
   const img = decode(fs.readFileSync(file));
   let changed = 0;
   for (let i = 0; i < img.px.length; i += 4) {

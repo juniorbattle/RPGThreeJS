@@ -242,7 +242,7 @@
   {
    "id": "lionTrialWon",
    "kind": "flag",
-   "summary": "Le Champion du Lion est vaincu : issue de la voie de la force."
+   "summary": "Alaric est vaincu à l’épreuve : issue de la voie de la force."
   },
   {
    "id": "r4FacedRoadsidePressure",
@@ -1406,7 +1406,7 @@
      "state": {
       "lionTrialWon": true
      },
-     "causePhrase": "le Sceau du Lion, gagné contre son Champion",
+     "causePhrase": "le Sceau du Lion, gagné contre Alaric",
      "contrast": {
       "serpentGeneralDefeated": true
      }
@@ -1423,7 +1423,7 @@
      "state": {
       "lionTrialWon": true
      },
-     "causePhrase": "le Sceau du Lion, gagné contre son Champion",
+     "causePhrase": "le Sceau du Lion, gagné contre Alaric",
      "contrast": {
       "serpentGeneralDefeated": true
      }
@@ -1440,7 +1440,7 @@
      "state": {
       "lionTrialWon": true
      },
-     "causePhrase": "le Sceau du Lion, gagné contre son Champion",
+     "causePhrase": "le Sceau du Lion, gagné contre Alaric",
      "contrast": {
       "serpentGeneralDefeated": true
      }

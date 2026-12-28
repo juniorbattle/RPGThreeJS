@@ -112,6 +112,18 @@ function optional(key: string, value: unknown): Record<string, unknown> {
   return value === null || value === undefined || value === '' ? {} : { [key]: value };
 }
 
+/**
+ * OD-2026-12-28-A: Alaric and the Lion's champion are one person; `lion_champion` is his armour, and a guard speaks in
+ * the camp. The audit is dated evidence and keeps its former casts.
+ */
+const CAST_SINCE_ALARIC_FIGHTS: Readonly<Record<string, string[]>> = {
+  'media:lion_trial_route_ending': ['lion_champion'],
+  'dialogue:ate_alaric_reports': ['lion_guard', 'alaric'],
+  'dialogue:ate_lion_council_doubt': ['lion_guard', 'alaric'],
+  'dialogue:pre_lion_chief': ['lion_champion'],
+  'dialogue:lion_trial_aftermath': ['lion_champion', 'sage_seraphine'],
+};
+
 async function main(): Promise<void> {
   const audit = JSON.parse(await readFile(AUDIT_PATH, 'utf8')) as Audit;
   const production = JSON.parse(await readFile(PRODUCTION_PATH, 'utf8')) as ProductionModes;
@@ -171,7 +183,7 @@ async function main(): Promise<void> {
     const aftermathDialogue = beat.beatId === 'media:bois_clair_saved' ? 'dialogue:village_defense_aftermath'
       : beat.beatId === 'media:bois_clair_sacrificed' ? 'dialogue:village_raid_aftermath' : undefined;
     const staticCast = mode === 'STATIC_TABLEAU'
-      ? (aftermathDialogue ? historicalBeats.get(aftermathDialogue)!.cast : beat.cast) : [];
+      ? (CAST_SINCE_ALARIC_FIGHTS[beat.beatId] ?? (aftermathDialogue ? historicalBeats.get(aftermathDialogue)!.cast : beat.cast)) : [];
     const mediaSubjects: string[] = [];
     const converted = mode !== historicalBeat.targetPresentationMode;
     const assetSlotId = converted

@@ -1,6 +1,7 @@
 import type { FireSpot, SheetBook, ShotPainter } from '../opening/openingPainters';
 import { ash, CANDLE, FIRE, paintedFires, paintLights } from '../opening/openingPainters';
 import { PropLayer, type Light, type Rgb } from '../opening/openingLayer';
+import { statureFor } from './bossRevealKit';
 import type { LivingScript } from './LivingTableauPlayer';
 import { bannerSway, celestialGlow, driftingPuffs, openingGust, risingSpray, type Banner } from './livingAtmosphere';
 import { FigureCast, placeCast, type DepthScale, type FigureLight, type Walker } from './livingFigures';
@@ -106,7 +107,7 @@ export const SERPENT_ROUTE_ENDING: LivingScript = {
   },
 };
 
-// ——— The Lion trial: the terrace at sunset, after the champion's defeat. ———
+// ——— The Lion trial: the terrace at sunset, after Alaric's defeat. ———
 
 /** The terrace recedes to the foot of the stairs; whoever stands on the stairs keeps one size. */
 export const terraceDepth: DepthScale = (y) => (y < 480 ? 1.3 : 2.0 * (y - 120) / 530);
@@ -139,9 +140,15 @@ const TERRACE: EndingScene = {
   dust: [255, 222, 160],
 };
 
-/** Alaric on the stairs; Alistair, Séraphine and Maelor on the lion mosaic. The champion does not appear. */
+/** How tall Alaric stands in his crowned armour beside a hero: a tall man, not the two-cell boss of the combat. */
+const ARMOURED_ALARIC = 1.12;
+
+/**
+ * Alaric on the stairs, still in the armour he fought in (OD-2026-12-28-A), without any gesture of submission; Alistair,
+ * Séraphine and Maelor on the lion mosaic.
+ */
 export const TRIAL_ENDING_ACTORS: readonly Walker[] = [
-  standing('alaric', 0.05, 838, 392, 'LEFT'),
+  { ...standing('lion_champion', 0.05, 838, 392, 'LEFT'), stature: statureFor('lion_champion', ARMOURED_ALARIC) },
   standing('alistair', 0.15, 790, 650, 'RIGHT'),
   standing('sage_seraphine', 0.3, 965, 660, 'LEFT'),
   standing('maelor', 0.45, 635, 685, 'RIGHT'),
@@ -156,8 +163,8 @@ export const LION_TRIAL_ROUTE_ENDING: LivingScript = {
     // Alaric on the stairs, the company on the mosaic.
     { id: 'trial_terrace', image: TRIAL_ENDING_IMAGE, seconds: 13, from: { x: 838, y: 560, zoom: 1.18 }, to: { x: 838, y: 500, zoom: 1.0 }, vanishing: { x: 838, y: 470 } },
   ],
-  sheets: ['alistair'],
-  portraits: ['alaric', 'sage_seraphine', 'maelor'],
+  sheets: ['alistair', 'lion_champion'],
+  portraits: ['sage_seraphine', 'maelor'],
   painter(shotId, sheets) {
     return shotId === 'trial_sunset' ? endingPainter(TERRACE, sheets, [], 5201, true) : endingPainter(TERRACE, sheets, TRIAL_ENDING_ACTORS, 5211);
   },

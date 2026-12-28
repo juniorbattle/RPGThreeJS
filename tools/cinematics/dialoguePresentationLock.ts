@@ -11,7 +11,8 @@
  * - `stagedOutsideTheLock`: dialogues added later with their own authored plan;
  * - `LOCK_TIME_MEDIA_CLASSIFICATION`: the video classifications the plans were reviewed with;
  * - `LOCK_TIME_SHAPES`: two dialogues whose later edits are applied over their locked plan at runtime;
- * - `specs/dialogue_presentation_authored_plans.json`: the 32 plans written or patched by hand, emitted verbatim.
+ * - `specs/dialogue_presentation_authored_plans.json`: the plans written or patched by hand, emitted verbatim, and the
+ *   judgement shapes kept although the reachability scenarios no longer produce them, planned by the rules below.
  * Key order follows the committed file, so a regeneration only shows real changes; new keys come last.
  *
  * Presentation only: no line, choice, speaker or outcome is read from here or changed by it.
@@ -92,7 +93,8 @@ const LOCK_TIME_SHAPES: Readonly<Record<string, { canonical: string; runtime: re
  * Plans written or patched by hand (2026-09-18: `e749b822`, `2fb6988c`, `7b26af55`), which no rule derives from their
  * dialogue shape. They are emitted verbatim; a canonical one must still match its dialogue's shape. A runtime one is
  * kept even when the reachability scenarios no longer produce its shape: dropping a plan the game might still ask
- * for would stop the dialogue.
+ * for would stop the dialogue. The 29 judgement plans that were among them lost their second Lion actor when Alaric and
+ * his champion became one person (OD-2026-12-28-A): only their shapes are kept, and the rules stage them.
  */
 const AUTHORED_PLANS_SPEC = 'dialogue_presentation_authored_plans.json';
 
@@ -256,14 +258,14 @@ function lookTargetFor(cast: readonly string[], index: number): string | null {
 }
 
 function narrativeRole(id: string): LockSegmentActor['narrativeRole'] {
-  if (id === 'alaric') return 'AUTHORITY';
+  if (id === 'alaric' || id === 'lion_champion') return 'AUTHORITY';
   if (id === 'sage_seraphine' || id === 'maelor') return 'ADVISER';
   return 'LISTENER';
 }
 
 function actorGroup(id: string): ActorGroup {
   if (['alistair', 'sage_seraphine', 'maelor', 'marian', 'kestrel', 'elara'].includes(id)) return 'PLAYER_COMPANY';
-  if (['alaric', 'lion_champion'].includes(id)) return 'LION_COURT';
+  if (['alaric', 'lion_champion', 'lion_guard'].includes(id)) return 'LION_COURT';
   if (['villageoise', 'survivor'].includes(id)) return 'LOCAL_CIVILIAN';
   if (id === 'refugee_mother') return 'REFUGEE';
   if (['cedric', 'lancer'].includes(id)) return 'RECRUIT_CANDIDATE';
@@ -582,6 +584,10 @@ function authoredPlans(): AuthoredPlanEntry[] {
   return readSpec<{ plans: AuthoredPlanEntry[] }>(AUTHORED_PLANS_SPEC).plans;
 }
 
+function keptRuntimeShapes(): Array<[string, readonly string[]]> {
+  return Object.entries(readSpec<{ keptRuntimeShapes: Record<string, readonly string[]> }>(AUTHORED_PLANS_SPEC).keptRuntimeShapes);
+}
+
 function authoredKey(dialogueId: string, shape: string): string {
   return `${dialogueId}::${shape}`;
 }
@@ -632,6 +638,9 @@ export function buildDialoguePresentationLock(reference: DialoguePresentationLoc
     for (const signature of locked.runtime) addRuntimePlan(dialogueId, signature, () => planFor(dialogueId, shapeStepsFromSignature(signature), mediaFor(dialogueId)));
   }
   for (const entry of authoredRuntime.values()) addRuntimePlan(entry.dialogueId, entry.shape, () => entry.plan);
+  for (const [dialogueId, shapes] of keptRuntimeShapes()) {
+    for (const signature of shapes) addRuntimePlan(dialogueId, signature, () => planFor(dialogueId, shapeStepsFromSignature(signature), mediaFor(dialogueId)));
+  }
 
   const referenceRuntime = reference.FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS as Record<string, object> | undefined;
   return {

@@ -815,7 +815,7 @@ const BOSS_DEFS=[
   // attack of their own (Foudre Céleste, Sentence, Serment rompu, Étreinte de la brèche), so Maelor no longer shares the
   // Prophète's pair, and the Demon fights with Gel and Frappe du Titan.
   {team:'foe',kind:'brute',name:'Général Serpent',className:'Général Serpent',portrait:'/assets/characters/pixel/masters/serpent_general_boss.png',hp:450,str:30,mag:8,end:24,dex:9,cha:12,mov:0,weapons:[{name:'Lame Serpent',icon:'⚔️',type:'phys',min:1,max:2,power:18,crit:0.08,acc:0.9}],skills:['enemy_hex','boss_guard','boss_quake','boss_flurry'],ai:'aggressive',gx:5,gz:1,size:2,immobile:true,boss:true},
-  {team:'foe',kind:'knight',name:'Champion du Lion',className:'Champion du Lion',portrait:'/assets/characters/pixel/masters/lion_champion.png',hp:520,str:28,mag:6,end:27,dex:10,cha:16,mov:0,weapons:[{name:'Lame du Lion',icon:'⚔️',type:'phys',min:1,max:2,power:16,crit:0.06,acc:0.92}],skills:['enemy_heavy_strike','boss_guard','boss_quake','boss_execution'],ai:'guardian',gx:5,gz:1,size:2,immobile:true,boss:true}
+  {team:'foe',kind:'knight',name:'Alaric',className:'Vieux Lion',portrait:'/assets/characters/pixel/masters/lion_champion.png',hp:520,str:28,mag:6,end:27,dex:10,cha:16,mov:0,weapons:[{name:'Lame du Lion',icon:'⚔️',type:'phys',min:1,max:2,power:16,crit:0.06,acc:0.92}],skills:['enemy_heavy_strike','boss_guard','boss_quake','boss_execution'],ai:'guardian',gx:5,gz:1,size:2,immobile:true,boss:true}
 ,
   // Set 1.20.0, post-demo Lot 1 — DRAFT bosses of the Bear plateau, named by the fights they lead (combatIds). Their
   // sprites are PROVISIONAL stand-ins (existing masters) until their Character V2 masters exist; every skill is an
@@ -878,7 +878,7 @@ const VISUAL_UNIT_TEMPLATES={
   forest_troll_elite:{team:'foe',kind:'brute',name:'Troll forestier',className:'Troll forestier',portrait:'/assets/characters/pixel/masters/forest_troll_elite.png',hp:420,str:30,mag:2,end:25,dex:5,cha:5,mov:0,weapons:[{name:'Jet de pierre',icon:'◆',type:'phys',min:2,max:4,power:18,crit:0.04,acc:0.84}],skills:['enemy_hex','boss_guard','boss_quake','boss_slam'],ai:'guardian',size:2,immobile:true,elite:true},
   young_dragon_elite:{team:'foe',kind:'brute',name:'Jeune dragon',className:'Jeune dragon',portrait:'/assets/characters/pixel/masters/young_dragon_elite.png',hp:400,str:24,mag:20,end:20,dex:12,cha:10,mov:0,weapons:[{name:'Souffle emeraude',icon:'✦',type:'mag',min:2,max:4,power:17,crit:0.07,acc:0.9}],skills:['enemy_hex','boss_regen','boss_freeze','boss_inferno'],ai:'cautious',size:2,immobile:true,elite:true},
   undead_champion:{team:'foe',kind:'knight',name:'Champion mort-vivant',className:'Champion mort-vivant',portrait:'/assets/characters/pixel/archive/non-demo/undead_champion.png',hp:350,str:26,mag:8,end:23,dex:8,cha:6,mov:0,weapons:[{name:'Onde froide',icon:'✦',type:'mag',min:2,max:3,power:15,crit:0.08,acc:0.9}],skills:['enemy_hex','boss_guard','boss_quake','boss_execution'],ai:'guardian',size:2,immobile:true,elite:true},
-  lion_champion:{team:'foe',kind:'knight',name:'Champion du Lion',className:'Champion du Lion',portrait:'/assets/characters/pixel/masters/lion_champion.png',hp:520,str:28,mag:6,end:27,dex:10,cha:16,mov:0,weapons:[{name:'Lame du Lion',icon:'⚔',type:'phys',min:1,max:2,power:16,crit:0.06,acc:0.92}],skills:['enemy_heavy_strike','boss_guard','boss_quake','boss_execution'],ai:'guardian',size:2,immobile:true,boss:true},
+  lion_champion:{team:'foe',kind:'knight',name:'Alaric',className:'Vieux Lion',portrait:'/assets/characters/pixel/masters/lion_champion.png',hp:520,str:28,mag:6,end:27,dex:10,cha:16,mov:0,weapons:[{name:'Lame du Lion',icon:'⚔',type:'phys',min:1,max:2,power:16,crit:0.06,acc:0.92}],skills:['enemy_heavy_strike','boss_guard','boss_quake','boss_execution'],ai:'guardian',size:2,immobile:true,boss:true},
   // Set 1.20.0, post-demo Lot 1 — DRAFT enemy families of the Bear plateau (roadmap §3.2): the Raven's scouts and
   // miners, creatures corrupted near the dark vein, Borin's warriors. Final sprites (OD-2026-11-11-F, F1, accepted 2026-11-12).
   // Existing skills only, each with its procedural FX signature.
@@ -1288,7 +1288,7 @@ function spawnUnits(){
 function bossEncounterDefs(){
   // Set 1.20.0: a post-demo boss is chosen by the fights it leads; demo fights keep their own selection unchanged.
   const bossDef=BOSS_DEFS.find(b=>b.combatIds?.includes(COMBAT_ID)&&(b.phase||1)===1)
-    ||BOSS_DEFS.find(b=>COMBAT_ID==='lion_chief'&&b.name.includes('Champion'))||BOSS_DEFS[0];
+    ||BOSS_DEFS.find(b=>COMBAT_ID==='lion_chief'&&b.portrait.endsWith('/lion_champion.png'))||BOSS_DEFS[0];
   const defs=ENCOUNTER_ESCORT_VISUAL_IDS.length
     // A boss is the encounter's only major opponent. Ignore any accidental
     // elite escort so a malformed content entry cannot create boss + elite.

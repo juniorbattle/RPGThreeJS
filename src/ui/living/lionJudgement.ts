@@ -6,7 +6,7 @@ import { FigureCast, placeCast, type DepthScale, type FigureLight, type Walker }
 
 /**
  * `lion_judgement`, before `lion_finale_judgement` (set 1.13.0, OD-2026-11-04-A). Established by `final_refuge`: the
- * company reaches the Lion's camp and goes in ("Entrons"). Alaric waits alone before his throne, without the champion,
+ * company reaches the Lion's camp and goes in ("Entrons"). Alaric waits alone before his throne, without a guard,
  * and without a gesture of verdict; the sequence ends before he speaks, so his verdict, the choice and the trial stay
  * with the dialogue and the fight. No caption.
  */

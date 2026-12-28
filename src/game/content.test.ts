@@ -176,7 +176,7 @@ describe('campaign content integrity', () => {
     expect(combatIds.has('village_raid')).toBe(true);
   });
 
-  it('stages contextual lion_finale_judgement with Alaric, Champion, Maelor, and Séraphine', () => {
+  it('stages contextual lion_finale_judgement with Alaric alone for the Lion, Maelor, and Séraphine (OD-2026-12-28-A)', () => {
     const state = createInitialState();
     Object.assign(state.flags, {
       lionMandateAdvance: true,
@@ -190,7 +190,11 @@ describe('campaign content integrity', () => {
     const dialogue = buildLionFinaleJudgement(state);
     const speakers = new Set(dialogue.steps.map((step) => step.actorId));
     expect(speakers.has('alaric')).toBe(true);
-    expect(speakers.has('lion_champion')).toBe(true);
+    expect(speakers.has('lion_champion')).toBe(false);
+    for (const id of ['lie-rebuked', 'breaches']) {
+      const step = dialogue.steps.find((entry) => entry.id === id);
+      if (step) expect([step.speaker, step.actorId], id).toEqual(['Chef Alaric', 'alaric']);
+    }
     expect(speakers.has('maelor')).toBe(true);
     expect(speakers.has('sage_seraphine')).toBe(true);
   });

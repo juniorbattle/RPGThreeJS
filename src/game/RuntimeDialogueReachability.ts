@@ -141,7 +141,6 @@ export const EXPLICIT_LEGITIMATE_RUNTIME_ONLY_PRESENTATION_STEPS: readonly strin
 
 export const DEAD_OR_UNREACHABLE_PRESENTATION_STEP_REASONS: Readonly<Record<string, string>> = Object.freeze({
   'lion_finale_judgement:1': 'Static registry placeholder superseded by the state-built Lion judgement sequence.',
-  'pre_lion_chief:4': 'Legacy static registry tail superseded by the state-built three-step Lion Trial sequence.',
 });
 
 export function createRuntimeDialogueReachability(): RuntimeDialogueReachability {

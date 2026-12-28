@@ -380,8 +380,8 @@ export function buildLionFinaleJudgement(state: Readonly<GameState>): DialogueSe
     } else {
       steps.push(makeStep(
         'lie-rebuked',
-        'Champion du Lion',
-        'lion_champion',
+        'Chef Alaric',
+        'alaric',
         bluff.reason === 'serious_fact'
           ? 'Vous essayez de présenter une rupture comme un simple détour. Ici, les faits sont trop lourds et les voix trop précises pour que votre réputation change leur nature. Ce n’est plus de l’interprétation : c’est un mensonge.'
           : bluff.reason === 'too_many_traces'
@@ -419,7 +419,7 @@ export function buildLionFinaleJudgement(state: Readonly<GameState>): DialogueSe
     BREACH_TEXT,
   );
   if (breaches.length > 0) {
-    steps.push(makeStep('breaches', 'Champion du Lion', 'lion_champion', `Et le Lion ne fermera pas les yeux sur ce qui demeure grave : ${listFrench(breaches)}. Un acte héroïque peut peser lourd. Il ne transforme pas ces faits en autre chose.`, {
+    steps.push(makeStep('breaches', 'Chef Alaric', 'alaric', `Et le Lion ne fermera pas les yeux sur ce qui demeure grave : ${listFrench(breaches)}. Un acte héroïque peut peser lourd. Il ne transforme pas ces faits en autre chose.`, {
       tag: 'Brèches', expression: 'hostile', side: 'right',
     }));
   }
@@ -484,14 +484,15 @@ export function buildLionTrialPreCombat(state: Readonly<GameState>): DialogueSeq
   const voluntary = state.flags.lionTrialRequested === true;
   const opening = voluntary
     ? 'Vous avez demandé l’épreuve en pleine connaissance de votre dossier. Le Lion honore ce choix : sa loi martiale décidera du Sceau.'
-    : 'Votre demande de reconnaissance ne peut être accordée au vu du dossier complet. Pourtant, la loi du Lion offre encore une voie : vaincre son champion.';
+    : 'Votre demande de reconnaissance ne peut être accordée au vu du dossier complet. Pourtant, la loi du Lion offre encore une voie : me vaincre.';
   const cause = voluntary
     ? 'Cette épreuve n’est pas un châtiment. Vous l’avez choisie, et son résultat liera mon clan.'
     : 'Cette épreuve n’effacera pas vos actes. Elle décidera seulement si vous pouvez porter le Sceau malgré eux.';
+  // OD-2026-12-28-A: Alaric fights for his Seal himself, in the armour `lion_champion` shows.
   return sequence('pre_lion_chief', 'lion_finale_judgement', [
-    makeStep('1', 'Chef Alaric', 'alaric', opening, { tag: voluntary ? 'Épreuve demandée' : 'Reconnaissance refusée', expression: 'stern', side: 'right', next: '2' }),
-    makeStep('2', 'Chef Alaric', 'alaric', cause, { tag: 'Loi du Lion', expression: 'stern', side: 'right', next: '3' }),
-    makeStep('3', 'Champion du Lion', 'lion_champion', 'Si vous tombez, le Sceau reste ici. Si vous tenez, il sera vôtre et Alaric acceptera le jugement. En garde.', { tag: 'Engagement', expression: 'hostile', side: 'right' }),
+    makeStep('1', 'Chef Alaric', 'lion_champion', opening, { tag: voluntary ? 'Épreuve demandée' : 'Reconnaissance refusée', expression: 'stern', side: 'right', next: '2' }),
+    makeStep('2', 'Chef Alaric', 'lion_champion', cause, { tag: 'Loi du Lion', expression: 'stern', side: 'right', next: '3' }),
+    makeStep('3', 'Chef Alaric', 'lion_champion', 'Mon bras n’est plus ce qu’il était, mais il porte encore le poids du Lion. Si vous tombez, le Sceau reste ici. Si vous tenez, il sera vôtre et j’accepterai le jugement. En garde.', { tag: 'Engagement', expression: 'hostile', side: 'right' }),
   ]);
 }
 
@@ -536,9 +537,9 @@ export function buildLionTrialAftermath(state: Readonly<GameState>): DialogueSeq
       ? 'Vos fragments parlent d’une menace plus ancienne, mais le général Serpent demeure en fuite. Cette guerre n’est pas terminée.'
       : 'Le général Serpent demeure en fuite et la menace des Ombres reste sans preuve. Le Sceau est gagné. La guerre, elle, ne l’est pas.';
   return sequence('lion_trial_aftermath', 'lion_finale_judgement', [
-    makeStep('1', 'Chef Alaric', 'alaric', voluntary
-      ? 'Vous avez demandé la loi du Lion et vous l’avez accomplie. Mon champion est vaincu. Le Sceau est à vous, sans autre dette de sang.'
-      : 'Mon champion est vaincu. Votre reconnaissance avait été refusée, mais la loi martiale est sans appel : vous avez gagné le Sceau et j’accepte son jugement.', {
+    makeStep('1', 'Chef Alaric', 'lion_champion', voluntary
+      ? 'Vous avez demandé la loi du Lion et vous l’avez accomplie. Vous m’avez vaincu. Le Sceau est à vous, sans autre dette de sang.'
+      : 'Vous m’avez vaincu. Votre reconnaissance avait été refusée, mais la loi martiale est sans appel : vous avez gagné le Sceau et j’accepte son jugement.', {
       tag: 'Sceau gagné', expression: 'grateful', side: 'right', next: '2',
     }),
     makeStep('2', 'Sage Séraphine', 'sage_seraphine', shadowLine, { tag: 'Menace ouverte', expression: 'mystical', side: 'left' }),

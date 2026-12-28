@@ -55,7 +55,7 @@ const rawCombats: RawCombatConfig[] = [
   { id: 'troll_crossing', sceneId: 'forest_route', objective: 'Forcez le passage gardé par le troll des pierres moussues.', encounterLabel: 'Passage du troll', encounterRank: 'elite', maxPlayerUnits: 4, preCombatDialogueId: 'pre_troll_crossing', postCombatDialogueId: 'post_troll_crossing', rewards: { gold: 180, reputation: 2, materials: { red_gem: 3, iron_ore: 2 } } },
   { id: 'young_dragon_roost', sceneId: 'lion_sanctum', objective: 'Approchez le nid du jeune dragon et survivez à son courroux.', encounterLabel: 'Nid du jeune dragon', encounterRank: 'elite', maxPlayerUnits: 4, preCombatDialogueId: 'pre_young_dragon_roost', postCombatDialogueId: 'post_young_dragon_roost', rewards: { gold: 260, reputation: 2, materials: { red_gem: 3, iron_ore: 2 } } },
   { id: 'serpent_captain', sceneId: 'lion_sanctum', objective: 'Traquez le général Serpent et exposez l’artefact des Ombres.', encounterLabel: 'Général Serpent', encounterRank: 'boss', maxPlayerUnits: 4, isBoss: true, preCombatDialogueId: 'serpent_pursuit_pre_combat', postCombatDialogueId: 'serpent_general_aftermath', rewards: { gold: 300, reputation: 12, materials: { red_gem: 5, iron_ore: 2 } } },
-  { id: 'lion_chief', sceneId: 'lion_sanctum', objective: 'Défaites le champion du Lion et réclamez le Sceau.', encounterLabel: 'Duel pour le Sceau', encounterRank: 'boss', maxPlayerUnits: 4, isBoss: true, preCombatDialogueId: 'pre_lion_chief', postCombatDialogueId: 'lion_trial_aftermath', rewards: { gold: 200, reputation: 0, materials: { red_gem: 5, iron_ore: 2 } } },
+  { id: 'lion_chief', sceneId: 'lion_sanctum', objective: 'Défaites Alaric et réclamez le Sceau.', encounterLabel: 'Duel pour le Sceau', encounterRank: 'boss', maxPlayerUnits: 4, isBoss: true, preCombatDialogueId: 'pre_lion_chief', postCombatDialogueId: 'lion_trial_aftermath', rewards: { gold: 200, reputation: 0, materials: { red_gem: 5, iron_ore: 2 } } },
 ];
 
 const combatVisualComposition: Record<string, Partial<Pick<CombatConfig, 'enemyVisualIds' | 'bossVisualId' | 'escortVisualIds'>>> = {
@@ -985,7 +985,7 @@ const rawDialogues = [
     id: 'lion_trial_aftermath',
     sceneArtId: 'lion_finale_judgement',
     steps: [
-      { id: '1', speaker: 'Chef Alaric', actorId: 'alaric', expression: 'grateful', tag: 'Sceau gagné', text: 'Mon champion est vaincu. La loi du Lion est sans appel : le Sceau est à vous et j’accepte son jugement.', side: 'right', next: null, effects: [], choices: [] },
+      { id: '1', speaker: 'Chef Alaric', actorId: 'lion_champion', expression: 'grateful', tag: 'Sceau gagné', text: 'Vous m’avez vaincu. La loi du Lion est sans appel : le Sceau est à vous et j’accepte son jugement.', side: 'right', next: null, effects: [], choices: [] },
     ],
   },
   {
@@ -1103,7 +1103,7 @@ const rawDialogues = [
     perspective: 'alaric',
     sceneArtId: 'lion_briefing',
     steps: [
-      { id: '1', speaker: 'Champion du Lion', actorId: 'lion_champion', expression: 'stern', tag: 'Rapport', text: 'Ils ont pris la piste des bêtes. L’embuscade les a frappés au col — et ils en sont sortis. Nos éclaireurs ont compté leurs pas : ni pause ni retraite.', side: 'right', next: '2', effects: [], choices: [] },
+      { id: '1', speaker: 'Garde du Lion', actorId: 'lion_guard', expression: 'stern', tag: 'Rapport', text: 'Ils ont pris la piste des bêtes. L’embuscade les a frappés au col — et ils en sont sortis. Nos éclaireurs ont compté leurs pas : ni pause ni retraite.', side: 'right', next: '2', effects: [], choices: [] },
       { id: '2', speaker: 'Chef Alaric', actorId: 'alaric', expression: 'neutral', tag: 'Jugement', text: 'Ils savent tenir une ligne. Je veux maintenant savoir s’ils savent quitter une victoire quand la mission l’exige. Beaucoup de compagnies meurent parce qu’elles confondent avancer avec gagner.', side: 'left', next: '3', effects: [], choices: [] },
       { id: '3', speaker: 'Chef Alaric', actorId: 'alaric', expression: 'stern', tag: 'Décision', text: 'Ne les aidez pas davantage. Chaque détour leur proposera une raison d’oublier Bois-Clair. S’ils arrivent malgré cela, nous jugerons leurs priorités. S’ils n’arrivent pas, leur échec aura répondu à ma place.', side: 'left', next: null, effects: [], choices: [] },
     ],
@@ -1158,9 +1158,9 @@ const rawDialogues = [
     perspective: 'lion_council',
     sceneArtId: 'lion_briefing',
     steps: [
-      { id: '1', speaker: 'Champion du Lion', actorId: 'lion_champion', expression: 'stern', tag: 'Doute', text: 'Les restes du clan déchu. Et on devrait les croire ? Le Sceau n’est pas un prix qu’on remporte pour avoir tué quelques pillards.', side: 'right', next: '2', effects: [], choices: [] },
+      { id: '1', speaker: 'Garde du Lion', actorId: 'lion_guard', expression: 'stern', tag: 'Doute', text: 'Les restes du clan déchu. Et on devrait les croire ? Le Sceau n’est pas un prix qu’on remporte pour avoir tué quelques pillards.', side: 'right', next: '2', effects: [], choices: [] },
       { id: '2', speaker: 'Chef Alaric', actorId: 'alaric', expression: 'stern', tag: 'Réponse', text: 'Je ne crois personne. Mais Bois-Clair a vu ce qu’ils ont fait. Les actes parlent. Pas les noms, pas les serments.', side: 'left', next: '3', effects: [], choices: [] },
-      { id: '3', speaker: 'Champion du Lion', actorId: 'lion_champion', expression: 'hostile', tag: 'Défi', text: 'Et s’ils échouent ? S’ils prennent l’or et fuient ? Le Sceau tombe dans des mains vides, et le Lion perd la seule chose qui le tient debout.', side: 'right', next: null, effects: [], choices: [] },
+      { id: '3', speaker: 'Garde du Lion', actorId: 'lion_guard', expression: 'hostile', tag: 'Défi', text: 'Et s’ils échouent ? S’ils prennent l’or et fuient ? Le Sceau tombe dans des mains vides, et le Lion perd la seule chose qui le tient debout.', side: 'right', next: null, effects: [], choices: [] },
     ],
   },
   {
@@ -1329,14 +1329,14 @@ const rawDialogues = [
       { id: '6', speaker: 'Sage Séraphine', actorId: 'sage_seraphine', expression: 'stern', tag: 'Assumer la route', text: 'Nous avons passé la route à compter des choses différentes : les vivres, les morts, les promesses, les risques. Aucun de ces comptes n’annule les autres. Entrons sans chercher la phrase parfaite. Qu’Alaric juge le tout.', side: 'left', next: null, effects: [], choices: [] },
     ],
   },
+  // OD-2026-12-28-A: Alaric fights for his Seal himself. `lion_champion` is his armour, from the challenge to the end of the trial.
   {
     id: 'pre_lion_chief',
     sceneArtId: 'lion_finale_judgement',
     steps: [
-      { id: '1', speaker: 'Chef Alaric', actorId: 'alaric', expression: 'stern', tag: 'Confrontation', text: 'L’épreuve a été demandée ou imposée selon la loi du Lion. Dans les deux cas, son résultat décidera du Sceau.', side: 'right', next: '2', effects: [], choices: [] },
-      { id: '2', speaker: 'Chef Alaric', actorId: 'alaric', expression: 'stern', tag: 'Mise en garde', text: 'Mon bras n’est plus ce qu’il était, mais mon champion porte le poids du Lion dans sa lame. Si vous gagnez, j’accepterai le résultat.', side: 'right', next: '3', effects: [], choices: [] },
-      { id: '3', speaker: 'Champion du Lion', actorId: 'lion_champion', expression: 'hostile', tag: 'Défi', text: 'Je suis la lame du Lion. Si vous tombez, le clan meurt avec vous. Si vous tenez, le Sceau est à vous. Prouvez que vous méritez de le porter.', side: 'right', next: '4', effects: [], choices: [] },
-      { id: '4', speaker: 'Champion du Lion', actorId: 'lion_champion', expression: 'stern', tag: 'Engagement', text: 'Le Lion ne c\u00e8de pas sans verser le sang. En garde.', side: 'right', next: null, effects: [], choices: [] },
+      { id: '1', speaker: 'Chef Alaric', actorId: 'lion_champion', expression: 'stern', tag: 'Confrontation', text: 'L’épreuve a été demandée ou imposée selon la loi du Lion. Dans les deux cas, son résultat décidera du Sceau.', side: 'right', next: '2', effects: [], choices: [] },
+      { id: '2', speaker: 'Chef Alaric', actorId: 'lion_champion', expression: 'stern', tag: 'Mise en garde', text: 'Mon bras n’est plus ce qu’il était, mais il porte encore le poids du Lion.', side: 'right', next: '3', effects: [], choices: [] },
+      { id: '3', speaker: 'Chef Alaric', actorId: 'lion_champion', expression: 'hostile', tag: 'Engagement', text: 'Si vous tombez, le Sceau reste ici. Si vous tenez, il sera vôtre et j’accepterai le jugement. En garde.', side: 'right', next: null, effects: [], choices: [] },
     ],
   },
 ];

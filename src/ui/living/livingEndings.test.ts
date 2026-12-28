@@ -13,7 +13,8 @@ const livingCss = readFileSync('src/ui/living/living-tableau.css', 'utf8');
 
 const seconds = (script: { shots: readonly { seconds: number }[] }) => script.shots.reduce((sum, shot) => sum + shot.seconds, 0);
 const still = (walker: Walker) => walker.from[0] === walker.to[0] && walker.from[1] === walker.to[1];
-const COMPANY_AND_ALARIC = new Set(['alaric', 'alistair', 'sage_seraphine', 'maelor']);
+/** Alaric wears his armour (`lion_champion`) from the challenge to the end of the trial (OD-2026-12-28-A). */
+const COMPANY_AND_ALARIC = new Set(['lion_champion', 'alistair', 'sage_seraphine', 'maelor']);
 
 describe('Alaric audience script (set 1.14.0, OD-2026-11-04-B)', () => {
   it('lasts at most 30 seconds, on the audience tableau, before the briefing', () => {
@@ -55,7 +56,7 @@ describe('route ending scripts (set 1.14.0, OD-2026-11-04-B)', () => {
     for (const shot of LION_TRIAL_ROUTE_ENDING.shots) expect(shot.image).toContain('lion-trial-tableau-aftermath.webp');
   });
 
-  it('show the company standing still, without the champion and within four actors', () => {
+  it('show the company standing still, Alaric in armour at the trial only, within four actors', () => {
     for (const actors of [SERPENT_ENDING_ACTORS, TRIAL_ENDING_ACTORS]) {
       expect(actors.length).toBeLessThanOrEqual(4);
       for (const actor of actors) {
@@ -63,13 +64,15 @@ describe('route ending scripts (set 1.14.0, OD-2026-11-04-B)', () => {
         expect(still(actor), actor.id).toBe(true);
       }
     }
-    expect([...SERPENT_ROUTE_ENDING.sheets, ...SERPENT_ROUTE_ENDING.portraits]).not.toContain('alaric');
+    const shown = (script: typeof SERPENT_ROUTE_ENDING) => [...script.sheets, ...script.portraits];
+    for (const id of ['alaric', 'lion_champion']) expect(shown(SERPENT_ROUTE_ENDING)).not.toContain(id);
+    expect(shown(LION_TRIAL_ROUTE_ENDING)).toContain('lion_champion');
+    expect(shown(LION_TRIAL_ROUTE_ENDING)).not.toContain('alaric');
     for (const script of [SERPENT_ROUTE_ENDING, LION_TRIAL_ROUTE_ENDING]) {
-      expect([...script.sheets, ...script.portraits]).not.toContain('lion_champion');
       expect([...script.sheets, ...script.portraits]).not.toContain('serpent_general_boss');
     }
     // Alaric on the stairs, above the company on the mosaic.
-    const alaric = TRIAL_ENDING_ACTORS.find((actor) => actor.id === 'alaric')!;
+    const alaric = TRIAL_ENDING_ACTORS.find((actor) => actor.id === 'lion_champion')!;
     for (const hero of TRIAL_ENDING_ACTORS.filter((actor) => actor !== alaric)) expect(hero.to[1]).toBeGreaterThan(alaric.to[1] + 150);
   });
 });

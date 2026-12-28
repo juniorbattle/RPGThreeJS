@@ -115,7 +115,7 @@ const banners = (clans: readonly CampaignClanId[]) => `celles ${listFrench(clans
 
 /** Each Seal, confided by its chief or taken from him, in the words the consequence maps expect. */
 const SEALS: readonly { honour: string; force: string; confided: string; taken: string }[] = Object.freeze([
-  { honour: 'serpentGeneralDefeated', force: 'lionTrialWon', confided: 'le Sceau du Lion, qu’Alaric nous a confié', taken: 'le Sceau du Lion, gagné contre son Champion' },
+  { honour: 'serpentGeneralDefeated', force: 'lionTrialWon', confided: 'le Sceau du Lion, qu’Alaric nous a confié', taken: 'le Sceau du Lion, gagné contre Alaric' },
   { honour: 'bearMasterSpyDefeated', force: 'bearTrialWon', confided: 'le Sceau de l’Ours, que Borin nous a confié', taken: 'le Sceau de l’Ours, arraché à Borin' },
   { honour: 'dragonShadowShamanDefeated', force: 'dragonTrialWon', confided: 'le Sceau du Dragon, que Kaelen nous a confié', taken: 'le Sceau du Dragon, arraché à Kaelen' },
   { honour: 'scorpionShadowProphetDefeated', force: 'scorpionTrialWon', confided: 'le Sceau du Scorpion, que le Grand Inquisiteur nous a confié', taken: 'le Sceau du Scorpion, arraché au Grand Inquisiteur' },

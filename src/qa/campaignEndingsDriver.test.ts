@@ -62,7 +62,7 @@ describe('complete campaigns reach the ending R4 decides (set 1.20.0, Lot 5)', (
     const run = finale(allForce, { prefer: 'greed', answers: { finale_epilogue_fear: 'finaleFearLastStand' } });
     expect(run.state.campaign!.ending).toBe('fear');
     expect(run.state.endingId).toBe('ending-fear-last-stand');
-    expect(said(run, 'finale_epilogue_fear')).toContain('le Sceau du Lion, gagné contre son Champion. Le Sceau de l’Ours, arraché à Borin');
+    expect(said(run, 'finale_epilogue_fear')).toContain('le Sceau du Lion, gagné contre Alaric. Le Sceau de l’Ours, arraché à Borin');
     expect(said(run, 'finale_epilogue_fear')).toContain('Personne n’a oublié la foule abandonnée de l’arène.');
     // Alone against all: no clan support, the Serpent's raider and the enemy clans' foes in the order the company met them.
     const lastStand = run.configs.find((config) => config.id === 'finale_last_stand')!;
@@ -95,13 +95,13 @@ describe('complete campaigns reach the ending R4 decides (set 1.20.0, Lot 5)', (
     expect(epilogue).toMatch(/D’autres nous observent de loin : celles du Dragon, du Scorpion/);
   });
 
-  it('three honour and one force: Respect still, the Lion’s Seal named as won against its Champion', () => {
+  it('three honour and one force: Respect still, the Lion’s Seal named as won against Alaric', () => {
     const end = sealEnd(lionEnd(lionForceComplete, 40), HONOUR, HONOUR, HONOUR);
     expect(selectPlateauOutcomes(end).map((entry) => entry.outcome)).toEqual(['force', 'honour', 'honour', 'honour']);
     const run = finale(end);
     expect(run.state.reputation).toBeGreaterThanOrEqual(40);
     expect(run.state.endingId).toBe('ending-respect');
-    expect(said(run, 'finale_epilogue_respect')).toContain('le Sceau du Lion, gagné contre son Champion. Le Sceau de l’Ours, que Borin nous a confié');
+    expect(said(run, 'finale_epilogue_respect')).toContain('le Sceau du Lion, gagné contre Alaric. Le Sceau de l’Ours, que Borin nous a confié');
   });
 
   it('turns a lopsided result into Balance at the gauge’s limits, read when the act closes', () => {

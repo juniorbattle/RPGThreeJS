@@ -40,7 +40,7 @@ describe('the Lion consequence map passes the narrative coherence validator', ()
     const { implementedEchoes, plannedEchoes, ...rest } = report.stats;
     // Plus four echoes in the final act (Lot 4): the Shadow evidence and the outcome, at the vigil and the rally; and six
     // in the epilogues (Lot 5): its outcome named in the Seals' recital of each ending.
-    expect(rest).toEqual({ dialogues: 75, steps: 256, facts: 64, majorChoices: 13 });
+    expect(rest).toEqual({ dialogues: 75, steps: 255, facts: 64, majorChoices: 13 });
     expect(implementedEchoes + plannedEchoes).toBe(50); // OD-2026-11-13-F (N2): Bois-Clair's coffers and silenced witnesses echoed at the betrayal.
   });
 

@@ -342,7 +342,7 @@ describe('DemoVfxActionScope — legacy runtime mirror drift guard', () => {
   it('mirrors BOSS_DEFS skills for both finale routes', () => {
     const bossBlock = source.slice(source.indexOf('const BOSS_DEFS=['));
     const serpent = /Général Serpent[^\n]*?skills:\[([^\]]*)\]/.exec(bossBlock);
-    const lion = /Champion du Lion[^\n]*?skills:\[([^\]]*)\]/.exec(bossBlock);
+    const lion = /name:'Alaric',className:'Vieux Lion'[^\n]*?skills:\[([^\]]*)\]/.exec(bossBlock);
     const parse = (raw: string | undefined) =>
       (raw ?? '').split(',').map((s) => s.trim().replace(/^'|'$/g, ''));
 

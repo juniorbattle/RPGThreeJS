@@ -349,7 +349,7 @@ export const FINAL_DIALOGUE_PRESENTATION_PLANS = Object.freeze({
     "finalFrameCastReferenceOnly": true,
     "allowedHoldSpeakers": [],
     "forbiddenHoldSpeakers": [
-      "lion_champion",
+      "lion_guard",
       "alaric"
     ],
     "segments": [
@@ -362,17 +362,17 @@ export const FINAL_DIALOGUE_PRESENTATION_PLANS = Object.freeze({
           "3"
         ],
         "visibleCast": [
-          "lion_champion",
+          "lion_guard",
           "alaric"
         ],
         "allowedSpeakers": [
-          "lion_champion",
+          "lion_guard",
           "alaric"
         ],
         "forbiddenSpeakers": [],
         "actors": [
           {
-            "actorId": "lion_champion",
+            "actorId": "lion_guard",
             "screenPosition": "LEFT",
             "scale": 1,
             "facing": "RIGHT",
@@ -388,7 +388,7 @@ export const FINAL_DIALOGUE_PRESENTATION_PLANS = Object.freeze({
             "screenPosition": "RIGHT",
             "scale": 1,
             "facing": "LEFT",
-            "lookTarget": "lion_champion",
+            "lookTarget": "lion_guard",
             "group": "LION_COURT",
             "dramaticSide": "RIGHT",
             "depth": 3,
@@ -400,7 +400,7 @@ export const FINAL_DIALOGUE_PRESENTATION_PLANS = Object.freeze({
         "stepDirections": [
           {
             "stepId": "1",
-            "speakerId": "lion_champion",
+            "speakerId": "lion_guard",
             "addressedTo": "alaric",
             "lookTarget": "alaric",
             "facing": "RIGHT",
@@ -409,16 +409,16 @@ export const FINAL_DIALOGUE_PRESENTATION_PLANS = Object.freeze({
           {
             "stepId": "2",
             "speakerId": "alaric",
-            "addressedTo": "lion_champion",
-            "lookTarget": "lion_champion",
+            "addressedTo": "lion_guard",
+            "lookTarget": "lion_guard",
             "facing": "LEFT",
             "resolution": "AUTHORED_CONVERSATION_TARGET"
           },
           {
             "stepId": "3",
             "speakerId": "alaric",
-            "addressedTo": "lion_champion",
-            "lookTarget": "lion_champion",
+            "addressedTo": "lion_guard",
+            "lookTarget": "lion_guard",
             "facing": "LEFT",
             "resolution": "AUTHORED_CONVERSATION_TARGET"
           }
@@ -703,7 +703,7 @@ export const FINAL_DIALOGUE_PRESENTATION_PLANS = Object.freeze({
     "finalFrameCastReferenceOnly": true,
     "allowedHoldSpeakers": [],
     "forbiddenHoldSpeakers": [
-      "lion_champion",
+      "lion_guard",
       "alaric"
     ],
     "segments": [
@@ -716,17 +716,17 @@ export const FINAL_DIALOGUE_PRESENTATION_PLANS = Object.freeze({
           "3"
         ],
         "visibleCast": [
-          "lion_champion",
+          "lion_guard",
           "alaric"
         ],
         "allowedSpeakers": [
-          "lion_champion",
+          "lion_guard",
           "alaric"
         ],
         "forbiddenSpeakers": [],
         "actors": [
           {
-            "actorId": "lion_champion",
+            "actorId": "lion_guard",
             "screenPosition": "LEFT",
             "scale": 1,
             "facing": "RIGHT",
@@ -742,7 +742,7 @@ export const FINAL_DIALOGUE_PRESENTATION_PLANS = Object.freeze({
             "screenPosition": "RIGHT",
             "scale": 1,
             "facing": "LEFT",
-            "lookTarget": "lion_champion",
+            "lookTarget": "lion_guard",
             "group": "LION_COURT",
             "dramaticSide": "RIGHT",
             "depth": 3,
@@ -754,7 +754,7 @@ export const FINAL_DIALOGUE_PRESENTATION_PLANS = Object.freeze({
         "stepDirections": [
           {
             "stepId": "1",
-            "speakerId": "lion_champion",
+            "speakerId": "lion_guard",
             "addressedTo": "alaric",
             "lookTarget": "alaric",
             "facing": "RIGHT",
@@ -763,14 +763,14 @@ export const FINAL_DIALOGUE_PRESENTATION_PLANS = Object.freeze({
           {
             "stepId": "2",
             "speakerId": "alaric",
-            "addressedTo": "lion_champion",
-            "lookTarget": "lion_champion",
+            "addressedTo": "lion_guard",
+            "lookTarget": "lion_guard",
             "facing": "LEFT",
             "resolution": "AUTHORED_CONVERSATION_TARGET"
           },
           {
             "stepId": "3",
-            "speakerId": "lion_champion",
+            "speakerId": "lion_guard",
             "addressedTo": "alaric",
             "lookTarget": "alaric",
             "facing": "RIGHT",
@@ -2033,7 +2033,7 @@ export const FINAL_DIALOGUE_PRESENTATION_PLANS = Object.freeze({
     "finalFrameCastReferenceOnly": true,
     "allowedHoldSpeakers": [],
     "forbiddenHoldSpeakers": [
-      "alaric"
+      "lion_champion"
     ],
     "segments": [
       {
@@ -2043,15 +2043,15 @@ export const FINAL_DIALOGUE_PRESENTATION_PLANS = Object.freeze({
           "1"
         ],
         "visibleCast": [
-          "alaric"
+          "lion_champion"
         ],
         "allowedSpeakers": [
-          "alaric"
+          "lion_champion"
         ],
         "forbiddenSpeakers": [],
         "actors": [
           {
-            "actorId": "alaric",
+            "actorId": "lion_champion",
             "screenPosition": "CENTER",
             "scale": 1,
             "facing": "FORWARD",
@@ -2067,7 +2067,7 @@ export const FINAL_DIALOGUE_PRESENTATION_PLANS = Object.freeze({
         "stepDirections": [
           {
             "stepId": "1",
-            "speakerId": "alaric",
+            "speakerId": "lion_champion",
             "addressedTo": null,
             "lookTarget": null,
             "facing": "FORWARD",
@@ -3939,7 +3939,6 @@ export const FINAL_DIALOGUE_PRESENTATION_PLANS = Object.freeze({
     "finalFrameCastReferenceOnly": true,
     "allowedHoldSpeakers": [],
     "forbiddenHoldSpeakers": [
-      "alaric",
       "lion_champion"
     ],
     "segments": [
@@ -3949,41 +3948,26 @@ export const FINAL_DIALOGUE_PRESENTATION_PLANS = Object.freeze({
         "stepIds": [
           "1",
           "2",
-          "3",
-          "4"
+          "3"
         ],
         "visibleCast": [
-          "alaric",
           "lion_champion"
         ],
         "allowedSpeakers": [
-          "alaric",
           "lion_champion"
         ],
         "forbiddenSpeakers": [],
         "actors": [
           {
-            "actorId": "alaric",
-            "screenPosition": "LEFT",
+            "actorId": "lion_champion",
+            "screenPosition": "CENTER",
             "scale": 1,
-            "facing": "RIGHT",
-            "lookTarget": "lion_champion",
+            "facing": "FORWARD",
+            "lookTarget": null,
             "group": "LION_COURT",
-            "dramaticSide": "LEFT",
+            "dramaticSide": "CENTER",
             "depth": 3,
             "narrativeRole": "AUTHORITY",
-            "entryEffect": "FADE_IN"
-          },
-          {
-            "actorId": "lion_champion",
-            "screenPosition": "RIGHT",
-            "scale": 1,
-            "facing": "LEFT",
-            "lookTarget": "alaric",
-            "group": "LION_COURT",
-            "dramaticSide": "RIGHT",
-            "depth": 3,
-            "narrativeRole": "LISTENER",
             "entryEffect": "FADE_IN"
           }
         ],
@@ -3991,35 +3975,27 @@ export const FINAL_DIALOGUE_PRESENTATION_PLANS = Object.freeze({
         "stepDirections": [
           {
             "stepId": "1",
-            "speakerId": "alaric",
-            "addressedTo": "lion_champion",
-            "lookTarget": "lion_champion",
-            "facing": "RIGHT",
-            "resolution": "AUTHORED_CONVERSATION_TARGET"
+            "speakerId": "lion_champion",
+            "addressedTo": null,
+            "lookTarget": null,
+            "facing": "FORWARD",
+            "resolution": "SCENE_DEFAULT"
           },
           {
             "stepId": "2",
-            "speakerId": "alaric",
-            "addressedTo": "lion_champion",
-            "lookTarget": "lion_champion",
-            "facing": "RIGHT",
-            "resolution": "AUTHORED_CONVERSATION_TARGET"
+            "speakerId": "lion_champion",
+            "addressedTo": null,
+            "lookTarget": null,
+            "facing": "FORWARD",
+            "resolution": "SCENE_DEFAULT"
           },
           {
             "stepId": "3",
             "speakerId": "lion_champion",
-            "addressedTo": "alaric",
-            "lookTarget": "alaric",
-            "facing": "LEFT",
-            "resolution": "AUTHORED_CONVERSATION_TARGET"
-          },
-          {
-            "stepId": "4",
-            "speakerId": "lion_champion",
-            "addressedTo": "alaric",
-            "lookTarget": "alaric",
-            "facing": "LEFT",
-            "resolution": "AUTHORED_CONVERSATION_TARGET"
+            "addressedTo": null,
+            "lookTarget": null,
+            "facing": "FORWARD",
+            "resolution": "SCENE_DEFAULT"
           }
         ],
         "transitionFromPrevious": "VIDEO_TO_TABLEAU",
@@ -7841,19 +7817,19 @@ export const FINAL_DIALOGUE_CANONICAL_PRESENTATION_SHAPES = Object.freeze({
   "old_shrine_event": "1@sage_seraphine@2|2@sage_seraphine@0|3@maelor@0",
   "lion_finale_judgement": "1@alaric@2",
   "serpent_general_aftermath": "1@sage_seraphine@0",
-  "lion_trial_aftermath": "1@alaric@0",
+  "lion_trial_aftermath": "1@lion_champion@0",
   "pre_serpent_hunters": "1@serpent_raider@0|2@sage_seraphine@0|3@serpent_raider@0",
   "serpent_pursuit_pre_combat": "1@alaric@0|2@serpent_general_boss@0",
   "village_defense_aftermath": "1@villageoise@2|2@villageoise@0|3@villageoise@0",
   "village_raid_aftermath": "1@maelor@2|2@villageoise@0|3@maelor@0",
   "mystery_lancer_recruit": "1@lancer@2|2@lancer@0|3@lancer@0|4@lancer@0",
   "epilogue": "1@sage_seraphine@0",
-  "ate_alaric_reports": "1@lion_champion@0|2@alaric@0|3@alaric@0",
+  "ate_alaric_reports": "1@lion_guard@0|2@alaric@0|3@alaric@0",
   "ate_serpent_scout_report": "1@serpent_raider@0|2@serpent_oracle@0|3@serpent_general_boss@0",
   "ate_village_fear": "1@villageoise@0|2@refugee_mother@0|3@villageoise@0",
   "ate_serpent_general_warning": "1@serpent_oracle@0|2@serpent_general_boss@0|3@serpent_general_boss@0",
   "ate_maelor_seal_analysis": "1@maelor@0|2@sage_seraphine@0|3@maelor@0",
-  "ate_lion_council_doubt": "1@lion_champion@0|2@alaric@0|3@lion_champion@0",
+  "ate_lion_council_doubt": "1@lion_guard@0|2@alaric@0|3@lion_guard@0",
   "ate_ruins_awaken": "1@maelor@0|2@sage_seraphine@0|3@maelor@0",
   "ate_serpent_retreat_order": "1@serpent_general_boss@0|2@serpent_oracle@0|3@serpent_general_boss@0",
   "pre_village_defense": "1@serpent_raider@0|2@serpent_raider@0",
@@ -7866,7 +7842,7 @@ export const FINAL_DIALOGUE_CANONICAL_PRESENTATION_SHAPES = Object.freeze({
   "rep_event_public_petition": "1@refugee_mother@2|2@refugee_mother@0|3@refugee_mother@0",
   "rep_event_bois_clair_denunciation": "1@refugee_mother@2|2@refugee_mother@0|3@refugee_mother@0",
   "final_refuge": "1@maelor@0|2@sage_seraphine@0|3@maelor@0|4@marian@0|5@alistair@0|6@sage_seraphine@0",
-  "pre_lion_chief": "1@alaric@0|2@alaric@0|3@lion_champion@0|4@lion_champion@0",
+  "pre_lion_chief": "1@lion_champion@0|2@lion_champion@0|3@lion_champion@0",
   "pre_witness_road_clash": "1@survivor@0|2@alistair@0",
   "post_witness_road_clash": "1@marian@0|2@maelor@0"
 } as const);
@@ -8902,2068 +8878,6 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
     }
   },
   "lion_finale_judgement": {
-    "open@alaric@0|outcome@alaric@0|breaches@lion_champion@0|stains@maelor@0|witnesses@alaric@0|intent@alaric@2": {
-      "dialogueId": "lion_finale_judgement",
-      "originalMode": "CINEMATIC_HOLD",
-      "sourceVideo": "lion_judgement",
-      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
-      "dialogueStartsAfterMedia": true,
-      "normalDialogueDuringVideo": 0,
-      "dialogueStepsOnHold": 0,
-      "choiceStepsOnHold": 0,
-      "finalFrameCast": [
-        "alaric",
-        "lion_champion"
-      ],
-      "finalFrameCastReferenceOnly": true,
-      "allowedHoldSpeakers": [],
-      "forbiddenHoldSpeakers": [
-        "alaric",
-        "lion_champion",
-        "maelor"
-      ],
-      "segments": [
-        {
-          "id": "lion_finale_judgement:segment-1",
-          "mode": "STATIC_TABLEAU",
-          "stepIds": [
-            "open",
-            "outcome",
-            "breaches",
-            "stains",
-            "witnesses",
-            "intent"
-          ],
-          "visibleCast": [
-            "maelor",
-            "alaric",
-            "lion_champion"
-          ],
-          "allowedSpeakers": [
-            "maelor",
-            "alaric",
-            "lion_champion"
-          ],
-          "forbiddenSpeakers": [],
-          "actors": [
-            {
-              "actorId": "maelor",
-              "screenPosition": "LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "alaric",
-              "group": "PLAYER_COMPANY",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "ADVISER",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "alaric",
-              "screenPosition": "CENTER_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "lion_champion",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "AUTHORITY",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "lion_champion",
-              "screenPosition": "FAR_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "alaric",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "LISTENER",
-              "entryEffect": "FADE_IN"
-            }
-          ],
-          "exits": [],
-          "stepDirections": [
-            {
-              "stepId": "open",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "outcome",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "breaches",
-              "speakerId": "lion_champion",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "stains",
-              "speakerId": "maelor",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "witnesses",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "intent",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            }
-          ],
-          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
-          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
-        }
-      ]
-    },
-    "open@alaric@0|outcome@alaric@0|breaches@lion_champion@0|stains@maelor@0|witnesses@alaric@0|shadow@alaric@2|intent@alaric@2": {
-      "dialogueId": "lion_finale_judgement",
-      "originalMode": "CINEMATIC_HOLD",
-      "sourceVideo": "lion_judgement",
-      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
-      "dialogueStartsAfterMedia": true,
-      "normalDialogueDuringVideo": 0,
-      "dialogueStepsOnHold": 0,
-      "choiceStepsOnHold": 0,
-      "finalFrameCast": [
-        "alaric",
-        "lion_champion"
-      ],
-      "finalFrameCastReferenceOnly": true,
-      "allowedHoldSpeakers": [],
-      "forbiddenHoldSpeakers": [
-        "alaric",
-        "lion_champion",
-        "maelor"
-      ],
-      "segments": [
-        {
-          "id": "lion_finale_judgement:segment-1",
-          "mode": "STATIC_TABLEAU",
-          "stepIds": [
-            "open",
-            "outcome",
-            "breaches",
-            "stains",
-            "witnesses",
-            "shadow",
-            "intent"
-          ],
-          "visibleCast": [
-            "maelor",
-            "alaric",
-            "lion_champion"
-          ],
-          "allowedSpeakers": [
-            "maelor",
-            "alaric",
-            "lion_champion"
-          ],
-          "forbiddenSpeakers": [],
-          "actors": [
-            {
-              "actorId": "maelor",
-              "screenPosition": "LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "alaric",
-              "group": "PLAYER_COMPANY",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "ADVISER",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "alaric",
-              "screenPosition": "CENTER_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "lion_champion",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "AUTHORITY",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "lion_champion",
-              "screenPosition": "FAR_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "alaric",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "LISTENER",
-              "entryEffect": "FADE_IN"
-            }
-          ],
-          "exits": [],
-          "stepDirections": [
-            {
-              "stepId": "open",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "outcome",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "breaches",
-              "speakerId": "lion_champion",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "stains",
-              "speakerId": "maelor",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "witnesses",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "shadow",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "intent",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            }
-          ],
-          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
-          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
-        }
-      ]
-    },
-    "open@alaric@0|outcome@alaric@0|breaches@lion_champion@0|stains@maelor@0|witnesses@alaric@0|shadow@sage_seraphine@0|intent@alaric@2": {
-      "dialogueId": "lion_finale_judgement",
-      "originalMode": "CINEMATIC_HOLD",
-      "sourceVideo": "lion_judgement",
-      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
-      "dialogueStartsAfterMedia": true,
-      "normalDialogueDuringVideo": 0,
-      "dialogueStepsOnHold": 0,
-      "choiceStepsOnHold": 0,
-      "finalFrameCast": [
-        "alaric",
-        "lion_champion"
-      ],
-      "finalFrameCastReferenceOnly": true,
-      "allowedHoldSpeakers": [],
-      "forbiddenHoldSpeakers": [
-        "alaric",
-        "lion_champion",
-        "maelor",
-        "sage_seraphine"
-      ],
-      "segments": [
-        {
-          "id": "lion_finale_judgement:segment-1",
-          "mode": "STATIC_TABLEAU",
-          "stepIds": [
-            "open",
-            "outcome",
-            "breaches",
-            "stains",
-            "witnesses",
-            "shadow",
-            "intent"
-          ],
-          "visibleCast": [
-            "maelor",
-            "sage_seraphine",
-            "alaric",
-            "lion_champion"
-          ],
-          "allowedSpeakers": [
-            "maelor",
-            "sage_seraphine",
-            "alaric",
-            "lion_champion"
-          ],
-          "forbiddenSpeakers": [],
-          "actors": [
-            {
-              "actorId": "maelor",
-              "screenPosition": "FAR_LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "sage_seraphine",
-              "group": "PLAYER_COMPANY",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "ADVISER",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "sage_seraphine",
-              "screenPosition": "CENTER_LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "alaric",
-              "group": "PLAYER_COMPANY",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "ADVISER",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "alaric",
-              "screenPosition": "CENTER_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "sage_seraphine",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "AUTHORITY",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "lion_champion",
-              "screenPosition": "FAR_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "alaric",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "LISTENER",
-              "entryEffect": "FADE_IN"
-            }
-          ],
-          "exits": [],
-          "stepDirections": [
-            {
-              "stepId": "open",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "outcome",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "breaches",
-              "speakerId": "lion_champion",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "stains",
-              "speakerId": "maelor",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "witnesses",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "shadow",
-              "speakerId": "sage_seraphine",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "intent",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            }
-          ],
-          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
-          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
-        }
-      ]
-    },
-    "open@alaric@0|outcome@alaric@0|breaches@lion_champion@0|witnesses@alaric@0|intent@alaric@2": {
-      "dialogueId": "lion_finale_judgement",
-      "originalMode": "CINEMATIC_HOLD",
-      "sourceVideo": "lion_judgement",
-      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
-      "dialogueStartsAfterMedia": true,
-      "normalDialogueDuringVideo": 0,
-      "dialogueStepsOnHold": 0,
-      "choiceStepsOnHold": 0,
-      "finalFrameCast": [
-        "alaric",
-        "lion_champion"
-      ],
-      "finalFrameCastReferenceOnly": true,
-      "allowedHoldSpeakers": [],
-      "forbiddenHoldSpeakers": [
-        "alaric",
-        "lion_champion"
-      ],
-      "segments": [
-        {
-          "id": "lion_finale_judgement:segment-1",
-          "mode": "STATIC_TABLEAU",
-          "stepIds": [
-            "open",
-            "outcome",
-            "breaches",
-            "witnesses",
-            "intent"
-          ],
-          "visibleCast": [
-            "alaric",
-            "lion_champion"
-          ],
-          "allowedSpeakers": [
-            "alaric",
-            "lion_champion"
-          ],
-          "forbiddenSpeakers": [],
-          "actors": [
-            {
-              "actorId": "alaric",
-              "screenPosition": "LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "lion_champion",
-              "group": "LION_COURT",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "AUTHORITY",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "lion_champion",
-              "screenPosition": "RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "alaric",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "LISTENER",
-              "entryEffect": "FADE_IN"
-            }
-          ],
-          "exits": [],
-          "stepDirections": [
-            {
-              "stepId": "open",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "AUTHORED_CONVERSATION_TARGET"
-            },
-            {
-              "stepId": "outcome",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "AUTHORED_CONVERSATION_TARGET"
-            },
-            {
-              "stepId": "breaches",
-              "speakerId": "lion_champion",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "LEFT",
-              "resolution": "AUTHORED_CONVERSATION_TARGET"
-            },
-            {
-              "stepId": "witnesses",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "AUTHORED_CONVERSATION_TARGET"
-            },
-            {
-              "stepId": "intent",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "AUTHORED_CONVERSATION_TARGET"
-            }
-          ],
-          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
-          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
-        }
-      ]
-    },
-    "open@alaric@0|outcome@alaric@0|breaches@lion_champion@0|witnesses@alaric@0|shadow@alaric@2|intent@alaric@2": {
-      "dialogueId": "lion_finale_judgement",
-      "originalMode": "CINEMATIC_HOLD",
-      "sourceVideo": "lion_judgement",
-      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
-      "dialogueStartsAfterMedia": true,
-      "normalDialogueDuringVideo": 0,
-      "dialogueStepsOnHold": 0,
-      "choiceStepsOnHold": 0,
-      "finalFrameCast": [
-        "alaric",
-        "lion_champion"
-      ],
-      "finalFrameCastReferenceOnly": true,
-      "allowedHoldSpeakers": [],
-      "forbiddenHoldSpeakers": [
-        "alaric",
-        "lion_champion"
-      ],
-      "segments": [
-        {
-          "id": "lion_finale_judgement:segment-1",
-          "mode": "STATIC_TABLEAU",
-          "stepIds": [
-            "open",
-            "outcome",
-            "breaches",
-            "witnesses",
-            "shadow",
-            "intent"
-          ],
-          "visibleCast": [
-            "alaric",
-            "lion_champion"
-          ],
-          "allowedSpeakers": [
-            "alaric",
-            "lion_champion"
-          ],
-          "forbiddenSpeakers": [],
-          "actors": [
-            {
-              "actorId": "alaric",
-              "screenPosition": "LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "lion_champion",
-              "group": "LION_COURT",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "AUTHORITY",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "lion_champion",
-              "screenPosition": "RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "alaric",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "LISTENER",
-              "entryEffect": "FADE_IN"
-            }
-          ],
-          "exits": [],
-          "stepDirections": [
-            {
-              "stepId": "open",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "AUTHORED_CONVERSATION_TARGET"
-            },
-            {
-              "stepId": "outcome",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "AUTHORED_CONVERSATION_TARGET"
-            },
-            {
-              "stepId": "breaches",
-              "speakerId": "lion_champion",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "LEFT",
-              "resolution": "AUTHORED_CONVERSATION_TARGET"
-            },
-            {
-              "stepId": "witnesses",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "AUTHORED_CONVERSATION_TARGET"
-            },
-            {
-              "stepId": "shadow",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "AUTHORED_CONVERSATION_TARGET"
-            },
-            {
-              "stepId": "intent",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "AUTHORED_CONVERSATION_TARGET"
-            }
-          ],
-          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
-          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
-        }
-      ]
-    },
-    "open@alaric@0|outcome@alaric@0|breaches@lion_champion@0|witnesses@alaric@0|shadow@sage_seraphine@0|intent@alaric@2": {
-      "dialogueId": "lion_finale_judgement",
-      "originalMode": "CINEMATIC_HOLD",
-      "sourceVideo": "lion_judgement",
-      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
-      "dialogueStartsAfterMedia": true,
-      "normalDialogueDuringVideo": 0,
-      "dialogueStepsOnHold": 0,
-      "choiceStepsOnHold": 0,
-      "finalFrameCast": [
-        "alaric",
-        "lion_champion"
-      ],
-      "finalFrameCastReferenceOnly": true,
-      "allowedHoldSpeakers": [],
-      "forbiddenHoldSpeakers": [
-        "alaric",
-        "lion_champion",
-        "sage_seraphine"
-      ],
-      "segments": [
-        {
-          "id": "lion_finale_judgement:segment-1",
-          "mode": "STATIC_TABLEAU",
-          "stepIds": [
-            "open",
-            "outcome",
-            "breaches",
-            "witnesses",
-            "shadow",
-            "intent"
-          ],
-          "visibleCast": [
-            "sage_seraphine",
-            "alaric",
-            "lion_champion"
-          ],
-          "allowedSpeakers": [
-            "sage_seraphine",
-            "alaric",
-            "lion_champion"
-          ],
-          "forbiddenSpeakers": [],
-          "actors": [
-            {
-              "actorId": "sage_seraphine",
-              "screenPosition": "LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "alaric",
-              "group": "PLAYER_COMPANY",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "ADVISER",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "alaric",
-              "screenPosition": "CENTER_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "lion_champion",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "AUTHORITY",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "lion_champion",
-              "screenPosition": "FAR_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "alaric",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "LISTENER",
-              "entryEffect": "FADE_IN"
-            }
-          ],
-          "exits": [],
-          "stepDirections": [
-            {
-              "stepId": "open",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "outcome",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "breaches",
-              "speakerId": "lion_champion",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "witnesses",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "shadow",
-              "speakerId": "sage_seraphine",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "intent",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            }
-          ],
-          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
-          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
-        }
-      ]
-    },
-    "open@alaric@0|outcome@alaric@0|merits@sage_seraphine@0|breaches@lion_champion@0|stains@maelor@0|witnesses@alaric@0|intent@alaric@2": {
-      "dialogueId": "lion_finale_judgement",
-      "originalMode": "CINEMATIC_HOLD",
-      "sourceVideo": "lion_judgement",
-      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
-      "dialogueStartsAfterMedia": true,
-      "normalDialogueDuringVideo": 0,
-      "dialogueStepsOnHold": 0,
-      "choiceStepsOnHold": 0,
-      "finalFrameCast": [
-        "alaric",
-        "lion_champion"
-      ],
-      "finalFrameCastReferenceOnly": true,
-      "allowedHoldSpeakers": [],
-      "forbiddenHoldSpeakers": [
-        "alaric",
-        "sage_seraphine",
-        "lion_champion",
-        "maelor"
-      ],
-      "segments": [
-        {
-          "id": "lion_finale_judgement:segment-1",
-          "mode": "STATIC_TABLEAU",
-          "stepIds": [
-            "open",
-            "outcome",
-            "merits",
-            "breaches",
-            "stains",
-            "witnesses",
-            "intent"
-          ],
-          "visibleCast": [
-            "sage_seraphine",
-            "maelor",
-            "alaric",
-            "lion_champion"
-          ],
-          "allowedSpeakers": [
-            "sage_seraphine",
-            "maelor",
-            "alaric",
-            "lion_champion"
-          ],
-          "forbiddenSpeakers": [],
-          "actors": [
-            {
-              "actorId": "sage_seraphine",
-              "screenPosition": "FAR_LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "maelor",
-              "group": "PLAYER_COMPANY",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "ADVISER",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "maelor",
-              "screenPosition": "CENTER_LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "alaric",
-              "group": "PLAYER_COMPANY",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "ADVISER",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "alaric",
-              "screenPosition": "CENTER_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "maelor",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "AUTHORITY",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "lion_champion",
-              "screenPosition": "FAR_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "alaric",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "LISTENER",
-              "entryEffect": "FADE_IN"
-            }
-          ],
-          "exits": [],
-          "stepDirections": [
-            {
-              "stepId": "open",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "outcome",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "merits",
-              "speakerId": "sage_seraphine",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "breaches",
-              "speakerId": "lion_champion",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "stains",
-              "speakerId": "maelor",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "witnesses",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "intent",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            }
-          ],
-          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
-          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
-        }
-      ]
-    },
-    "open@alaric@0|outcome@alaric@0|merits@sage_seraphine@0|breaches@lion_champion@0|stains@maelor@0|witnesses@alaric@0|shadow@alaric@0|intent@alaric@2": {
-      "dialogueId": "lion_finale_judgement",
-      "originalMode": "CINEMATIC_HOLD",
-      "sourceVideo": "lion_judgement",
-      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
-      "dialogueStartsAfterMedia": true,
-      "normalDialogueDuringVideo": 0,
-      "dialogueStepsOnHold": 0,
-      "choiceStepsOnHold": 0,
-      "finalFrameCast": [
-        "alaric",
-        "lion_champion"
-      ],
-      "finalFrameCastReferenceOnly": true,
-      "allowedHoldSpeakers": [],
-      "forbiddenHoldSpeakers": [
-        "alaric",
-        "sage_seraphine",
-        "lion_champion",
-        "maelor"
-      ],
-      "segments": [
-        {
-          "id": "lion_finale_judgement:segment-1",
-          "mode": "STATIC_TABLEAU",
-          "stepIds": [
-            "open",
-            "outcome",
-            "merits",
-            "breaches",
-            "stains",
-            "witnesses",
-            "shadow",
-            "intent"
-          ],
-          "visibleCast": [
-            "sage_seraphine",
-            "maelor",
-            "alaric",
-            "lion_champion"
-          ],
-          "allowedSpeakers": [
-            "sage_seraphine",
-            "maelor",
-            "alaric",
-            "lion_champion"
-          ],
-          "forbiddenSpeakers": [],
-          "actors": [
-            {
-              "actorId": "sage_seraphine",
-              "screenPosition": "FAR_LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "maelor",
-              "group": "PLAYER_COMPANY",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "ADVISER",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "maelor",
-              "screenPosition": "CENTER_LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "alaric",
-              "group": "PLAYER_COMPANY",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "ADVISER",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "alaric",
-              "screenPosition": "CENTER_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "maelor",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "AUTHORITY",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "lion_champion",
-              "screenPosition": "FAR_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "alaric",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "LISTENER",
-              "entryEffect": "FADE_IN"
-            }
-          ],
-          "exits": [],
-          "stepDirections": [
-            {
-              "stepId": "open",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "outcome",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "merits",
-              "speakerId": "sage_seraphine",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "breaches",
-              "speakerId": "lion_champion",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "stains",
-              "speakerId": "maelor",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "witnesses",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "shadow",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "intent",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            }
-          ],
-          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
-          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
-        }
-      ]
-    },
-    "open@alaric@0|outcome@alaric@0|merits@sage_seraphine@0|breaches@lion_champion@0|stains@maelor@0|witnesses@alaric@0|shadow@alaric@2|intent@alaric@2": {
-      "dialogueId": "lion_finale_judgement",
-      "originalMode": "CINEMATIC_HOLD",
-      "sourceVideo": "lion_judgement",
-      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
-      "dialogueStartsAfterMedia": true,
-      "normalDialogueDuringVideo": 0,
-      "dialogueStepsOnHold": 0,
-      "choiceStepsOnHold": 0,
-      "finalFrameCast": [
-        "alaric",
-        "lion_champion"
-      ],
-      "finalFrameCastReferenceOnly": true,
-      "allowedHoldSpeakers": [],
-      "forbiddenHoldSpeakers": [
-        "alaric",
-        "sage_seraphine",
-        "lion_champion",
-        "maelor"
-      ],
-      "segments": [
-        {
-          "id": "lion_finale_judgement:segment-1",
-          "mode": "STATIC_TABLEAU",
-          "stepIds": [
-            "open",
-            "outcome",
-            "merits",
-            "breaches",
-            "stains",
-            "witnesses",
-            "shadow",
-            "intent"
-          ],
-          "visibleCast": [
-            "sage_seraphine",
-            "maelor",
-            "alaric",
-            "lion_champion"
-          ],
-          "allowedSpeakers": [
-            "sage_seraphine",
-            "maelor",
-            "alaric",
-            "lion_champion"
-          ],
-          "forbiddenSpeakers": [],
-          "actors": [
-            {
-              "actorId": "sage_seraphine",
-              "screenPosition": "FAR_LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "maelor",
-              "group": "PLAYER_COMPANY",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "ADVISER",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "maelor",
-              "screenPosition": "CENTER_LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "alaric",
-              "group": "PLAYER_COMPANY",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "ADVISER",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "alaric",
-              "screenPosition": "CENTER_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "maelor",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "AUTHORITY",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "lion_champion",
-              "screenPosition": "FAR_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "alaric",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "LISTENER",
-              "entryEffect": "FADE_IN"
-            }
-          ],
-          "exits": [],
-          "stepDirections": [
-            {
-              "stepId": "open",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "outcome",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "merits",
-              "speakerId": "sage_seraphine",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "breaches",
-              "speakerId": "lion_champion",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "stains",
-              "speakerId": "maelor",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "witnesses",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "shadow",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "intent",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            }
-          ],
-          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
-          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
-        }
-      ]
-    },
-    "open@alaric@0|outcome@alaric@0|merits@sage_seraphine@0|breaches@lion_champion@0|stains@maelor@0|witnesses@alaric@0|shadow@sage_seraphine@0|intent@alaric@2": {
-      "dialogueId": "lion_finale_judgement",
-      "originalMode": "CINEMATIC_HOLD",
-      "sourceVideo": "lion_judgement",
-      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
-      "dialogueStartsAfterMedia": true,
-      "normalDialogueDuringVideo": 0,
-      "dialogueStepsOnHold": 0,
-      "choiceStepsOnHold": 0,
-      "finalFrameCast": [
-        "alaric",
-        "lion_champion"
-      ],
-      "finalFrameCastReferenceOnly": true,
-      "allowedHoldSpeakers": [],
-      "forbiddenHoldSpeakers": [
-        "alaric",
-        "sage_seraphine",
-        "lion_champion",
-        "maelor"
-      ],
-      "segments": [
-        {
-          "id": "lion_finale_judgement:segment-1",
-          "mode": "STATIC_TABLEAU",
-          "stepIds": [
-            "open",
-            "outcome",
-            "merits",
-            "breaches",
-            "stains",
-            "witnesses",
-            "shadow",
-            "intent"
-          ],
-          "visibleCast": [
-            "sage_seraphine",
-            "maelor",
-            "alaric",
-            "lion_champion"
-          ],
-          "allowedSpeakers": [
-            "sage_seraphine",
-            "maelor",
-            "alaric",
-            "lion_champion"
-          ],
-          "forbiddenSpeakers": [],
-          "actors": [
-            {
-              "actorId": "sage_seraphine",
-              "screenPosition": "FAR_LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "maelor",
-              "group": "PLAYER_COMPANY",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "ADVISER",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "maelor",
-              "screenPosition": "CENTER_LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "alaric",
-              "group": "PLAYER_COMPANY",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "ADVISER",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "alaric",
-              "screenPosition": "CENTER_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "maelor",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "AUTHORITY",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "lion_champion",
-              "screenPosition": "FAR_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "alaric",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "LISTENER",
-              "entryEffect": "FADE_IN"
-            }
-          ],
-          "exits": [],
-          "stepDirections": [
-            {
-              "stepId": "open",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "outcome",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "merits",
-              "speakerId": "sage_seraphine",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "breaches",
-              "speakerId": "lion_champion",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "stains",
-              "speakerId": "maelor",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "witnesses",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "shadow",
-              "speakerId": "sage_seraphine",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "intent",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            }
-          ],
-          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
-          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
-        }
-      ]
-    },
-    "open@alaric@0|outcome@alaric@0|merits@sage_seraphine@0|breaches@lion_champion@0|witnesses@alaric@0|intent@alaric@2": {
-      "dialogueId": "lion_finale_judgement",
-      "originalMode": "CINEMATIC_HOLD",
-      "sourceVideo": "lion_judgement",
-      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
-      "dialogueStartsAfterMedia": true,
-      "normalDialogueDuringVideo": 0,
-      "dialogueStepsOnHold": 0,
-      "choiceStepsOnHold": 0,
-      "finalFrameCast": [
-        "alaric",
-        "lion_champion"
-      ],
-      "finalFrameCastReferenceOnly": true,
-      "allowedHoldSpeakers": [],
-      "forbiddenHoldSpeakers": [
-        "alaric",
-        "sage_seraphine",
-        "lion_champion"
-      ],
-      "segments": [
-        {
-          "id": "lion_finale_judgement:segment-1",
-          "mode": "STATIC_TABLEAU",
-          "stepIds": [
-            "open",
-            "outcome",
-            "merits",
-            "breaches",
-            "witnesses",
-            "intent"
-          ],
-          "visibleCast": [
-            "sage_seraphine",
-            "alaric",
-            "lion_champion"
-          ],
-          "allowedSpeakers": [
-            "sage_seraphine",
-            "alaric",
-            "lion_champion"
-          ],
-          "forbiddenSpeakers": [],
-          "actors": [
-            {
-              "actorId": "sage_seraphine",
-              "screenPosition": "LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "alaric",
-              "group": "PLAYER_COMPANY",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "ADVISER",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "alaric",
-              "screenPosition": "CENTER_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "lion_champion",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "AUTHORITY",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "lion_champion",
-              "screenPosition": "FAR_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "alaric",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "LISTENER",
-              "entryEffect": "FADE_IN"
-            }
-          ],
-          "exits": [],
-          "stepDirections": [
-            {
-              "stepId": "open",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "outcome",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "merits",
-              "speakerId": "sage_seraphine",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "breaches",
-              "speakerId": "lion_champion",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "witnesses",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "intent",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            }
-          ],
-          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
-          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
-        }
-      ]
-    },
-    "open@alaric@0|outcome@alaric@0|merits@sage_seraphine@0|breaches@lion_champion@0|witnesses@alaric@0|shadow@alaric@0|intent@alaric@2": {
-      "dialogueId": "lion_finale_judgement",
-      "originalMode": "CINEMATIC_HOLD",
-      "sourceVideo": "lion_judgement",
-      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
-      "dialogueStartsAfterMedia": true,
-      "normalDialogueDuringVideo": 0,
-      "dialogueStepsOnHold": 0,
-      "choiceStepsOnHold": 0,
-      "finalFrameCast": [
-        "alaric",
-        "lion_champion"
-      ],
-      "finalFrameCastReferenceOnly": true,
-      "allowedHoldSpeakers": [],
-      "forbiddenHoldSpeakers": [
-        "alaric",
-        "sage_seraphine",
-        "lion_champion"
-      ],
-      "segments": [
-        {
-          "id": "lion_finale_judgement:segment-1",
-          "mode": "STATIC_TABLEAU",
-          "stepIds": [
-            "open",
-            "outcome",
-            "merits",
-            "breaches",
-            "witnesses",
-            "shadow",
-            "intent"
-          ],
-          "visibleCast": [
-            "sage_seraphine",
-            "alaric",
-            "lion_champion"
-          ],
-          "allowedSpeakers": [
-            "sage_seraphine",
-            "alaric",
-            "lion_champion"
-          ],
-          "forbiddenSpeakers": [],
-          "actors": [
-            {
-              "actorId": "sage_seraphine",
-              "screenPosition": "LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "alaric",
-              "group": "PLAYER_COMPANY",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "ADVISER",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "alaric",
-              "screenPosition": "CENTER_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "lion_champion",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "AUTHORITY",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "lion_champion",
-              "screenPosition": "FAR_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "alaric",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "LISTENER",
-              "entryEffect": "FADE_IN"
-            }
-          ],
-          "exits": [],
-          "stepDirections": [
-            {
-              "stepId": "open",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "outcome",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "merits",
-              "speakerId": "sage_seraphine",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "breaches",
-              "speakerId": "lion_champion",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "witnesses",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "shadow",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "intent",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            }
-          ],
-          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
-          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
-        }
-      ]
-    },
-    "open@alaric@0|outcome@alaric@0|merits@sage_seraphine@0|breaches@lion_champion@0|witnesses@alaric@0|shadow@alaric@2|intent@alaric@2": {
-      "dialogueId": "lion_finale_judgement",
-      "originalMode": "CINEMATIC_HOLD",
-      "sourceVideo": "lion_judgement",
-      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
-      "dialogueStartsAfterMedia": true,
-      "normalDialogueDuringVideo": 0,
-      "dialogueStepsOnHold": 0,
-      "choiceStepsOnHold": 0,
-      "finalFrameCast": [
-        "alaric",
-        "lion_champion"
-      ],
-      "finalFrameCastReferenceOnly": true,
-      "allowedHoldSpeakers": [],
-      "forbiddenHoldSpeakers": [
-        "alaric",
-        "sage_seraphine",
-        "lion_champion"
-      ],
-      "segments": [
-        {
-          "id": "lion_finale_judgement:segment-1",
-          "mode": "STATIC_TABLEAU",
-          "stepIds": [
-            "open",
-            "outcome",
-            "merits",
-            "breaches",
-            "witnesses",
-            "shadow",
-            "intent"
-          ],
-          "visibleCast": [
-            "sage_seraphine",
-            "alaric",
-            "lion_champion"
-          ],
-          "allowedSpeakers": [
-            "sage_seraphine",
-            "alaric",
-            "lion_champion"
-          ],
-          "forbiddenSpeakers": [],
-          "actors": [
-            {
-              "actorId": "sage_seraphine",
-              "screenPosition": "LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "alaric",
-              "group": "PLAYER_COMPANY",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "ADVISER",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "alaric",
-              "screenPosition": "CENTER_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "lion_champion",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "AUTHORITY",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "lion_champion",
-              "screenPosition": "FAR_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "alaric",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "LISTENER",
-              "entryEffect": "FADE_IN"
-            }
-          ],
-          "exits": [],
-          "stepDirections": [
-            {
-              "stepId": "open",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "outcome",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "merits",
-              "speakerId": "sage_seraphine",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "breaches",
-              "speakerId": "lion_champion",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "witnesses",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "shadow",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "intent",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            }
-          ],
-          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
-          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
-        }
-      ]
-    },
-    "open@alaric@0|outcome@alaric@0|merits@sage_seraphine@0|breaches@lion_champion@0|witnesses@alaric@0|shadow@sage_seraphine@0|intent@alaric@2": {
-      "dialogueId": "lion_finale_judgement",
-      "originalMode": "CINEMATIC_HOLD",
-      "sourceVideo": "lion_judgement",
-      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
-      "dialogueStartsAfterMedia": true,
-      "normalDialogueDuringVideo": 0,
-      "dialogueStepsOnHold": 0,
-      "choiceStepsOnHold": 0,
-      "finalFrameCast": [
-        "alaric",
-        "lion_champion"
-      ],
-      "finalFrameCastReferenceOnly": true,
-      "allowedHoldSpeakers": [],
-      "forbiddenHoldSpeakers": [
-        "alaric",
-        "sage_seraphine",
-        "lion_champion"
-      ],
-      "segments": [
-        {
-          "id": "lion_finale_judgement:segment-1",
-          "mode": "STATIC_TABLEAU",
-          "stepIds": [
-            "open",
-            "outcome",
-            "merits",
-            "breaches",
-            "witnesses",
-            "shadow",
-            "intent"
-          ],
-          "visibleCast": [
-            "sage_seraphine",
-            "alaric",
-            "lion_champion"
-          ],
-          "allowedSpeakers": [
-            "sage_seraphine",
-            "alaric",
-            "lion_champion"
-          ],
-          "forbiddenSpeakers": [],
-          "actors": [
-            {
-              "actorId": "sage_seraphine",
-              "screenPosition": "LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "alaric",
-              "group": "PLAYER_COMPANY",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "ADVISER",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "alaric",
-              "screenPosition": "CENTER_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "lion_champion",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "AUTHORITY",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "lion_champion",
-              "screenPosition": "FAR_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "alaric",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "LISTENER",
-              "entryEffect": "FADE_IN"
-            }
-          ],
-          "exits": [],
-          "stepDirections": [
-            {
-              "stepId": "open",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "outcome",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "merits",
-              "speakerId": "sage_seraphine",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "breaches",
-              "speakerId": "lion_champion",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "witnesses",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "shadow",
-              "speakerId": "sage_seraphine",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "intent",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            }
-          ],
-          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
-          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
-        }
-      ]
-    },
     "open@alaric@0|outcome@alaric@0|merits@sage_seraphine@0|witnesses@alaric@0|intent@alaric@2": {
       "dialogueId": "lion_finale_judgement",
       "originalMode": "CINEMATIC_HOLD",
@@ -11743,3687 +9657,6 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
         }
       ]
     },
-    "open@alaric@0|record@alaric@3|lie-rebuked@lion_champion@0|brazen-lie-rebuked@alaric@0|outcome@alaric@0|breaches@lion_champion@0|stains@maelor@0|witnesses@alaric@0|intent@alaric@2": {
-      "dialogueId": "lion_finale_judgement",
-      "originalMode": "CINEMATIC_HOLD",
-      "sourceVideo": "lion_judgement",
-      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
-      "dialogueStartsAfterMedia": true,
-      "normalDialogueDuringVideo": 0,
-      "dialogueStepsOnHold": 0,
-      "choiceStepsOnHold": 0,
-      "finalFrameCast": [
-        "alaric",
-        "lion_champion"
-      ],
-      "finalFrameCastReferenceOnly": true,
-      "allowedHoldSpeakers": [],
-      "forbiddenHoldSpeakers": [
-        "alaric",
-        "lion_champion",
-        "maelor"
-      ],
-      "segments": [
-        {
-          "id": "lion_finale_judgement:segment-1",
-          "mode": "STATIC_TABLEAU",
-          "stepIds": [
-            "open",
-            "record",
-            "lie-rebuked",
-            "brazen-lie-rebuked",
-            "outcome",
-            "breaches",
-            "stains",
-            "witnesses",
-            "intent"
-          ],
-          "visibleCast": [
-            "maelor",
-            "alaric",
-            "lion_champion"
-          ],
-          "allowedSpeakers": [
-            "maelor",
-            "alaric",
-            "lion_champion"
-          ],
-          "forbiddenSpeakers": [],
-          "actors": [
-            {
-              "actorId": "maelor",
-              "screenPosition": "LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "alaric",
-              "group": "PLAYER_COMPANY",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "ADVISER",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "alaric",
-              "screenPosition": "CENTER_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "lion_champion",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "AUTHORITY",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "lion_champion",
-              "screenPosition": "FAR_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "alaric",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "LISTENER",
-              "entryEffect": "FADE_IN"
-            }
-          ],
-          "exits": [],
-          "stepDirections": [
-            {
-              "stepId": "open",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "record",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "lie-rebuked",
-              "speakerId": "lion_champion",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "brazen-lie-rebuked",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "outcome",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "breaches",
-              "speakerId": "lion_champion",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "stains",
-              "speakerId": "maelor",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "witnesses",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "intent",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            }
-          ],
-          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
-          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
-        }
-      ]
-    },
-    "open@alaric@0|record@alaric@3|lie-rebuked@lion_champion@0|brazen-lie-rebuked@alaric@0|outcome@alaric@0|breaches@lion_champion@0|stains@maelor@0|witnesses@alaric@0|shadow@alaric@2|intent@alaric@2": {
-      "dialogueId": "lion_finale_judgement",
-      "originalMode": "CINEMATIC_HOLD",
-      "sourceVideo": "lion_judgement",
-      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
-      "dialogueStartsAfterMedia": true,
-      "normalDialogueDuringVideo": 0,
-      "dialogueStepsOnHold": 0,
-      "choiceStepsOnHold": 0,
-      "finalFrameCast": [
-        "alaric",
-        "lion_champion"
-      ],
-      "finalFrameCastReferenceOnly": true,
-      "allowedHoldSpeakers": [],
-      "forbiddenHoldSpeakers": [
-        "alaric",
-        "lion_champion",
-        "maelor"
-      ],
-      "segments": [
-        {
-          "id": "lion_finale_judgement:segment-1",
-          "mode": "STATIC_TABLEAU",
-          "stepIds": [
-            "open",
-            "record",
-            "lie-rebuked",
-            "brazen-lie-rebuked",
-            "outcome",
-            "breaches",
-            "stains",
-            "witnesses",
-            "shadow",
-            "intent"
-          ],
-          "visibleCast": [
-            "maelor",
-            "alaric",
-            "lion_champion"
-          ],
-          "allowedSpeakers": [
-            "maelor",
-            "alaric",
-            "lion_champion"
-          ],
-          "forbiddenSpeakers": [],
-          "actors": [
-            {
-              "actorId": "maelor",
-              "screenPosition": "LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "alaric",
-              "group": "PLAYER_COMPANY",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "ADVISER",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "alaric",
-              "screenPosition": "CENTER_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "lion_champion",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "AUTHORITY",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "lion_champion",
-              "screenPosition": "FAR_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "alaric",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "LISTENER",
-              "entryEffect": "FADE_IN"
-            }
-          ],
-          "exits": [],
-          "stepDirections": [
-            {
-              "stepId": "open",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "record",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "lie-rebuked",
-              "speakerId": "lion_champion",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "brazen-lie-rebuked",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "outcome",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "breaches",
-              "speakerId": "lion_champion",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "stains",
-              "speakerId": "maelor",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "witnesses",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "shadow",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "intent",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            }
-          ],
-          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
-          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
-        }
-      ]
-    },
-    "open@alaric@0|record@alaric@3|lie-rebuked@lion_champion@0|brazen-lie-rebuked@alaric@0|outcome@alaric@0|breaches@lion_champion@0|stains@maelor@0|witnesses@alaric@0|shadow@sage_seraphine@0|intent@alaric@2": {
-      "dialogueId": "lion_finale_judgement",
-      "originalMode": "CINEMATIC_HOLD",
-      "sourceVideo": "lion_judgement",
-      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
-      "dialogueStartsAfterMedia": true,
-      "normalDialogueDuringVideo": 0,
-      "dialogueStepsOnHold": 0,
-      "choiceStepsOnHold": 0,
-      "finalFrameCast": [
-        "alaric",
-        "lion_champion"
-      ],
-      "finalFrameCastReferenceOnly": true,
-      "allowedHoldSpeakers": [],
-      "forbiddenHoldSpeakers": [
-        "alaric",
-        "lion_champion",
-        "maelor",
-        "sage_seraphine"
-      ],
-      "segments": [
-        {
-          "id": "lion_finale_judgement:segment-1",
-          "mode": "STATIC_TABLEAU",
-          "stepIds": [
-            "open",
-            "record",
-            "lie-rebuked",
-            "brazen-lie-rebuked",
-            "outcome",
-            "breaches",
-            "stains",
-            "witnesses",
-            "shadow",
-            "intent"
-          ],
-          "visibleCast": [
-            "maelor",
-            "sage_seraphine",
-            "alaric",
-            "lion_champion"
-          ],
-          "allowedSpeakers": [
-            "maelor",
-            "sage_seraphine",
-            "alaric",
-            "lion_champion"
-          ],
-          "forbiddenSpeakers": [],
-          "actors": [
-            {
-              "actorId": "maelor",
-              "screenPosition": "FAR_LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "sage_seraphine",
-              "group": "PLAYER_COMPANY",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "ADVISER",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "sage_seraphine",
-              "screenPosition": "CENTER_LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "alaric",
-              "group": "PLAYER_COMPANY",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "ADVISER",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "alaric",
-              "screenPosition": "CENTER_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "sage_seraphine",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "AUTHORITY",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "lion_champion",
-              "screenPosition": "FAR_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "alaric",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "LISTENER",
-              "entryEffect": "FADE_IN"
-            }
-          ],
-          "exits": [],
-          "stepDirections": [
-            {
-              "stepId": "open",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "record",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "lie-rebuked",
-              "speakerId": "lion_champion",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "brazen-lie-rebuked",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "outcome",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "breaches",
-              "speakerId": "lion_champion",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "stains",
-              "speakerId": "maelor",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "witnesses",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "shadow",
-              "speakerId": "sage_seraphine",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "intent",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            }
-          ],
-          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
-          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
-        }
-      ]
-    },
-    "open@alaric@0|record@alaric@3|lie-rebuked@lion_champion@0|brazen-lie-rebuked@alaric@0|outcome@alaric@0|breaches@lion_champion@0|witnesses@alaric@0|intent@alaric@2": {
-      "dialogueId": "lion_finale_judgement",
-      "originalMode": "CINEMATIC_HOLD",
-      "sourceVideo": "lion_judgement",
-      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
-      "dialogueStartsAfterMedia": true,
-      "normalDialogueDuringVideo": 0,
-      "dialogueStepsOnHold": 0,
-      "choiceStepsOnHold": 0,
-      "finalFrameCast": [
-        "alaric",
-        "lion_champion"
-      ],
-      "finalFrameCastReferenceOnly": true,
-      "allowedHoldSpeakers": [],
-      "forbiddenHoldSpeakers": [
-        "alaric",
-        "lion_champion"
-      ],
-      "segments": [
-        {
-          "id": "lion_finale_judgement:segment-1",
-          "mode": "STATIC_TABLEAU",
-          "stepIds": [
-            "open",
-            "record",
-            "lie-rebuked",
-            "brazen-lie-rebuked",
-            "outcome",
-            "breaches",
-            "witnesses",
-            "intent"
-          ],
-          "visibleCast": [
-            "alaric",
-            "lion_champion"
-          ],
-          "allowedSpeakers": [
-            "alaric",
-            "lion_champion"
-          ],
-          "forbiddenSpeakers": [],
-          "actors": [
-            {
-              "actorId": "alaric",
-              "screenPosition": "LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "lion_champion",
-              "group": "LION_COURT",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "AUTHORITY",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "lion_champion",
-              "screenPosition": "RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "alaric",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "LISTENER",
-              "entryEffect": "FADE_IN"
-            }
-          ],
-          "exits": [],
-          "stepDirections": [
-            {
-              "stepId": "open",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "AUTHORED_CONVERSATION_TARGET"
-            },
-            {
-              "stepId": "record",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "AUTHORED_CONVERSATION_TARGET"
-            },
-            {
-              "stepId": "lie-rebuked",
-              "speakerId": "lion_champion",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "LEFT",
-              "resolution": "AUTHORED_CONVERSATION_TARGET"
-            },
-            {
-              "stepId": "brazen-lie-rebuked",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "AUTHORED_CONVERSATION_TARGET"
-            },
-            {
-              "stepId": "outcome",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "AUTHORED_CONVERSATION_TARGET"
-            },
-            {
-              "stepId": "breaches",
-              "speakerId": "lion_champion",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "LEFT",
-              "resolution": "AUTHORED_CONVERSATION_TARGET"
-            },
-            {
-              "stepId": "witnesses",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "AUTHORED_CONVERSATION_TARGET"
-            },
-            {
-              "stepId": "intent",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "AUTHORED_CONVERSATION_TARGET"
-            }
-          ],
-          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
-          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
-        }
-      ]
-    },
-    "open@alaric@0|record@alaric@3|lie-rebuked@lion_champion@0|brazen-lie-rebuked@alaric@0|outcome@alaric@0|breaches@lion_champion@0|witnesses@alaric@0|shadow@alaric@2|intent@alaric@2": {
-      "dialogueId": "lion_finale_judgement",
-      "originalMode": "CINEMATIC_HOLD",
-      "sourceVideo": "lion_judgement",
-      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
-      "dialogueStartsAfterMedia": true,
-      "normalDialogueDuringVideo": 0,
-      "dialogueStepsOnHold": 0,
-      "choiceStepsOnHold": 0,
-      "finalFrameCast": [
-        "alaric",
-        "lion_champion"
-      ],
-      "finalFrameCastReferenceOnly": true,
-      "allowedHoldSpeakers": [],
-      "forbiddenHoldSpeakers": [
-        "alaric",
-        "lion_champion"
-      ],
-      "segments": [
-        {
-          "id": "lion_finale_judgement:segment-1",
-          "mode": "STATIC_TABLEAU",
-          "stepIds": [
-            "open",
-            "record",
-            "lie-rebuked",
-            "brazen-lie-rebuked",
-            "outcome",
-            "breaches",
-            "witnesses",
-            "shadow",
-            "intent"
-          ],
-          "visibleCast": [
-            "alaric",
-            "lion_champion"
-          ],
-          "allowedSpeakers": [
-            "alaric",
-            "lion_champion"
-          ],
-          "forbiddenSpeakers": [],
-          "actors": [
-            {
-              "actorId": "alaric",
-              "screenPosition": "LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "lion_champion",
-              "group": "LION_COURT",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "AUTHORITY",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "lion_champion",
-              "screenPosition": "RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "alaric",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "LISTENER",
-              "entryEffect": "FADE_IN"
-            }
-          ],
-          "exits": [],
-          "stepDirections": [
-            {
-              "stepId": "open",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "AUTHORED_CONVERSATION_TARGET"
-            },
-            {
-              "stepId": "record",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "AUTHORED_CONVERSATION_TARGET"
-            },
-            {
-              "stepId": "lie-rebuked",
-              "speakerId": "lion_champion",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "LEFT",
-              "resolution": "AUTHORED_CONVERSATION_TARGET"
-            },
-            {
-              "stepId": "brazen-lie-rebuked",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "AUTHORED_CONVERSATION_TARGET"
-            },
-            {
-              "stepId": "outcome",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "AUTHORED_CONVERSATION_TARGET"
-            },
-            {
-              "stepId": "breaches",
-              "speakerId": "lion_champion",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "LEFT",
-              "resolution": "AUTHORED_CONVERSATION_TARGET"
-            },
-            {
-              "stepId": "witnesses",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "AUTHORED_CONVERSATION_TARGET"
-            },
-            {
-              "stepId": "shadow",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "AUTHORED_CONVERSATION_TARGET"
-            },
-            {
-              "stepId": "intent",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "AUTHORED_CONVERSATION_TARGET"
-            }
-          ],
-          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
-          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
-        }
-      ]
-    },
-    "open@alaric@0|record@alaric@3|lie-rebuked@lion_champion@0|brazen-lie-rebuked@alaric@0|outcome@alaric@0|breaches@lion_champion@0|witnesses@alaric@0|shadow@sage_seraphine@0|intent@alaric@2": {
-      "dialogueId": "lion_finale_judgement",
-      "originalMode": "CINEMATIC_HOLD",
-      "sourceVideo": "lion_judgement",
-      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
-      "dialogueStartsAfterMedia": true,
-      "normalDialogueDuringVideo": 0,
-      "dialogueStepsOnHold": 0,
-      "choiceStepsOnHold": 0,
-      "finalFrameCast": [
-        "alaric",
-        "lion_champion"
-      ],
-      "finalFrameCastReferenceOnly": true,
-      "allowedHoldSpeakers": [],
-      "forbiddenHoldSpeakers": [
-        "alaric",
-        "lion_champion",
-        "sage_seraphine"
-      ],
-      "segments": [
-        {
-          "id": "lion_finale_judgement:segment-1",
-          "mode": "STATIC_TABLEAU",
-          "stepIds": [
-            "open",
-            "record",
-            "lie-rebuked",
-            "brazen-lie-rebuked",
-            "outcome",
-            "breaches",
-            "witnesses",
-            "shadow",
-            "intent"
-          ],
-          "visibleCast": [
-            "sage_seraphine",
-            "alaric",
-            "lion_champion"
-          ],
-          "allowedSpeakers": [
-            "sage_seraphine",
-            "alaric",
-            "lion_champion"
-          ],
-          "forbiddenSpeakers": [],
-          "actors": [
-            {
-              "actorId": "sage_seraphine",
-              "screenPosition": "LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "alaric",
-              "group": "PLAYER_COMPANY",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "ADVISER",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "alaric",
-              "screenPosition": "CENTER_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "lion_champion",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "AUTHORITY",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "lion_champion",
-              "screenPosition": "FAR_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "alaric",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "LISTENER",
-              "entryEffect": "FADE_IN"
-            }
-          ],
-          "exits": [],
-          "stepDirections": [
-            {
-              "stepId": "open",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "record",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "lie-rebuked",
-              "speakerId": "lion_champion",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "brazen-lie-rebuked",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "outcome",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "breaches",
-              "speakerId": "lion_champion",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "witnesses",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "shadow",
-              "speakerId": "sage_seraphine",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "intent",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            }
-          ],
-          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
-          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
-        }
-      ]
-    },
-    "open@alaric@0|record@alaric@3|lie-rebuked@lion_champion@0|brazen-lie-rebuked@alaric@0|outcome@alaric@0|merits@sage_seraphine@0|breaches@lion_champion@0|stains@maelor@0|witnesses@alaric@0|intent@alaric@2": {
-      "dialogueId": "lion_finale_judgement",
-      "originalMode": "CINEMATIC_HOLD",
-      "sourceVideo": "lion_judgement",
-      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
-      "dialogueStartsAfterMedia": true,
-      "normalDialogueDuringVideo": 0,
-      "dialogueStepsOnHold": 0,
-      "choiceStepsOnHold": 0,
-      "finalFrameCast": [
-        "alaric",
-        "lion_champion"
-      ],
-      "finalFrameCastReferenceOnly": true,
-      "allowedHoldSpeakers": [],
-      "forbiddenHoldSpeakers": [
-        "alaric",
-        "lion_champion",
-        "sage_seraphine",
-        "maelor"
-      ],
-      "segments": [
-        {
-          "id": "lion_finale_judgement:segment-1",
-          "mode": "STATIC_TABLEAU",
-          "stepIds": [
-            "open",
-            "record",
-            "lie-rebuked",
-            "brazen-lie-rebuked",
-            "outcome",
-            "merits",
-            "breaches",
-            "stains",
-            "witnesses",
-            "intent"
-          ],
-          "visibleCast": [
-            "sage_seraphine",
-            "maelor",
-            "alaric",
-            "lion_champion"
-          ],
-          "allowedSpeakers": [
-            "sage_seraphine",
-            "maelor",
-            "alaric",
-            "lion_champion"
-          ],
-          "forbiddenSpeakers": [],
-          "actors": [
-            {
-              "actorId": "sage_seraphine",
-              "screenPosition": "FAR_LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "maelor",
-              "group": "PLAYER_COMPANY",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "ADVISER",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "maelor",
-              "screenPosition": "CENTER_LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "alaric",
-              "group": "PLAYER_COMPANY",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "ADVISER",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "alaric",
-              "screenPosition": "CENTER_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "maelor",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "AUTHORITY",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "lion_champion",
-              "screenPosition": "FAR_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "alaric",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "LISTENER",
-              "entryEffect": "FADE_IN"
-            }
-          ],
-          "exits": [],
-          "stepDirections": [
-            {
-              "stepId": "open",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "record",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "lie-rebuked",
-              "speakerId": "lion_champion",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "brazen-lie-rebuked",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "outcome",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "merits",
-              "speakerId": "sage_seraphine",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "breaches",
-              "speakerId": "lion_champion",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "stains",
-              "speakerId": "maelor",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "witnesses",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "intent",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            }
-          ],
-          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
-          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
-        }
-      ]
-    },
-    "open@alaric@0|record@alaric@3|lie-rebuked@lion_champion@0|brazen-lie-rebuked@alaric@0|outcome@alaric@0|merits@sage_seraphine@0|breaches@lion_champion@0|stains@maelor@0|witnesses@alaric@0|shadow@alaric@0|intent@alaric@2": {
-      "dialogueId": "lion_finale_judgement",
-      "originalMode": "CINEMATIC_HOLD",
-      "sourceVideo": "lion_judgement",
-      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
-      "dialogueStartsAfterMedia": true,
-      "normalDialogueDuringVideo": 0,
-      "dialogueStepsOnHold": 0,
-      "choiceStepsOnHold": 0,
-      "finalFrameCast": [
-        "alaric",
-        "lion_champion"
-      ],
-      "finalFrameCastReferenceOnly": true,
-      "allowedHoldSpeakers": [],
-      "forbiddenHoldSpeakers": [
-        "alaric",
-        "lion_champion",
-        "sage_seraphine",
-        "maelor"
-      ],
-      "segments": [
-        {
-          "id": "lion_finale_judgement:segment-1",
-          "mode": "STATIC_TABLEAU",
-          "stepIds": [
-            "open",
-            "record",
-            "lie-rebuked",
-            "brazen-lie-rebuked",
-            "outcome",
-            "merits",
-            "breaches",
-            "stains",
-            "witnesses",
-            "shadow",
-            "intent"
-          ],
-          "visibleCast": [
-            "sage_seraphine",
-            "maelor",
-            "alaric",
-            "lion_champion"
-          ],
-          "allowedSpeakers": [
-            "sage_seraphine",
-            "maelor",
-            "alaric",
-            "lion_champion"
-          ],
-          "forbiddenSpeakers": [],
-          "actors": [
-            {
-              "actorId": "sage_seraphine",
-              "screenPosition": "FAR_LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "maelor",
-              "group": "PLAYER_COMPANY",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "ADVISER",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "maelor",
-              "screenPosition": "CENTER_LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "alaric",
-              "group": "PLAYER_COMPANY",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "ADVISER",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "alaric",
-              "screenPosition": "CENTER_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "maelor",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "AUTHORITY",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "lion_champion",
-              "screenPosition": "FAR_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "alaric",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "LISTENER",
-              "entryEffect": "FADE_IN"
-            }
-          ],
-          "exits": [],
-          "stepDirections": [
-            {
-              "stepId": "open",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "record",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "lie-rebuked",
-              "speakerId": "lion_champion",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "brazen-lie-rebuked",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "outcome",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "merits",
-              "speakerId": "sage_seraphine",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "breaches",
-              "speakerId": "lion_champion",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "stains",
-              "speakerId": "maelor",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "witnesses",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "shadow",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "intent",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            }
-          ],
-          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
-          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
-        }
-      ]
-    },
-    "open@alaric@0|record@alaric@3|lie-rebuked@lion_champion@0|brazen-lie-rebuked@alaric@0|outcome@alaric@0|merits@sage_seraphine@0|breaches@lion_champion@0|stains@maelor@0|witnesses@alaric@0|shadow@alaric@2|intent@alaric@2": {
-      "dialogueId": "lion_finale_judgement",
-      "originalMode": "CINEMATIC_HOLD",
-      "sourceVideo": "lion_judgement",
-      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
-      "dialogueStartsAfterMedia": true,
-      "normalDialogueDuringVideo": 0,
-      "dialogueStepsOnHold": 0,
-      "choiceStepsOnHold": 0,
-      "finalFrameCast": [
-        "alaric",
-        "lion_champion"
-      ],
-      "finalFrameCastReferenceOnly": true,
-      "allowedHoldSpeakers": [],
-      "forbiddenHoldSpeakers": [
-        "alaric",
-        "lion_champion",
-        "sage_seraphine",
-        "maelor"
-      ],
-      "segments": [
-        {
-          "id": "lion_finale_judgement:segment-1",
-          "mode": "STATIC_TABLEAU",
-          "stepIds": [
-            "open",
-            "record",
-            "lie-rebuked",
-            "brazen-lie-rebuked",
-            "outcome",
-            "merits",
-            "breaches",
-            "stains",
-            "witnesses",
-            "shadow",
-            "intent"
-          ],
-          "visibleCast": [
-            "sage_seraphine",
-            "maelor",
-            "alaric",
-            "lion_champion"
-          ],
-          "allowedSpeakers": [
-            "sage_seraphine",
-            "maelor",
-            "alaric",
-            "lion_champion"
-          ],
-          "forbiddenSpeakers": [],
-          "actors": [
-            {
-              "actorId": "sage_seraphine",
-              "screenPosition": "FAR_LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "maelor",
-              "group": "PLAYER_COMPANY",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "ADVISER",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "maelor",
-              "screenPosition": "CENTER_LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "alaric",
-              "group": "PLAYER_COMPANY",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "ADVISER",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "alaric",
-              "screenPosition": "CENTER_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "maelor",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "AUTHORITY",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "lion_champion",
-              "screenPosition": "FAR_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "alaric",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "LISTENER",
-              "entryEffect": "FADE_IN"
-            }
-          ],
-          "exits": [],
-          "stepDirections": [
-            {
-              "stepId": "open",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "record",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "lie-rebuked",
-              "speakerId": "lion_champion",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "brazen-lie-rebuked",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "outcome",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "merits",
-              "speakerId": "sage_seraphine",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "breaches",
-              "speakerId": "lion_champion",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "stains",
-              "speakerId": "maelor",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "witnesses",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "shadow",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "intent",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            }
-          ],
-          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
-          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
-        }
-      ]
-    },
-    "open@alaric@0|record@alaric@3|lie-rebuked@lion_champion@0|brazen-lie-rebuked@alaric@0|outcome@alaric@0|merits@sage_seraphine@0|breaches@lion_champion@0|stains@maelor@0|witnesses@alaric@0|shadow@sage_seraphine@0|intent@alaric@2": {
-      "dialogueId": "lion_finale_judgement",
-      "originalMode": "CINEMATIC_HOLD",
-      "sourceVideo": "lion_judgement",
-      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
-      "dialogueStartsAfterMedia": true,
-      "normalDialogueDuringVideo": 0,
-      "dialogueStepsOnHold": 0,
-      "choiceStepsOnHold": 0,
-      "finalFrameCast": [
-        "alaric",
-        "lion_champion"
-      ],
-      "finalFrameCastReferenceOnly": true,
-      "allowedHoldSpeakers": [],
-      "forbiddenHoldSpeakers": [
-        "alaric",
-        "lion_champion",
-        "sage_seraphine",
-        "maelor"
-      ],
-      "segments": [
-        {
-          "id": "lion_finale_judgement:segment-1",
-          "mode": "STATIC_TABLEAU",
-          "stepIds": [
-            "open",
-            "record",
-            "lie-rebuked",
-            "brazen-lie-rebuked",
-            "outcome",
-            "merits",
-            "breaches",
-            "stains",
-            "witnesses",
-            "shadow",
-            "intent"
-          ],
-          "visibleCast": [
-            "sage_seraphine",
-            "maelor",
-            "alaric",
-            "lion_champion"
-          ],
-          "allowedSpeakers": [
-            "sage_seraphine",
-            "maelor",
-            "alaric",
-            "lion_champion"
-          ],
-          "forbiddenSpeakers": [],
-          "actors": [
-            {
-              "actorId": "sage_seraphine",
-              "screenPosition": "FAR_LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "maelor",
-              "group": "PLAYER_COMPANY",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "ADVISER",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "maelor",
-              "screenPosition": "CENTER_LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "alaric",
-              "group": "PLAYER_COMPANY",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "ADVISER",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "alaric",
-              "screenPosition": "CENTER_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "maelor",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "AUTHORITY",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "lion_champion",
-              "screenPosition": "FAR_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "alaric",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "LISTENER",
-              "entryEffect": "FADE_IN"
-            }
-          ],
-          "exits": [],
-          "stepDirections": [
-            {
-              "stepId": "open",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "record",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "lie-rebuked",
-              "speakerId": "lion_champion",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "brazen-lie-rebuked",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "outcome",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "merits",
-              "speakerId": "sage_seraphine",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "breaches",
-              "speakerId": "lion_champion",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "stains",
-              "speakerId": "maelor",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "witnesses",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "shadow",
-              "speakerId": "sage_seraphine",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "intent",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            }
-          ],
-          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
-          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
-        }
-      ]
-    },
-    "open@alaric@0|record@alaric@3|lie-rebuked@lion_champion@0|brazen-lie-rebuked@alaric@0|outcome@alaric@0|merits@sage_seraphine@0|breaches@lion_champion@0|witnesses@alaric@0|intent@alaric@2": {
-      "dialogueId": "lion_finale_judgement",
-      "originalMode": "CINEMATIC_HOLD",
-      "sourceVideo": "lion_judgement",
-      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
-      "dialogueStartsAfterMedia": true,
-      "normalDialogueDuringVideo": 0,
-      "dialogueStepsOnHold": 0,
-      "choiceStepsOnHold": 0,
-      "finalFrameCast": [
-        "alaric",
-        "lion_champion"
-      ],
-      "finalFrameCastReferenceOnly": true,
-      "allowedHoldSpeakers": [],
-      "forbiddenHoldSpeakers": [
-        "alaric",
-        "lion_champion",
-        "sage_seraphine"
-      ],
-      "segments": [
-        {
-          "id": "lion_finale_judgement:segment-1",
-          "mode": "STATIC_TABLEAU",
-          "stepIds": [
-            "open",
-            "record",
-            "lie-rebuked",
-            "brazen-lie-rebuked",
-            "outcome",
-            "merits",
-            "breaches",
-            "witnesses",
-            "intent"
-          ],
-          "visibleCast": [
-            "sage_seraphine",
-            "alaric",
-            "lion_champion"
-          ],
-          "allowedSpeakers": [
-            "sage_seraphine",
-            "alaric",
-            "lion_champion"
-          ],
-          "forbiddenSpeakers": [],
-          "actors": [
-            {
-              "actorId": "sage_seraphine",
-              "screenPosition": "LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "alaric",
-              "group": "PLAYER_COMPANY",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "ADVISER",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "alaric",
-              "screenPosition": "CENTER_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "lion_champion",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "AUTHORITY",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "lion_champion",
-              "screenPosition": "FAR_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "alaric",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "LISTENER",
-              "entryEffect": "FADE_IN"
-            }
-          ],
-          "exits": [],
-          "stepDirections": [
-            {
-              "stepId": "open",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "record",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "lie-rebuked",
-              "speakerId": "lion_champion",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "brazen-lie-rebuked",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "outcome",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "merits",
-              "speakerId": "sage_seraphine",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "breaches",
-              "speakerId": "lion_champion",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "witnesses",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "intent",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            }
-          ],
-          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
-          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
-        }
-      ]
-    },
-    "open@alaric@0|record@alaric@3|lie-rebuked@lion_champion@0|brazen-lie-rebuked@alaric@0|outcome@alaric@0|merits@sage_seraphine@0|breaches@lion_champion@0|witnesses@alaric@0|shadow@alaric@0|intent@alaric@2": {
-      "dialogueId": "lion_finale_judgement",
-      "originalMode": "CINEMATIC_HOLD",
-      "sourceVideo": "lion_judgement",
-      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
-      "dialogueStartsAfterMedia": true,
-      "normalDialogueDuringVideo": 0,
-      "dialogueStepsOnHold": 0,
-      "choiceStepsOnHold": 0,
-      "finalFrameCast": [
-        "alaric",
-        "lion_champion"
-      ],
-      "finalFrameCastReferenceOnly": true,
-      "allowedHoldSpeakers": [],
-      "forbiddenHoldSpeakers": [
-        "alaric",
-        "lion_champion",
-        "sage_seraphine"
-      ],
-      "segments": [
-        {
-          "id": "lion_finale_judgement:segment-1",
-          "mode": "STATIC_TABLEAU",
-          "stepIds": [
-            "open",
-            "record",
-            "lie-rebuked",
-            "brazen-lie-rebuked",
-            "outcome",
-            "merits",
-            "breaches",
-            "witnesses",
-            "shadow",
-            "intent"
-          ],
-          "visibleCast": [
-            "sage_seraphine",
-            "alaric",
-            "lion_champion"
-          ],
-          "allowedSpeakers": [
-            "sage_seraphine",
-            "alaric",
-            "lion_champion"
-          ],
-          "forbiddenSpeakers": [],
-          "actors": [
-            {
-              "actorId": "sage_seraphine",
-              "screenPosition": "LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "alaric",
-              "group": "PLAYER_COMPANY",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "ADVISER",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "alaric",
-              "screenPosition": "CENTER_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "lion_champion",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "AUTHORITY",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "lion_champion",
-              "screenPosition": "FAR_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "alaric",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "LISTENER",
-              "entryEffect": "FADE_IN"
-            }
-          ],
-          "exits": [],
-          "stepDirections": [
-            {
-              "stepId": "open",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "record",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "lie-rebuked",
-              "speakerId": "lion_champion",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "brazen-lie-rebuked",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "outcome",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "merits",
-              "speakerId": "sage_seraphine",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "breaches",
-              "speakerId": "lion_champion",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "witnesses",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "shadow",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "intent",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            }
-          ],
-          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
-          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
-        }
-      ]
-    },
-    "open@alaric@0|record@alaric@3|lie-rebuked@lion_champion@0|brazen-lie-rebuked@alaric@0|outcome@alaric@0|merits@sage_seraphine@0|breaches@lion_champion@0|witnesses@alaric@0|shadow@alaric@2|intent@alaric@2": {
-      "dialogueId": "lion_finale_judgement",
-      "originalMode": "CINEMATIC_HOLD",
-      "sourceVideo": "lion_judgement",
-      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
-      "dialogueStartsAfterMedia": true,
-      "normalDialogueDuringVideo": 0,
-      "dialogueStepsOnHold": 0,
-      "choiceStepsOnHold": 0,
-      "finalFrameCast": [
-        "alaric",
-        "lion_champion"
-      ],
-      "finalFrameCastReferenceOnly": true,
-      "allowedHoldSpeakers": [],
-      "forbiddenHoldSpeakers": [
-        "alaric",
-        "lion_champion",
-        "sage_seraphine"
-      ],
-      "segments": [
-        {
-          "id": "lion_finale_judgement:segment-1",
-          "mode": "STATIC_TABLEAU",
-          "stepIds": [
-            "open",
-            "record",
-            "lie-rebuked",
-            "brazen-lie-rebuked",
-            "outcome",
-            "merits",
-            "breaches",
-            "witnesses",
-            "shadow",
-            "intent"
-          ],
-          "visibleCast": [
-            "sage_seraphine",
-            "alaric",
-            "lion_champion"
-          ],
-          "allowedSpeakers": [
-            "sage_seraphine",
-            "alaric",
-            "lion_champion"
-          ],
-          "forbiddenSpeakers": [],
-          "actors": [
-            {
-              "actorId": "sage_seraphine",
-              "screenPosition": "LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "alaric",
-              "group": "PLAYER_COMPANY",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "ADVISER",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "alaric",
-              "screenPosition": "CENTER_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "lion_champion",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "AUTHORITY",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "lion_champion",
-              "screenPosition": "FAR_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "alaric",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "LISTENER",
-              "entryEffect": "FADE_IN"
-            }
-          ],
-          "exits": [],
-          "stepDirections": [
-            {
-              "stepId": "open",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "record",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "lie-rebuked",
-              "speakerId": "lion_champion",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "brazen-lie-rebuked",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "outcome",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "merits",
-              "speakerId": "sage_seraphine",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "breaches",
-              "speakerId": "lion_champion",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "witnesses",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "shadow",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "intent",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            }
-          ],
-          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
-          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
-        }
-      ]
-    },
-    "open@alaric@0|record@alaric@3|lie-rebuked@lion_champion@0|brazen-lie-rebuked@alaric@0|outcome@alaric@0|merits@sage_seraphine@0|breaches@lion_champion@0|witnesses@alaric@0|shadow@sage_seraphine@0|intent@alaric@2": {
-      "dialogueId": "lion_finale_judgement",
-      "originalMode": "CINEMATIC_HOLD",
-      "sourceVideo": "lion_judgement",
-      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
-      "dialogueStartsAfterMedia": true,
-      "normalDialogueDuringVideo": 0,
-      "dialogueStepsOnHold": 0,
-      "choiceStepsOnHold": 0,
-      "finalFrameCast": [
-        "alaric",
-        "lion_champion"
-      ],
-      "finalFrameCastReferenceOnly": true,
-      "allowedHoldSpeakers": [],
-      "forbiddenHoldSpeakers": [
-        "alaric",
-        "lion_champion",
-        "sage_seraphine"
-      ],
-      "segments": [
-        {
-          "id": "lion_finale_judgement:segment-1",
-          "mode": "STATIC_TABLEAU",
-          "stepIds": [
-            "open",
-            "record",
-            "lie-rebuked",
-            "brazen-lie-rebuked",
-            "outcome",
-            "merits",
-            "breaches",
-            "witnesses",
-            "shadow",
-            "intent"
-          ],
-          "visibleCast": [
-            "sage_seraphine",
-            "alaric",
-            "lion_champion"
-          ],
-          "allowedSpeakers": [
-            "sage_seraphine",
-            "alaric",
-            "lion_champion"
-          ],
-          "forbiddenSpeakers": [],
-          "actors": [
-            {
-              "actorId": "sage_seraphine",
-              "screenPosition": "LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "alaric",
-              "group": "PLAYER_COMPANY",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "ADVISER",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "alaric",
-              "screenPosition": "CENTER_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "lion_champion",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "AUTHORITY",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "lion_champion",
-              "screenPosition": "FAR_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "alaric",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "LISTENER",
-              "entryEffect": "FADE_IN"
-            }
-          ],
-          "exits": [],
-          "stepDirections": [
-            {
-              "stepId": "open",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "record",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "lie-rebuked",
-              "speakerId": "lion_champion",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "brazen-lie-rebuked",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "outcome",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "merits",
-              "speakerId": "sage_seraphine",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "breaches",
-              "speakerId": "lion_champion",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "witnesses",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "shadow",
-              "speakerId": "sage_seraphine",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "intent",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            }
-          ],
-          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
-          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
-        }
-      ]
-    },
-    "open@alaric@0|record@alaric@3|lie-rebuked@lion_champion@0|brazen-lie-rebuked@alaric@0|outcome@alaric@0|merits@sage_seraphine@0|stains@maelor@0|witnesses@alaric@0|intent@alaric@2": {
-      "dialogueId": "lion_finale_judgement",
-      "originalMode": "CINEMATIC_HOLD",
-      "sourceVideo": "lion_judgement",
-      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
-      "dialogueStartsAfterMedia": true,
-      "normalDialogueDuringVideo": 0,
-      "dialogueStepsOnHold": 0,
-      "choiceStepsOnHold": 0,
-      "finalFrameCast": [
-        "alaric",
-        "lion_champion"
-      ],
-      "finalFrameCastReferenceOnly": true,
-      "allowedHoldSpeakers": [],
-      "forbiddenHoldSpeakers": [
-        "alaric",
-        "lion_champion",
-        "sage_seraphine",
-        "maelor"
-      ],
-      "segments": [
-        {
-          "id": "lion_finale_judgement:segment-1",
-          "mode": "STATIC_TABLEAU",
-          "stepIds": [
-            "open",
-            "record",
-            "lie-rebuked",
-            "brazen-lie-rebuked",
-            "outcome",
-            "merits",
-            "stains",
-            "witnesses",
-            "intent"
-          ],
-          "visibleCast": [
-            "sage_seraphine",
-            "maelor",
-            "alaric",
-            "lion_champion"
-          ],
-          "allowedSpeakers": [
-            "sage_seraphine",
-            "maelor",
-            "alaric",
-            "lion_champion"
-          ],
-          "forbiddenSpeakers": [],
-          "actors": [
-            {
-              "actorId": "sage_seraphine",
-              "screenPosition": "FAR_LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "maelor",
-              "group": "PLAYER_COMPANY",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "ADVISER",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "maelor",
-              "screenPosition": "CENTER_LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "alaric",
-              "group": "PLAYER_COMPANY",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "ADVISER",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "alaric",
-              "screenPosition": "CENTER_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "maelor",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "AUTHORITY",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "lion_champion",
-              "screenPosition": "FAR_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "alaric",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "LISTENER",
-              "entryEffect": "FADE_IN"
-            }
-          ],
-          "exits": [],
-          "stepDirections": [
-            {
-              "stepId": "open",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "record",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "lie-rebuked",
-              "speakerId": "lion_champion",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "brazen-lie-rebuked",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "outcome",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "merits",
-              "speakerId": "sage_seraphine",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "stains",
-              "speakerId": "maelor",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "witnesses",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "intent",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            }
-          ],
-          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
-          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
-        }
-      ]
-    },
-    "open@alaric@0|record@alaric@3|lie-rebuked@lion_champion@0|brazen-lie-rebuked@alaric@0|outcome@alaric@0|merits@sage_seraphine@0|stains@maelor@0|witnesses@alaric@0|shadow@alaric@0|intent@alaric@2": {
-      "dialogueId": "lion_finale_judgement",
-      "originalMode": "CINEMATIC_HOLD",
-      "sourceVideo": "lion_judgement",
-      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
-      "dialogueStartsAfterMedia": true,
-      "normalDialogueDuringVideo": 0,
-      "dialogueStepsOnHold": 0,
-      "choiceStepsOnHold": 0,
-      "finalFrameCast": [
-        "alaric",
-        "lion_champion"
-      ],
-      "finalFrameCastReferenceOnly": true,
-      "allowedHoldSpeakers": [],
-      "forbiddenHoldSpeakers": [
-        "alaric",
-        "lion_champion",
-        "sage_seraphine",
-        "maelor"
-      ],
-      "segments": [
-        {
-          "id": "lion_finale_judgement:segment-1",
-          "mode": "STATIC_TABLEAU",
-          "stepIds": [
-            "open",
-            "record",
-            "lie-rebuked",
-            "brazen-lie-rebuked",
-            "outcome",
-            "merits",
-            "stains",
-            "witnesses",
-            "shadow",
-            "intent"
-          ],
-          "visibleCast": [
-            "sage_seraphine",
-            "maelor",
-            "alaric",
-            "lion_champion"
-          ],
-          "allowedSpeakers": [
-            "sage_seraphine",
-            "maelor",
-            "alaric",
-            "lion_champion"
-          ],
-          "forbiddenSpeakers": [],
-          "actors": [
-            {
-              "actorId": "sage_seraphine",
-              "screenPosition": "FAR_LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "maelor",
-              "group": "PLAYER_COMPANY",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "ADVISER",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "maelor",
-              "screenPosition": "CENTER_LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "alaric",
-              "group": "PLAYER_COMPANY",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "ADVISER",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "alaric",
-              "screenPosition": "CENTER_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "maelor",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "AUTHORITY",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "lion_champion",
-              "screenPosition": "FAR_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "alaric",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "LISTENER",
-              "entryEffect": "FADE_IN"
-            }
-          ],
-          "exits": [],
-          "stepDirections": [
-            {
-              "stepId": "open",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "record",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "lie-rebuked",
-              "speakerId": "lion_champion",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "brazen-lie-rebuked",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "outcome",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "merits",
-              "speakerId": "sage_seraphine",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "stains",
-              "speakerId": "maelor",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "witnesses",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "shadow",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "intent",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            }
-          ],
-          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
-          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
-        }
-      ]
-    },
-    "open@alaric@0|record@alaric@3|lie-rebuked@lion_champion@0|brazen-lie-rebuked@alaric@0|outcome@alaric@0|merits@sage_seraphine@0|stains@maelor@0|witnesses@alaric@0|shadow@alaric@2|intent@alaric@2": {
-      "dialogueId": "lion_finale_judgement",
-      "originalMode": "CINEMATIC_HOLD",
-      "sourceVideo": "lion_judgement",
-      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
-      "dialogueStartsAfterMedia": true,
-      "normalDialogueDuringVideo": 0,
-      "dialogueStepsOnHold": 0,
-      "choiceStepsOnHold": 0,
-      "finalFrameCast": [
-        "alaric",
-        "lion_champion"
-      ],
-      "finalFrameCastReferenceOnly": true,
-      "allowedHoldSpeakers": [],
-      "forbiddenHoldSpeakers": [
-        "alaric",
-        "lion_champion",
-        "sage_seraphine",
-        "maelor"
-      ],
-      "segments": [
-        {
-          "id": "lion_finale_judgement:segment-1",
-          "mode": "STATIC_TABLEAU",
-          "stepIds": [
-            "open",
-            "record",
-            "lie-rebuked",
-            "brazen-lie-rebuked",
-            "outcome",
-            "merits",
-            "stains",
-            "witnesses",
-            "shadow",
-            "intent"
-          ],
-          "visibleCast": [
-            "sage_seraphine",
-            "maelor",
-            "alaric",
-            "lion_champion"
-          ],
-          "allowedSpeakers": [
-            "sage_seraphine",
-            "maelor",
-            "alaric",
-            "lion_champion"
-          ],
-          "forbiddenSpeakers": [],
-          "actors": [
-            {
-              "actorId": "sage_seraphine",
-              "screenPosition": "FAR_LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "maelor",
-              "group": "PLAYER_COMPANY",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "ADVISER",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "maelor",
-              "screenPosition": "CENTER_LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "alaric",
-              "group": "PLAYER_COMPANY",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "ADVISER",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "alaric",
-              "screenPosition": "CENTER_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "maelor",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "AUTHORITY",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "lion_champion",
-              "screenPosition": "FAR_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "alaric",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "LISTENER",
-              "entryEffect": "FADE_IN"
-            }
-          ],
-          "exits": [],
-          "stepDirections": [
-            {
-              "stepId": "open",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "record",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "lie-rebuked",
-              "speakerId": "lion_champion",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "brazen-lie-rebuked",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "outcome",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "merits",
-              "speakerId": "sage_seraphine",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "stains",
-              "speakerId": "maelor",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "witnesses",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "shadow",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "intent",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            }
-          ],
-          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
-          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
-        }
-      ]
-    },
-    "open@alaric@0|record@alaric@3|lie-rebuked@lion_champion@0|brazen-lie-rebuked@alaric@0|outcome@alaric@0|merits@sage_seraphine@0|stains@maelor@0|witnesses@alaric@0|shadow@sage_seraphine@0|intent@alaric@2": {
-      "dialogueId": "lion_finale_judgement",
-      "originalMode": "CINEMATIC_HOLD",
-      "sourceVideo": "lion_judgement",
-      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
-      "dialogueStartsAfterMedia": true,
-      "normalDialogueDuringVideo": 0,
-      "dialogueStepsOnHold": 0,
-      "choiceStepsOnHold": 0,
-      "finalFrameCast": [
-        "alaric",
-        "lion_champion"
-      ],
-      "finalFrameCastReferenceOnly": true,
-      "allowedHoldSpeakers": [],
-      "forbiddenHoldSpeakers": [
-        "alaric",
-        "lion_champion",
-        "sage_seraphine",
-        "maelor"
-      ],
-      "segments": [
-        {
-          "id": "lion_finale_judgement:segment-1",
-          "mode": "STATIC_TABLEAU",
-          "stepIds": [
-            "open",
-            "record",
-            "lie-rebuked",
-            "brazen-lie-rebuked",
-            "outcome",
-            "merits",
-            "stains",
-            "witnesses",
-            "shadow",
-            "intent"
-          ],
-          "visibleCast": [
-            "sage_seraphine",
-            "maelor",
-            "alaric",
-            "lion_champion"
-          ],
-          "allowedSpeakers": [
-            "sage_seraphine",
-            "maelor",
-            "alaric",
-            "lion_champion"
-          ],
-          "forbiddenSpeakers": [],
-          "actors": [
-            {
-              "actorId": "sage_seraphine",
-              "screenPosition": "FAR_LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "maelor",
-              "group": "PLAYER_COMPANY",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "ADVISER",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "maelor",
-              "screenPosition": "CENTER_LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "alaric",
-              "group": "PLAYER_COMPANY",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "ADVISER",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "alaric",
-              "screenPosition": "CENTER_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "maelor",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "AUTHORITY",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "lion_champion",
-              "screenPosition": "FAR_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "alaric",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "LISTENER",
-              "entryEffect": "FADE_IN"
-            }
-          ],
-          "exits": [],
-          "stepDirections": [
-            {
-              "stepId": "open",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "record",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "lie-rebuked",
-              "speakerId": "lion_champion",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "brazen-lie-rebuked",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "outcome",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "merits",
-              "speakerId": "sage_seraphine",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "stains",
-              "speakerId": "maelor",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "witnesses",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "shadow",
-              "speakerId": "sage_seraphine",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "intent",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            }
-          ],
-          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
-          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
-        }
-      ]
-    },
-    "open@alaric@0|record@alaric@3|lie-rebuked@lion_champion@0|brazen-lie-rebuked@alaric@0|outcome@alaric@0|stains@maelor@0|witnesses@alaric@0|intent@alaric@2": {
-      "dialogueId": "lion_finale_judgement",
-      "originalMode": "CINEMATIC_HOLD",
-      "sourceVideo": "lion_judgement",
-      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
-      "dialogueStartsAfterMedia": true,
-      "normalDialogueDuringVideo": 0,
-      "dialogueStepsOnHold": 0,
-      "choiceStepsOnHold": 0,
-      "finalFrameCast": [
-        "alaric",
-        "lion_champion"
-      ],
-      "finalFrameCastReferenceOnly": true,
-      "allowedHoldSpeakers": [],
-      "forbiddenHoldSpeakers": [
-        "alaric",
-        "lion_champion",
-        "maelor"
-      ],
-      "segments": [
-        {
-          "id": "lion_finale_judgement:segment-1",
-          "mode": "STATIC_TABLEAU",
-          "stepIds": [
-            "open",
-            "record",
-            "lie-rebuked",
-            "brazen-lie-rebuked",
-            "outcome",
-            "stains",
-            "witnesses",
-            "intent"
-          ],
-          "visibleCast": [
-            "maelor",
-            "alaric",
-            "lion_champion"
-          ],
-          "allowedSpeakers": [
-            "maelor",
-            "alaric",
-            "lion_champion"
-          ],
-          "forbiddenSpeakers": [],
-          "actors": [
-            {
-              "actorId": "maelor",
-              "screenPosition": "LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "alaric",
-              "group": "PLAYER_COMPANY",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "ADVISER",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "alaric",
-              "screenPosition": "CENTER_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "lion_champion",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "AUTHORITY",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "lion_champion",
-              "screenPosition": "FAR_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "alaric",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "LISTENER",
-              "entryEffect": "FADE_IN"
-            }
-          ],
-          "exits": [],
-          "stepDirections": [
-            {
-              "stepId": "open",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "record",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "lie-rebuked",
-              "speakerId": "lion_champion",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "brazen-lie-rebuked",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "outcome",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "stains",
-              "speakerId": "maelor",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "witnesses",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "intent",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            }
-          ],
-          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
-          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
-        }
-      ]
-    },
-    "open@alaric@0|record@alaric@3|lie-rebuked@lion_champion@0|brazen-lie-rebuked@alaric@0|outcome@alaric@0|stains@maelor@0|witnesses@alaric@0|shadow@alaric@2|intent@alaric@2": {
-      "dialogueId": "lion_finale_judgement",
-      "originalMode": "CINEMATIC_HOLD",
-      "sourceVideo": "lion_judgement",
-      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
-      "dialogueStartsAfterMedia": true,
-      "normalDialogueDuringVideo": 0,
-      "dialogueStepsOnHold": 0,
-      "choiceStepsOnHold": 0,
-      "finalFrameCast": [
-        "alaric",
-        "lion_champion"
-      ],
-      "finalFrameCastReferenceOnly": true,
-      "allowedHoldSpeakers": [],
-      "forbiddenHoldSpeakers": [
-        "alaric",
-        "lion_champion",
-        "maelor"
-      ],
-      "segments": [
-        {
-          "id": "lion_finale_judgement:segment-1",
-          "mode": "STATIC_TABLEAU",
-          "stepIds": [
-            "open",
-            "record",
-            "lie-rebuked",
-            "brazen-lie-rebuked",
-            "outcome",
-            "stains",
-            "witnesses",
-            "shadow",
-            "intent"
-          ],
-          "visibleCast": [
-            "maelor",
-            "alaric",
-            "lion_champion"
-          ],
-          "allowedSpeakers": [
-            "maelor",
-            "alaric",
-            "lion_champion"
-          ],
-          "forbiddenSpeakers": [],
-          "actors": [
-            {
-              "actorId": "maelor",
-              "screenPosition": "LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "alaric",
-              "group": "PLAYER_COMPANY",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "ADVISER",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "alaric",
-              "screenPosition": "CENTER_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "lion_champion",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "AUTHORITY",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "lion_champion",
-              "screenPosition": "FAR_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "alaric",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "LISTENER",
-              "entryEffect": "FADE_IN"
-            }
-          ],
-          "exits": [],
-          "stepDirections": [
-            {
-              "stepId": "open",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "record",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "lie-rebuked",
-              "speakerId": "lion_champion",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "brazen-lie-rebuked",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "outcome",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "stains",
-              "speakerId": "maelor",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "witnesses",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "shadow",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "intent",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            }
-          ],
-          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
-          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
-        }
-      ]
-    },
-    "open@alaric@0|record@alaric@3|lie-rebuked@lion_champion@0|brazen-lie-rebuked@alaric@0|outcome@alaric@0|stains@maelor@0|witnesses@alaric@0|shadow@sage_seraphine@0|intent@alaric@2": {
-      "dialogueId": "lion_finale_judgement",
-      "originalMode": "CINEMATIC_HOLD",
-      "sourceVideo": "lion_judgement",
-      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
-      "dialogueStartsAfterMedia": true,
-      "normalDialogueDuringVideo": 0,
-      "dialogueStepsOnHold": 0,
-      "choiceStepsOnHold": 0,
-      "finalFrameCast": [
-        "alaric",
-        "lion_champion"
-      ],
-      "finalFrameCastReferenceOnly": true,
-      "allowedHoldSpeakers": [],
-      "forbiddenHoldSpeakers": [
-        "alaric",
-        "lion_champion",
-        "maelor",
-        "sage_seraphine"
-      ],
-      "segments": [
-        {
-          "id": "lion_finale_judgement:segment-1",
-          "mode": "STATIC_TABLEAU",
-          "stepIds": [
-            "open",
-            "record",
-            "lie-rebuked",
-            "brazen-lie-rebuked",
-            "outcome",
-            "stains",
-            "witnesses",
-            "shadow",
-            "intent"
-          ],
-          "visibleCast": [
-            "maelor",
-            "sage_seraphine",
-            "alaric",
-            "lion_champion"
-          ],
-          "allowedSpeakers": [
-            "maelor",
-            "sage_seraphine",
-            "alaric",
-            "lion_champion"
-          ],
-          "forbiddenSpeakers": [],
-          "actors": [
-            {
-              "actorId": "maelor",
-              "screenPosition": "FAR_LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "sage_seraphine",
-              "group": "PLAYER_COMPANY",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "ADVISER",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "sage_seraphine",
-              "screenPosition": "CENTER_LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "alaric",
-              "group": "PLAYER_COMPANY",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "ADVISER",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "alaric",
-              "screenPosition": "CENTER_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "sage_seraphine",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "AUTHORITY",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "lion_champion",
-              "screenPosition": "FAR_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "alaric",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "LISTENER",
-              "entryEffect": "FADE_IN"
-            }
-          ],
-          "exits": [],
-          "stepDirections": [
-            {
-              "stepId": "open",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "record",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "lie-rebuked",
-              "speakerId": "lion_champion",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "brazen-lie-rebuked",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
-            },
-            {
-              "stepId": "outcome",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "stains",
-              "speakerId": "maelor",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "witnesses",
-              "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "shadow",
-              "speakerId": "sage_seraphine",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
-            },
-            {
-              "stepId": "intent",
-              "speakerId": "alaric",
-              "addressedTo": "sage_seraphine",
-              "lookTarget": "sage_seraphine",
-              "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
-            }
-          ],
-          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
-          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
-        }
-      ]
-    },
     "open@alaric@0|record@alaric@3|bluff-accepted@alaric@0|brazen-lie-rebuked@alaric@0|outcome@alaric@0|merits@sage_seraphine@0|stains@maelor@0|witnesses@alaric@0|intent@alaric@2": {
       "dialogueId": "lion_finale_judgement",
       "originalMode": "CINEMATIC_HOLD",
@@ -15441,7 +9674,6 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
       "allowedHoldSpeakers": [],
       "forbiddenHoldSpeakers": [
         "alaric",
-        "lion_champion",
         "sage_seraphine",
         "maelor"
       ],
@@ -15463,14 +9695,12 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
           "visibleCast": [
             "sage_seraphine",
             "maelor",
-            "alaric",
-            "lion_champion"
+            "alaric"
           ],
           "allowedSpeakers": [
             "sage_seraphine",
             "maelor",
-            "alaric",
-            "lion_champion"
+            "alaric"
           ],
           "forbiddenSpeakers": [],
           "actors": [
@@ -15500,7 +9730,7 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
             },
             {
               "actorId": "alaric",
-              "screenPosition": "CENTER_RIGHT",
+              "screenPosition": "RIGHT",
               "scale": 1,
               "facing": "LEFT",
               "lookTarget": "maelor",
@@ -15508,18 +9738,6 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
               "dramaticSide": "RIGHT",
               "depth": 3,
               "narrativeRole": "AUTHORITY",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "lion_champion",
-              "screenPosition": "FAR_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "alaric",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "LISTENER",
               "entryEffect": "FADE_IN"
             }
           ],
@@ -15544,26 +9762,26 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
             {
               "stepId": "bluff-accepted",
               "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
               "facing": "LEFT",
               "resolution": "OPPOSING_GROUP"
             },
             {
               "stepId": "brazen-lie-rebuked",
               "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
               "facing": "LEFT",
               "resolution": "OPPOSING_GROUP"
             },
             {
               "stepId": "outcome",
               "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
             },
             {
               "stepId": "merits",
@@ -15620,7 +9838,6 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
       "allowedHoldSpeakers": [],
       "forbiddenHoldSpeakers": [
         "alaric",
-        "lion_champion",
         "sage_seraphine",
         "maelor"
       ],
@@ -15643,14 +9860,12 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
           "visibleCast": [
             "sage_seraphine",
             "maelor",
-            "alaric",
-            "lion_champion"
+            "alaric"
           ],
           "allowedSpeakers": [
             "sage_seraphine",
             "maelor",
-            "alaric",
-            "lion_champion"
+            "alaric"
           ],
           "forbiddenSpeakers": [],
           "actors": [
@@ -15680,7 +9895,7 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
             },
             {
               "actorId": "alaric",
-              "screenPosition": "CENTER_RIGHT",
+              "screenPosition": "RIGHT",
               "scale": 1,
               "facing": "LEFT",
               "lookTarget": "maelor",
@@ -15688,18 +9903,6 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
               "dramaticSide": "RIGHT",
               "depth": 3,
               "narrativeRole": "AUTHORITY",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "lion_champion",
-              "screenPosition": "FAR_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "alaric",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "LISTENER",
               "entryEffect": "FADE_IN"
             }
           ],
@@ -15724,26 +9927,26 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
             {
               "stepId": "bluff-accepted",
               "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
               "facing": "LEFT",
               "resolution": "OPPOSING_GROUP"
             },
             {
               "stepId": "brazen-lie-rebuked",
               "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
               "facing": "LEFT",
               "resolution": "OPPOSING_GROUP"
             },
             {
               "stepId": "outcome",
               "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
             },
             {
               "stepId": "merits",
@@ -15808,7 +10011,6 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
       "allowedHoldSpeakers": [],
       "forbiddenHoldSpeakers": [
         "alaric",
-        "lion_champion",
         "sage_seraphine",
         "maelor"
       ],
@@ -15831,14 +10033,12 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
           "visibleCast": [
             "sage_seraphine",
             "maelor",
-            "alaric",
-            "lion_champion"
+            "alaric"
           ],
           "allowedSpeakers": [
             "sage_seraphine",
             "maelor",
-            "alaric",
-            "lion_champion"
+            "alaric"
           ],
           "forbiddenSpeakers": [],
           "actors": [
@@ -15868,7 +10068,7 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
             },
             {
               "actorId": "alaric",
-              "screenPosition": "CENTER_RIGHT",
+              "screenPosition": "RIGHT",
               "scale": 1,
               "facing": "LEFT",
               "lookTarget": "maelor",
@@ -15876,18 +10076,6 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
               "dramaticSide": "RIGHT",
               "depth": 3,
               "narrativeRole": "AUTHORITY",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "lion_champion",
-              "screenPosition": "FAR_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "alaric",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "LISTENER",
               "entryEffect": "FADE_IN"
             }
           ],
@@ -15912,26 +10100,26 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
             {
               "stepId": "bluff-accepted",
               "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
               "facing": "LEFT",
               "resolution": "OPPOSING_GROUP"
             },
             {
               "stepId": "brazen-lie-rebuked",
               "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
               "facing": "LEFT",
               "resolution": "OPPOSING_GROUP"
             },
             {
               "stepId": "outcome",
               "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
             },
             {
               "stepId": "merits",
@@ -15996,7 +10184,6 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
       "allowedHoldSpeakers": [],
       "forbiddenHoldSpeakers": [
         "alaric",
-        "lion_champion",
         "sage_seraphine",
         "maelor"
       ],
@@ -16019,14 +10206,12 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
           "visibleCast": [
             "sage_seraphine",
             "maelor",
-            "alaric",
-            "lion_champion"
+            "alaric"
           ],
           "allowedSpeakers": [
             "sage_seraphine",
             "maelor",
-            "alaric",
-            "lion_champion"
+            "alaric"
           ],
           "forbiddenSpeakers": [],
           "actors": [
@@ -16056,7 +10241,7 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
             },
             {
               "actorId": "alaric",
-              "screenPosition": "CENTER_RIGHT",
+              "screenPosition": "RIGHT",
               "scale": 1,
               "facing": "LEFT",
               "lookTarget": "maelor",
@@ -16064,18 +10249,6 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
               "dramaticSide": "RIGHT",
               "depth": 3,
               "narrativeRole": "AUTHORITY",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "lion_champion",
-              "screenPosition": "FAR_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "alaric",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "LISTENER",
               "entryEffect": "FADE_IN"
             }
           ],
@@ -16100,26 +10273,26 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
             {
               "stepId": "bluff-accepted",
               "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
               "facing": "LEFT",
               "resolution": "OPPOSING_GROUP"
             },
             {
               "stepId": "brazen-lie-rebuked",
               "speakerId": "alaric",
-              "addressedTo": "maelor",
-              "lookTarget": "maelor",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
               "facing": "LEFT",
               "resolution": "OPPOSING_GROUP"
             },
             {
               "stepId": "outcome",
               "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
             },
             {
               "stepId": "merits",
@@ -16184,7 +10357,6 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
       "allowedHoldSpeakers": [],
       "forbiddenHoldSpeakers": [
         "alaric",
-        "lion_champion",
         "maelor"
       ],
       "segments": [
@@ -16203,13 +10375,11 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
           ],
           "visibleCast": [
             "maelor",
-            "alaric",
-            "lion_champion"
+            "alaric"
           ],
           "allowedSpeakers": [
             "maelor",
-            "alaric",
-            "lion_champion"
+            "alaric"
           ],
           "forbiddenSpeakers": [],
           "actors": [
@@ -16227,26 +10397,14 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
             },
             {
               "actorId": "alaric",
-              "screenPosition": "CENTER_RIGHT",
+              "screenPosition": "RIGHT",
               "scale": 1,
               "facing": "LEFT",
-              "lookTarget": "lion_champion",
+              "lookTarget": "maelor",
               "group": "LION_COURT",
               "dramaticSide": "RIGHT",
               "depth": 3,
               "narrativeRole": "AUTHORITY",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "lion_champion",
-              "screenPosition": "FAR_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "alaric",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "LISTENER",
               "entryEffect": "FADE_IN"
             }
           ],
@@ -16258,7 +10416,7 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
               "addressedTo": "maelor",
               "lookTarget": "maelor",
               "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
             },
             {
               "stepId": "record",
@@ -16266,7 +10424,7 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
               "addressedTo": "maelor",
               "lookTarget": "maelor",
               "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
             },
             {
               "stepId": "bluff-accepted",
@@ -16274,7 +10432,7 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
               "addressedTo": "maelor",
               "lookTarget": "maelor",
               "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
             },
             {
               "stepId": "brazen-lie-rebuked",
@@ -16282,15 +10440,15 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
               "addressedTo": "maelor",
               "lookTarget": "maelor",
               "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
             },
             {
               "stepId": "outcome",
               "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
             },
             {
               "stepId": "stains",
@@ -16298,7 +10456,7 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
               "addressedTo": "alaric",
               "lookTarget": "alaric",
               "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
             },
             {
               "stepId": "witnesses",
@@ -16306,7 +10464,7 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
               "addressedTo": "maelor",
               "lookTarget": "maelor",
               "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
             },
             {
               "stepId": "intent",
@@ -16314,7 +10472,7 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
               "addressedTo": "maelor",
               "lookTarget": "maelor",
               "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
             }
           ],
           "transitionFromPrevious": "VIDEO_TO_TABLEAU",
@@ -16339,7 +10497,6 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
       "allowedHoldSpeakers": [],
       "forbiddenHoldSpeakers": [
         "alaric",
-        "lion_champion",
         "maelor"
       ],
       "segments": [
@@ -16359,13 +10516,11 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
           ],
           "visibleCast": [
             "maelor",
-            "alaric",
-            "lion_champion"
+            "alaric"
           ],
           "allowedSpeakers": [
             "maelor",
-            "alaric",
-            "lion_champion"
+            "alaric"
           ],
           "forbiddenSpeakers": [],
           "actors": [
@@ -16383,26 +10538,14 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
             },
             {
               "actorId": "alaric",
-              "screenPosition": "CENTER_RIGHT",
+              "screenPosition": "RIGHT",
               "scale": 1,
               "facing": "LEFT",
-              "lookTarget": "lion_champion",
+              "lookTarget": "maelor",
               "group": "LION_COURT",
               "dramaticSide": "RIGHT",
               "depth": 3,
               "narrativeRole": "AUTHORITY",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "lion_champion",
-              "screenPosition": "FAR_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "alaric",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "LISTENER",
               "entryEffect": "FADE_IN"
             }
           ],
@@ -16414,7 +10557,7 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
               "addressedTo": "maelor",
               "lookTarget": "maelor",
               "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
             },
             {
               "stepId": "record",
@@ -16422,7 +10565,7 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
               "addressedTo": "maelor",
               "lookTarget": "maelor",
               "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
             },
             {
               "stepId": "bluff-accepted",
@@ -16430,7 +10573,7 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
               "addressedTo": "maelor",
               "lookTarget": "maelor",
               "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
             },
             {
               "stepId": "brazen-lie-rebuked",
@@ -16438,15 +10581,15 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
               "addressedTo": "maelor",
               "lookTarget": "maelor",
               "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
             },
             {
               "stepId": "outcome",
               "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
             },
             {
               "stepId": "stains",
@@ -16454,7 +10597,7 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
               "addressedTo": "alaric",
               "lookTarget": "alaric",
               "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
             },
             {
               "stepId": "witnesses",
@@ -16462,7 +10605,7 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
               "addressedTo": "maelor",
               "lookTarget": "maelor",
               "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
             },
             {
               "stepId": "shadow",
@@ -16470,7 +10613,7 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
               "addressedTo": "maelor",
               "lookTarget": "maelor",
               "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
             },
             {
               "stepId": "intent",
@@ -16478,7 +10621,7 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
               "addressedTo": "maelor",
               "lookTarget": "maelor",
               "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
             }
           ],
           "transitionFromPrevious": "VIDEO_TO_TABLEAU",
@@ -16503,7 +10646,6 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
       "allowedHoldSpeakers": [],
       "forbiddenHoldSpeakers": [
         "alaric",
-        "lion_champion",
         "maelor"
       ],
       "segments": [
@@ -16523,13 +10665,11 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
           ],
           "visibleCast": [
             "maelor",
-            "alaric",
-            "lion_champion"
+            "alaric"
           ],
           "allowedSpeakers": [
             "maelor",
-            "alaric",
-            "lion_champion"
+            "alaric"
           ],
           "forbiddenSpeakers": [],
           "actors": [
@@ -16547,26 +10687,14 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
             },
             {
               "actorId": "alaric",
-              "screenPosition": "CENTER_RIGHT",
+              "screenPosition": "RIGHT",
               "scale": 1,
               "facing": "LEFT",
-              "lookTarget": "lion_champion",
+              "lookTarget": "maelor",
               "group": "LION_COURT",
               "dramaticSide": "RIGHT",
               "depth": 3,
               "narrativeRole": "AUTHORITY",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "lion_champion",
-              "screenPosition": "FAR_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "alaric",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "LISTENER",
               "entryEffect": "FADE_IN"
             }
           ],
@@ -16578,7 +10706,7 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
               "addressedTo": "maelor",
               "lookTarget": "maelor",
               "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
             },
             {
               "stepId": "record",
@@ -16586,7 +10714,7 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
               "addressedTo": "maelor",
               "lookTarget": "maelor",
               "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
             },
             {
               "stepId": "bluff-accepted",
@@ -16594,7 +10722,7 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
               "addressedTo": "maelor",
               "lookTarget": "maelor",
               "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
             },
             {
               "stepId": "brazen-lie-rebuked",
@@ -16602,15 +10730,15 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
               "addressedTo": "maelor",
               "lookTarget": "maelor",
               "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
             },
             {
               "stepId": "outcome",
               "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
             },
             {
               "stepId": "stains",
@@ -16618,7 +10746,7 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
               "addressedTo": "alaric",
               "lookTarget": "alaric",
               "facing": "RIGHT",
-              "resolution": "DIRECT_RESPONSE"
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
             },
             {
               "stepId": "witnesses",
@@ -16626,7 +10754,7 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
               "addressedTo": "maelor",
               "lookTarget": "maelor",
               "facing": "LEFT",
-              "resolution": "DIRECT_RESPONSE"
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
             },
             {
               "stepId": "shadow",
@@ -16634,7 +10762,7 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
               "addressedTo": "maelor",
               "lookTarget": "maelor",
               "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
             },
             {
               "stepId": "intent",
@@ -16642,7 +10770,7 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
               "addressedTo": "maelor",
               "lookTarget": "maelor",
               "facing": "LEFT",
-              "resolution": "OPPOSING_GROUP"
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
             }
           ],
           "transitionFromPrevious": "VIDEO_TO_TABLEAU",
@@ -16667,7 +10795,6 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
       "allowedHoldSpeakers": [],
       "forbiddenHoldSpeakers": [
         "alaric",
-        "lion_champion",
         "maelor",
         "sage_seraphine"
       ],
@@ -16689,14 +10816,12 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
           "visibleCast": [
             "maelor",
             "sage_seraphine",
-            "alaric",
-            "lion_champion"
+            "alaric"
           ],
           "allowedSpeakers": [
             "maelor",
             "sage_seraphine",
-            "alaric",
-            "lion_champion"
+            "alaric"
           ],
           "forbiddenSpeakers": [],
           "actors": [
@@ -16726,7 +10851,7 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
             },
             {
               "actorId": "alaric",
-              "screenPosition": "CENTER_RIGHT",
+              "screenPosition": "RIGHT",
               "scale": 1,
               "facing": "LEFT",
               "lookTarget": "sage_seraphine",
@@ -16734,18 +10859,6 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
               "dramaticSide": "RIGHT",
               "depth": 3,
               "narrativeRole": "AUTHORITY",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "lion_champion",
-              "screenPosition": "FAR_RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "alaric",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "LISTENER",
               "entryEffect": "FADE_IN"
             }
           ],
@@ -16786,10 +10899,5228 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
             {
               "stepId": "outcome",
               "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "stains",
+              "speakerId": "maelor",
+              "addressedTo": "alaric",
+              "lookTarget": "alaric",
               "facing": "RIGHT",
               "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "witnesses",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "shadow",
+              "speakerId": "sage_seraphine",
+              "addressedTo": "alaric",
+              "lookTarget": "alaric",
+              "facing": "RIGHT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "intent",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "DIRECT_RESPONSE"
+            }
+          ],
+          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
+          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
+        }
+      ]
+    },
+    "open@alaric@0|outcome@alaric@0|breaches@alaric@0|stains@maelor@0|witnesses@alaric@0|intent@alaric@2": {
+      "dialogueId": "lion_finale_judgement",
+      "originalMode": "CINEMATIC_HOLD",
+      "sourceVideo": "lion_judgement",
+      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
+      "dialogueStartsAfterMedia": true,
+      "normalDialogueDuringVideo": 0,
+      "dialogueStepsOnHold": 0,
+      "choiceStepsOnHold": 0,
+      "finalFrameCast": [
+        "alaric",
+        "lion_champion"
+      ],
+      "finalFrameCastReferenceOnly": true,
+      "allowedHoldSpeakers": [],
+      "forbiddenHoldSpeakers": [
+        "alaric",
+        "maelor"
+      ],
+      "segments": [
+        {
+          "id": "lion_finale_judgement:segment-1",
+          "mode": "STATIC_TABLEAU",
+          "stepIds": [
+            "open",
+            "outcome",
+            "breaches",
+            "stains",
+            "witnesses",
+            "intent"
+          ],
+          "visibleCast": [
+            "maelor",
+            "alaric"
+          ],
+          "allowedSpeakers": [
+            "maelor",
+            "alaric"
+          ],
+          "forbiddenSpeakers": [],
+          "actors": [
+            {
+              "actorId": "maelor",
+              "screenPosition": "LEFT",
+              "scale": 1,
+              "facing": "RIGHT",
+              "lookTarget": "alaric",
+              "group": "PLAYER_COMPANY",
+              "dramaticSide": "LEFT",
+              "depth": 3,
+              "narrativeRole": "ADVISER",
+              "entryEffect": "FADE_IN"
+            },
+            {
+              "actorId": "alaric",
+              "screenPosition": "RIGHT",
+              "scale": 1,
+              "facing": "LEFT",
+              "lookTarget": "maelor",
+              "group": "LION_COURT",
+              "dramaticSide": "RIGHT",
+              "depth": 3,
+              "narrativeRole": "AUTHORITY",
+              "entryEffect": "FADE_IN"
+            }
+          ],
+          "exits": [],
+          "stepDirections": [
+            {
+              "stepId": "open",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "outcome",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "breaches",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "stains",
+              "speakerId": "maelor",
+              "addressedTo": "alaric",
+              "lookTarget": "alaric",
+              "facing": "RIGHT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "witnesses",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "intent",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            }
+          ],
+          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
+          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
+        }
+      ]
+    },
+    "open@alaric@0|outcome@alaric@0|breaches@alaric@0|stains@maelor@0|witnesses@alaric@0|shadow@alaric@2|intent@alaric@2": {
+      "dialogueId": "lion_finale_judgement",
+      "originalMode": "CINEMATIC_HOLD",
+      "sourceVideo": "lion_judgement",
+      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
+      "dialogueStartsAfterMedia": true,
+      "normalDialogueDuringVideo": 0,
+      "dialogueStepsOnHold": 0,
+      "choiceStepsOnHold": 0,
+      "finalFrameCast": [
+        "alaric",
+        "lion_champion"
+      ],
+      "finalFrameCastReferenceOnly": true,
+      "allowedHoldSpeakers": [],
+      "forbiddenHoldSpeakers": [
+        "alaric",
+        "maelor"
+      ],
+      "segments": [
+        {
+          "id": "lion_finale_judgement:segment-1",
+          "mode": "STATIC_TABLEAU",
+          "stepIds": [
+            "open",
+            "outcome",
+            "breaches",
+            "stains",
+            "witnesses",
+            "shadow",
+            "intent"
+          ],
+          "visibleCast": [
+            "maelor",
+            "alaric"
+          ],
+          "allowedSpeakers": [
+            "maelor",
+            "alaric"
+          ],
+          "forbiddenSpeakers": [],
+          "actors": [
+            {
+              "actorId": "maelor",
+              "screenPosition": "LEFT",
+              "scale": 1,
+              "facing": "RIGHT",
+              "lookTarget": "alaric",
+              "group": "PLAYER_COMPANY",
+              "dramaticSide": "LEFT",
+              "depth": 3,
+              "narrativeRole": "ADVISER",
+              "entryEffect": "FADE_IN"
+            },
+            {
+              "actorId": "alaric",
+              "screenPosition": "RIGHT",
+              "scale": 1,
+              "facing": "LEFT",
+              "lookTarget": "maelor",
+              "group": "LION_COURT",
+              "dramaticSide": "RIGHT",
+              "depth": 3,
+              "narrativeRole": "AUTHORITY",
+              "entryEffect": "FADE_IN"
+            }
+          ],
+          "exits": [],
+          "stepDirections": [
+            {
+              "stepId": "open",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "outcome",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "breaches",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "stains",
+              "speakerId": "maelor",
+              "addressedTo": "alaric",
+              "lookTarget": "alaric",
+              "facing": "RIGHT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "witnesses",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "shadow",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "intent",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            }
+          ],
+          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
+          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
+        }
+      ]
+    },
+    "open@alaric@0|outcome@alaric@0|breaches@alaric@0|stains@maelor@0|witnesses@alaric@0|shadow@sage_seraphine@0|intent@alaric@2": {
+      "dialogueId": "lion_finale_judgement",
+      "originalMode": "CINEMATIC_HOLD",
+      "sourceVideo": "lion_judgement",
+      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
+      "dialogueStartsAfterMedia": true,
+      "normalDialogueDuringVideo": 0,
+      "dialogueStepsOnHold": 0,
+      "choiceStepsOnHold": 0,
+      "finalFrameCast": [
+        "alaric",
+        "lion_champion"
+      ],
+      "finalFrameCastReferenceOnly": true,
+      "allowedHoldSpeakers": [],
+      "forbiddenHoldSpeakers": [
+        "alaric",
+        "maelor",
+        "sage_seraphine"
+      ],
+      "segments": [
+        {
+          "id": "lion_finale_judgement:segment-1",
+          "mode": "STATIC_TABLEAU",
+          "stepIds": [
+            "open",
+            "outcome",
+            "breaches",
+            "stains",
+            "witnesses",
+            "shadow",
+            "intent"
+          ],
+          "visibleCast": [
+            "maelor",
+            "sage_seraphine",
+            "alaric"
+          ],
+          "allowedSpeakers": [
+            "maelor",
+            "sage_seraphine",
+            "alaric"
+          ],
+          "forbiddenSpeakers": [],
+          "actors": [
+            {
+              "actorId": "maelor",
+              "screenPosition": "FAR_LEFT",
+              "scale": 1,
+              "facing": "RIGHT",
+              "lookTarget": "sage_seraphine",
+              "group": "PLAYER_COMPANY",
+              "dramaticSide": "LEFT",
+              "depth": 3,
+              "narrativeRole": "ADVISER",
+              "entryEffect": "FADE_IN"
+            },
+            {
+              "actorId": "sage_seraphine",
+              "screenPosition": "CENTER_LEFT",
+              "scale": 1,
+              "facing": "RIGHT",
+              "lookTarget": "alaric",
+              "group": "PLAYER_COMPANY",
+              "dramaticSide": "LEFT",
+              "depth": 3,
+              "narrativeRole": "ADVISER",
+              "entryEffect": "FADE_IN"
+            },
+            {
+              "actorId": "alaric",
+              "screenPosition": "RIGHT",
+              "scale": 1,
+              "facing": "LEFT",
+              "lookTarget": "sage_seraphine",
+              "group": "LION_COURT",
+              "dramaticSide": "RIGHT",
+              "depth": 3,
+              "narrativeRole": "AUTHORITY",
+              "entryEffect": "FADE_IN"
+            }
+          ],
+          "exits": [],
+          "stepDirections": [
+            {
+              "stepId": "open",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "outcome",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "breaches",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "stains",
+              "speakerId": "maelor",
+              "addressedTo": "alaric",
+              "lookTarget": "alaric",
+              "facing": "RIGHT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "witnesses",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "shadow",
+              "speakerId": "sage_seraphine",
+              "addressedTo": "alaric",
+              "lookTarget": "alaric",
+              "facing": "RIGHT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "intent",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "DIRECT_RESPONSE"
+            }
+          ],
+          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
+          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
+        }
+      ]
+    },
+    "open@alaric@0|outcome@alaric@0|breaches@alaric@0|witnesses@alaric@0|intent@alaric@2": {
+      "dialogueId": "lion_finale_judgement",
+      "originalMode": "CINEMATIC_HOLD",
+      "sourceVideo": "lion_judgement",
+      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
+      "dialogueStartsAfterMedia": true,
+      "normalDialogueDuringVideo": 0,
+      "dialogueStepsOnHold": 0,
+      "choiceStepsOnHold": 0,
+      "finalFrameCast": [
+        "alaric",
+        "lion_champion"
+      ],
+      "finalFrameCastReferenceOnly": true,
+      "allowedHoldSpeakers": [],
+      "forbiddenHoldSpeakers": [
+        "alaric"
+      ],
+      "segments": [
+        {
+          "id": "lion_finale_judgement:segment-1",
+          "mode": "STATIC_TABLEAU",
+          "stepIds": [
+            "open",
+            "outcome",
+            "breaches",
+            "witnesses",
+            "intent"
+          ],
+          "visibleCast": [
+            "alaric"
+          ],
+          "allowedSpeakers": [
+            "alaric"
+          ],
+          "forbiddenSpeakers": [],
+          "actors": [
+            {
+              "actorId": "alaric",
+              "screenPosition": "CENTER",
+              "scale": 1,
+              "facing": "FORWARD",
+              "lookTarget": null,
+              "group": "LION_COURT",
+              "dramaticSide": "CENTER",
+              "depth": 3,
+              "narrativeRole": "AUTHORITY",
+              "entryEffect": "FADE_IN"
+            }
+          ],
+          "exits": [],
+          "stepDirections": [
+            {
+              "stepId": "open",
+              "speakerId": "alaric",
+              "addressedTo": null,
+              "lookTarget": null,
+              "facing": "FORWARD",
+              "resolution": "SCENE_DEFAULT"
+            },
+            {
+              "stepId": "outcome",
+              "speakerId": "alaric",
+              "addressedTo": null,
+              "lookTarget": null,
+              "facing": "FORWARD",
+              "resolution": "SCENE_DEFAULT"
+            },
+            {
+              "stepId": "breaches",
+              "speakerId": "alaric",
+              "addressedTo": null,
+              "lookTarget": null,
+              "facing": "FORWARD",
+              "resolution": "SCENE_DEFAULT"
+            },
+            {
+              "stepId": "witnesses",
+              "speakerId": "alaric",
+              "addressedTo": null,
+              "lookTarget": null,
+              "facing": "FORWARD",
+              "resolution": "SCENE_DEFAULT"
+            },
+            {
+              "stepId": "intent",
+              "speakerId": "alaric",
+              "addressedTo": null,
+              "lookTarget": null,
+              "facing": "FORWARD",
+              "resolution": "SCENE_DEFAULT"
+            }
+          ],
+          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
+          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
+        }
+      ]
+    },
+    "open@alaric@0|outcome@alaric@0|breaches@alaric@0|witnesses@alaric@0|shadow@alaric@2|intent@alaric@2": {
+      "dialogueId": "lion_finale_judgement",
+      "originalMode": "CINEMATIC_HOLD",
+      "sourceVideo": "lion_judgement",
+      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
+      "dialogueStartsAfterMedia": true,
+      "normalDialogueDuringVideo": 0,
+      "dialogueStepsOnHold": 0,
+      "choiceStepsOnHold": 0,
+      "finalFrameCast": [
+        "alaric",
+        "lion_champion"
+      ],
+      "finalFrameCastReferenceOnly": true,
+      "allowedHoldSpeakers": [],
+      "forbiddenHoldSpeakers": [
+        "alaric"
+      ],
+      "segments": [
+        {
+          "id": "lion_finale_judgement:segment-1",
+          "mode": "STATIC_TABLEAU",
+          "stepIds": [
+            "open",
+            "outcome",
+            "breaches",
+            "witnesses",
+            "shadow",
+            "intent"
+          ],
+          "visibleCast": [
+            "alaric"
+          ],
+          "allowedSpeakers": [
+            "alaric"
+          ],
+          "forbiddenSpeakers": [],
+          "actors": [
+            {
+              "actorId": "alaric",
+              "screenPosition": "CENTER",
+              "scale": 1,
+              "facing": "FORWARD",
+              "lookTarget": null,
+              "group": "LION_COURT",
+              "dramaticSide": "CENTER",
+              "depth": 3,
+              "narrativeRole": "AUTHORITY",
+              "entryEffect": "FADE_IN"
+            }
+          ],
+          "exits": [],
+          "stepDirections": [
+            {
+              "stepId": "open",
+              "speakerId": "alaric",
+              "addressedTo": null,
+              "lookTarget": null,
+              "facing": "FORWARD",
+              "resolution": "SCENE_DEFAULT"
+            },
+            {
+              "stepId": "outcome",
+              "speakerId": "alaric",
+              "addressedTo": null,
+              "lookTarget": null,
+              "facing": "FORWARD",
+              "resolution": "SCENE_DEFAULT"
+            },
+            {
+              "stepId": "breaches",
+              "speakerId": "alaric",
+              "addressedTo": null,
+              "lookTarget": null,
+              "facing": "FORWARD",
+              "resolution": "SCENE_DEFAULT"
+            },
+            {
+              "stepId": "witnesses",
+              "speakerId": "alaric",
+              "addressedTo": null,
+              "lookTarget": null,
+              "facing": "FORWARD",
+              "resolution": "SCENE_DEFAULT"
+            },
+            {
+              "stepId": "shadow",
+              "speakerId": "alaric",
+              "addressedTo": null,
+              "lookTarget": null,
+              "facing": "FORWARD",
+              "resolution": "SCENE_DEFAULT"
+            },
+            {
+              "stepId": "intent",
+              "speakerId": "alaric",
+              "addressedTo": null,
+              "lookTarget": null,
+              "facing": "FORWARD",
+              "resolution": "SCENE_DEFAULT"
+            }
+          ],
+          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
+          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
+        }
+      ]
+    },
+    "open@alaric@0|outcome@alaric@0|breaches@alaric@0|witnesses@alaric@0|shadow@sage_seraphine@0|intent@alaric@2": {
+      "dialogueId": "lion_finale_judgement",
+      "originalMode": "CINEMATIC_HOLD",
+      "sourceVideo": "lion_judgement",
+      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
+      "dialogueStartsAfterMedia": true,
+      "normalDialogueDuringVideo": 0,
+      "dialogueStepsOnHold": 0,
+      "choiceStepsOnHold": 0,
+      "finalFrameCast": [
+        "alaric",
+        "lion_champion"
+      ],
+      "finalFrameCastReferenceOnly": true,
+      "allowedHoldSpeakers": [],
+      "forbiddenHoldSpeakers": [
+        "alaric",
+        "sage_seraphine"
+      ],
+      "segments": [
+        {
+          "id": "lion_finale_judgement:segment-1",
+          "mode": "STATIC_TABLEAU",
+          "stepIds": [
+            "open",
+            "outcome",
+            "breaches",
+            "witnesses",
+            "shadow",
+            "intent"
+          ],
+          "visibleCast": [
+            "sage_seraphine",
+            "alaric"
+          ],
+          "allowedSpeakers": [
+            "sage_seraphine",
+            "alaric"
+          ],
+          "forbiddenSpeakers": [],
+          "actors": [
+            {
+              "actorId": "sage_seraphine",
+              "screenPosition": "LEFT",
+              "scale": 1,
+              "facing": "RIGHT",
+              "lookTarget": "alaric",
+              "group": "PLAYER_COMPANY",
+              "dramaticSide": "LEFT",
+              "depth": 3,
+              "narrativeRole": "ADVISER",
+              "entryEffect": "FADE_IN"
+            },
+            {
+              "actorId": "alaric",
+              "screenPosition": "RIGHT",
+              "scale": 1,
+              "facing": "LEFT",
+              "lookTarget": "sage_seraphine",
+              "group": "LION_COURT",
+              "dramaticSide": "RIGHT",
+              "depth": 3,
+              "narrativeRole": "AUTHORITY",
+              "entryEffect": "FADE_IN"
+            }
+          ],
+          "exits": [],
+          "stepDirections": [
+            {
+              "stepId": "open",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "outcome",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "breaches",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "witnesses",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "shadow",
+              "speakerId": "sage_seraphine",
+              "addressedTo": "alaric",
+              "lookTarget": "alaric",
+              "facing": "RIGHT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "intent",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            }
+          ],
+          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
+          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
+        }
+      ]
+    },
+    "open@alaric@0|outcome@alaric@0|merits@sage_seraphine@0|breaches@alaric@0|stains@maelor@0|witnesses@alaric@0|intent@alaric@2": {
+      "dialogueId": "lion_finale_judgement",
+      "originalMode": "CINEMATIC_HOLD",
+      "sourceVideo": "lion_judgement",
+      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
+      "dialogueStartsAfterMedia": true,
+      "normalDialogueDuringVideo": 0,
+      "dialogueStepsOnHold": 0,
+      "choiceStepsOnHold": 0,
+      "finalFrameCast": [
+        "alaric",
+        "lion_champion"
+      ],
+      "finalFrameCastReferenceOnly": true,
+      "allowedHoldSpeakers": [],
+      "forbiddenHoldSpeakers": [
+        "alaric",
+        "sage_seraphine",
+        "maelor"
+      ],
+      "segments": [
+        {
+          "id": "lion_finale_judgement:segment-1",
+          "mode": "STATIC_TABLEAU",
+          "stepIds": [
+            "open",
+            "outcome",
+            "merits",
+            "breaches",
+            "stains",
+            "witnesses",
+            "intent"
+          ],
+          "visibleCast": [
+            "sage_seraphine",
+            "maelor",
+            "alaric"
+          ],
+          "allowedSpeakers": [
+            "sage_seraphine",
+            "maelor",
+            "alaric"
+          ],
+          "forbiddenSpeakers": [],
+          "actors": [
+            {
+              "actorId": "sage_seraphine",
+              "screenPosition": "FAR_LEFT",
+              "scale": 1,
+              "facing": "RIGHT",
+              "lookTarget": "maelor",
+              "group": "PLAYER_COMPANY",
+              "dramaticSide": "LEFT",
+              "depth": 3,
+              "narrativeRole": "ADVISER",
+              "entryEffect": "FADE_IN"
+            },
+            {
+              "actorId": "maelor",
+              "screenPosition": "CENTER_LEFT",
+              "scale": 1,
+              "facing": "RIGHT",
+              "lookTarget": "alaric",
+              "group": "PLAYER_COMPANY",
+              "dramaticSide": "LEFT",
+              "depth": 3,
+              "narrativeRole": "ADVISER",
+              "entryEffect": "FADE_IN"
+            },
+            {
+              "actorId": "alaric",
+              "screenPosition": "RIGHT",
+              "scale": 1,
+              "facing": "LEFT",
+              "lookTarget": "maelor",
+              "group": "LION_COURT",
+              "dramaticSide": "RIGHT",
+              "depth": 3,
+              "narrativeRole": "AUTHORITY",
+              "entryEffect": "FADE_IN"
+            }
+          ],
+          "exits": [],
+          "stepDirections": [
+            {
+              "stepId": "open",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "outcome",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "merits",
+              "speakerId": "sage_seraphine",
+              "addressedTo": "alaric",
+              "lookTarget": "alaric",
+              "facing": "RIGHT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "breaches",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "stains",
+              "speakerId": "maelor",
+              "addressedTo": "alaric",
+              "lookTarget": "alaric",
+              "facing": "RIGHT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "witnesses",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "intent",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            }
+          ],
+          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
+          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
+        }
+      ]
+    },
+    "open@alaric@0|outcome@alaric@0|merits@sage_seraphine@0|breaches@alaric@0|stains@maelor@0|witnesses@alaric@0|shadow@alaric@0|intent@alaric@2": {
+      "dialogueId": "lion_finale_judgement",
+      "originalMode": "CINEMATIC_HOLD",
+      "sourceVideo": "lion_judgement",
+      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
+      "dialogueStartsAfterMedia": true,
+      "normalDialogueDuringVideo": 0,
+      "dialogueStepsOnHold": 0,
+      "choiceStepsOnHold": 0,
+      "finalFrameCast": [
+        "alaric",
+        "lion_champion"
+      ],
+      "finalFrameCastReferenceOnly": true,
+      "allowedHoldSpeakers": [],
+      "forbiddenHoldSpeakers": [
+        "alaric",
+        "sage_seraphine",
+        "maelor"
+      ],
+      "segments": [
+        {
+          "id": "lion_finale_judgement:segment-1",
+          "mode": "STATIC_TABLEAU",
+          "stepIds": [
+            "open",
+            "outcome",
+            "merits",
+            "breaches",
+            "stains",
+            "witnesses",
+            "shadow",
+            "intent"
+          ],
+          "visibleCast": [
+            "sage_seraphine",
+            "maelor",
+            "alaric"
+          ],
+          "allowedSpeakers": [
+            "sage_seraphine",
+            "maelor",
+            "alaric"
+          ],
+          "forbiddenSpeakers": [],
+          "actors": [
+            {
+              "actorId": "sage_seraphine",
+              "screenPosition": "FAR_LEFT",
+              "scale": 1,
+              "facing": "RIGHT",
+              "lookTarget": "maelor",
+              "group": "PLAYER_COMPANY",
+              "dramaticSide": "LEFT",
+              "depth": 3,
+              "narrativeRole": "ADVISER",
+              "entryEffect": "FADE_IN"
+            },
+            {
+              "actorId": "maelor",
+              "screenPosition": "CENTER_LEFT",
+              "scale": 1,
+              "facing": "RIGHT",
+              "lookTarget": "alaric",
+              "group": "PLAYER_COMPANY",
+              "dramaticSide": "LEFT",
+              "depth": 3,
+              "narrativeRole": "ADVISER",
+              "entryEffect": "FADE_IN"
+            },
+            {
+              "actorId": "alaric",
+              "screenPosition": "RIGHT",
+              "scale": 1,
+              "facing": "LEFT",
+              "lookTarget": "maelor",
+              "group": "LION_COURT",
+              "dramaticSide": "RIGHT",
+              "depth": 3,
+              "narrativeRole": "AUTHORITY",
+              "entryEffect": "FADE_IN"
+            }
+          ],
+          "exits": [],
+          "stepDirections": [
+            {
+              "stepId": "open",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "outcome",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "merits",
+              "speakerId": "sage_seraphine",
+              "addressedTo": "alaric",
+              "lookTarget": "alaric",
+              "facing": "RIGHT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "breaches",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "stains",
+              "speakerId": "maelor",
+              "addressedTo": "alaric",
+              "lookTarget": "alaric",
+              "facing": "RIGHT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "witnesses",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "shadow",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "intent",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            }
+          ],
+          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
+          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
+        }
+      ]
+    },
+    "open@alaric@0|outcome@alaric@0|merits@sage_seraphine@0|breaches@alaric@0|stains@maelor@0|witnesses@alaric@0|shadow@alaric@2|intent@alaric@2": {
+      "dialogueId": "lion_finale_judgement",
+      "originalMode": "CINEMATIC_HOLD",
+      "sourceVideo": "lion_judgement",
+      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
+      "dialogueStartsAfterMedia": true,
+      "normalDialogueDuringVideo": 0,
+      "dialogueStepsOnHold": 0,
+      "choiceStepsOnHold": 0,
+      "finalFrameCast": [
+        "alaric",
+        "lion_champion"
+      ],
+      "finalFrameCastReferenceOnly": true,
+      "allowedHoldSpeakers": [],
+      "forbiddenHoldSpeakers": [
+        "alaric",
+        "sage_seraphine",
+        "maelor"
+      ],
+      "segments": [
+        {
+          "id": "lion_finale_judgement:segment-1",
+          "mode": "STATIC_TABLEAU",
+          "stepIds": [
+            "open",
+            "outcome",
+            "merits",
+            "breaches",
+            "stains",
+            "witnesses",
+            "shadow",
+            "intent"
+          ],
+          "visibleCast": [
+            "sage_seraphine",
+            "maelor",
+            "alaric"
+          ],
+          "allowedSpeakers": [
+            "sage_seraphine",
+            "maelor",
+            "alaric"
+          ],
+          "forbiddenSpeakers": [],
+          "actors": [
+            {
+              "actorId": "sage_seraphine",
+              "screenPosition": "FAR_LEFT",
+              "scale": 1,
+              "facing": "RIGHT",
+              "lookTarget": "maelor",
+              "group": "PLAYER_COMPANY",
+              "dramaticSide": "LEFT",
+              "depth": 3,
+              "narrativeRole": "ADVISER",
+              "entryEffect": "FADE_IN"
+            },
+            {
+              "actorId": "maelor",
+              "screenPosition": "CENTER_LEFT",
+              "scale": 1,
+              "facing": "RIGHT",
+              "lookTarget": "alaric",
+              "group": "PLAYER_COMPANY",
+              "dramaticSide": "LEFT",
+              "depth": 3,
+              "narrativeRole": "ADVISER",
+              "entryEffect": "FADE_IN"
+            },
+            {
+              "actorId": "alaric",
+              "screenPosition": "RIGHT",
+              "scale": 1,
+              "facing": "LEFT",
+              "lookTarget": "maelor",
+              "group": "LION_COURT",
+              "dramaticSide": "RIGHT",
+              "depth": 3,
+              "narrativeRole": "AUTHORITY",
+              "entryEffect": "FADE_IN"
+            }
+          ],
+          "exits": [],
+          "stepDirections": [
+            {
+              "stepId": "open",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "outcome",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "merits",
+              "speakerId": "sage_seraphine",
+              "addressedTo": "alaric",
+              "lookTarget": "alaric",
+              "facing": "RIGHT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "breaches",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "stains",
+              "speakerId": "maelor",
+              "addressedTo": "alaric",
+              "lookTarget": "alaric",
+              "facing": "RIGHT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "witnesses",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "shadow",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "intent",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            }
+          ],
+          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
+          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
+        }
+      ]
+    },
+    "open@alaric@0|outcome@alaric@0|merits@sage_seraphine@0|breaches@alaric@0|stains@maelor@0|witnesses@alaric@0|shadow@sage_seraphine@0|intent@alaric@2": {
+      "dialogueId": "lion_finale_judgement",
+      "originalMode": "CINEMATIC_HOLD",
+      "sourceVideo": "lion_judgement",
+      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
+      "dialogueStartsAfterMedia": true,
+      "normalDialogueDuringVideo": 0,
+      "dialogueStepsOnHold": 0,
+      "choiceStepsOnHold": 0,
+      "finalFrameCast": [
+        "alaric",
+        "lion_champion"
+      ],
+      "finalFrameCastReferenceOnly": true,
+      "allowedHoldSpeakers": [],
+      "forbiddenHoldSpeakers": [
+        "alaric",
+        "sage_seraphine",
+        "maelor"
+      ],
+      "segments": [
+        {
+          "id": "lion_finale_judgement:segment-1",
+          "mode": "STATIC_TABLEAU",
+          "stepIds": [
+            "open",
+            "outcome",
+            "merits",
+            "breaches",
+            "stains",
+            "witnesses",
+            "shadow",
+            "intent"
+          ],
+          "visibleCast": [
+            "sage_seraphine",
+            "maelor",
+            "alaric"
+          ],
+          "allowedSpeakers": [
+            "sage_seraphine",
+            "maelor",
+            "alaric"
+          ],
+          "forbiddenSpeakers": [],
+          "actors": [
+            {
+              "actorId": "sage_seraphine",
+              "screenPosition": "FAR_LEFT",
+              "scale": 1,
+              "facing": "RIGHT",
+              "lookTarget": "maelor",
+              "group": "PLAYER_COMPANY",
+              "dramaticSide": "LEFT",
+              "depth": 3,
+              "narrativeRole": "ADVISER",
+              "entryEffect": "FADE_IN"
+            },
+            {
+              "actorId": "maelor",
+              "screenPosition": "CENTER_LEFT",
+              "scale": 1,
+              "facing": "RIGHT",
+              "lookTarget": "alaric",
+              "group": "PLAYER_COMPANY",
+              "dramaticSide": "LEFT",
+              "depth": 3,
+              "narrativeRole": "ADVISER",
+              "entryEffect": "FADE_IN"
+            },
+            {
+              "actorId": "alaric",
+              "screenPosition": "RIGHT",
+              "scale": 1,
+              "facing": "LEFT",
+              "lookTarget": "maelor",
+              "group": "LION_COURT",
+              "dramaticSide": "RIGHT",
+              "depth": 3,
+              "narrativeRole": "AUTHORITY",
+              "entryEffect": "FADE_IN"
+            }
+          ],
+          "exits": [],
+          "stepDirections": [
+            {
+              "stepId": "open",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "outcome",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "merits",
+              "speakerId": "sage_seraphine",
+              "addressedTo": "alaric",
+              "lookTarget": "alaric",
+              "facing": "RIGHT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "breaches",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "stains",
+              "speakerId": "maelor",
+              "addressedTo": "alaric",
+              "lookTarget": "alaric",
+              "facing": "RIGHT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "witnesses",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "shadow",
+              "speakerId": "sage_seraphine",
+              "addressedTo": "alaric",
+              "lookTarget": "alaric",
+              "facing": "RIGHT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "intent",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "DIRECT_RESPONSE"
+            }
+          ],
+          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
+          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
+        }
+      ]
+    },
+    "open@alaric@0|outcome@alaric@0|merits@sage_seraphine@0|breaches@alaric@0|witnesses@alaric@0|intent@alaric@2": {
+      "dialogueId": "lion_finale_judgement",
+      "originalMode": "CINEMATIC_HOLD",
+      "sourceVideo": "lion_judgement",
+      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
+      "dialogueStartsAfterMedia": true,
+      "normalDialogueDuringVideo": 0,
+      "dialogueStepsOnHold": 0,
+      "choiceStepsOnHold": 0,
+      "finalFrameCast": [
+        "alaric",
+        "lion_champion"
+      ],
+      "finalFrameCastReferenceOnly": true,
+      "allowedHoldSpeakers": [],
+      "forbiddenHoldSpeakers": [
+        "alaric",
+        "sage_seraphine"
+      ],
+      "segments": [
+        {
+          "id": "lion_finale_judgement:segment-1",
+          "mode": "STATIC_TABLEAU",
+          "stepIds": [
+            "open",
+            "outcome",
+            "merits",
+            "breaches",
+            "witnesses",
+            "intent"
+          ],
+          "visibleCast": [
+            "sage_seraphine",
+            "alaric"
+          ],
+          "allowedSpeakers": [
+            "sage_seraphine",
+            "alaric"
+          ],
+          "forbiddenSpeakers": [],
+          "actors": [
+            {
+              "actorId": "sage_seraphine",
+              "screenPosition": "LEFT",
+              "scale": 1,
+              "facing": "RIGHT",
+              "lookTarget": "alaric",
+              "group": "PLAYER_COMPANY",
+              "dramaticSide": "LEFT",
+              "depth": 3,
+              "narrativeRole": "ADVISER",
+              "entryEffect": "FADE_IN"
+            },
+            {
+              "actorId": "alaric",
+              "screenPosition": "RIGHT",
+              "scale": 1,
+              "facing": "LEFT",
+              "lookTarget": "sage_seraphine",
+              "group": "LION_COURT",
+              "dramaticSide": "RIGHT",
+              "depth": 3,
+              "narrativeRole": "AUTHORITY",
+              "entryEffect": "FADE_IN"
+            }
+          ],
+          "exits": [],
+          "stepDirections": [
+            {
+              "stepId": "open",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "outcome",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "merits",
+              "speakerId": "sage_seraphine",
+              "addressedTo": "alaric",
+              "lookTarget": "alaric",
+              "facing": "RIGHT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "breaches",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "witnesses",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "intent",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            }
+          ],
+          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
+          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
+        }
+      ]
+    },
+    "open@alaric@0|outcome@alaric@0|merits@sage_seraphine@0|breaches@alaric@0|witnesses@alaric@0|shadow@alaric@0|intent@alaric@2": {
+      "dialogueId": "lion_finale_judgement",
+      "originalMode": "CINEMATIC_HOLD",
+      "sourceVideo": "lion_judgement",
+      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
+      "dialogueStartsAfterMedia": true,
+      "normalDialogueDuringVideo": 0,
+      "dialogueStepsOnHold": 0,
+      "choiceStepsOnHold": 0,
+      "finalFrameCast": [
+        "alaric",
+        "lion_champion"
+      ],
+      "finalFrameCastReferenceOnly": true,
+      "allowedHoldSpeakers": [],
+      "forbiddenHoldSpeakers": [
+        "alaric",
+        "sage_seraphine"
+      ],
+      "segments": [
+        {
+          "id": "lion_finale_judgement:segment-1",
+          "mode": "STATIC_TABLEAU",
+          "stepIds": [
+            "open",
+            "outcome",
+            "merits",
+            "breaches",
+            "witnesses",
+            "shadow",
+            "intent"
+          ],
+          "visibleCast": [
+            "sage_seraphine",
+            "alaric"
+          ],
+          "allowedSpeakers": [
+            "sage_seraphine",
+            "alaric"
+          ],
+          "forbiddenSpeakers": [],
+          "actors": [
+            {
+              "actorId": "sage_seraphine",
+              "screenPosition": "LEFT",
+              "scale": 1,
+              "facing": "RIGHT",
+              "lookTarget": "alaric",
+              "group": "PLAYER_COMPANY",
+              "dramaticSide": "LEFT",
+              "depth": 3,
+              "narrativeRole": "ADVISER",
+              "entryEffect": "FADE_IN"
+            },
+            {
+              "actorId": "alaric",
+              "screenPosition": "RIGHT",
+              "scale": 1,
+              "facing": "LEFT",
+              "lookTarget": "sage_seraphine",
+              "group": "LION_COURT",
+              "dramaticSide": "RIGHT",
+              "depth": 3,
+              "narrativeRole": "AUTHORITY",
+              "entryEffect": "FADE_IN"
+            }
+          ],
+          "exits": [],
+          "stepDirections": [
+            {
+              "stepId": "open",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "outcome",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "merits",
+              "speakerId": "sage_seraphine",
+              "addressedTo": "alaric",
+              "lookTarget": "alaric",
+              "facing": "RIGHT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "breaches",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "witnesses",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "shadow",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "intent",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            }
+          ],
+          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
+          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
+        }
+      ]
+    },
+    "open@alaric@0|outcome@alaric@0|merits@sage_seraphine@0|breaches@alaric@0|witnesses@alaric@0|shadow@alaric@2|intent@alaric@2": {
+      "dialogueId": "lion_finale_judgement",
+      "originalMode": "CINEMATIC_HOLD",
+      "sourceVideo": "lion_judgement",
+      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
+      "dialogueStartsAfterMedia": true,
+      "normalDialogueDuringVideo": 0,
+      "dialogueStepsOnHold": 0,
+      "choiceStepsOnHold": 0,
+      "finalFrameCast": [
+        "alaric",
+        "lion_champion"
+      ],
+      "finalFrameCastReferenceOnly": true,
+      "allowedHoldSpeakers": [],
+      "forbiddenHoldSpeakers": [
+        "alaric",
+        "sage_seraphine"
+      ],
+      "segments": [
+        {
+          "id": "lion_finale_judgement:segment-1",
+          "mode": "STATIC_TABLEAU",
+          "stepIds": [
+            "open",
+            "outcome",
+            "merits",
+            "breaches",
+            "witnesses",
+            "shadow",
+            "intent"
+          ],
+          "visibleCast": [
+            "sage_seraphine",
+            "alaric"
+          ],
+          "allowedSpeakers": [
+            "sage_seraphine",
+            "alaric"
+          ],
+          "forbiddenSpeakers": [],
+          "actors": [
+            {
+              "actorId": "sage_seraphine",
+              "screenPosition": "LEFT",
+              "scale": 1,
+              "facing": "RIGHT",
+              "lookTarget": "alaric",
+              "group": "PLAYER_COMPANY",
+              "dramaticSide": "LEFT",
+              "depth": 3,
+              "narrativeRole": "ADVISER",
+              "entryEffect": "FADE_IN"
+            },
+            {
+              "actorId": "alaric",
+              "screenPosition": "RIGHT",
+              "scale": 1,
+              "facing": "LEFT",
+              "lookTarget": "sage_seraphine",
+              "group": "LION_COURT",
+              "dramaticSide": "RIGHT",
+              "depth": 3,
+              "narrativeRole": "AUTHORITY",
+              "entryEffect": "FADE_IN"
+            }
+          ],
+          "exits": [],
+          "stepDirections": [
+            {
+              "stepId": "open",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "outcome",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "merits",
+              "speakerId": "sage_seraphine",
+              "addressedTo": "alaric",
+              "lookTarget": "alaric",
+              "facing": "RIGHT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "breaches",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "witnesses",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "shadow",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "intent",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            }
+          ],
+          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
+          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
+        }
+      ]
+    },
+    "open@alaric@0|outcome@alaric@0|merits@sage_seraphine@0|breaches@alaric@0|witnesses@alaric@0|shadow@sage_seraphine@0|intent@alaric@2": {
+      "dialogueId": "lion_finale_judgement",
+      "originalMode": "CINEMATIC_HOLD",
+      "sourceVideo": "lion_judgement",
+      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
+      "dialogueStartsAfterMedia": true,
+      "normalDialogueDuringVideo": 0,
+      "dialogueStepsOnHold": 0,
+      "choiceStepsOnHold": 0,
+      "finalFrameCast": [
+        "alaric",
+        "lion_champion"
+      ],
+      "finalFrameCastReferenceOnly": true,
+      "allowedHoldSpeakers": [],
+      "forbiddenHoldSpeakers": [
+        "alaric",
+        "sage_seraphine"
+      ],
+      "segments": [
+        {
+          "id": "lion_finale_judgement:segment-1",
+          "mode": "STATIC_TABLEAU",
+          "stepIds": [
+            "open",
+            "outcome",
+            "merits",
+            "breaches",
+            "witnesses",
+            "shadow",
+            "intent"
+          ],
+          "visibleCast": [
+            "sage_seraphine",
+            "alaric"
+          ],
+          "allowedSpeakers": [
+            "sage_seraphine",
+            "alaric"
+          ],
+          "forbiddenSpeakers": [],
+          "actors": [
+            {
+              "actorId": "sage_seraphine",
+              "screenPosition": "LEFT",
+              "scale": 1,
+              "facing": "RIGHT",
+              "lookTarget": "alaric",
+              "group": "PLAYER_COMPANY",
+              "dramaticSide": "LEFT",
+              "depth": 3,
+              "narrativeRole": "ADVISER",
+              "entryEffect": "FADE_IN"
+            },
+            {
+              "actorId": "alaric",
+              "screenPosition": "RIGHT",
+              "scale": 1,
+              "facing": "LEFT",
+              "lookTarget": "sage_seraphine",
+              "group": "LION_COURT",
+              "dramaticSide": "RIGHT",
+              "depth": 3,
+              "narrativeRole": "AUTHORITY",
+              "entryEffect": "FADE_IN"
+            }
+          ],
+          "exits": [],
+          "stepDirections": [
+            {
+              "stepId": "open",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "outcome",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "merits",
+              "speakerId": "sage_seraphine",
+              "addressedTo": "alaric",
+              "lookTarget": "alaric",
+              "facing": "RIGHT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "breaches",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "witnesses",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "shadow",
+              "speakerId": "sage_seraphine",
+              "addressedTo": "alaric",
+              "lookTarget": "alaric",
+              "facing": "RIGHT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "intent",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            }
+          ],
+          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
+          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
+        }
+      ]
+    },
+    "open@alaric@0|record@alaric@3|lie-rebuked@alaric@0|brazen-lie-rebuked@alaric@0|outcome@alaric@0|breaches@alaric@0|stains@maelor@0|witnesses@alaric@0|intent@alaric@2": {
+      "dialogueId": "lion_finale_judgement",
+      "originalMode": "CINEMATIC_HOLD",
+      "sourceVideo": "lion_judgement",
+      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
+      "dialogueStartsAfterMedia": true,
+      "normalDialogueDuringVideo": 0,
+      "dialogueStepsOnHold": 0,
+      "choiceStepsOnHold": 0,
+      "finalFrameCast": [
+        "alaric",
+        "lion_champion"
+      ],
+      "finalFrameCastReferenceOnly": true,
+      "allowedHoldSpeakers": [],
+      "forbiddenHoldSpeakers": [
+        "alaric",
+        "maelor"
+      ],
+      "segments": [
+        {
+          "id": "lion_finale_judgement:segment-1",
+          "mode": "STATIC_TABLEAU",
+          "stepIds": [
+            "open",
+            "record",
+            "lie-rebuked",
+            "brazen-lie-rebuked",
+            "outcome",
+            "breaches",
+            "stains",
+            "witnesses",
+            "intent"
+          ],
+          "visibleCast": [
+            "maelor",
+            "alaric"
+          ],
+          "allowedSpeakers": [
+            "maelor",
+            "alaric"
+          ],
+          "forbiddenSpeakers": [],
+          "actors": [
+            {
+              "actorId": "maelor",
+              "screenPosition": "LEFT",
+              "scale": 1,
+              "facing": "RIGHT",
+              "lookTarget": "alaric",
+              "group": "PLAYER_COMPANY",
+              "dramaticSide": "LEFT",
+              "depth": 3,
+              "narrativeRole": "ADVISER",
+              "entryEffect": "FADE_IN"
+            },
+            {
+              "actorId": "alaric",
+              "screenPosition": "RIGHT",
+              "scale": 1,
+              "facing": "LEFT",
+              "lookTarget": "maelor",
+              "group": "LION_COURT",
+              "dramaticSide": "RIGHT",
+              "depth": 3,
+              "narrativeRole": "AUTHORITY",
+              "entryEffect": "FADE_IN"
+            }
+          ],
+          "exits": [],
+          "stepDirections": [
+            {
+              "stepId": "open",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "record",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "lie-rebuked",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "brazen-lie-rebuked",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "outcome",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "breaches",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "stains",
+              "speakerId": "maelor",
+              "addressedTo": "alaric",
+              "lookTarget": "alaric",
+              "facing": "RIGHT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "witnesses",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "intent",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            }
+          ],
+          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
+          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
+        }
+      ]
+    },
+    "open@alaric@0|record@alaric@3|lie-rebuked@alaric@0|brazen-lie-rebuked@alaric@0|outcome@alaric@0|breaches@alaric@0|stains@maelor@0|witnesses@alaric@0|shadow@alaric@2|intent@alaric@2": {
+      "dialogueId": "lion_finale_judgement",
+      "originalMode": "CINEMATIC_HOLD",
+      "sourceVideo": "lion_judgement",
+      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
+      "dialogueStartsAfterMedia": true,
+      "normalDialogueDuringVideo": 0,
+      "dialogueStepsOnHold": 0,
+      "choiceStepsOnHold": 0,
+      "finalFrameCast": [
+        "alaric",
+        "lion_champion"
+      ],
+      "finalFrameCastReferenceOnly": true,
+      "allowedHoldSpeakers": [],
+      "forbiddenHoldSpeakers": [
+        "alaric",
+        "maelor"
+      ],
+      "segments": [
+        {
+          "id": "lion_finale_judgement:segment-1",
+          "mode": "STATIC_TABLEAU",
+          "stepIds": [
+            "open",
+            "record",
+            "lie-rebuked",
+            "brazen-lie-rebuked",
+            "outcome",
+            "breaches",
+            "stains",
+            "witnesses",
+            "shadow",
+            "intent"
+          ],
+          "visibleCast": [
+            "maelor",
+            "alaric"
+          ],
+          "allowedSpeakers": [
+            "maelor",
+            "alaric"
+          ],
+          "forbiddenSpeakers": [],
+          "actors": [
+            {
+              "actorId": "maelor",
+              "screenPosition": "LEFT",
+              "scale": 1,
+              "facing": "RIGHT",
+              "lookTarget": "alaric",
+              "group": "PLAYER_COMPANY",
+              "dramaticSide": "LEFT",
+              "depth": 3,
+              "narrativeRole": "ADVISER",
+              "entryEffect": "FADE_IN"
+            },
+            {
+              "actorId": "alaric",
+              "screenPosition": "RIGHT",
+              "scale": 1,
+              "facing": "LEFT",
+              "lookTarget": "maelor",
+              "group": "LION_COURT",
+              "dramaticSide": "RIGHT",
+              "depth": 3,
+              "narrativeRole": "AUTHORITY",
+              "entryEffect": "FADE_IN"
+            }
+          ],
+          "exits": [],
+          "stepDirections": [
+            {
+              "stepId": "open",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "record",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "lie-rebuked",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "brazen-lie-rebuked",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "outcome",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "breaches",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "stains",
+              "speakerId": "maelor",
+              "addressedTo": "alaric",
+              "lookTarget": "alaric",
+              "facing": "RIGHT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "witnesses",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "shadow",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "intent",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            }
+          ],
+          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
+          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
+        }
+      ]
+    },
+    "open@alaric@0|record@alaric@3|lie-rebuked@alaric@0|brazen-lie-rebuked@alaric@0|outcome@alaric@0|breaches@alaric@0|stains@maelor@0|witnesses@alaric@0|shadow@sage_seraphine@0|intent@alaric@2": {
+      "dialogueId": "lion_finale_judgement",
+      "originalMode": "CINEMATIC_HOLD",
+      "sourceVideo": "lion_judgement",
+      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
+      "dialogueStartsAfterMedia": true,
+      "normalDialogueDuringVideo": 0,
+      "dialogueStepsOnHold": 0,
+      "choiceStepsOnHold": 0,
+      "finalFrameCast": [
+        "alaric",
+        "lion_champion"
+      ],
+      "finalFrameCastReferenceOnly": true,
+      "allowedHoldSpeakers": [],
+      "forbiddenHoldSpeakers": [
+        "alaric",
+        "maelor",
+        "sage_seraphine"
+      ],
+      "segments": [
+        {
+          "id": "lion_finale_judgement:segment-1",
+          "mode": "STATIC_TABLEAU",
+          "stepIds": [
+            "open",
+            "record",
+            "lie-rebuked",
+            "brazen-lie-rebuked",
+            "outcome",
+            "breaches",
+            "stains",
+            "witnesses",
+            "shadow",
+            "intent"
+          ],
+          "visibleCast": [
+            "maelor",
+            "sage_seraphine",
+            "alaric"
+          ],
+          "allowedSpeakers": [
+            "maelor",
+            "sage_seraphine",
+            "alaric"
+          ],
+          "forbiddenSpeakers": [],
+          "actors": [
+            {
+              "actorId": "maelor",
+              "screenPosition": "FAR_LEFT",
+              "scale": 1,
+              "facing": "RIGHT",
+              "lookTarget": "sage_seraphine",
+              "group": "PLAYER_COMPANY",
+              "dramaticSide": "LEFT",
+              "depth": 3,
+              "narrativeRole": "ADVISER",
+              "entryEffect": "FADE_IN"
+            },
+            {
+              "actorId": "sage_seraphine",
+              "screenPosition": "CENTER_LEFT",
+              "scale": 1,
+              "facing": "RIGHT",
+              "lookTarget": "alaric",
+              "group": "PLAYER_COMPANY",
+              "dramaticSide": "LEFT",
+              "depth": 3,
+              "narrativeRole": "ADVISER",
+              "entryEffect": "FADE_IN"
+            },
+            {
+              "actorId": "alaric",
+              "screenPosition": "RIGHT",
+              "scale": 1,
+              "facing": "LEFT",
+              "lookTarget": "sage_seraphine",
+              "group": "LION_COURT",
+              "dramaticSide": "RIGHT",
+              "depth": 3,
+              "narrativeRole": "AUTHORITY",
+              "entryEffect": "FADE_IN"
+            }
+          ],
+          "exits": [],
+          "stepDirections": [
+            {
+              "stepId": "open",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "record",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "lie-rebuked",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "brazen-lie-rebuked",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "outcome",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "breaches",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "stains",
+              "speakerId": "maelor",
+              "addressedTo": "alaric",
+              "lookTarget": "alaric",
+              "facing": "RIGHT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "witnesses",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "shadow",
+              "speakerId": "sage_seraphine",
+              "addressedTo": "alaric",
+              "lookTarget": "alaric",
+              "facing": "RIGHT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "intent",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "DIRECT_RESPONSE"
+            }
+          ],
+          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
+          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
+        }
+      ]
+    },
+    "open@alaric@0|record@alaric@3|lie-rebuked@alaric@0|brazen-lie-rebuked@alaric@0|outcome@alaric@0|breaches@alaric@0|witnesses@alaric@0|intent@alaric@2": {
+      "dialogueId": "lion_finale_judgement",
+      "originalMode": "CINEMATIC_HOLD",
+      "sourceVideo": "lion_judgement",
+      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
+      "dialogueStartsAfterMedia": true,
+      "normalDialogueDuringVideo": 0,
+      "dialogueStepsOnHold": 0,
+      "choiceStepsOnHold": 0,
+      "finalFrameCast": [
+        "alaric",
+        "lion_champion"
+      ],
+      "finalFrameCastReferenceOnly": true,
+      "allowedHoldSpeakers": [],
+      "forbiddenHoldSpeakers": [
+        "alaric"
+      ],
+      "segments": [
+        {
+          "id": "lion_finale_judgement:segment-1",
+          "mode": "STATIC_TABLEAU",
+          "stepIds": [
+            "open",
+            "record",
+            "lie-rebuked",
+            "brazen-lie-rebuked",
+            "outcome",
+            "breaches",
+            "witnesses",
+            "intent"
+          ],
+          "visibleCast": [
+            "alaric"
+          ],
+          "allowedSpeakers": [
+            "alaric"
+          ],
+          "forbiddenSpeakers": [],
+          "actors": [
+            {
+              "actorId": "alaric",
+              "screenPosition": "CENTER",
+              "scale": 1,
+              "facing": "FORWARD",
+              "lookTarget": null,
+              "group": "LION_COURT",
+              "dramaticSide": "CENTER",
+              "depth": 3,
+              "narrativeRole": "AUTHORITY",
+              "entryEffect": "FADE_IN"
+            }
+          ],
+          "exits": [],
+          "stepDirections": [
+            {
+              "stepId": "open",
+              "speakerId": "alaric",
+              "addressedTo": null,
+              "lookTarget": null,
+              "facing": "FORWARD",
+              "resolution": "SCENE_DEFAULT"
+            },
+            {
+              "stepId": "record",
+              "speakerId": "alaric",
+              "addressedTo": null,
+              "lookTarget": null,
+              "facing": "FORWARD",
+              "resolution": "SCENE_DEFAULT"
+            },
+            {
+              "stepId": "lie-rebuked",
+              "speakerId": "alaric",
+              "addressedTo": null,
+              "lookTarget": null,
+              "facing": "FORWARD",
+              "resolution": "SCENE_DEFAULT"
+            },
+            {
+              "stepId": "brazen-lie-rebuked",
+              "speakerId": "alaric",
+              "addressedTo": null,
+              "lookTarget": null,
+              "facing": "FORWARD",
+              "resolution": "SCENE_DEFAULT"
+            },
+            {
+              "stepId": "outcome",
+              "speakerId": "alaric",
+              "addressedTo": null,
+              "lookTarget": null,
+              "facing": "FORWARD",
+              "resolution": "SCENE_DEFAULT"
+            },
+            {
+              "stepId": "breaches",
+              "speakerId": "alaric",
+              "addressedTo": null,
+              "lookTarget": null,
+              "facing": "FORWARD",
+              "resolution": "SCENE_DEFAULT"
+            },
+            {
+              "stepId": "witnesses",
+              "speakerId": "alaric",
+              "addressedTo": null,
+              "lookTarget": null,
+              "facing": "FORWARD",
+              "resolution": "SCENE_DEFAULT"
+            },
+            {
+              "stepId": "intent",
+              "speakerId": "alaric",
+              "addressedTo": null,
+              "lookTarget": null,
+              "facing": "FORWARD",
+              "resolution": "SCENE_DEFAULT"
+            }
+          ],
+          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
+          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
+        }
+      ]
+    },
+    "open@alaric@0|record@alaric@3|lie-rebuked@alaric@0|brazen-lie-rebuked@alaric@0|outcome@alaric@0|breaches@alaric@0|witnesses@alaric@0|shadow@alaric@2|intent@alaric@2": {
+      "dialogueId": "lion_finale_judgement",
+      "originalMode": "CINEMATIC_HOLD",
+      "sourceVideo": "lion_judgement",
+      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
+      "dialogueStartsAfterMedia": true,
+      "normalDialogueDuringVideo": 0,
+      "dialogueStepsOnHold": 0,
+      "choiceStepsOnHold": 0,
+      "finalFrameCast": [
+        "alaric",
+        "lion_champion"
+      ],
+      "finalFrameCastReferenceOnly": true,
+      "allowedHoldSpeakers": [],
+      "forbiddenHoldSpeakers": [
+        "alaric"
+      ],
+      "segments": [
+        {
+          "id": "lion_finale_judgement:segment-1",
+          "mode": "STATIC_TABLEAU",
+          "stepIds": [
+            "open",
+            "record",
+            "lie-rebuked",
+            "brazen-lie-rebuked",
+            "outcome",
+            "breaches",
+            "witnesses",
+            "shadow",
+            "intent"
+          ],
+          "visibleCast": [
+            "alaric"
+          ],
+          "allowedSpeakers": [
+            "alaric"
+          ],
+          "forbiddenSpeakers": [],
+          "actors": [
+            {
+              "actorId": "alaric",
+              "screenPosition": "CENTER",
+              "scale": 1,
+              "facing": "FORWARD",
+              "lookTarget": null,
+              "group": "LION_COURT",
+              "dramaticSide": "CENTER",
+              "depth": 3,
+              "narrativeRole": "AUTHORITY",
+              "entryEffect": "FADE_IN"
+            }
+          ],
+          "exits": [],
+          "stepDirections": [
+            {
+              "stepId": "open",
+              "speakerId": "alaric",
+              "addressedTo": null,
+              "lookTarget": null,
+              "facing": "FORWARD",
+              "resolution": "SCENE_DEFAULT"
+            },
+            {
+              "stepId": "record",
+              "speakerId": "alaric",
+              "addressedTo": null,
+              "lookTarget": null,
+              "facing": "FORWARD",
+              "resolution": "SCENE_DEFAULT"
+            },
+            {
+              "stepId": "lie-rebuked",
+              "speakerId": "alaric",
+              "addressedTo": null,
+              "lookTarget": null,
+              "facing": "FORWARD",
+              "resolution": "SCENE_DEFAULT"
+            },
+            {
+              "stepId": "brazen-lie-rebuked",
+              "speakerId": "alaric",
+              "addressedTo": null,
+              "lookTarget": null,
+              "facing": "FORWARD",
+              "resolution": "SCENE_DEFAULT"
+            },
+            {
+              "stepId": "outcome",
+              "speakerId": "alaric",
+              "addressedTo": null,
+              "lookTarget": null,
+              "facing": "FORWARD",
+              "resolution": "SCENE_DEFAULT"
+            },
+            {
+              "stepId": "breaches",
+              "speakerId": "alaric",
+              "addressedTo": null,
+              "lookTarget": null,
+              "facing": "FORWARD",
+              "resolution": "SCENE_DEFAULT"
+            },
+            {
+              "stepId": "witnesses",
+              "speakerId": "alaric",
+              "addressedTo": null,
+              "lookTarget": null,
+              "facing": "FORWARD",
+              "resolution": "SCENE_DEFAULT"
+            },
+            {
+              "stepId": "shadow",
+              "speakerId": "alaric",
+              "addressedTo": null,
+              "lookTarget": null,
+              "facing": "FORWARD",
+              "resolution": "SCENE_DEFAULT"
+            },
+            {
+              "stepId": "intent",
+              "speakerId": "alaric",
+              "addressedTo": null,
+              "lookTarget": null,
+              "facing": "FORWARD",
+              "resolution": "SCENE_DEFAULT"
+            }
+          ],
+          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
+          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
+        }
+      ]
+    },
+    "open@alaric@0|record@alaric@3|lie-rebuked@alaric@0|brazen-lie-rebuked@alaric@0|outcome@alaric@0|breaches@alaric@0|witnesses@alaric@0|shadow@sage_seraphine@0|intent@alaric@2": {
+      "dialogueId": "lion_finale_judgement",
+      "originalMode": "CINEMATIC_HOLD",
+      "sourceVideo": "lion_judgement",
+      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
+      "dialogueStartsAfterMedia": true,
+      "normalDialogueDuringVideo": 0,
+      "dialogueStepsOnHold": 0,
+      "choiceStepsOnHold": 0,
+      "finalFrameCast": [
+        "alaric",
+        "lion_champion"
+      ],
+      "finalFrameCastReferenceOnly": true,
+      "allowedHoldSpeakers": [],
+      "forbiddenHoldSpeakers": [
+        "alaric",
+        "sage_seraphine"
+      ],
+      "segments": [
+        {
+          "id": "lion_finale_judgement:segment-1",
+          "mode": "STATIC_TABLEAU",
+          "stepIds": [
+            "open",
+            "record",
+            "lie-rebuked",
+            "brazen-lie-rebuked",
+            "outcome",
+            "breaches",
+            "witnesses",
+            "shadow",
+            "intent"
+          ],
+          "visibleCast": [
+            "sage_seraphine",
+            "alaric"
+          ],
+          "allowedSpeakers": [
+            "sage_seraphine",
+            "alaric"
+          ],
+          "forbiddenSpeakers": [],
+          "actors": [
+            {
+              "actorId": "sage_seraphine",
+              "screenPosition": "LEFT",
+              "scale": 1,
+              "facing": "RIGHT",
+              "lookTarget": "alaric",
+              "group": "PLAYER_COMPANY",
+              "dramaticSide": "LEFT",
+              "depth": 3,
+              "narrativeRole": "ADVISER",
+              "entryEffect": "FADE_IN"
+            },
+            {
+              "actorId": "alaric",
+              "screenPosition": "RIGHT",
+              "scale": 1,
+              "facing": "LEFT",
+              "lookTarget": "sage_seraphine",
+              "group": "LION_COURT",
+              "dramaticSide": "RIGHT",
+              "depth": 3,
+              "narrativeRole": "AUTHORITY",
+              "entryEffect": "FADE_IN"
+            }
+          ],
+          "exits": [],
+          "stepDirections": [
+            {
+              "stepId": "open",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "record",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "lie-rebuked",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "brazen-lie-rebuked",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "outcome",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "breaches",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "witnesses",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "shadow",
+              "speakerId": "sage_seraphine",
+              "addressedTo": "alaric",
+              "lookTarget": "alaric",
+              "facing": "RIGHT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "intent",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            }
+          ],
+          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
+          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
+        }
+      ]
+    },
+    "open@alaric@0|record@alaric@3|lie-rebuked@alaric@0|brazen-lie-rebuked@alaric@0|outcome@alaric@0|merits@sage_seraphine@0|breaches@alaric@0|stains@maelor@0|witnesses@alaric@0|intent@alaric@2": {
+      "dialogueId": "lion_finale_judgement",
+      "originalMode": "CINEMATIC_HOLD",
+      "sourceVideo": "lion_judgement",
+      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
+      "dialogueStartsAfterMedia": true,
+      "normalDialogueDuringVideo": 0,
+      "dialogueStepsOnHold": 0,
+      "choiceStepsOnHold": 0,
+      "finalFrameCast": [
+        "alaric",
+        "lion_champion"
+      ],
+      "finalFrameCastReferenceOnly": true,
+      "allowedHoldSpeakers": [],
+      "forbiddenHoldSpeakers": [
+        "alaric",
+        "sage_seraphine",
+        "maelor"
+      ],
+      "segments": [
+        {
+          "id": "lion_finale_judgement:segment-1",
+          "mode": "STATIC_TABLEAU",
+          "stepIds": [
+            "open",
+            "record",
+            "lie-rebuked",
+            "brazen-lie-rebuked",
+            "outcome",
+            "merits",
+            "breaches",
+            "stains",
+            "witnesses",
+            "intent"
+          ],
+          "visibleCast": [
+            "sage_seraphine",
+            "maelor",
+            "alaric"
+          ],
+          "allowedSpeakers": [
+            "sage_seraphine",
+            "maelor",
+            "alaric"
+          ],
+          "forbiddenSpeakers": [],
+          "actors": [
+            {
+              "actorId": "sage_seraphine",
+              "screenPosition": "FAR_LEFT",
+              "scale": 1,
+              "facing": "RIGHT",
+              "lookTarget": "maelor",
+              "group": "PLAYER_COMPANY",
+              "dramaticSide": "LEFT",
+              "depth": 3,
+              "narrativeRole": "ADVISER",
+              "entryEffect": "FADE_IN"
+            },
+            {
+              "actorId": "maelor",
+              "screenPosition": "CENTER_LEFT",
+              "scale": 1,
+              "facing": "RIGHT",
+              "lookTarget": "alaric",
+              "group": "PLAYER_COMPANY",
+              "dramaticSide": "LEFT",
+              "depth": 3,
+              "narrativeRole": "ADVISER",
+              "entryEffect": "FADE_IN"
+            },
+            {
+              "actorId": "alaric",
+              "screenPosition": "RIGHT",
+              "scale": 1,
+              "facing": "LEFT",
+              "lookTarget": "maelor",
+              "group": "LION_COURT",
+              "dramaticSide": "RIGHT",
+              "depth": 3,
+              "narrativeRole": "AUTHORITY",
+              "entryEffect": "FADE_IN"
+            }
+          ],
+          "exits": [],
+          "stepDirections": [
+            {
+              "stepId": "open",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "record",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "lie-rebuked",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "brazen-lie-rebuked",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "outcome",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "merits",
+              "speakerId": "sage_seraphine",
+              "addressedTo": "alaric",
+              "lookTarget": "alaric",
+              "facing": "RIGHT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "breaches",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "stains",
+              "speakerId": "maelor",
+              "addressedTo": "alaric",
+              "lookTarget": "alaric",
+              "facing": "RIGHT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "witnesses",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "intent",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            }
+          ],
+          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
+          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
+        }
+      ]
+    },
+    "open@alaric@0|record@alaric@3|lie-rebuked@alaric@0|brazen-lie-rebuked@alaric@0|outcome@alaric@0|merits@sage_seraphine@0|breaches@alaric@0|stains@maelor@0|witnesses@alaric@0|shadow@alaric@0|intent@alaric@2": {
+      "dialogueId": "lion_finale_judgement",
+      "originalMode": "CINEMATIC_HOLD",
+      "sourceVideo": "lion_judgement",
+      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
+      "dialogueStartsAfterMedia": true,
+      "normalDialogueDuringVideo": 0,
+      "dialogueStepsOnHold": 0,
+      "choiceStepsOnHold": 0,
+      "finalFrameCast": [
+        "alaric",
+        "lion_champion"
+      ],
+      "finalFrameCastReferenceOnly": true,
+      "allowedHoldSpeakers": [],
+      "forbiddenHoldSpeakers": [
+        "alaric",
+        "sage_seraphine",
+        "maelor"
+      ],
+      "segments": [
+        {
+          "id": "lion_finale_judgement:segment-1",
+          "mode": "STATIC_TABLEAU",
+          "stepIds": [
+            "open",
+            "record",
+            "lie-rebuked",
+            "brazen-lie-rebuked",
+            "outcome",
+            "merits",
+            "breaches",
+            "stains",
+            "witnesses",
+            "shadow",
+            "intent"
+          ],
+          "visibleCast": [
+            "sage_seraphine",
+            "maelor",
+            "alaric"
+          ],
+          "allowedSpeakers": [
+            "sage_seraphine",
+            "maelor",
+            "alaric"
+          ],
+          "forbiddenSpeakers": [],
+          "actors": [
+            {
+              "actorId": "sage_seraphine",
+              "screenPosition": "FAR_LEFT",
+              "scale": 1,
+              "facing": "RIGHT",
+              "lookTarget": "maelor",
+              "group": "PLAYER_COMPANY",
+              "dramaticSide": "LEFT",
+              "depth": 3,
+              "narrativeRole": "ADVISER",
+              "entryEffect": "FADE_IN"
+            },
+            {
+              "actorId": "maelor",
+              "screenPosition": "CENTER_LEFT",
+              "scale": 1,
+              "facing": "RIGHT",
+              "lookTarget": "alaric",
+              "group": "PLAYER_COMPANY",
+              "dramaticSide": "LEFT",
+              "depth": 3,
+              "narrativeRole": "ADVISER",
+              "entryEffect": "FADE_IN"
+            },
+            {
+              "actorId": "alaric",
+              "screenPosition": "RIGHT",
+              "scale": 1,
+              "facing": "LEFT",
+              "lookTarget": "maelor",
+              "group": "LION_COURT",
+              "dramaticSide": "RIGHT",
+              "depth": 3,
+              "narrativeRole": "AUTHORITY",
+              "entryEffect": "FADE_IN"
+            }
+          ],
+          "exits": [],
+          "stepDirections": [
+            {
+              "stepId": "open",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "record",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "lie-rebuked",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "brazen-lie-rebuked",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "outcome",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "merits",
+              "speakerId": "sage_seraphine",
+              "addressedTo": "alaric",
+              "lookTarget": "alaric",
+              "facing": "RIGHT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "breaches",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "stains",
+              "speakerId": "maelor",
+              "addressedTo": "alaric",
+              "lookTarget": "alaric",
+              "facing": "RIGHT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "witnesses",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "shadow",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "intent",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            }
+          ],
+          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
+          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
+        }
+      ]
+    },
+    "open@alaric@0|record@alaric@3|lie-rebuked@alaric@0|brazen-lie-rebuked@alaric@0|outcome@alaric@0|merits@sage_seraphine@0|breaches@alaric@0|stains@maelor@0|witnesses@alaric@0|shadow@alaric@2|intent@alaric@2": {
+      "dialogueId": "lion_finale_judgement",
+      "originalMode": "CINEMATIC_HOLD",
+      "sourceVideo": "lion_judgement",
+      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
+      "dialogueStartsAfterMedia": true,
+      "normalDialogueDuringVideo": 0,
+      "dialogueStepsOnHold": 0,
+      "choiceStepsOnHold": 0,
+      "finalFrameCast": [
+        "alaric",
+        "lion_champion"
+      ],
+      "finalFrameCastReferenceOnly": true,
+      "allowedHoldSpeakers": [],
+      "forbiddenHoldSpeakers": [
+        "alaric",
+        "sage_seraphine",
+        "maelor"
+      ],
+      "segments": [
+        {
+          "id": "lion_finale_judgement:segment-1",
+          "mode": "STATIC_TABLEAU",
+          "stepIds": [
+            "open",
+            "record",
+            "lie-rebuked",
+            "brazen-lie-rebuked",
+            "outcome",
+            "merits",
+            "breaches",
+            "stains",
+            "witnesses",
+            "shadow",
+            "intent"
+          ],
+          "visibleCast": [
+            "sage_seraphine",
+            "maelor",
+            "alaric"
+          ],
+          "allowedSpeakers": [
+            "sage_seraphine",
+            "maelor",
+            "alaric"
+          ],
+          "forbiddenSpeakers": [],
+          "actors": [
+            {
+              "actorId": "sage_seraphine",
+              "screenPosition": "FAR_LEFT",
+              "scale": 1,
+              "facing": "RIGHT",
+              "lookTarget": "maelor",
+              "group": "PLAYER_COMPANY",
+              "dramaticSide": "LEFT",
+              "depth": 3,
+              "narrativeRole": "ADVISER",
+              "entryEffect": "FADE_IN"
+            },
+            {
+              "actorId": "maelor",
+              "screenPosition": "CENTER_LEFT",
+              "scale": 1,
+              "facing": "RIGHT",
+              "lookTarget": "alaric",
+              "group": "PLAYER_COMPANY",
+              "dramaticSide": "LEFT",
+              "depth": 3,
+              "narrativeRole": "ADVISER",
+              "entryEffect": "FADE_IN"
+            },
+            {
+              "actorId": "alaric",
+              "screenPosition": "RIGHT",
+              "scale": 1,
+              "facing": "LEFT",
+              "lookTarget": "maelor",
+              "group": "LION_COURT",
+              "dramaticSide": "RIGHT",
+              "depth": 3,
+              "narrativeRole": "AUTHORITY",
+              "entryEffect": "FADE_IN"
+            }
+          ],
+          "exits": [],
+          "stepDirections": [
+            {
+              "stepId": "open",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "record",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "lie-rebuked",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "brazen-lie-rebuked",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "outcome",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "merits",
+              "speakerId": "sage_seraphine",
+              "addressedTo": "alaric",
+              "lookTarget": "alaric",
+              "facing": "RIGHT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "breaches",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "stains",
+              "speakerId": "maelor",
+              "addressedTo": "alaric",
+              "lookTarget": "alaric",
+              "facing": "RIGHT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "witnesses",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "shadow",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "intent",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            }
+          ],
+          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
+          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
+        }
+      ]
+    },
+    "open@alaric@0|record@alaric@3|lie-rebuked@alaric@0|brazen-lie-rebuked@alaric@0|outcome@alaric@0|merits@sage_seraphine@0|breaches@alaric@0|stains@maelor@0|witnesses@alaric@0|shadow@sage_seraphine@0|intent@alaric@2": {
+      "dialogueId": "lion_finale_judgement",
+      "originalMode": "CINEMATIC_HOLD",
+      "sourceVideo": "lion_judgement",
+      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
+      "dialogueStartsAfterMedia": true,
+      "normalDialogueDuringVideo": 0,
+      "dialogueStepsOnHold": 0,
+      "choiceStepsOnHold": 0,
+      "finalFrameCast": [
+        "alaric",
+        "lion_champion"
+      ],
+      "finalFrameCastReferenceOnly": true,
+      "allowedHoldSpeakers": [],
+      "forbiddenHoldSpeakers": [
+        "alaric",
+        "sage_seraphine",
+        "maelor"
+      ],
+      "segments": [
+        {
+          "id": "lion_finale_judgement:segment-1",
+          "mode": "STATIC_TABLEAU",
+          "stepIds": [
+            "open",
+            "record",
+            "lie-rebuked",
+            "brazen-lie-rebuked",
+            "outcome",
+            "merits",
+            "breaches",
+            "stains",
+            "witnesses",
+            "shadow",
+            "intent"
+          ],
+          "visibleCast": [
+            "sage_seraphine",
+            "maelor",
+            "alaric"
+          ],
+          "allowedSpeakers": [
+            "sage_seraphine",
+            "maelor",
+            "alaric"
+          ],
+          "forbiddenSpeakers": [],
+          "actors": [
+            {
+              "actorId": "sage_seraphine",
+              "screenPosition": "FAR_LEFT",
+              "scale": 1,
+              "facing": "RIGHT",
+              "lookTarget": "maelor",
+              "group": "PLAYER_COMPANY",
+              "dramaticSide": "LEFT",
+              "depth": 3,
+              "narrativeRole": "ADVISER",
+              "entryEffect": "FADE_IN"
+            },
+            {
+              "actorId": "maelor",
+              "screenPosition": "CENTER_LEFT",
+              "scale": 1,
+              "facing": "RIGHT",
+              "lookTarget": "alaric",
+              "group": "PLAYER_COMPANY",
+              "dramaticSide": "LEFT",
+              "depth": 3,
+              "narrativeRole": "ADVISER",
+              "entryEffect": "FADE_IN"
+            },
+            {
+              "actorId": "alaric",
+              "screenPosition": "RIGHT",
+              "scale": 1,
+              "facing": "LEFT",
+              "lookTarget": "maelor",
+              "group": "LION_COURT",
+              "dramaticSide": "RIGHT",
+              "depth": 3,
+              "narrativeRole": "AUTHORITY",
+              "entryEffect": "FADE_IN"
+            }
+          ],
+          "exits": [],
+          "stepDirections": [
+            {
+              "stepId": "open",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "record",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "lie-rebuked",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "brazen-lie-rebuked",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "outcome",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "merits",
+              "speakerId": "sage_seraphine",
+              "addressedTo": "alaric",
+              "lookTarget": "alaric",
+              "facing": "RIGHT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "breaches",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "stains",
+              "speakerId": "maelor",
+              "addressedTo": "alaric",
+              "lookTarget": "alaric",
+              "facing": "RIGHT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "witnesses",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "shadow",
+              "speakerId": "sage_seraphine",
+              "addressedTo": "alaric",
+              "lookTarget": "alaric",
+              "facing": "RIGHT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "intent",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "DIRECT_RESPONSE"
+            }
+          ],
+          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
+          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
+        }
+      ]
+    },
+    "open@alaric@0|record@alaric@3|lie-rebuked@alaric@0|brazen-lie-rebuked@alaric@0|outcome@alaric@0|merits@sage_seraphine@0|breaches@alaric@0|witnesses@alaric@0|intent@alaric@2": {
+      "dialogueId": "lion_finale_judgement",
+      "originalMode": "CINEMATIC_HOLD",
+      "sourceVideo": "lion_judgement",
+      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
+      "dialogueStartsAfterMedia": true,
+      "normalDialogueDuringVideo": 0,
+      "dialogueStepsOnHold": 0,
+      "choiceStepsOnHold": 0,
+      "finalFrameCast": [
+        "alaric",
+        "lion_champion"
+      ],
+      "finalFrameCastReferenceOnly": true,
+      "allowedHoldSpeakers": [],
+      "forbiddenHoldSpeakers": [
+        "alaric",
+        "sage_seraphine"
+      ],
+      "segments": [
+        {
+          "id": "lion_finale_judgement:segment-1",
+          "mode": "STATIC_TABLEAU",
+          "stepIds": [
+            "open",
+            "record",
+            "lie-rebuked",
+            "brazen-lie-rebuked",
+            "outcome",
+            "merits",
+            "breaches",
+            "witnesses",
+            "intent"
+          ],
+          "visibleCast": [
+            "sage_seraphine",
+            "alaric"
+          ],
+          "allowedSpeakers": [
+            "sage_seraphine",
+            "alaric"
+          ],
+          "forbiddenSpeakers": [],
+          "actors": [
+            {
+              "actorId": "sage_seraphine",
+              "screenPosition": "LEFT",
+              "scale": 1,
+              "facing": "RIGHT",
+              "lookTarget": "alaric",
+              "group": "PLAYER_COMPANY",
+              "dramaticSide": "LEFT",
+              "depth": 3,
+              "narrativeRole": "ADVISER",
+              "entryEffect": "FADE_IN"
+            },
+            {
+              "actorId": "alaric",
+              "screenPosition": "RIGHT",
+              "scale": 1,
+              "facing": "LEFT",
+              "lookTarget": "sage_seraphine",
+              "group": "LION_COURT",
+              "dramaticSide": "RIGHT",
+              "depth": 3,
+              "narrativeRole": "AUTHORITY",
+              "entryEffect": "FADE_IN"
+            }
+          ],
+          "exits": [],
+          "stepDirections": [
+            {
+              "stepId": "open",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "record",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "lie-rebuked",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "brazen-lie-rebuked",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "outcome",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "merits",
+              "speakerId": "sage_seraphine",
+              "addressedTo": "alaric",
+              "lookTarget": "alaric",
+              "facing": "RIGHT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "breaches",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "witnesses",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "intent",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            }
+          ],
+          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
+          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
+        }
+      ]
+    },
+    "open@alaric@0|record@alaric@3|lie-rebuked@alaric@0|brazen-lie-rebuked@alaric@0|outcome@alaric@0|merits@sage_seraphine@0|breaches@alaric@0|witnesses@alaric@0|shadow@alaric@0|intent@alaric@2": {
+      "dialogueId": "lion_finale_judgement",
+      "originalMode": "CINEMATIC_HOLD",
+      "sourceVideo": "lion_judgement",
+      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
+      "dialogueStartsAfterMedia": true,
+      "normalDialogueDuringVideo": 0,
+      "dialogueStepsOnHold": 0,
+      "choiceStepsOnHold": 0,
+      "finalFrameCast": [
+        "alaric",
+        "lion_champion"
+      ],
+      "finalFrameCastReferenceOnly": true,
+      "allowedHoldSpeakers": [],
+      "forbiddenHoldSpeakers": [
+        "alaric",
+        "sage_seraphine"
+      ],
+      "segments": [
+        {
+          "id": "lion_finale_judgement:segment-1",
+          "mode": "STATIC_TABLEAU",
+          "stepIds": [
+            "open",
+            "record",
+            "lie-rebuked",
+            "brazen-lie-rebuked",
+            "outcome",
+            "merits",
+            "breaches",
+            "witnesses",
+            "shadow",
+            "intent"
+          ],
+          "visibleCast": [
+            "sage_seraphine",
+            "alaric"
+          ],
+          "allowedSpeakers": [
+            "sage_seraphine",
+            "alaric"
+          ],
+          "forbiddenSpeakers": [],
+          "actors": [
+            {
+              "actorId": "sage_seraphine",
+              "screenPosition": "LEFT",
+              "scale": 1,
+              "facing": "RIGHT",
+              "lookTarget": "alaric",
+              "group": "PLAYER_COMPANY",
+              "dramaticSide": "LEFT",
+              "depth": 3,
+              "narrativeRole": "ADVISER",
+              "entryEffect": "FADE_IN"
+            },
+            {
+              "actorId": "alaric",
+              "screenPosition": "RIGHT",
+              "scale": 1,
+              "facing": "LEFT",
+              "lookTarget": "sage_seraphine",
+              "group": "LION_COURT",
+              "dramaticSide": "RIGHT",
+              "depth": 3,
+              "narrativeRole": "AUTHORITY",
+              "entryEffect": "FADE_IN"
+            }
+          ],
+          "exits": [],
+          "stepDirections": [
+            {
+              "stepId": "open",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "record",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "lie-rebuked",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "brazen-lie-rebuked",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "outcome",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "merits",
+              "speakerId": "sage_seraphine",
+              "addressedTo": "alaric",
+              "lookTarget": "alaric",
+              "facing": "RIGHT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "breaches",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "witnesses",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "shadow",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "intent",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            }
+          ],
+          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
+          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
+        }
+      ]
+    },
+    "open@alaric@0|record@alaric@3|lie-rebuked@alaric@0|brazen-lie-rebuked@alaric@0|outcome@alaric@0|merits@sage_seraphine@0|breaches@alaric@0|witnesses@alaric@0|shadow@alaric@2|intent@alaric@2": {
+      "dialogueId": "lion_finale_judgement",
+      "originalMode": "CINEMATIC_HOLD",
+      "sourceVideo": "lion_judgement",
+      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
+      "dialogueStartsAfterMedia": true,
+      "normalDialogueDuringVideo": 0,
+      "dialogueStepsOnHold": 0,
+      "choiceStepsOnHold": 0,
+      "finalFrameCast": [
+        "alaric",
+        "lion_champion"
+      ],
+      "finalFrameCastReferenceOnly": true,
+      "allowedHoldSpeakers": [],
+      "forbiddenHoldSpeakers": [
+        "alaric",
+        "sage_seraphine"
+      ],
+      "segments": [
+        {
+          "id": "lion_finale_judgement:segment-1",
+          "mode": "STATIC_TABLEAU",
+          "stepIds": [
+            "open",
+            "record",
+            "lie-rebuked",
+            "brazen-lie-rebuked",
+            "outcome",
+            "merits",
+            "breaches",
+            "witnesses",
+            "shadow",
+            "intent"
+          ],
+          "visibleCast": [
+            "sage_seraphine",
+            "alaric"
+          ],
+          "allowedSpeakers": [
+            "sage_seraphine",
+            "alaric"
+          ],
+          "forbiddenSpeakers": [],
+          "actors": [
+            {
+              "actorId": "sage_seraphine",
+              "screenPosition": "LEFT",
+              "scale": 1,
+              "facing": "RIGHT",
+              "lookTarget": "alaric",
+              "group": "PLAYER_COMPANY",
+              "dramaticSide": "LEFT",
+              "depth": 3,
+              "narrativeRole": "ADVISER",
+              "entryEffect": "FADE_IN"
+            },
+            {
+              "actorId": "alaric",
+              "screenPosition": "RIGHT",
+              "scale": 1,
+              "facing": "LEFT",
+              "lookTarget": "sage_seraphine",
+              "group": "LION_COURT",
+              "dramaticSide": "RIGHT",
+              "depth": 3,
+              "narrativeRole": "AUTHORITY",
+              "entryEffect": "FADE_IN"
+            }
+          ],
+          "exits": [],
+          "stepDirections": [
+            {
+              "stepId": "open",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "record",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "lie-rebuked",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "brazen-lie-rebuked",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "outcome",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "merits",
+              "speakerId": "sage_seraphine",
+              "addressedTo": "alaric",
+              "lookTarget": "alaric",
+              "facing": "RIGHT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "breaches",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "witnesses",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "shadow",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "intent",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            }
+          ],
+          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
+          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
+        }
+      ]
+    },
+    "open@alaric@0|record@alaric@3|lie-rebuked@alaric@0|brazen-lie-rebuked@alaric@0|outcome@alaric@0|merits@sage_seraphine@0|breaches@alaric@0|witnesses@alaric@0|shadow@sage_seraphine@0|intent@alaric@2": {
+      "dialogueId": "lion_finale_judgement",
+      "originalMode": "CINEMATIC_HOLD",
+      "sourceVideo": "lion_judgement",
+      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
+      "dialogueStartsAfterMedia": true,
+      "normalDialogueDuringVideo": 0,
+      "dialogueStepsOnHold": 0,
+      "choiceStepsOnHold": 0,
+      "finalFrameCast": [
+        "alaric",
+        "lion_champion"
+      ],
+      "finalFrameCastReferenceOnly": true,
+      "allowedHoldSpeakers": [],
+      "forbiddenHoldSpeakers": [
+        "alaric",
+        "sage_seraphine"
+      ],
+      "segments": [
+        {
+          "id": "lion_finale_judgement:segment-1",
+          "mode": "STATIC_TABLEAU",
+          "stepIds": [
+            "open",
+            "record",
+            "lie-rebuked",
+            "brazen-lie-rebuked",
+            "outcome",
+            "merits",
+            "breaches",
+            "witnesses",
+            "shadow",
+            "intent"
+          ],
+          "visibleCast": [
+            "sage_seraphine",
+            "alaric"
+          ],
+          "allowedSpeakers": [
+            "sage_seraphine",
+            "alaric"
+          ],
+          "forbiddenSpeakers": [],
+          "actors": [
+            {
+              "actorId": "sage_seraphine",
+              "screenPosition": "LEFT",
+              "scale": 1,
+              "facing": "RIGHT",
+              "lookTarget": "alaric",
+              "group": "PLAYER_COMPANY",
+              "dramaticSide": "LEFT",
+              "depth": 3,
+              "narrativeRole": "ADVISER",
+              "entryEffect": "FADE_IN"
+            },
+            {
+              "actorId": "alaric",
+              "screenPosition": "RIGHT",
+              "scale": 1,
+              "facing": "LEFT",
+              "lookTarget": "sage_seraphine",
+              "group": "LION_COURT",
+              "dramaticSide": "RIGHT",
+              "depth": 3,
+              "narrativeRole": "AUTHORITY",
+              "entryEffect": "FADE_IN"
+            }
+          ],
+          "exits": [],
+          "stepDirections": [
+            {
+              "stepId": "open",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "record",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "lie-rebuked",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "brazen-lie-rebuked",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "outcome",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "merits",
+              "speakerId": "sage_seraphine",
+              "addressedTo": "alaric",
+              "lookTarget": "alaric",
+              "facing": "RIGHT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "breaches",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "witnesses",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "shadow",
+              "speakerId": "sage_seraphine",
+              "addressedTo": "alaric",
+              "lookTarget": "alaric",
+              "facing": "RIGHT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "intent",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            }
+          ],
+          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
+          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
+        }
+      ]
+    },
+    "open@alaric@0|record@alaric@3|lie-rebuked@alaric@0|brazen-lie-rebuked@alaric@0|outcome@alaric@0|merits@sage_seraphine@0|stains@maelor@0|witnesses@alaric@0|intent@alaric@2": {
+      "dialogueId": "lion_finale_judgement",
+      "originalMode": "CINEMATIC_HOLD",
+      "sourceVideo": "lion_judgement",
+      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
+      "dialogueStartsAfterMedia": true,
+      "normalDialogueDuringVideo": 0,
+      "dialogueStepsOnHold": 0,
+      "choiceStepsOnHold": 0,
+      "finalFrameCast": [
+        "alaric",
+        "lion_champion"
+      ],
+      "finalFrameCastReferenceOnly": true,
+      "allowedHoldSpeakers": [],
+      "forbiddenHoldSpeakers": [
+        "alaric",
+        "sage_seraphine",
+        "maelor"
+      ],
+      "segments": [
+        {
+          "id": "lion_finale_judgement:segment-1",
+          "mode": "STATIC_TABLEAU",
+          "stepIds": [
+            "open",
+            "record",
+            "lie-rebuked",
+            "brazen-lie-rebuked",
+            "outcome",
+            "merits",
+            "stains",
+            "witnesses",
+            "intent"
+          ],
+          "visibleCast": [
+            "sage_seraphine",
+            "maelor",
+            "alaric"
+          ],
+          "allowedSpeakers": [
+            "sage_seraphine",
+            "maelor",
+            "alaric"
+          ],
+          "forbiddenSpeakers": [],
+          "actors": [
+            {
+              "actorId": "sage_seraphine",
+              "screenPosition": "FAR_LEFT",
+              "scale": 1,
+              "facing": "RIGHT",
+              "lookTarget": "maelor",
+              "group": "PLAYER_COMPANY",
+              "dramaticSide": "LEFT",
+              "depth": 3,
+              "narrativeRole": "ADVISER",
+              "entryEffect": "FADE_IN"
+            },
+            {
+              "actorId": "maelor",
+              "screenPosition": "CENTER_LEFT",
+              "scale": 1,
+              "facing": "RIGHT",
+              "lookTarget": "alaric",
+              "group": "PLAYER_COMPANY",
+              "dramaticSide": "LEFT",
+              "depth": 3,
+              "narrativeRole": "ADVISER",
+              "entryEffect": "FADE_IN"
+            },
+            {
+              "actorId": "alaric",
+              "screenPosition": "RIGHT",
+              "scale": 1,
+              "facing": "LEFT",
+              "lookTarget": "maelor",
+              "group": "LION_COURT",
+              "dramaticSide": "RIGHT",
+              "depth": 3,
+              "narrativeRole": "AUTHORITY",
+              "entryEffect": "FADE_IN"
+            }
+          ],
+          "exits": [],
+          "stepDirections": [
+            {
+              "stepId": "open",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "record",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "lie-rebuked",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "brazen-lie-rebuked",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "outcome",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "merits",
+              "speakerId": "sage_seraphine",
+              "addressedTo": "alaric",
+              "lookTarget": "alaric",
+              "facing": "RIGHT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "stains",
+              "speakerId": "maelor",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "witnesses",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "intent",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            }
+          ],
+          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
+          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
+        }
+      ]
+    },
+    "open@alaric@0|record@alaric@3|lie-rebuked@alaric@0|brazen-lie-rebuked@alaric@0|outcome@alaric@0|merits@sage_seraphine@0|stains@maelor@0|witnesses@alaric@0|shadow@alaric@0|intent@alaric@2": {
+      "dialogueId": "lion_finale_judgement",
+      "originalMode": "CINEMATIC_HOLD",
+      "sourceVideo": "lion_judgement",
+      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
+      "dialogueStartsAfterMedia": true,
+      "normalDialogueDuringVideo": 0,
+      "dialogueStepsOnHold": 0,
+      "choiceStepsOnHold": 0,
+      "finalFrameCast": [
+        "alaric",
+        "lion_champion"
+      ],
+      "finalFrameCastReferenceOnly": true,
+      "allowedHoldSpeakers": [],
+      "forbiddenHoldSpeakers": [
+        "alaric",
+        "sage_seraphine",
+        "maelor"
+      ],
+      "segments": [
+        {
+          "id": "lion_finale_judgement:segment-1",
+          "mode": "STATIC_TABLEAU",
+          "stepIds": [
+            "open",
+            "record",
+            "lie-rebuked",
+            "brazen-lie-rebuked",
+            "outcome",
+            "merits",
+            "stains",
+            "witnesses",
+            "shadow",
+            "intent"
+          ],
+          "visibleCast": [
+            "sage_seraphine",
+            "maelor",
+            "alaric"
+          ],
+          "allowedSpeakers": [
+            "sage_seraphine",
+            "maelor",
+            "alaric"
+          ],
+          "forbiddenSpeakers": [],
+          "actors": [
+            {
+              "actorId": "sage_seraphine",
+              "screenPosition": "FAR_LEFT",
+              "scale": 1,
+              "facing": "RIGHT",
+              "lookTarget": "maelor",
+              "group": "PLAYER_COMPANY",
+              "dramaticSide": "LEFT",
+              "depth": 3,
+              "narrativeRole": "ADVISER",
+              "entryEffect": "FADE_IN"
+            },
+            {
+              "actorId": "maelor",
+              "screenPosition": "CENTER_LEFT",
+              "scale": 1,
+              "facing": "RIGHT",
+              "lookTarget": "alaric",
+              "group": "PLAYER_COMPANY",
+              "dramaticSide": "LEFT",
+              "depth": 3,
+              "narrativeRole": "ADVISER",
+              "entryEffect": "FADE_IN"
+            },
+            {
+              "actorId": "alaric",
+              "screenPosition": "RIGHT",
+              "scale": 1,
+              "facing": "LEFT",
+              "lookTarget": "maelor",
+              "group": "LION_COURT",
+              "dramaticSide": "RIGHT",
+              "depth": 3,
+              "narrativeRole": "AUTHORITY",
+              "entryEffect": "FADE_IN"
+            }
+          ],
+          "exits": [],
+          "stepDirections": [
+            {
+              "stepId": "open",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "record",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "lie-rebuked",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "brazen-lie-rebuked",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "outcome",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "merits",
+              "speakerId": "sage_seraphine",
+              "addressedTo": "alaric",
+              "lookTarget": "alaric",
+              "facing": "RIGHT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "stains",
+              "speakerId": "maelor",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "witnesses",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "shadow",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "intent",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            }
+          ],
+          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
+          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
+        }
+      ]
+    },
+    "open@alaric@0|record@alaric@3|lie-rebuked@alaric@0|brazen-lie-rebuked@alaric@0|outcome@alaric@0|merits@sage_seraphine@0|stains@maelor@0|witnesses@alaric@0|shadow@alaric@2|intent@alaric@2": {
+      "dialogueId": "lion_finale_judgement",
+      "originalMode": "CINEMATIC_HOLD",
+      "sourceVideo": "lion_judgement",
+      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
+      "dialogueStartsAfterMedia": true,
+      "normalDialogueDuringVideo": 0,
+      "dialogueStepsOnHold": 0,
+      "choiceStepsOnHold": 0,
+      "finalFrameCast": [
+        "alaric",
+        "lion_champion"
+      ],
+      "finalFrameCastReferenceOnly": true,
+      "allowedHoldSpeakers": [],
+      "forbiddenHoldSpeakers": [
+        "alaric",
+        "sage_seraphine",
+        "maelor"
+      ],
+      "segments": [
+        {
+          "id": "lion_finale_judgement:segment-1",
+          "mode": "STATIC_TABLEAU",
+          "stepIds": [
+            "open",
+            "record",
+            "lie-rebuked",
+            "brazen-lie-rebuked",
+            "outcome",
+            "merits",
+            "stains",
+            "witnesses",
+            "shadow",
+            "intent"
+          ],
+          "visibleCast": [
+            "sage_seraphine",
+            "maelor",
+            "alaric"
+          ],
+          "allowedSpeakers": [
+            "sage_seraphine",
+            "maelor",
+            "alaric"
+          ],
+          "forbiddenSpeakers": [],
+          "actors": [
+            {
+              "actorId": "sage_seraphine",
+              "screenPosition": "FAR_LEFT",
+              "scale": 1,
+              "facing": "RIGHT",
+              "lookTarget": "maelor",
+              "group": "PLAYER_COMPANY",
+              "dramaticSide": "LEFT",
+              "depth": 3,
+              "narrativeRole": "ADVISER",
+              "entryEffect": "FADE_IN"
+            },
+            {
+              "actorId": "maelor",
+              "screenPosition": "CENTER_LEFT",
+              "scale": 1,
+              "facing": "RIGHT",
+              "lookTarget": "alaric",
+              "group": "PLAYER_COMPANY",
+              "dramaticSide": "LEFT",
+              "depth": 3,
+              "narrativeRole": "ADVISER",
+              "entryEffect": "FADE_IN"
+            },
+            {
+              "actorId": "alaric",
+              "screenPosition": "RIGHT",
+              "scale": 1,
+              "facing": "LEFT",
+              "lookTarget": "maelor",
+              "group": "LION_COURT",
+              "dramaticSide": "RIGHT",
+              "depth": 3,
+              "narrativeRole": "AUTHORITY",
+              "entryEffect": "FADE_IN"
+            }
+          ],
+          "exits": [],
+          "stepDirections": [
+            {
+              "stepId": "open",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "record",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "lie-rebuked",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "brazen-lie-rebuked",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "outcome",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "merits",
+              "speakerId": "sage_seraphine",
+              "addressedTo": "alaric",
+              "lookTarget": "alaric",
+              "facing": "RIGHT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "stains",
+              "speakerId": "maelor",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "witnesses",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "shadow",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "intent",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            }
+          ],
+          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
+          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
+        }
+      ]
+    },
+    "open@alaric@0|record@alaric@3|lie-rebuked@alaric@0|brazen-lie-rebuked@alaric@0|outcome@alaric@0|merits@sage_seraphine@0|stains@maelor@0|witnesses@alaric@0|shadow@sage_seraphine@0|intent@alaric@2": {
+      "dialogueId": "lion_finale_judgement",
+      "originalMode": "CINEMATIC_HOLD",
+      "sourceVideo": "lion_judgement",
+      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
+      "dialogueStartsAfterMedia": true,
+      "normalDialogueDuringVideo": 0,
+      "dialogueStepsOnHold": 0,
+      "choiceStepsOnHold": 0,
+      "finalFrameCast": [
+        "alaric",
+        "lion_champion"
+      ],
+      "finalFrameCastReferenceOnly": true,
+      "allowedHoldSpeakers": [],
+      "forbiddenHoldSpeakers": [
+        "alaric",
+        "sage_seraphine",
+        "maelor"
+      ],
+      "segments": [
+        {
+          "id": "lion_finale_judgement:segment-1",
+          "mode": "STATIC_TABLEAU",
+          "stepIds": [
+            "open",
+            "record",
+            "lie-rebuked",
+            "brazen-lie-rebuked",
+            "outcome",
+            "merits",
+            "stains",
+            "witnesses",
+            "shadow",
+            "intent"
+          ],
+          "visibleCast": [
+            "sage_seraphine",
+            "maelor",
+            "alaric"
+          ],
+          "allowedSpeakers": [
+            "sage_seraphine",
+            "maelor",
+            "alaric"
+          ],
+          "forbiddenSpeakers": [],
+          "actors": [
+            {
+              "actorId": "sage_seraphine",
+              "screenPosition": "FAR_LEFT",
+              "scale": 1,
+              "facing": "RIGHT",
+              "lookTarget": "maelor",
+              "group": "PLAYER_COMPANY",
+              "dramaticSide": "LEFT",
+              "depth": 3,
+              "narrativeRole": "ADVISER",
+              "entryEffect": "FADE_IN"
+            },
+            {
+              "actorId": "maelor",
+              "screenPosition": "CENTER_LEFT",
+              "scale": 1,
+              "facing": "RIGHT",
+              "lookTarget": "alaric",
+              "group": "PLAYER_COMPANY",
+              "dramaticSide": "LEFT",
+              "depth": 3,
+              "narrativeRole": "ADVISER",
+              "entryEffect": "FADE_IN"
+            },
+            {
+              "actorId": "alaric",
+              "screenPosition": "RIGHT",
+              "scale": 1,
+              "facing": "LEFT",
+              "lookTarget": "maelor",
+              "group": "LION_COURT",
+              "dramaticSide": "RIGHT",
+              "depth": 3,
+              "narrativeRole": "AUTHORITY",
+              "entryEffect": "FADE_IN"
+            }
+          ],
+          "exits": [],
+          "stepDirections": [
+            {
+              "stepId": "open",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "record",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "lie-rebuked",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "brazen-lie-rebuked",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "outcome",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "merits",
+              "speakerId": "sage_seraphine",
+              "addressedTo": "alaric",
+              "lookTarget": "alaric",
+              "facing": "RIGHT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "stains",
+              "speakerId": "maelor",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "witnesses",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "shadow",
+              "speakerId": "sage_seraphine",
+              "addressedTo": "alaric",
+              "lookTarget": "alaric",
+              "facing": "RIGHT",
+              "resolution": "DIRECT_RESPONSE"
+            },
+            {
+              "stepId": "intent",
+              "speakerId": "alaric",
+              "addressedTo": "sage_seraphine",
+              "lookTarget": "sage_seraphine",
+              "facing": "LEFT",
+              "resolution": "DIRECT_RESPONSE"
+            }
+          ],
+          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
+          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
+        }
+      ]
+    },
+    "open@alaric@0|record@alaric@3|lie-rebuked@alaric@0|brazen-lie-rebuked@alaric@0|outcome@alaric@0|stains@maelor@0|witnesses@alaric@0|intent@alaric@2": {
+      "dialogueId": "lion_finale_judgement",
+      "originalMode": "CINEMATIC_HOLD",
+      "sourceVideo": "lion_judgement",
+      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
+      "dialogueStartsAfterMedia": true,
+      "normalDialogueDuringVideo": 0,
+      "dialogueStepsOnHold": 0,
+      "choiceStepsOnHold": 0,
+      "finalFrameCast": [
+        "alaric",
+        "lion_champion"
+      ],
+      "finalFrameCastReferenceOnly": true,
+      "allowedHoldSpeakers": [],
+      "forbiddenHoldSpeakers": [
+        "alaric",
+        "maelor"
+      ],
+      "segments": [
+        {
+          "id": "lion_finale_judgement:segment-1",
+          "mode": "STATIC_TABLEAU",
+          "stepIds": [
+            "open",
+            "record",
+            "lie-rebuked",
+            "brazen-lie-rebuked",
+            "outcome",
+            "stains",
+            "witnesses",
+            "intent"
+          ],
+          "visibleCast": [
+            "maelor",
+            "alaric"
+          ],
+          "allowedSpeakers": [
+            "maelor",
+            "alaric"
+          ],
+          "forbiddenSpeakers": [],
+          "actors": [
+            {
+              "actorId": "maelor",
+              "screenPosition": "LEFT",
+              "scale": 1,
+              "facing": "RIGHT",
+              "lookTarget": "alaric",
+              "group": "PLAYER_COMPANY",
+              "dramaticSide": "LEFT",
+              "depth": 3,
+              "narrativeRole": "ADVISER",
+              "entryEffect": "FADE_IN"
+            },
+            {
+              "actorId": "alaric",
+              "screenPosition": "RIGHT",
+              "scale": 1,
+              "facing": "LEFT",
+              "lookTarget": "maelor",
+              "group": "LION_COURT",
+              "dramaticSide": "RIGHT",
+              "depth": 3,
+              "narrativeRole": "AUTHORITY",
+              "entryEffect": "FADE_IN"
+            }
+          ],
+          "exits": [],
+          "stepDirections": [
+            {
+              "stepId": "open",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "record",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "lie-rebuked",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "brazen-lie-rebuked",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "outcome",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "stains",
+              "speakerId": "maelor",
+              "addressedTo": "alaric",
+              "lookTarget": "alaric",
+              "facing": "RIGHT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "witnesses",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "intent",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            }
+          ],
+          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
+          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
+        }
+      ]
+    },
+    "open@alaric@0|record@alaric@3|lie-rebuked@alaric@0|brazen-lie-rebuked@alaric@0|outcome@alaric@0|stains@maelor@0|witnesses@alaric@0|shadow@alaric@2|intent@alaric@2": {
+      "dialogueId": "lion_finale_judgement",
+      "originalMode": "CINEMATIC_HOLD",
+      "sourceVideo": "lion_judgement",
+      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
+      "dialogueStartsAfterMedia": true,
+      "normalDialogueDuringVideo": 0,
+      "dialogueStepsOnHold": 0,
+      "choiceStepsOnHold": 0,
+      "finalFrameCast": [
+        "alaric",
+        "lion_champion"
+      ],
+      "finalFrameCastReferenceOnly": true,
+      "allowedHoldSpeakers": [],
+      "forbiddenHoldSpeakers": [
+        "alaric",
+        "maelor"
+      ],
+      "segments": [
+        {
+          "id": "lion_finale_judgement:segment-1",
+          "mode": "STATIC_TABLEAU",
+          "stepIds": [
+            "open",
+            "record",
+            "lie-rebuked",
+            "brazen-lie-rebuked",
+            "outcome",
+            "stains",
+            "witnesses",
+            "shadow",
+            "intent"
+          ],
+          "visibleCast": [
+            "maelor",
+            "alaric"
+          ],
+          "allowedSpeakers": [
+            "maelor",
+            "alaric"
+          ],
+          "forbiddenSpeakers": [],
+          "actors": [
+            {
+              "actorId": "maelor",
+              "screenPosition": "LEFT",
+              "scale": 1,
+              "facing": "RIGHT",
+              "lookTarget": "alaric",
+              "group": "PLAYER_COMPANY",
+              "dramaticSide": "LEFT",
+              "depth": 3,
+              "narrativeRole": "ADVISER",
+              "entryEffect": "FADE_IN"
+            },
+            {
+              "actorId": "alaric",
+              "screenPosition": "RIGHT",
+              "scale": 1,
+              "facing": "LEFT",
+              "lookTarget": "maelor",
+              "group": "LION_COURT",
+              "dramaticSide": "RIGHT",
+              "depth": 3,
+              "narrativeRole": "AUTHORITY",
+              "entryEffect": "FADE_IN"
+            }
+          ],
+          "exits": [],
+          "stepDirections": [
+            {
+              "stepId": "open",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "record",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "lie-rebuked",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "brazen-lie-rebuked",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "outcome",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "stains",
+              "speakerId": "maelor",
+              "addressedTo": "alaric",
+              "lookTarget": "alaric",
+              "facing": "RIGHT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "witnesses",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "shadow",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            },
+            {
+              "stepId": "intent",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "AUTHORED_CONVERSATION_TARGET"
+            }
+          ],
+          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
+          "rationale": "The lion_judgement video ends cleanly; the canonical-sprite tableau is visible before dialogue step open."
+        }
+      ]
+    },
+    "open@alaric@0|record@alaric@3|lie-rebuked@alaric@0|brazen-lie-rebuked@alaric@0|outcome@alaric@0|stains@maelor@0|witnesses@alaric@0|shadow@sage_seraphine@0|intent@alaric@2": {
+      "dialogueId": "lion_finale_judgement",
+      "originalMode": "CINEMATIC_HOLD",
+      "sourceVideo": "lion_judgement",
+      "sourceVideoClassification": "KEEP_MAJOR_VIDEO",
+      "dialogueStartsAfterMedia": true,
+      "normalDialogueDuringVideo": 0,
+      "dialogueStepsOnHold": 0,
+      "choiceStepsOnHold": 0,
+      "finalFrameCast": [
+        "alaric",
+        "lion_champion"
+      ],
+      "finalFrameCastReferenceOnly": true,
+      "allowedHoldSpeakers": [],
+      "forbiddenHoldSpeakers": [
+        "alaric",
+        "maelor",
+        "sage_seraphine"
+      ],
+      "segments": [
+        {
+          "id": "lion_finale_judgement:segment-1",
+          "mode": "STATIC_TABLEAU",
+          "stepIds": [
+            "open",
+            "record",
+            "lie-rebuked",
+            "brazen-lie-rebuked",
+            "outcome",
+            "stains",
+            "witnesses",
+            "shadow",
+            "intent"
+          ],
+          "visibleCast": [
+            "maelor",
+            "sage_seraphine",
+            "alaric"
+          ],
+          "allowedSpeakers": [
+            "maelor",
+            "sage_seraphine",
+            "alaric"
+          ],
+          "forbiddenSpeakers": [],
+          "actors": [
+            {
+              "actorId": "maelor",
+              "screenPosition": "FAR_LEFT",
+              "scale": 1,
+              "facing": "RIGHT",
+              "lookTarget": "sage_seraphine",
+              "group": "PLAYER_COMPANY",
+              "dramaticSide": "LEFT",
+              "depth": 3,
+              "narrativeRole": "ADVISER",
+              "entryEffect": "FADE_IN"
+            },
+            {
+              "actorId": "sage_seraphine",
+              "screenPosition": "CENTER_LEFT",
+              "scale": 1,
+              "facing": "RIGHT",
+              "lookTarget": "alaric",
+              "group": "PLAYER_COMPANY",
+              "dramaticSide": "LEFT",
+              "depth": 3,
+              "narrativeRole": "ADVISER",
+              "entryEffect": "FADE_IN"
+            },
+            {
+              "actorId": "alaric",
+              "screenPosition": "RIGHT",
+              "scale": 1,
+              "facing": "LEFT",
+              "lookTarget": "sage_seraphine",
+              "group": "LION_COURT",
+              "dramaticSide": "RIGHT",
+              "depth": 3,
+              "narrativeRole": "AUTHORITY",
+              "entryEffect": "FADE_IN"
+            }
+          ],
+          "exits": [],
+          "stepDirections": [
+            {
+              "stepId": "open",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "record",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "lie-rebuked",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "brazen-lie-rebuked",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
+            },
+            {
+              "stepId": "outcome",
+              "speakerId": "alaric",
+              "addressedTo": "maelor",
+              "lookTarget": "maelor",
+              "facing": "LEFT",
+              "resolution": "OPPOSING_GROUP"
             },
             {
               "stepId": "stains",
@@ -16831,7 +16162,7 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
     }
   },
   "lion_trial_aftermath": {
-    "1@alaric@0|2@sage_seraphine@0": {
+    "1@lion_champion@0|2@sage_seraphine@0": {
       "dialogueId": "lion_trial_aftermath",
       "originalMode": "STATIC_TABLEAU",
       "sourceVideo": null,
@@ -16844,7 +16175,7 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
       "finalFrameCastReferenceOnly": true,
       "allowedHoldSpeakers": [],
       "forbiddenHoldSpeakers": [
-        "alaric",
+        "lion_champion",
         "sage_seraphine"
       ],
       "segments": [
@@ -16857,11 +16188,11 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
           ],
           "visibleCast": [
             "sage_seraphine",
-            "alaric"
+            "lion_champion"
           ],
           "allowedSpeakers": [
             "sage_seraphine",
-            "alaric"
+            "lion_champion"
           ],
           "forbiddenSpeakers": [],
           "actors": [
@@ -16870,7 +16201,7 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
               "screenPosition": "LEFT",
               "scale": 1,
               "facing": "RIGHT",
-              "lookTarget": "alaric",
+              "lookTarget": "lion_champion",
               "group": "PLAYER_COMPANY",
               "dramaticSide": "LEFT",
               "depth": 3,
@@ -16878,7 +16209,7 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
               "entryEffect": "FADE_IN"
             },
             {
-              "actorId": "alaric",
+              "actorId": "lion_champion",
               "screenPosition": "RIGHT",
               "scale": 1,
               "facing": "LEFT",
@@ -16894,7 +16225,7 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
           "stepDirections": [
             {
               "stepId": "1",
-              "speakerId": "alaric",
+              "speakerId": "lion_champion",
               "addressedTo": "sage_seraphine",
               "lookTarget": "sage_seraphine",
               "facing": "LEFT",
@@ -16903,110 +16234,14 @@ export const FINAL_DIALOGUE_RUNTIME_PRESENTATION_PLANS = Object.freeze({
             {
               "stepId": "2",
               "speakerId": "sage_seraphine",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
+              "addressedTo": "lion_champion",
+              "lookTarget": "lion_champion",
               "facing": "RIGHT",
               "resolution": "AUTHORED_CONVERSATION_TARGET"
             }
           ],
           "transitionFromPrevious": "NONE",
           "rationale": "This focused group preserves every speaker while leaving breathing room between canonical sprites."
-        }
-      ]
-    }
-  },
-  "pre_lion_chief": {
-    "1@alaric@0|2@alaric@0|3@lion_champion@0": {
-      "dialogueId": "pre_lion_chief",
-      "originalMode": "CINEMATIC_HOLD",
-      "sourceVideo": "lion_champion_reveal",
-      "sourceVideoClassification": "COMBAT_OWNED",
-      "dialogueStartsAfterMedia": true,
-      "normalDialogueDuringVideo": 0,
-      "dialogueStepsOnHold": 0,
-      "choiceStepsOnHold": 0,
-      "finalFrameCast": [
-        "lion_champion"
-      ],
-      "finalFrameCastReferenceOnly": true,
-      "allowedHoldSpeakers": [],
-      "forbiddenHoldSpeakers": [
-        "alaric",
-        "lion_champion"
-      ],
-      "segments": [
-        {
-          "id": "pre_lion_chief:segment-1",
-          "mode": "STATIC_TABLEAU",
-          "stepIds": [
-            "1",
-            "2",
-            "3"
-          ],
-          "visibleCast": [
-            "alaric",
-            "lion_champion"
-          ],
-          "allowedSpeakers": [
-            "alaric",
-            "lion_champion"
-          ],
-          "forbiddenSpeakers": [],
-          "actors": [
-            {
-              "actorId": "alaric",
-              "screenPosition": "LEFT",
-              "scale": 1,
-              "facing": "RIGHT",
-              "lookTarget": "lion_champion",
-              "group": "LION_COURT",
-              "dramaticSide": "LEFT",
-              "depth": 3,
-              "narrativeRole": "AUTHORITY",
-              "entryEffect": "FADE_IN"
-            },
-            {
-              "actorId": "lion_champion",
-              "screenPosition": "RIGHT",
-              "scale": 1,
-              "facing": "LEFT",
-              "lookTarget": "alaric",
-              "group": "LION_COURT",
-              "dramaticSide": "RIGHT",
-              "depth": 3,
-              "narrativeRole": "LISTENER",
-              "entryEffect": "FADE_IN"
-            }
-          ],
-          "exits": [],
-          "stepDirections": [
-            {
-              "stepId": "1",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "AUTHORED_CONVERSATION_TARGET"
-            },
-            {
-              "stepId": "2",
-              "speakerId": "alaric",
-              "addressedTo": "lion_champion",
-              "lookTarget": "lion_champion",
-              "facing": "RIGHT",
-              "resolution": "AUTHORED_CONVERSATION_TARGET"
-            },
-            {
-              "stepId": "3",
-              "speakerId": "lion_champion",
-              "addressedTo": "alaric",
-              "lookTarget": "alaric",
-              "facing": "LEFT",
-              "resolution": "AUTHORED_CONVERSATION_TARGET"
-            }
-          ],
-          "transitionFromPrevious": "VIDEO_TO_TABLEAU",
-          "rationale": "The lion_champion_reveal video ends cleanly; the canonical-sprite tableau is visible before dialogue step 1."
         }
       ]
     }
