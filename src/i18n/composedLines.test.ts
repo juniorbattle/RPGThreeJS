@@ -28,9 +28,20 @@ describe('lines the game composes from pieces, in English (OD-2026-11-15-C)', ()
     for (const def of skills) for (const level of [0, 1, 2]) for (const team of ['player', 'foe'] as const) {
       const french = describeSkillFactsAt(def, level, team);
       const english = tr(french);
-      if (FRENCH.test(english)) offenders.push(`${def.id} L${level} ${team}\n  FR ${french}\n  EN ${english}`);
+      if (FRENCH.test(english) || /Damage (Physical|Magical)/.test(english)) offenders.push(`${def.id} L${level} ${team}\n  FR ${french}\n  EN ${english}`);
     }
     expect(offenders.slice(0, 12).join('\n')).toBe('');
+  });
+
+  it('translates the words that float over a fighter and every class name a player reads', () => {
+    useCatalogForTests(wholeCatalog());
+    expect(['SOUFFLE +1 PA', 'PERCE ! -12', 'GARDE +18 END', 'RATÉ', 'DOS !'].map(tr))
+      .toEqual(['BREATH +1 AP', 'PIERCE! -12', 'GUARD +18 END', 'MISS', 'FROM BEHIND!']);
+    expect(['Rôdeur', 'Lancier', 'Milicien lancier', 'Chef des mineurs'].map(tr))
+      .toEqual(['Ranger', 'Lancer', 'Militia Lancer', 'Mine Chief']);
+    expect(['Afficher stats', 'Masquer stats'].map(tr)).toEqual(['Show stats', 'Hide stats']);
+    expect(['0 / 4 prêtes', '3 PA · ×1.6 · perce 50% END · préc +10%', 'Tir Précis devient Tir Calibré', 'Armes · 2 articles'].map(tr))
+      .toEqual(['0 / 4 ready', '3 AP · ×1.6 · pierces 50% END · acc +10%', 'Precise Shot becomes Calibrated Shot', 'Weapons · 2 items']);
   });
 
   it('reads a status clause, a zone and a damage line the way the guide writes them', () => {

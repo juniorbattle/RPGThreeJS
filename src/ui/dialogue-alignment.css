@@ -98,7 +98,7 @@
 .dialogue .dialogue__continue { right: 18px; bottom: 6px; color: var(--campaign-gold); font: 600 9px/1.1 var(--campaign-title-font); }
 
 .dialogue.dialogue--choice-active .dialogue__box {
-  bottom: calc(min(22dvh, 165px) + 26px) !important;
+  bottom: max(min(22dvh, 165px) + 26px, var(--dialogue-choices-height, 0px) + clamp(17px, 2vh, 24px) + 8px) !important;
   max-height: min(31dvh, 270px) !important;
 }
 .dialogue:has(.dialogue-choice:nth-child(4)) .dialogue__choices { max-height: min(22dvh, 170px) !important; }
@@ -176,7 +176,7 @@
   .dialogue .dialogue__speaker { font-size: 16px; }
   .dialogue .dialogue__text,
   .dialogue.dialogue--narrative .dialogue__text { font-size: 13px; line-height: 1.32; }
-  .dialogue.dialogue--choice-active .dialogue__box { bottom: calc(min(22dvh, 165px) + 18px) !important; max-height: 28dvh !important; }
+  .dialogue.dialogue--choice-active .dialogue__box { bottom: max(min(22dvh, 165px) + 18px, var(--dialogue-choices-height, 0px) + 20px) !important; max-height: 28dvh !important; }
   .dialogue:has(.dialogue-choice:nth-child(4)) .dialogue__choices { max-height: min(20dvh, 170px) !important; }
   .dialogue .dialogue__choices,
   .dialogue[data-speaker-side="right"] .dialogue__choices,
@@ -200,7 +200,7 @@
 }
 
 @media (max-width: 450px) {
-  .dialogue.dialogue--choice-active .dialogue__box { bottom: calc(min(22dvh, 165px) + 36px) !important; }
+  .dialogue.dialogue--choice-active .dialogue__box { bottom: max(min(22dvh, 165px) + 36px, var(--dialogue-choices-height, 0px) + 20px) !important; }
   .narrative-scene-surface .narrative-cast__actor { bottom: 20vh; width: min(78vw, 49vh); }
   /* Separate the allied silhouettes in this authored three-speaker confrontation. */
   .narrative-scene-surface[data-narrative-scene="SERPENT_PURSUIT_PRE_COMBAT_TABLEAU"][data-cast-placement-mode="THEATRICAL_FOREGROUND"]:has([data-actor-id="alaric"][data-screen-position="FAR_LEFT"]):has([data-actor-id="sage_seraphine"][data-screen-position="CENTER_LEFT"]) .narrative-cast__actor {

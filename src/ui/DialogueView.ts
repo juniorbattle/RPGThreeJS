@@ -83,6 +83,16 @@ function dialogueActorProfile(step: DialogueStep): CharacterAssetProfile | undef
   return profiles[step.actorId];
 }
 
+/**
+ * The dialogue box sits above the list of choices whatever its height (long English lines, a second row of outcomes):
+ * dialogue-alignment.css reads the height given here, and keeps its own place for the shorter lists.
+ */
+function keepBoxAboveChoices(overlay: HTMLElement): void {
+  const choices = overlay.querySelector<HTMLElement>('.dialogue__choices');
+  if (!choices || typeof ResizeObserver === 'undefined') return;
+  new ResizeObserver(() => overlay.style.setProperty('--dialogue-choices-height', `${choices.offsetHeight}px`)).observe(choices);
+}
+
 export class DialogueView {
   private overlay: HTMLElement | null = null;
   private sequence: DialogueSequence | null = null;
@@ -153,6 +163,7 @@ export class DialogueView {
     const card = this.overlay.querySelector<HTMLButtonElement>('.dialogue__box');
     if (card) decorateCampaignFrame(card, 'compact');
     (options.root ?? this.options.root).append(this.overlay);
+    keepBoxAboveChoices(this.overlay);
     this.overlay.querySelector<HTMLButtonElement>('.dialogue__box')?.addEventListener('click', () => {
       void this.advancePresentation();
     });

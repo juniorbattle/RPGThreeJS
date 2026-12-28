@@ -14,7 +14,7 @@ import { readLanguagePreference, writeLanguagePreference, type Language } from '
 export type { Language } from './language';
 
 type CatalogPart = Record<string, string>;
-interface Template { regex: RegExp; anchor: string; english: string; weight: number; literal: number }
+interface Template { regex: RegExp; anchor: string; english: string; weight: number; literal: number; joins: boolean }
 
 const loaders = import.meta.glob<CatalogPart>('./en/*.json', { import: 'default' });
 const SHARED_CATALOG = '__rpgThreeJsEnglishCatalog';
@@ -38,7 +38,8 @@ export function normalizeText(text: string): string {
   return text.replace(/\s+/g, ' ').trim();
 }
 
-const hasLetter = (text: string): boolean => /[A-Za-zÀ-ÿ]/.test(text);
+/** « × » and « ÷ » sit among the accented letters of Unicode, and are none: « ×1.6 » is a number. */
+const hasLetter = (text: string): boolean => /[A-Za-zÀ-ÖØ-öø-ÿ]/.test(text);
 /** English typography for what surrounds a text: « 6 % » → “6%”, « ! » without its space. */
 const englishNumbers = (text: string): string => text.replace(/(\d)\s%/g, '$1%').replace(/\s+([!?;:])/g, '$1');
 
@@ -111,7 +112,7 @@ function lookup(norm: string, depth: number): string | null {
   // gives way to one that does not.
   const start = leftovers;
   let best: { english: string; left: number } | null = null;
-  for (const read of [fromSentences, fromTemplate, fromCase, fromSegments, fromAffixes, fromConcatenation]) {
+  for (const read of [fromSentences, fromTemplate, fromCase, fromSegments, fromAffixes, fromConcatenation, fromWideTemplate]) {
     leftovers = start;
     const english = read(norm, depth);
     if (english === null) continue;
@@ -194,11 +195,18 @@ function translateHole(value: string, depth: number): string {
   return lead + (english ?? norm) + trail;
 }
 
-function fromTemplate(norm: string, depth: number): string | null {
+/** « · » joins whole texts, so a template that has none never swallows one: « Portée {0} » ends at the first « · ». */
+const swallowsJoin = (match: RegExpExecArray, template: Template): boolean =>
+  !template.joins && match.slice(1).some((value) => value.includes(' · '));
+
+/** The last resort for a joined line with a piece no catalog knows: the template that reads across its « · ». */
+const fromWideTemplate = (norm: string, depth: number): string | null => (norm.includes(' · ') ? fromTemplate(norm, depth, true) : null);
+
+function fromTemplate(norm: string, depth: number, wide = false): string | null {
   for (const template of templates) {
     if (!norm.includes(template.anchor)) continue;
     const match = template.regex.exec(norm);
-    if (!match) continue;
+    if (!match || (!wide && swallowsJoin(match, template))) continue;
     const values = match.slice(1).map((value) => translateHole(value, depth + 1));
     return template.english.replace(/\{(\d+)\}/g, (_hole, index: string) => values[Number(index)] ?? '');
   }
@@ -229,7 +237,7 @@ function fromCase(norm: string): string | null {
 
 /** Symbols and numbers around a known text: « +10 Réputation », « Continuer ◆ », « FOUDRE CÉLESTE ! ». */
 function fromAffixes(norm: string, depth: number): string | null {
-  const match = /^([^A-Za-zÀ-ÿ]*)(.*?)([^A-Za-zÀ-ÿ.…]*)$/.exec(norm);
+  const match = /^([^A-Za-zÀ-ÖØ-öø-ÿ]*)(.*?)([^A-Za-zÀ-ÖØ-öø-ÿ.…]*)$/.exec(norm);
   if (!match) return null;
   const [, before = '', core = '', after = ''] = match;
   if (!core || (before === '' && after === '')) return null;
@@ -274,7 +282,9 @@ function fromSegments(full: string, depth: number): string | null {
     if (english !== null) return english + stop;
   }
   const norm = full;
-  const listed = fromFrenchList(norm, depth);
+  // Its « et » may sit inside one of the texts a « · » joins (« (FOR et MAG −25 %) »): those are cut apart first.
+  const joined = norm.includes(' · ');
+  const listed = joined ? null : fromFrenchList(norm, depth);
   if (listed !== null) return listed;
   for (const [separator, joiner] of SEPARATORS) {
     if (!norm.includes(separator)) continue;
@@ -291,7 +301,7 @@ function fromSegments(full: string, depth: number): string | null {
     const english = parts.map((part, index) => (part.trim() === '' || !hasLetter(part) ? englishNumbers(part) : lookupPart(part.trim(), index)));
     if (english.every((part): part is string => part !== null)) return english.join(joiner);
   }
-  return null;
+  return joined ? fromFrenchList(norm, depth) : null;
 }
 
 /** A list item: a known text, a template or a known text inside symbols, never a list of its own. */
@@ -362,7 +372,7 @@ function indexCatalog(entries: Map<string, string>): void {
     const anchor = literals.reduce((longest, literal) => (literal.length > longest.length ? literal : longest), '');
     // Holes come back in French order; the English text names them by number.
     const englishByOrder = english.replace(/\{(\d+)\}/g, (_match, index: string) => `{${order.indexOf(Number(index))}}`);
-    templates.push({ regex: new RegExp(`^${pattern}$`), anchor, english: englishByOrder, weight, literal: literals.join('').length });
+    templates.push({ regex: new RegExp(`^${pattern}$`), anchor, english: englishByOrder, weight, literal: literals.join('').length, joins: literals.some((part) => part.includes(' · ')) });
   }
   // The text that says the most about the line comes first: more letters, then more literal characters.
   templates.sort((a, b) => b.weight - a.weight || b.literal - a.literal);

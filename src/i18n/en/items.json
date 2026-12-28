@@ -191,6 +191,8 @@
   "Débloque : compétence {0} PA": "Unlocks: {0} AP skill",
   "Le palier de l’arme ouvre les compétences : T1 celle à 2 PA, T2 celle à 3 PA, T3 celle à 4 PA.": "The weapon’s tier opens its skills: T1 the 2 AP one, T2 the 3 AP one, T3 the 4 AP one.",
   "débloque {0} ({1} PA)": "unlocks {0} ({1} AP)",
+  "{0} devient {1}": "{0} becomes {1}",
+  "accorde {0}": "grants {0}",
   "précision": "accuracy",
   "défensif": "defensive",
   "équilibré": "balanced",

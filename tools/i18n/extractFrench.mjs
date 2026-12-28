@@ -28,16 +28,20 @@ export const DEV_ONLY_SOURCES = [
 
 /** Shown to the player but missed by the heuristics (short capitals, abbreviations). */
 export const MANUAL_KEYS = Object.freeze([
-  'DOS !', 'DOUBLE !', 'GARDE +', 'FURIE', 'ULTIME', 'CHARGE', 'K.O.', 'SIGNATURE', 'BOSS',
+  'DOS !', 'DOUBLE !', 'GARDE +', 'SOUFFLE', 'prêtes', 'FURIE', 'ULTIME', 'CHARGE', 'K.O.', 'SIGNATURE', 'BOSS',
   'FOR', 'MAG', 'END', 'DEX', 'CHA', 'PV', 'PA', 'DÉPL',
   // « 80 or » : the gold after a number, translated around its number at runtime.
   'or',
+  // The unit card's button, built from two words.
+  'Afficher stats', 'Masquer stats',
   // Spoken labels of the combat chips.
   ', actif',
 ]);
 
-/** Interface fragments the heuristics cannot see (all lowercase, no accent): the map markers' spoken label. */
-export const MANUAL_INTERFACE_KEYS = Object.freeze([', vers {0}', ', position actuelle', ', voyage rapide possible']);
+/** Interface fragments the heuristics cannot see (all lowercase, no accent): the spoken labels of map markers and filters. */
+export const MANUAL_INTERFACE_KEYS = Object.freeze([', vers {0}', ', position actuelle', ', voyage rapide possible',
+  // The count a shop or forge filter speaks: « Armes · 2 articles ».
+  'article', 'articles', 'recette', 'recettes']);
 
 /** The annex whose labels name the Lion's optional places and guardians (src/campaign/LionPoiAuthoring.ts imports it). */
 const LOT_E_ANNEX = 'docs/project/RPGThreeJS_LOT_E_MANIFEST_AUTHORING_FINAL_2026-10-15.json';
@@ -51,7 +55,7 @@ export const MANUAL_ITEM_KEYS = Object.freeze([
 const FR_WORDS = new Set(('le la les de des du un une et est vous votre vos pour sur dans au aux ne pas à qui que ' +
   'il elle ils elles nous son sa ses leur leurs ce cette ces se en par avec sans plus mais ou où tout tous toute ' +
   'mon ma mes ton ta tes je tu on lui y être avoir fait été sont était ici déjà encore jamais rien chaque très puis ' +
-  'celles ceux celui celle cela ceci aussi alors comme dont').split(' '));
+  'celles ceux celui celle cela ceci aussi alors comme dont devient accorde articles prêtes perce préc').split(' '));
 const EN_WORDS = new Set(('the and of to is for with from not this that should must missing unknown invalid expected ' +
   'failed are was be by on in at as it its an no has have unit units into when then than both while above below her his ' +
   'their they them without remain remains stays keep keeps can cannot will would only every after before over under through ' +
@@ -110,7 +114,9 @@ export function isFrenchText(text) {
   if (/\.(png|webp|jpe?g|svg|mp3|ogg|wav|json|css|m?js|ts|html)(\?|$)/i.test(bare)) return false;
   if (/^[\w$-]+(\.[\w$-]+)+$/.test(bare)) return false;
   if (/^(translate|scale|rotate|matrix|cubic-bezier|linear-gradient|radial-gradient|blur|drop-shadow|inset|calc|steps)\(/.test(bare)) return false;
-  if (/(\d(px|rem|em|ms|s|deg|vh|vw|%))|;\s*[a-z-]+\s*:/.test(bare) && !/ [a-zà-ÿ]{4,} [a-zà-ÿ]{3,}/.test(bare)) return false;
+  // « 20% de chance », « perce 50% END » : a percentage beside a French word is a rule of the game, not a style.
+  const styled = /(\d(px|rem|em|ms|s|deg|vh|vw|%))|;\s*[a-z-]+\s*:/.test(bare) && !/ [a-zà-ÿ]{4,} [a-zà-ÿ]{3,}/.test(bare);
+  if (styled && (/\d(px|rem|em|ms|deg|vh|vw)|;\s*[a-z-]+\s*:/.test(bare) || !/(^|\s)(de|du|des|la|le|les|un|une|et|perce|préc)(\s|$)/i.test(bare))) return false;
   if (/\b(uniform|vec[234]|float|gl_FragColor|void main)\b/.test(bare)) return false;
   if (/\b(sans-serif|serif|monospace|system-ui)\b/.test(bare)) return false;
   if (/^[A-Z][a-z]+[A-Z][A-Za-z]*:?$/.test(bare)) return false;
@@ -194,6 +200,8 @@ function isDevContext(node) {
     if (ts.isPropertyAssignment(parent) && parent.name === child) return true;
     if (depth === 0 && ts.isPropertyAssignment(parent) && parent.initializer === child) {
       const name = parent.name.getText().replace(/['"]/g, '');
+      // A unit's `className` is its class as the player reads it (« Rôdeur »); a DOM class name never starts with a capital.
+      if (name === 'className' && /^[A-ZÀ-Ý]/.test(child.text ?? '')) return false;
       if (ID_PROPERTIES.has(name)) return true;
     }
     if (ts.isElementAccessExpression(parent) && parent.argumentExpression === child) return true;

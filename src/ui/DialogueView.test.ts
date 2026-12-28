@@ -22,6 +22,19 @@ describe('DialogueView narrative boundaries', () => {
     box.click(); await completed; expect(onSound).toHaveBeenCalledExactlyOnceWith('confirm');
     expect(JSON.stringify(state)).toBe(before); root.remove();
   });
+  it('keeps the dialogue box above the list of choices whatever its height, as with the longer English lines', () => {
+    let measure = (): void => undefined; const observed: Element[] = [];
+    vi.stubGlobal('ResizeObserver', class { constructor(callback: () => void) { measure = callback; } observe(element: Element): void { observed.push(element); } });
+    const root = document.createElement('div');
+    const view = new DialogueView({ root, getState: createInitialState, applyEffects: async () => undefined });
+    void view.play(dialogues.get('lion_briefing')!, { reducedMotion: true });
+    const list = root.querySelector<HTMLElement>('.dialogue__choices')!; expect(observed).toEqual([list]);
+    Object.defineProperty(list, 'offsetHeight', { value: 181 }); measure();
+    expect(root.querySelector<HTMLElement>('.dialogue')!.style.getPropertyValue('--dialogue-choices-height')).toBe('181px');
+    const places = readFileSync(resolve('src/ui/dialogue-alignment.css'), 'utf8').match(/dialogue--choice-active \.dialogue__box \{[^}]*bottom:[^;]*;/g)!;
+    expect(places).toHaveLength(3); for (const place of places) expect(place).toContain('var(--dialogue-choices-height, 0px)');
+    view.close(); vi.unstubAllGlobals();
+  });
   it('keeps the typewriter when only the OS asks for less motion, and reveals at once under the game setting (set 1.22.0)', () => {
     const preference = vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: true } as MediaQueryList);
     const root = document.createElement('div');

@@ -27,6 +27,20 @@ Le premier montage s'ouvrait sur trois grands coups de boss, avant Bois-Clair. L
 
 Une prochaine vidéo du jeu s'ouvre donc sur une situation que le spectateur comprend, jamais sur des combats sans contexte.
 
+## La version anglaise (2026-12-28)
+
+L'opérateur a demandé : « la video devrait etre en anglais aussi ». La version française reste, et une version anglaise reprend le même montage, plan par plan et sur la même musique. Tous les plans qui portent du texte sont refilmés dans le jeu réglé en anglais (choix, carte, registre, menus, combats, écran titre). Les cinq textes ajoutés deviennent « Choose », « The Way of the Seals », « Explore », « Fight » et « Prepare Your Company ».
+
+Ce tournage a relevé dix textes jamais traduits dans le jeu anglais, corrigés le même jour : huit noms de classe (« Rôdeur » → « Ranger », « Lancier » → « Lancer », « Milicien lancier », « Milicien frondeur », « Chef des mineurs », « Chef du Loup », « Chef des gardiens », « Entité ») et deux mots qui flottent en combat (« SOUFFLE » → « BREATH », « PERCE » → « PIERCE »). L'extracteur ignorait `className`, qu'il prenait pour une classe CSS : une valeur qui commence par une majuscule est désormais un texte du joueur.
+
+Vus de près, les plans anglais ont montré d'autres défauts du jeu, corrigés à la source le même jour :
+
+- **Lignes de compétence.** « Damage Physical, power 12 » devient « Physical damage, power 12 ». Une ligne faite de morceaux joints par « · » est maintenant coupée à ces points avant toute autre lecture (`src/i18n/i18n.ts`) : 124 des 450 descriptions de compétences étaient à l'envers, plus aucune ne l'est.
+- **Textes restés en français.** Le bouton « Afficher stats / Masquer stats », « 0 / 4 prêtes » au déploiement, la ligne des coups chargés (« perce 50% END · préc +10% »), le don « Garde Brisée », la description de l'objet qui relève un allié, « devient » et « accorde » dans la fiche des armes, et les filtres lus par les lecteurs d'écran à la boutique et à la forge. L'extracteur prenait une phrase avec « 20% » pour un style CSS.
+- **Choix de dialogue.** Les réponses anglaises, plus longues, passaient sur le bas de la boîte de dialogue. La boîte se place maintenant toujours au-dessus de la liste, quelle que soit sa hauteur. Sur PC, le placement français mesuré ne change pas. En 390 × 844, la liste mordait aussi de quelques pixels en français : c'est corrigé.
+
+Une recherche automatique de français sur les écrans anglais (titre, étape, compagnie, boutique, compétences, repos, déploiement, tour de combat) ne trouve plus rien. Elle ne couvre ni tous les dialogues ni tous les plateaux.
+
 ## Ce qui reste à l'opérateur
 
-Décider où la vidéo sera publiée. Aucune publication n'est faite sans son ordre.
+Juger la version anglaise et décider où les deux vidéos seront publiées. Aucune publication n'est faite sans son ordre.

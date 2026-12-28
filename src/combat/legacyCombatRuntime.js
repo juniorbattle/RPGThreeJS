@@ -2796,7 +2796,7 @@ function onMenu(a,b){ if(G.mode==='move'||G.mode==='target'){ if(b.classList.con
 function openElanMenu(wi){ const u=G.active; if(!u)return; combatCue('confirm'); dom.skillmenu.classList.remove('hidden'); dom.skillmenu.dataset.kind='attack'; syncActionDockState(); const n=G.basicAttacksThisTurn;
   let h='<div class="ttl">Élan — '+u.ap+' PA'+(n>0?' · escalade +'+n+' PA':'')+'</div>';
   for(let ch=0;ch<3;ch++){ const sp=getSpec(u,'attack',wi,ch); const dis=sp.ap>u.ap?'dis':'';
-    const info='×'+sp.elanMul.toFixed(1)+(sp.elanPierce?' · perce '+Math.round(sp.elanPierce*100)+'% END':'')+(ch>=2?' · préc +10%':'');
+    const info=['×'+sp.elanMul.toFixed(1),sp.elanPierce?'perce '+Math.round(sp.elanPierce*100)+'% END':'',ch>=2?'préc +10%':''].filter(Boolean).join(' · ');
     h+='<button type="button" class="btn '+dis+'" data-ch="'+ch+'" title="Coût '+sp.ap+' PA · dégâts '+info+'"'+(dis?' disabled':'')+'>'+sp.name+' <small>'+sp.ap+' PA · '+info+'</small></button>'; }
   h+='<button type="button" class="btn" data-ch="_back">Retour</button>';
   dom.skillmenu.innerHTML=h; dom.skillmenu.querySelectorAll('.btn').forEach(b=>b.onclick=()=>{ if(b.disabled)return; const ch=b.dataset.ch; if(ch==='_back'){ closeSubmenu(); return; } enterTarget(getSpec(u,'attack',wi,+ch)); }); focusSubmenu(); }
